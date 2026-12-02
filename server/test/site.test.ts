@@ -13,6 +13,6 @@ describe("website", () => {
   it("serves the 404 page for unknown pages", async () => {
     const response = await request("/no-such-page");
     expect(response.status).toBe(404);
-    expect(await response.text()).toContain("This page doesn't exist");
+    expect(await response.text()).toContain("This page doesn’t exist");
   });
 });

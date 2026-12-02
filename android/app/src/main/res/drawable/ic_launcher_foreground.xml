@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A sun rising over the horizon. Everything stays inside the 66dp safe zone. -->
+<!-- A Young Serif K standing in the ground. The K stays inside the 66dp safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
@@ -7,13 +7,8 @@
     android:viewportHeight="108">
     <path
         android:fillColor="#FFE9B0"
-        android:pathData="M36,66 A18,18 0 0,1 72,66 Z" />
+        android:pathData="M0,66 H108 V108 H0 Z" />
     <path
         android:fillColor="#FFE9B0"
-        android:pathData="M32,68 H76 A2,2 0 0,1 76,72 H32 A2,2 0 0,1 32,68 Z" />
-    <path
-        android:pathData="M54,44 V37 M69.56,50.44 L74.51,45.49 M38.44,50.44 L33.49,45.49"
-        android:strokeWidth="4"
-        android:strokeColor="#FFE9B0"
-        android:strokeLineCap="round" />
+        android:pathData="M72.8 64.5Q73.55 64.5 73.55 65.25L73.55 66.75Q73.55 67.5 72.8 67.5L57.45 67.5Q56.7 67.5 56.7 66.75L56.7 65.25Q56.7 64.5 57.45 64.5L57.75 64.5Q58.95 64.5 59.7 63.85Q60.45 63.2 60.45 62.15Q60.45 61 59.55 59.75L52.25 49.45L48 54.05L48 59.75Q48 64.5 51.35 64.5L51.65 64.5Q52.4 64.5 52.4 65.25L52.4 66.75Q52.4 67.5 51.65 67.5L36.3 67.5Q35.55 67.5 35.55 66.75L35.55 65.25Q35.55 64.5 36.3 64.5L36.65 64.5Q40 64.5 40 59.75L40 37.75Q40 33 36.7 33L36.3 33Q35.55 33 35.55 32.25L35.55 30.75Q35.55 30 36.3 30L51.7 30Q52.45 30 52.45 30.75L52.45 32.25Q52.45 33 51.7 33L51.35 33Q48 33 48 37.8L48 47.65L59.35 35.1Q59.65 34.8 59.75 34.48Q59.85 34.15 59.85 33.9Q59.85 33 58.85 33L57.8 33Q57.15 33 57.15 32.25L57.15 30.75Q57.15 30 57.9 30L70.55 30Q71.3 30 71.3 30.75L71.3 32.25Q71.3 33 70.65 33L70.05 33Q68.55 33 67.45 33.65Q66.35 34.3 64.5 36.3L57.15 44.2L67.55 59.75Q68.7 61.5 69.4 62.48Q70.1 63.45 70.55 63.88Q71 64.3 71.42 64.4Q71.85 64.5 72.5 64.5Z" />
 </vector>

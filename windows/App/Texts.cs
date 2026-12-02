@@ -19,6 +19,18 @@ internal static class Texts
         _ => "Marketplaces for game skins. Steam itself stays allowed.",
     };
 
+    /// <summary>Within a sentence, like "crypto trading, stock and forex trading, and skin markets".</summary>
+    public static string InSentence(Category[] categories)
+    {
+        string[] names = [.. categories.Select(category => category switch
+        {
+            Category.Crypto => "crypto trading",
+            Category.Trading => "stock and forex trading",
+            _ => "skin markets",
+        })];
+        return names.Length > 2 ? $"{string.Join(", ", names[..^1])}, and {names[^1]}" : string.Join(" and ", names);
+    }
+
     /// <summary>Who or what has to agree before the lock loosens.</summary>
     public static string ApprovalBy(UnlockMode mode) => mode == UnlockMode.TrustedPerson
         ? $"your trusted person's PIN, or a {Unlock.WaitingDays(mode)}-day wait if you can't reach them"

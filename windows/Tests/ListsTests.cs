@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using KeepTomorrow.Service;
+using Microsoft.Extensions.Logging.Abstractions;
 using Org.BouncyCastle.Math.EC.Rfc8032;
 
 namespace KeepTomorrow.Tests;
@@ -28,6 +29,7 @@ public sealed class ListsTests : IDisposable
         server = new FakeServer(asked => published.TryGetValue(asked.Path, out var body) ? (200, body) : (404, Array.Empty<byte>()));
         lists = new Lists(Bundled, Folder, server.Client(), PublicKey(key));
         Write(Path.Combine(Bundled, "blocklist", "gambling.txt"), "bundled.example");
+        Write(Path.Combine(Bundled, "categories", "crypto.txt"), "old-crypto.example");
         Write(Path.Combine(Bundled, "categories", "skins.txt"), "skins.example");
         Write(Path.Combine(Bundled, "lists.version"), "100");
         Directory.CreateDirectory(Folder);
@@ -92,6 +94,7 @@ public sealed class ListsTests : IDisposable
         var blocklist = lists.Load([Category.Crypto, Category.Skins]);
         Assert.True(blocklist.IsBlocked("downloaded.example"));
         Assert.True(blocklist.IsBlocked("crypto.example"));
+        Assert.False(blocklist.IsBlocked("old-crypto.example"));
         Assert.True(blocklist.IsBlocked("skins.example")); // Not in the download, so from the lists the service came with.
         Assert.False(blocklist.IsBlocked("bundled.example"));
         Assert.False(await lists.UpdateAsync(None)); // Nothing newer.
@@ -147,6 +150,35 @@ public sealed class ListsTests : IDisposable
         Assert.True(lists.Load([]).IsBlocked("bundled.example"));
         Assert.False(lists.Load([]).IsBlocked("downloaded.example"));
         Assert.False(await lists.UpdateAsync(None));
+    }
+
+    [Fact]
+    public async Task OffersOnlyTheCategoriesThatCameWithTheService()
+    {
+        Publish(200, ("blocklist/gambling.txt", "downloaded.example"), ("categories/trading.txt", "trading.example"));
+        await lists.UpdateAsync(None);
+        Assert.Equal([Category.Crypto, Category.Skins], lists.Available()); // Like on Android, a download adds none.
+        Assert.False(lists.Load([Category.Trading]).IsBlocked("trading.example"));
+    }
+
+    [Fact]
+    public async Task ABuildFromThePublicRepoOffersNoCategoriesAndIgnoresThem()
+    {
+        Directory.Delete(Path.Combine(Bundled, "categories"), recursive: true); // Our own lists aren't public.
+        Publish(200, ("blocklist/gambling.txt", "downloaded.example"), ("categories/crypto.txt", "crypto.example"));
+        await lists.UpdateAsync(None);
+        Assert.Empty(lists.Available());
+        var all = lists.Load(Enum.GetValues<Category>()); // Switched on, they add nothing.
+        Assert.Equal(lists.Load([]).Count, all.Count);
+        Assert.False(all.IsBlocked("crypto.example"));
+    }
+
+    [Fact]
+    public void TellsTheAppWhichCategoriesHaveAList()
+    {
+        var store = new LockStore(Folder);
+        var windowsLock = new WindowsLock(store, new Alerts(store, new Api(new HttpClient())), lists, NullLogger<WindowsLock>.Instance);
+        Assert.Equal([Category.Crypto, Category.Skins], windowsLock.Handle(new Request(Command.Status), "").Status!.Available);
     }
 
     /// <summary>Publishes a signed set on the stand-in server, like scripts/publish-lists.sh.</summary>

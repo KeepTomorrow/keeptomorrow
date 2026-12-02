@@ -22,7 +22,7 @@ internal sealed class LockStore(string folder)
 
     public string Folder => folder;
 
-    /// <summary>Kept for a server backup of the recovery code in waiting-period mode.</summary>
+    /// <summary>The admin password, encrypted, kept on this PC only.</summary>
     private string PasswordPath => Path.Combine(folder, "admin-password");
 
     public LockState? Load() => Load<LockState>(StateFile);

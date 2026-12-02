@@ -65,6 +65,6 @@ public sealed class LockStoreTests : IDisposable
     private WindowsLock NewLock()
     {
         var store = new LockStore(folder);
-        return new WindowsLock(store, new Alerts(store, new Api(new HttpClient())), NullLogger<WindowsLock>.Instance);
+        return new WindowsLock(store, new Alerts(store, new Api(new HttpClient())), new Lists(folder, new HttpClient()), NullLogger<WindowsLock>.Instance);
     }
 }

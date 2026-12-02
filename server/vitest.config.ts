@@ -9,7 +9,6 @@ export default defineConfig(async () => ({
         bindings: {
           TEST_MIGRATIONS: await readD1Migrations("./migrations"),
           RESEND_API_KEY: "re_test",
-          RECOVERY_KEY: "0123456789abcdef".repeat(4),
           DEV_LOG_EMAIL: "", // tests mock Resend, even with DEV_LOG_EMAIL=1 in a local .dev.vars
         },
       },

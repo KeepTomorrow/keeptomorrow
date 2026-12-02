@@ -17,6 +17,7 @@ function fail(message) {
   error.hidden = false;
   button.disabled = false;
   button.focus(); // disabling it dropped the focus
+  error.scrollIntoView({ block: 'nearest' }); // on a phone it can land below the screen
 }
 
 async function send(event) {
@@ -31,7 +32,7 @@ async function send(event) {
       body: JSON.stringify({ token }),
     });
   } catch {
-    return fail("Couldn't reach KeepTomorrow. Check your connection and try again.");
+    return fail('Couldn’t reach KeepTomorrow. Check your connection and try again.');
   }
   if (response.ok) return show('done');
   if (response.status === 400) return show('broken');

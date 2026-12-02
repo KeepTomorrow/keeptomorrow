@@ -3,7 +3,6 @@ import { authenticate, checkIn, event, register, remove, setMode, status, type D
 import type { Env } from "./env";
 import { download, files } from "./files";
 import { HttpError, json, readJson, type Body } from "./http";
-import { cancelRelease, fetchCode, requestRelease, storeCode } from "./recovery";
 import { report } from "./reports";
 import { confirm, setTrusted, stop } from "./trusted";
 
@@ -23,10 +22,6 @@ const deviceRoutes: Record<string, (env: Env, device: Device, body: Body) => Pro
   "POST /check-in": checkIn,
   "POST /events": event,
   "PUT /trusted": setTrusted,
-  "PUT /recovery": storeCode,
-  "GET /recovery": fetchCode,
-  "POST /recovery/release": requestRelease,
-  "DELETE /recovery/release": cancelRelease,
 };
 
 async function api(request: Request, env: Env, path: string) {

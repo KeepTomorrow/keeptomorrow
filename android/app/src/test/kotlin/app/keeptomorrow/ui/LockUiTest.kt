@@ -1,5 +1,6 @@
 package app.keeptomorrow.ui
 
+import app.keeptomorrow.filter.Category
 import app.keeptomorrow.lock.UnlockMode
 import app.keeptomorrow.ui.LockStep.CATEGORIES
 import app.keeptomorrow.ui.LockStep.CONFIRM
@@ -11,16 +12,24 @@ import org.junit.Test
 
 class LockUiTest {
 
+    private val all = Category.entries
+
     @Test
     fun aNewLockOffersTheCategories() {
-        assertEquals(listOf(MODE, PIN, EMAIL, CATEGORIES, CONFIRM), lockSteps(UnlockMode.TRUSTED_PERSON, changing = false))
-        assertEquals(listOf(MODE, CATEGORIES, CONFIRM), lockSteps(UnlockMode.WAITING_PERIOD, changing = false))
+        assertEquals(listOf(MODE, PIN, EMAIL, CATEGORIES, CONFIRM), lockSteps(UnlockMode.TRUSTED_PERSON, changing = false, all))
+        assertEquals(listOf(MODE, CATEGORIES, CONFIRM), lockSteps(UnlockMode.WAITING_PERIOD, changing = false, all))
     }
 
     @Test
     fun changingALockLeavesTheCategoriesAlone() {
         // Switching one off there would be a second action from one unlock.
-        assertEquals(listOf(MODE, PIN, EMAIL, CONFIRM), lockSteps(UnlockMode.TRUSTED_PERSON, changing = true))
-        assertEquals(listOf(MODE, CONFIRM), lockSteps(UnlockMode.WAITING_PERIOD, changing = true))
+        assertEquals(listOf(MODE, PIN, EMAIL, CONFIRM), lockSteps(UnlockMode.TRUSTED_PERSON, changing = true, all))
+        assertEquals(listOf(MODE, CONFIRM), lockSteps(UnlockMode.WAITING_PERIOD, changing = true, all))
+    }
+
+    @Test
+    fun aBuildWithoutCategoryListsSkipsThem() {
+        assertEquals(listOf(MODE, PIN, EMAIL, CONFIRM), lockSteps(UnlockMode.TRUSTED_PERSON, changing = false, emptyList()))
+        assertEquals(listOf(MODE, CONFIRM), lockSteps(UnlockMode.WAITING_PERIOD, changing = false, emptyList()))
     }
 }

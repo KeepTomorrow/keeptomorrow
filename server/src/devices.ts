@@ -1,7 +1,6 @@
 import { lockRemovedEmail, send, unlockRequestedEmail, type Platform } from "./email";
 import type { Env } from "./env";
 import { DAY, HttpError, iso, json, ok, oneOf, randomToken, sha256, type Body } from "./http";
-import { releaseReadyAt } from "./recovery";
 import { confirmedTrusted, endTrusted } from "./trusted";
 
 export interface Device {
@@ -11,8 +10,6 @@ export interface Device {
   unlock_ready_at: number | null;
   unlock_emails: number;
   unlock_emails_day: number | null;
-  recovery_code: string | null;
-  recovery_requested_at: number | null;
 }
 
 const MODES = ["trusted", "waiting"] as const;
@@ -54,17 +51,13 @@ export async function status(env: Env, device: Device) {
     mode: device.mode,
     unlock_ready_at: iso(device.unlock_ready_at),
     trusted: trusted && { email: trusted.email, name: trusted.name, confirmed: trusted.confirmed_at !== null },
-    recovery: device.recovery_code && { release_ready_at: iso(releaseReadyAt(device)) },
   });
 }
 
 /** PATCH /api/devices/:id: {"mode"}, after the user changed who can unlock. */
 export async function setMode(env: Env, device: Device, body: Body) {
   const mode = oneOf(body.mode, MODES, "mode");
-  const cleanup =
-    mode === "waiting"
-      ? endTrusted(env, device.id) // a waiting-period lock has no trusted person
-      : [env.DB.prepare("UPDATE devices SET recovery_code = NULL, recovery_requested_at = NULL WHERE id = ?").bind(device.id)];
+  const cleanup = mode === "waiting" ? endTrusted(env, device.id) : []; // a waiting-period lock has no trusted person
   await env.DB.batch([env.DB.prepare("UPDATE devices SET mode = ? WHERE id = ?").bind(mode, device.id), ...cleanup]);
   return ok();
 }

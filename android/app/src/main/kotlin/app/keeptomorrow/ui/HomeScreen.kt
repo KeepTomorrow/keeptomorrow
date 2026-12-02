@@ -73,14 +73,19 @@ fun HomeScreen(lock: LockState, onUnlock: () -> Unit) {
         }
         if (proxy) Paragraph("A proxy is set for this network. KeepTomorrow blocks it, because it could skip the filter.")
         TrustedPersonEmails()
-        Heading("Also block")
-        for (category in Category.entries) {
-            Toggle(category.title, category.description, on = category in enabled) { wantOn ->
-                if (wantOn) confirm = category
-                else context.toast("Switching it off needs an unlock first.")
+        val categories = Category.available(context)
+        if (categories.isNotEmpty()) {
+            Heading("Also block")
+            for (category in categories) {
+                Toggle(category.title, category.description, on = category in enabled) { wantOn ->
+                    if (wantOn) confirm = category
+                    else context.toast("Switching it off needs an unlock first.")
+                }
             }
+            Paragraph("Unlocking or switching one off needs ${approvalBy(lock.mode)}.")
+        } else {
+            Paragraph("Unlocking needs ${approvalBy(lock.mode)}.")
         }
-        Paragraph("Unlocking or switching one off needs ${approvalBy(lock.mode)}.")
     }
 
     confirm?.let { category ->

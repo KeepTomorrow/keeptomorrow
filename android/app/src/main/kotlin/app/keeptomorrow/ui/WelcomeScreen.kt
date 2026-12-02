@@ -6,6 +6,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import app.keeptomorrow.filter.Category
 
 /** Remembers that the user read the welcome screen and agreed. */
 object Welcome {
@@ -31,7 +33,7 @@ fun WelcomeScreen(onAgree: () -> Unit) {
     ) {
         Paragraph("A self-exclusion tool for gambling. It blocks gambling sites on this phone, in every browser and app.")
         Heading("What it blocks")
-        Paragraph("Casinos, betting, lotteries, and case-opening and skin-gambling sites. If you like, also crypto trading, stock and forex trading, and skin markets.")
+        Paragraph(whatItBlocks(Category.available(LocalContext.current)))
         Heading("Hard to undo, on purpose")
         Paragraph("Once locked, KeepTomorrow can't be uninstalled or switched off on a bad day. Safe mode, factory reset and other ways around it are blocked too.")
         Paragraph("To unlock, you need your trusted person's PIN, or you ask and wait 7 days.")
@@ -39,4 +41,12 @@ fun WelcomeScreen(onAgree: () -> Unit) {
         Paragraph("The filter runs on this phone. What you look up is never sent to us.")
         Agree("This is my own phone, and I understand the lock is hard to undo.", agreed) { agreed = it }
     }
+}
+
+/** What the welcome screen says is blocked: gambling, and the optional categories this build has. */
+internal fun whatItBlocks(categories: List<Category>): String {
+    val extras = categories.map { it.phrase }
+    val list = if (extras.size < 3) extras.joinToString(" and ") else extras.dropLast(1).joinToString(", ") + ", and " + extras.last()
+    return "Casinos, betting, lotteries, and case-opening and skin-gambling sites." +
+        if (extras.isEmpty()) "" else " If you like, also $list."
 }

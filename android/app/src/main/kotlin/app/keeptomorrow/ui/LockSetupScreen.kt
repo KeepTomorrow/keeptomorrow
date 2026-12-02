@@ -38,7 +38,7 @@ fun LockSetupScreen(onCancel: (() -> Unit)? = null, onLocked: () -> Unit) {
     var pin by remember { mutableStateOf<String?>(null) }
     var contact by remember { mutableStateOf(Alerts.contact(context)) }
     fun move(by: Int) {
-        val steps = lockSteps(mode, changing = onCancel != null)
+        val steps = lockSteps(mode, changing = onCancel != null, Category.available(context))
         step = steps[steps.indexOf(step) + by]
     }
 
@@ -62,13 +62,13 @@ fun LockSetupScreen(onCancel: (() -> Unit)? = null, onLocked: () -> Unit) {
 
 /**
  * The steps in order. Changing a lock leaves the categories alone: Home switches them on, and
- * switching them off is an unlock action of its own.
+ * switching them off is an unlock action of its own. A build without category lists skips them.
  */
-internal fun lockSteps(mode: UnlockMode?, changing: Boolean) = listOfNotNull(
+internal fun lockSteps(mode: UnlockMode?, changing: Boolean, categories: List<Category>) = listOfNotNull(
     LockStep.MODE,
     LockStep.PIN.takeIf { mode == UnlockMode.TRUSTED_PERSON },
     LockStep.EMAIL.takeIf { mode == UnlockMode.TRUSTED_PERSON },
-    LockStep.CATEGORIES.takeIf { !changing },
+    LockStep.CATEGORIES.takeIf { !changing && categories.isNotEmpty() },
     LockStep.CONFIRM,
 )
 
@@ -174,7 +174,7 @@ private fun ChooseCategories(mode: UnlockMode, onBack: () -> Unit, onNext: () ->
     var enabled by remember { mutableStateOf(Category.enabled(context)) }
     Page("Block more?", onBack = onBack, buttons = { MainButton("Continue", onClick = onNext) }) {
         Paragraph("Gambling is always blocked. These are optional. You can switch them on later at any time.")
-        for (category in Category.entries) {
+        for (category in Category.available(context)) {
             Toggle(category.title, category.description, on = category in enabled) { on ->
                 Category.set(context, category, on, approved = true) // Not locked yet, so off is fine too.
                 enabled = Category.enabled(context)

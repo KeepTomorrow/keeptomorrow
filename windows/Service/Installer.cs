@@ -37,7 +37,7 @@ internal static class Installer
         var store = new LockStore();
         using var http = Server.Client();
         var alerts = new Alerts(store, new Api(http));
-        var lifted = new WindowsLock(store, alerts, NullLogger<WindowsLock>.Instance).RemoveIfLocked();
+        var lifted = new WindowsLock(store, alerts, new Lists(store.Folder, http), NullLogger<WindowsLock>.Instance).RemoveIfLocked();
         if (!lifted) Console.Error.WriteLine("The lock file can't be read, so the accounts are left as they are.");
         Protection.Remove(); // Always, so the PC never keeps a DNS redirect to a service that's gone.
         Registry.LocalMachine.DeleteSubKeyTree(SafeModeKey, throwOnMissingSubKey: false);

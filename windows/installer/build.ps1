@@ -17,7 +17,7 @@ $lists = @('blocklist\hagezi-gambling.txt')
 if (Test-Path "$PSScriptRoot\..\..\lists\private") {
     $lists += 'blocklist\own-gambling.*', 'categories\crypto.*', 'categories\trading.*', 'categories\skins.*'
 } else {
-    Write-Host 'No lists\private: building without our own lists, so the extra categories block nothing.'
+    Write-Host 'No lists\private: building without our own lists, so the app offers no extra categories.'
 }
 foreach ($list in $lists) {
     if (-not (Test-Path "$publish\lists\$list")) { throw "lists\$list is missing. Run scripts/update-lists.sh first." }

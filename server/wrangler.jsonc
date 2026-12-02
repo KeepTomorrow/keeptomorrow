@@ -27,5 +27,5 @@
     "SITE_URL": "https://keeptomorrow.app",
     "EMAIL_FROM": "KeepTomorrow <hello@keeptomorrow.app>"
   }
-  // Secrets (wrangler secret put): RESEND_API_KEY, RECOVERY_KEY.
+  // Secret (wrangler secret put): RESEND_API_KEY.
 }

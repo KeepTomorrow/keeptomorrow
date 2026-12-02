@@ -47,7 +47,7 @@ if [ -d "$PRIVATE" ]; then
   mv "$TMP"/categories/*.hashes "$ASSETS/categories/"
   echo "Copied our own lists from $PRIVATE"
 else
-  echo "No $PRIVATE, so our own lists are left out and the extra categories block nothing."
+  echo "No $PRIVATE, so our own lists are left out and the apps offer no extra categories."
 fi
 
 date -u +%Y%m%d%H%M > "$ASSETS/lists.version" # Newer downloaded lists replace these (ListUpdates.kt).

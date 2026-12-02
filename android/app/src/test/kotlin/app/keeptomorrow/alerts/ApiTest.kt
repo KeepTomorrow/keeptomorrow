@@ -71,7 +71,7 @@ class ApiTest {
 
     @Test
     fun readsWhetherTheTrustedPersonConfirmed() {
-        FakeServer { 200 to """{"platform":"android","mode":"trusted","unlock_ready_at":null,"trusted":$trusted,"recovery":null}""" }
+        FakeServer { 200 to """{"platform":"android","mode":"trusted","unlock_ready_at":null,"trusted":$trusted}""" }
             .use { server ->
                 val api = Api(server.url)
                 assertNull(api.confirmed(device))

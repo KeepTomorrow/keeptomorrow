@@ -261,7 +261,7 @@ public class AlertsTests
             File.WriteAllBytes(Path.Combine(folder, "server.json"), JsonSerializer.SerializeToUtf8Bytes(state, Protocol.Json));
             var store = new LockStore(folder);
             var alerts = new Alerts(store, new Api(NewServer().Client()));
-            var windowsLock = new WindowsLock(store, alerts, NullLogger<WindowsLock>.Instance);
+            var windowsLock = new WindowsLock(store, alerts, new Lists(folder, new HttpClient()), NullLogger<WindowsLock>.Instance);
             var asked = 0;
             alerts.Changed += () => asked++;
 

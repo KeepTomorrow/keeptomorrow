@@ -10,7 +10,7 @@ APK=${1:-android/app/build/outputs/apk/release/app-release.apk}
 OUT=$PWD/dist/app/v1
 TOOLS=$(ls -d ~/Android/Sdk/build-tools/*/ | sort -V | tail -1)
 PACKAGE="name='app\.keeptomorrow' versionCode='([0-9]+)' versionName='([^']+)'"
-# The release key's certificate, as on the download page. Phones refuse an update signed with any other key.
+# The release key's certificate, as on the home page under "Check your download". Phones refuse an update signed with any other key.
 CERT=8177837cd7fcd72acdff46eaf2b080a797946c7984f4dd9d1911277053d7ec4d
 
 refuse() { echo "Not published: $1" >&2; exit 1; }

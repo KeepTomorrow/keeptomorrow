@@ -86,7 +86,8 @@ internal sealed class MainForm : Form
         if (note is not null) page.Paragraph(note);
         page.Paragraph("A self-exclusion tool for gambling. It blocks gambling sites on this PC, in every browser and app.");
         page.Heading("What it blocks");
-        page.Paragraph("Casinos, betting, lotteries, and case-opening and skin-gambling sites. If you like, also crypto trading, stock and forex trading, and skin markets.");
+        var extras = status.Available.Length > 0 ? $" If you like, also {Texts.InSentence(status.Available)}." : "";
+        page.Paragraph("Casinos, betting, lotteries, and case-opening and skin-gambling sites." + extras);
         page.Heading("Hard to undo, on purpose");
         page.Paragraph("Once locked, your Windows account becomes a standard account, so KeepTomorrow can't be uninstalled or switched off on a bad day.");
         page.Paragraph($"To unlock, you need your trusted person's PIN, or you ask and wait {Unlock.WaitingDays(UnlockMode.WaitingPeriod)} days.");
@@ -109,14 +110,14 @@ internal sealed class MainForm : Form
         public HashSet<Category> Categories { get; } = [];
     }
 
-    /// <summary>The setup steps in order. Changing a lock leaves its categories alone, like on Android.</summary>
+    /// <summary>The setup steps in order. Changing a lock leaves its categories alone, like on Android. A build without category lists skips them.</summary>
     private Page StepPage(Setup setup, Step from, int by)
     {
         List<Step> steps =
         [
             Step.Mode,
             .. setup.Mode == UnlockMode.TrustedPerson ? new[] { Step.Pin, Step.Email } : [],
-            .. setup.Changing ? [] : new[] { Step.Categories },
+            .. setup.Changing || status.Available.Length == 0 ? [] : new[] { Step.Categories },
             Step.Confirm,
         ];
         return steps[steps.IndexOf(from) + by] switch
@@ -224,7 +225,7 @@ internal sealed class MainForm : Form
     {
         var page = new Page("Block more?");
         page.Paragraph("Gambling is always blocked. These are optional. You can switch them on later at any time.");
-        foreach (var category in Enum.GetValues<Category>())
+        foreach (var category in status.Available)
         {
             var box = page.Toggle(Texts.Title(category), Texts.Description(category), setup.Categories.Contains(category));
             box.CheckedChanged += (_, _) =>
@@ -242,7 +243,7 @@ internal sealed class MainForm : Form
     private Page ConfirmLock(Setup setup)
     {
         var mode = setup.Mode!.Value;
-        IEnumerable<Category> extras = setup.Changing ? status.Categories ?? [] : setup.Categories.Order();
+        IEnumerable<Category> extras = setup.Changing ? status.On() : setup.Categories.Order();
         var page = new Page("Ready to lock", unlocked: setup.Changing);
         List<string> points = ["Gambling sites are blocked on this PC."];
         if (extras.Any()) points.Add($"Also blocked: {string.Join(", ", extras.Select(Texts.Title))}.");
@@ -325,9 +326,10 @@ internal sealed class MainForm : Form
             page.Bullets(problems);
         }
         TrustedPersonEmails(page);
-        page.Heading("Also block");
+        var offered = status.Available.Length > 0; // Builds from the public repo have no category lists.
+        if (offered) page.Heading("Also block");
         var message = page.Error();
-        foreach (var category in Enum.GetValues<Category>())
+        foreach (var category in status.Available)
         {
             var box = page.Toggle(Texts.Title(category), Texts.Description(category), categories.Contains(category));
             box.AutoCheck = false;
@@ -344,7 +346,7 @@ internal sealed class MainForm : Form
                 else message.Text = response.Error;
             };
         }
-        page.Paragraph($"Unlocking or switching one off needs {Texts.ApprovalBy(mode)}.");
+        page.Paragraph(offered ? $"Unlocking or switching one off needs {Texts.ApprovalBy(mode)}." : $"Unlocking needs {Texts.ApprovalBy(mode)}.");
         page.Button("Unlock options", () => Open(UnlockOptions()));
         page.Button("Report a wrongly blocked site", () => Open(Report()));
         if (signedInAsAdmin) page.Button("Sign out now", SignOut);
@@ -456,7 +458,7 @@ internal sealed class MainForm : Form
         var page = new Page("Unlocked", unlocked: true);
         page.Paragraph("Choose one thing to do. After that, KeepTomorrow locks again.");
         var error = page.Error();
-        if (status.Categories is { Length: > 0 })
+        if (status.On().Length > 0)
         {
             page.ContentButton("Switch off the extra categories", async () =>
             {

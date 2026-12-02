@@ -43,14 +43,17 @@ internal sealed partial class Lists(string bundled, string folder, HttpClient ht
 
     private string Downloaded => Path.Combine(folder, "lists");
 
-    /// <summary>The always-on lists and the given categories, from the newer set. A category the download lacks comes from the bundled set.</summary>
+    /// <summary>
+    /// The always-on lists and the given categories, from the newer set. A category the download lacks comes from
+    /// the bundled set, and one that isn't <see cref="Available"/> adds nothing.
+    /// </summary>
     public Blocklist Load(IEnumerable<Category> categories)
     {
         lock (swapping) // Not while an update swaps the files.
         {
             var set = Installed(Downloaded) is { } download && download.Version > BundledVersion() ? Downloaded : bundled;
             var files = Blocklist.FilesIn(Path.Combine(set, "blocklist")).ToList();
-            foreach (var name in categories.Select(category => category.ToString().ToLowerInvariant()))
+            foreach (var name in categories.Intersect(Available()).Select(Name))
             {
                 var found = CategoryFiles(set, name);
                 files.AddRange(found.Count > 0 ? found : CategoryFiles(bundled, name));
@@ -58,6 +61,12 @@ internal sealed partial class Lists(string bundled, string folder, HttpClient ht
             return Blocklist.FromFiles(files);
         }
     }
+
+    /// <summary>
+    /// The categories whose list came with the service, the only ones the app offers. Builds from the public repo
+    /// have none, because our lists are private, and like on Android a download doesn't add any.
+    /// </summary>
+    public Category[] Available() => [.. Enum.GetValues<Category>().Where(category => CategoryFiles(bundled, Name(category)).Count > 0)];
 
     /// <summary>Fetches and installs newer lists. True if the lists changed.</summary>
     public async Task<bool> UpdateAsync(CancellationToken stop)
@@ -152,6 +161,8 @@ internal sealed partial class Lists(string bundled, string folder, HttpClient ht
             return 0;
         }
     }
+
+    private static string Name(Category category) => category.ToString().ToLowerInvariant();
 
     private static List<string> CategoryFiles(string set, string name)
     {

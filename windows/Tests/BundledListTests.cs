@@ -1,3 +1,5 @@
+using KeepTomorrow.Service;
+
 namespace KeepTomorrow.Tests;
 
 /// <summary>Checks the always-on lists put in place by scripts/update-lists.sh.</summary>
@@ -49,5 +51,16 @@ public class BundledListTests
             var files = Blocklist.FilesIn(folder).Where(path => Path.GetFileNameWithoutExtension(path) == category.ToString().ToLowerInvariant());
             Assert.True(Blocklist.FromFiles(files).Count > 0, $"No list for {category}");
         }
+    }
+
+    [Fact]
+    public void OffersTheCategoriesOnlyWithOurOwnLists()
+    {
+        var available = new Lists(Path.Combine(Path.GetTempPath(), "KeepTomorrowTest-" + Guid.NewGuid()), new HttpClient()).Available();
+#if PRIVATE_LISTS
+        Assert.Equal(Enum.GetValues<Category>(), available); // Our releases, as before.
+#else
+        Assert.Empty(available);
+#endif
     }
 }

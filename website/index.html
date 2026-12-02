@@ -5,25 +5,107 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
 <title>KeepTomorrow</title>
+<meta name="description" content="A gambling blocker you can’t switch off on impulse. Free and open source, for Android.">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script src="/home.js" defer></script>
 </head>
-<body>
+<body class="home">
 <a class="skip" href="#main">Skip to content</a>
-<header class="sky horizon">
-  <div class="wrap bar">
-    <a class="brand" href="/"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15a6 6 0 0 1 12 0zM3 16h18v2H3z"/><path d="M12 7V4.5m5.66 4.84 1.76-1.76M6.34 9.34 4.58 7.58" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>KeepTomorrow</a>
+<header class="sky">
+  <div class="wrap">
+    <div class="bar">
+      <nav aria-label="Main">
+        <a href="https://github.com/KeepTomorrow/keeptomorrow">Source code</a>
+        <a href="/privacy">Privacy</a>
+      </nav>
+    </div>
+    <!-- Outlined from Young Serif. The baseline of "Tomorrow" sits 3 units below the edge, so its feet stand in the page. -->
+    <svg class="wordmark" viewBox="0 0 531 168" role="img" aria-label="KeepTomorrow">
+      <path d="M74.5 71Q76 71 76 72.5L76 75.5Q76 77 74.5 77L43.8 77Q42.3 77 42.3 75.5L42.3 72.5Q42.3 71 43.8 71L44.4 71Q46.8 71 48.3 69.7Q49.8 68.4 49.8 66.3Q49.8 64 48 61.5L33.4 40.9L24.9 50.1L24.9 61.5Q24.9 71 31.6 71L32.2 71Q33.7 71 33.7 72.5L33.7 75.5Q33.7 77 32.2 77L1.5 77Q0 77 0 75.5L0 72.5Q0 71 1.5 71L2.2 71Q8.9 71 8.9 61.5L8.9 17.5Q8.9 8 2.3 8L1.5 8Q0 8 0 6.5L0 3.5Q0 2 1.5 2L32.3 2Q33.8 2 33.8 3.5L33.8 6.5Q33.8 8 32.3 8L31.6 8Q24.9 8 24.9 17.6L24.9 37.3L47.6 12.2Q48.2 11.6 48.4 11Q48.6 10.3 48.6 9.8Q48.6 8 46.6 8L44.5 8Q43.2 8 43.2 6.5L43.2 3.5Q43.2 2 44.7 2L70 2Q71.5 2 71.5 3.5L71.5 6.5Q71.5 8 70.2 8L69 8Q66 8 63.8 9.3Q61.6 10.6 57.9 14.6L43.2 30.4L64 61.5Q66.3 65 67.7 67Q69.1 68.9 70 69.8Q70.9 70.6 71.8 70.8Q72.6 71 73.9 71ZM90.3 59.1Q92 63.3 95.7 66.6Q99.5 69.9 105.3 69.9Q108.5 69.9 112 68.1Q115.5 66.3 118.1 62.5Q118.4 62 118.9 62Q119.4 62 119.9 62.3Q120.5 62.6 122.9 64Q123.3 64.3 123.3 64.8Q123.3 65.5 122.7 66.5Q119.9 71.7 115.1 75Q110.3 78.3 102.6 78.3Q94.3 78.3 88.3 74.6Q82.3 70.9 79 64.8Q75.8 58.7 75.8 51.5Q75.8 44.6 77.8 39.6Q79.9 34.7 83.3 31.6Q86.7 28.6 90.9 27.1Q95.2 25.7 99.6 25.7Q104.6 25.7 108.4 27.6Q112.2 29.6 114.8 32.6Q117.5 35.6 118.8 38.9Q120.2 42.3 120.2 45.2Q120.2 46 119.3 46.4ZM105.2 44.8Q105.2 40 102.9 36.9Q100.6 33.8 97.1 33.8Q93 33.8 90.6 37Q88.2 40.3 88.2 45.2Q88.2 46.7 88.3 48.9Q88.5 51.1 89.1 52.9ZM139.8 59.1Q141.5 63.3 145.2 66.6Q149 69.9 154.8 69.9Q158 69.9 161.5 68.1Q165 66.3 167.6 62.5Q167.9 62 168.4 62Q168.9 62 169.4 62.3Q170 62.6 172.4 64Q172.8 64.3 172.8 64.8Q172.8 65.5 172.2 66.5Q169.4 71.7 164.6 75Q159.8 78.3 152.1 78.3Q143.8 78.3 137.8 74.6Q131.8 70.9 128.5 64.8Q125.3 58.7 125.3 51.5Q125.3 44.6 127.3 39.6Q129.4 34.7 132.8 31.6Q136.2 28.6 140.4 27.1Q144.7 25.7 149.1 25.7Q154.1 25.7 157.9 27.6Q161.7 29.6 164.3 32.6Q167 35.6 168.3 38.9Q169.7 42.3 169.7 45.2Q169.7 46 168.8 46.4ZM154.7 44.8Q154.7 40 152.4 36.9Q150.1 33.8 146.6 33.8Q142.5 33.8 140.1 37Q137.7 40.3 137.7 45.2Q137.7 46.7 137.8 48.9Q138 51.1 138.6 52.9ZM196.5 34.8Q197.1 33.4 198.7 31.2Q200.3 29.1 203.5 27.4Q206.7 25.7 211.8 25.7Q215.2 25.7 219 27.1Q222.8 28.5 226.2 31.6Q229.6 34.7 231.7 39.7Q233.9 44.7 233.9 52Q233.9 61.2 230.6 67Q227.3 72.9 222 75.6Q216.7 78.3 210.6 78.3Q203 78.3 197.6 73.5L197.6 81.5Q197.6 85.5 199.4 88.2Q201.2 91 204.9 91Q206.4 91 206.4 92.5L206.4 95.5Q206.4 97 204.9 97L176.3 97Q174.8 97 174.8 95.5L174.8 92.5Q174.8 91 176.4 91Q180.1 91 181.8 88.2Q183.6 85.5 183.6 81.5L183.6 47.1Q183.6 44.4 183.3 41.9Q183 39.4 181.7 37.6Q180.5 35.9 177.7 35.6Q177 35.5 176.8 35.1Q176.6 34.8 176.6 34.3L176.6 30.9Q176.6 29.6 178 29.6Q183 29.6 186.2 29.1Q189.4 28.7 191.7 27.8Q194.1 26.9 196.4 25.8Q196.7 25.6 196.9 25.6Q197.2 25.6 197.3 25.6L197.4 25.6Q197.6 25.6 197.6 25.9Q197.6 26 197.5 26.4Q197.5 26.8 197.3 28.6Q197.1 30.5 196.5 34.8ZM197.6 59.2Q198 62.3 199.3 65.2Q200.7 68.1 203.1 69.9Q205.5 71.7 208.8 71.7Q213.6 71.7 216.3 69.3Q219 66.9 220 63.1Q221.1 59.3 221.1 55.2Q221.1 45.6 217.2 40Q213.4 34.4 207.2 34.4Q203.2 34.4 200.7 36.6Q198.3 38.9 197.6 41Z"/>
+      <path class="rise" d="M64.2 96Q64.7 96 65.4 95.8Q66 95.7 66.7 95Q67.1 94.6 67.6 94.6Q68.4 94.6 68.8 95.5L76.7 110.1Q77 110.7 77 111Q77 111.8 76.2 112.2L72 114.5Q71.4 114.8 71 114.8Q70.4 114.8 69.9 113.9L69.6 113.3Q67.1 108.3 62.4 106.2Q57.7 104.1 51.6 104.1L46.7 104.1L46.7 155.5Q46.7 159.5 48.2 162.2Q49.7 165 53.5 165L54.2 165Q55.7 165 55.7 166.5L55.7 169.5Q55.7 171 54.2 171L23.4 171Q21.9 171 21.9 169.5L21.9 166.5Q21.9 165 23.4 165L24 165Q27.8 165 29.3 162.2Q30.8 159.5 30.8 155.5L30.8 104.1L25.9 104.1Q19.8 104.1 15.1 106.2Q10.4 108.3 7.9 113.3L7.6 113.9Q7.1 114.8 6.5 114.8Q6.1 114.8 5.5 114.5L1.3 112.2Q0.5 111.8 0.5 111Q0.5 110.7 0.8 110.1L8.7 95.5Q9.2 94.6 9.9 94.6Q10.4 94.6 10.8 95Q11.5 95.7 12.2 95.8Q12.8 96 13.3 96ZM94.9 119.7Q100.6 119.7 105.4 121.9Q110.3 124.2 113.8 128.1Q117.3 131.9 119.2 136.7Q121.2 141.4 121.2 146.5Q121.2 153.9 117.7 159.8Q114.2 165.6 108.5 168.9Q102.8 172.3 96.1 172.3Q90.4 172.3 85.6 170.1Q80.8 167.9 77.2 164.2Q73.7 160.4 71.7 155.6Q69.8 150.7 69.8 145.4Q69.8 138.1 73.2 132.3Q76.6 126.5 82.3 123.1Q88 119.7 94.9 119.7ZM99.2 164.2Q101.1 164.2 103.4 163.2Q105.7 162.2 107.4 159.7Q109.2 157.2 109.2 152.8Q109.2 149.3 107.8 145.1Q106.5 140.8 104.1 136.8Q101.8 132.9 98.6 130.3Q95.5 127.8 91.8 127.8Q87.7 127.8 84.7 130.8Q81.7 133.9 81.7 139.2Q81.7 142.6 83 146.9Q84.4 151.2 86.7 155.2Q89.1 159.1 92.3 161.7Q95.5 164.2 99.2 164.2ZM223.8 165Q225.3 165 225.3 166.5L225.3 169.5Q225.3 171 223.8 171L195.6 171Q194.1 171 194.1 169.5L194.1 166.5Q194.1 165 195.6 165L196.1 165Q199.3 165 200.3 162.7Q201.3 160.3 201.3 155.5L201.3 138.4Q201.3 135.7 200.8 133.4Q200.4 131.2 198.8 129.8Q197.3 128.5 194.1 128.5Q189.8 128.5 186.5 131.2Q183.3 133.9 181.1 138L181.1 155.5Q181.1 161 182.8 163Q184.6 165 187.5 165L188.3 165Q189.8 165 189.8 166.5L189.8 169.5Q189.8 171 188.3 171L161.1 171Q159.6 171 159.6 169.5L159.6 166.5Q159.6 165 161.1 165L161.8 165Q163.9 165 165.5 163Q167.1 161 167.1 155.5L167.1 138.4Q167.1 133.6 165.8 131.1Q164.6 128.5 159.9 128.5Q157.4 128.5 154.9 129.8Q152.4 131 150.5 132.9Q148.6 134.9 147.7 137.1L147.7 155.5Q147.7 159.5 149.4 162.2Q151.2 165 154.1 165L154.3 165Q155.8 165 155.8 166.5L155.8 169.5Q155.8 171 154.3 171L126.2 171Q124.7 171 124.7 169.5L124.7 166.5Q124.7 165 126.2 165L126.4 165Q130.1 165 131.9 162.2Q133.7 159.5 133.7 155.5L133.7 142.9Q133.7 140.2 133.3 137.7Q133 135.2 131.7 133.4Q130.5 131.7 127.7 131.4Q126.6 131.3 126.6 130.1L126.6 126.7Q126.6 125.7 128 125.4Q135.2 124.3 140.3 122Q145.5 119.7 147.5 118.3Q148 117.9 148.3 117.9L148.4 117.9Q148.6 117.9 148.6 118.1Q148.6 118.3 148.5 118.9L146.8 131.2Q148.2 128.9 150.5 126.2Q152.8 123.6 156.2 121.7Q159.6 119.7 164.1 119.7Q171.5 119.7 175.1 122.4Q178.7 125.2 180 129.5Q183.4 125.1 187.9 122.4Q192.5 119.7 198.4 119.7Q203.8 119.7 207.1 121.3Q210.5 123 212.3 125.8Q214.1 128.5 214.7 131.9Q215.4 135.4 215.4 139L215.4 155.5Q215.4 159.5 217.2 162.2Q219.1 165 222.7 165ZM251 119.7Q256.7 119.7 261.5 121.9Q266.4 124.2 269.9 128.1Q273.4 131.9 275.3 136.7Q277.3 141.4 277.3 146.5Q277.3 153.9 273.8 159.8Q270.3 165.6 264.6 168.9Q258.9 172.3 252.2 172.3Q246.5 172.3 241.7 170.1Q236.9 167.9 233.3 164.2Q229.8 160.4 227.8 155.6Q225.9 150.7 225.9 145.4Q225.9 138.1 229.3 132.3Q232.7 126.5 238.4 123.1Q244.1 119.7 251 119.7ZM255.3 164.2Q257.2 164.2 259.5 163.2Q261.8 162.2 263.5 159.7Q265.3 157.2 265.3 152.8Q265.3 149.3 263.9 145.1Q262.6 140.8 260.2 136.8Q257.9 132.9 254.7 130.3Q251.6 127.8 247.9 127.8Q243.8 127.8 240.8 130.8Q237.8 133.9 237.8 139.2Q237.8 142.6 239.1 146.9Q240.5 151.2 242.8 155.2Q245.2 159.1 248.4 161.7Q251.6 164.2 255.3 164.2ZM302.3 131.5Q305 125.7 309.8 122.7Q314.6 119.7 319.9 119.7Q324.6 119.7 327.9 122.3Q331.2 124.9 331.2 130Q331.2 132.2 330.8 133.9Q330.4 135.6 328.6 136.4L319.2 140.2Q318.6 140.4 318.3 140.4Q317.4 140.4 317.4 139.5Q317.4 139.2 317.6 138.6Q318.2 137.2 318.4 135.9Q318.5 134.6 318.5 133.6Q318.5 130.9 317.2 129.7Q315.8 128.4 313.8 128.4Q311.5 128.4 309.5 129.8Q307.5 131.2 306 133.2Q304.5 135.2 303.8 137.1L303.8 155.5Q303.8 159.5 305.6 162.2Q307.4 165 311.1 165L311.3 165Q312.8 165 312.8 166.5L312.8 169.5Q312.8 171 311.3 171L282.2 171Q280.7 171 280.7 169.5L280.7 166.5Q280.7 165 282.2 165L282.4 165Q286.1 165 287.9 162.2Q289.7 159.5 289.7 155.5L289.7 142.9Q289.7 140.2 289.4 137.7Q289 135.2 287.8 133.4Q286.6 131.7 283.8 131.4Q282.6 131.3 282.6 130.1L282.6 126.7Q282.6 125.7 284.1 125.4Q291.2 124.3 296.6 121.9Q301.9 119.5 303.8 118.1Q304.1 117.9 304.3 117.9L304.5 117.9Q304.7 117.9 304.7 118.1Q304.7 118.2 304.5 119.6Q304.2 121 303.9 123.2Q303.5 125.3 303.1 127.5Q302.6 129.8 302.3 131.5ZM355 131.5Q357.7 125.7 362.5 122.7Q367.3 119.7 372.6 119.7Q377.3 119.7 380.6 122.3Q383.9 124.9 383.9 130Q383.9 132.2 383.5 133.9Q383.1 135.6 381.3 136.4L371.9 140.2Q371.3 140.4 371 140.4Q370.1 140.4 370.1 139.5Q370.1 139.2 370.3 138.6Q370.9 137.2 371.1 135.9Q371.2 134.6 371.2 133.6Q371.2 130.9 369.9 129.7Q368.5 128.4 366.5 128.4Q364.2 128.4 362.2 129.8Q360.2 131.2 358.7 133.2Q357.2 135.2 356.5 137.1L356.5 155.5Q356.5 159.5 358.3 162.2Q360.1 165 363.8 165L364 165Q365.5 165 365.5 166.5L365.5 169.5Q365.5 171 364 171L334.9 171Q333.4 171 333.4 169.5L333.4 166.5Q333.4 165 334.9 165L335.1 165Q338.8 165 340.6 162.2Q342.4 159.5 342.4 155.5L342.4 142.9Q342.4 140.2 342.1 137.7Q341.7 135.2 340.5 133.4Q339.3 131.7 336.5 131.4Q335.3 131.3 335.3 130.1L335.3 126.7Q335.3 125.7 336.8 125.4Q343.9 124.3 349.3 121.9Q354.6 119.5 356.5 118.1Q356.8 117.9 357 117.9L357.2 117.9Q357.4 117.9 357.4 118.1Q357.4 118.2 357.2 119.6Q356.9 121 356.6 123.2Q356.2 125.3 355.8 127.5Q355.3 129.8 355 131.5ZM411.5 119.7Q417.2 119.7 422.1 121.9Q426.9 124.2 430.4 128.1Q433.9 131.9 435.9 136.7Q437.8 141.4 437.8 146.5Q437.8 153.9 434.3 159.8Q430.8 165.6 425.1 168.9Q419.4 172.3 412.7 172.3Q407 172.3 402.2 170.1Q397.4 167.9 393.9 164.2Q390.3 160.4 388.4 155.6Q386.4 150.7 386.4 145.4Q386.4 138.1 389.8 132.3Q393.2 126.5 398.9 123.1Q404.6 119.7 411.5 119.7ZM415.8 164.2Q417.7 164.2 420 163.2Q422.3 162.2 424.1 159.7Q425.8 157.2 425.8 152.8Q425.8 149.3 424.5 145.1Q423.1 140.8 420.8 136.8Q418.4 132.9 415.3 130.3Q412.1 127.8 408.4 127.8Q404.3 127.8 401.3 130.8Q398.3 133.9 398.3 139.2Q398.3 142.6 399.7 146.9Q401 151.2 403.4 155.2Q405.7 159.1 408.9 161.7Q412.1 164.2 415.8 164.2ZM527.9 121Q529.4 121 529.4 122.5L529.4 125.5Q529.4 127 527.9 127L526.4 127Q524.8 127 523.5 128.2Q522.3 129.4 520.6 133.2L504.7 169.9Q504.3 171 503.2 171L497.5 171Q496.4 171 495.9 169.9L482.7 139.3L469.5 169.9Q469.1 171 467.9 171L462.3 171Q461.2 171 460.7 169.9L444.9 133.3Q443.3 129.5 442.2 128.2Q441.1 127 439.1 127L438.9 127Q437.4 127 437.4 125.5L437.4 122.5Q437.4 121 438.9 121L462 121Q463.5 121 463.5 122.5L463.5 125.5Q463.5 127 462 127L461.8 127Q459.9 127 459.1 127.8Q458.4 128.5 458.4 129.9Q458.4 131.2 459 132.9Q459.7 134.6 460.5 136.5L468.5 155.2L477.1 133.9Q478.4 130.9 478.4 129.1Q478.4 127 476.3 127L474.1 127Q472.8 127 472.8 125.5L472.8 122.5Q472.8 121 474.2 121L498.2 121Q499.7 121 499.7 122.5L499.7 125.5Q499.7 127 498.2 127L497 127Q495.1 127 494.3 127.8Q493.6 128.5 493.6 129.9Q493.6 131.2 494.2 132.9Q494.8 134.6 495.6 136.5L503.7 155.2L512.3 133.9Q513.6 130.9 513.6 129.1Q513.6 127 511.5 127L509.5 127Q508 127 508 125.5L508 122.5Q508 121 509.5 121Z"/>
+    </svg>
   </div>
 </header>
 
-<main id="main" class="page">
+<main id="main">
   <div class="wrap">
-    <div class="prose">
-      <h1>KeepTomorrow</h1>
-      <p class="lead">A gambling blocker you can't switch off on impulse. Coming soon.</p>
+    <section class="hero">
+      <h1>A gambling blocker you can’t switch off on impulse.</h1>
+      <div class="cta">
+        <a class="button" href="/download">Download for Android</a>
+        <p class="small">Free, and still a beta. Windows is next.</p>
+      </div>
+    </section>
+
+    <div class="rows">
+      <section class="row">
+        <h2>It blocks gambling.</h2>
+        <div>
+          <p>Casinos, betting, lotteries and skin gambling: about 770,000 addresses, on a list that updates itself. Crypto, trading and skin-trading sites are extras you can switch on.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>It stays on.</h2>
+        <div>
+          <p>Once you lock it, there’s no off switch. It can’t be uninstalled, and restarting in safe mode doesn’t get around it.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Unlocking takes a week, or someone you trust.</h2>
+        <div>
+          <p>Before you lock, you choose: a person you trust keeps the PIN, or you set a 7-day wait.</p>
+          <div class="timeline" aria-hidden="true">
+            <div class="ends"><span>You ask to unlock</span><span>It opens</span></div>
+            <ol class="days">
+              <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+            </ol>
+          </div>
+          <p class="when"><span id="when">Ask today and it opens in 7 days.</span> You can cancel on any day in between.</p>
+          <p class="small">With a trusted person, unlocking without their PIN takes 30 days. If you gave us their email address and they agreed, we tell them when you ask.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>It keeps to itself.</h2>
+        <div>
+          <p>Sites are checked on your phone, and what you visit never reaches us. No account, no ads, no trackers. The privacy page lists <a href="/privacy">everything we keep</a>.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Before you install</h2>
+        <div>
+          <ul>
+            <li>Use it on your own phone, with Android 11 or newer.</li>
+            <li>Setup needs Wi-Fi and a few steps in the phone’s developer options. The app walks you through them.</li>
+            <li>Accounts on the phone, Google included, are removed during setup and added back after. Know your passwords.</li>
+            <li>Phones with a Secure Folder or a work profile may not work.</li>
+            <li>It won’t catch every site, and we can’t unlock your phone for you.</li>
+            <li>To remove it later: unlock, tap “Remove the lock”, then uninstall.</li>
+            <li>Something broke? Write to <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a> with your phone model and Android version.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Check your download</h2>
+        <div>
+          <p>The app is signed with our key. This is the SHA-256 fingerprint of its certificate:</p>
+          <p class="print">81:77:83:7C:D7:FC:D7:2A<br>CD:FF:46:EA:F2:B0:80:A7<br>97:94:6C:79:84:F4:DD:9D<br>19:11:27:70:53:D7:EC:4D</p>
+          <details>
+            <summary>How to compare it</summary>
+            <p>On a computer with Android’s build tools, run <code>apksigner verify <span class="nowrap">--print-certs</span></code> on the file you downloaded. Its “SHA-256 digest” line must show the same fingerprint, in lower case and without colons. If it doesn’t, don’t install the file.</p>
+          </details>
+        </div>
+      </section>
     </div>
   </div>
 </main>
@@ -31,11 +113,12 @@
 <footer>
   <div class="wrap">
     <nav aria-label="More">
-      <ul>
-        <li><a href="/privacy.html">Privacy</a></li>
-      </ul>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/security">Security</a>
     </nav>
-    <p>KeepTomorrow is a self-exclusion tool for gambling. Free software under the GPL-3.0 licence.</p>
+    <p>KeepTomorrow is a self-exclusion tool for gambling. Free software under the <span class="nowrap">GPL-3.0</span> licence.</p>
   </div>
 </footer>
 </body>

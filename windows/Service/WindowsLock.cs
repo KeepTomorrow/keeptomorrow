@@ -9,7 +9,7 @@ namespace KeepTomorrow.Service;
 /// The lock on Windows. The locked user becomes a standard user, and the only admin account left is
 /// ours. Its password, the recovery code, goes only to the trusted person, if there is one.
 /// </summary>
-internal sealed class WindowsLock(LockStore store, Alerts alerts, ILogger<WindowsLock> log)
+internal sealed class WindowsLock(LockStore store, Alerts alerts, Lists lists, ILogger<WindowsLock> log)
 {
     private const string WrongPin = "Wrong PIN.";
     private const string TooManyTries = "Too many wrong tries.";
@@ -234,9 +234,9 @@ internal sealed class WindowsLock(LockStore store, Alerts alerts, ILogger<Window
 
     private LockStatus StatusOf(LockState? state, DateTimeOffset now)
     {
-        if (state is null) return new LockStatus(false, Missing: Protection.Missing());
+        if (state is null) return new LockStatus(false, Missing: Protection.Missing()) { Available = lists.Available() };
         var trusted = alerts.Status();
         return new LockStatus(true, state.Mode, Unlock.ReadyAt(state), state.WaitUntil > now ? state.WaitUntil : null,
-            Unlock.IsReady(state, now), state.Categories, Protection.Missing(), trusted?.Contact, trusted?.State);
+            Unlock.IsReady(state, now), state.Categories, Protection.Missing(), trusted?.Contact, trusted?.State) { Available = lists.Available() };
     }
 }

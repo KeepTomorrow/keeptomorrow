@@ -8,10 +8,6 @@ const ROUTES = [
   ["POST", "/check-in"],
   ["POST", "/events"],
   ["PUT", "/trusted"],
-  ["PUT", "/recovery"],
-  ["GET", "/recovery"],
-  ["POST", "/recovery/release"],
-  ["DELETE", "/recovery/release"],
 ];
 
 describe("devices", () => {
@@ -60,7 +56,6 @@ describe("devices", () => {
       mode: "trusted",
       unlock_ready_at: null,
       trusted: null,
-      recovery: null,
     });
   });
 

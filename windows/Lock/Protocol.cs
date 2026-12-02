@@ -83,4 +83,14 @@ public sealed record LockStatus(
     Category[]? Categories = null,
     string[]? Missing = null,
     Contact? Contact = null,
-    Trusted? Trusted = null);
+    Trusted? Trusted = null)
+{
+    /// <summary>
+    /// The categories that have a list on this PC, the only ones the app offers. Builds from the public repo have
+    /// none. A status without it means all of them, as before.
+    /// </summary>
+    public Category[] Available { get; init; } = Enum.GetValues<Category>();
+
+    /// <summary>The switched-on categories that block something. One without a list is ignored.</summary>
+    public Category[] On() => [.. (Categories ?? []).Intersect(Available)];
+}

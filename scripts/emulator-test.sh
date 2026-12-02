@@ -13,14 +13,18 @@ PKG=app.keeptomorrow
 APK=android/app/build/outputs/apk/debug/app-debug.apk
 ADB="$SDK/platform-tools/adb -s emulator-5560"
 
-tap_text() {
+find_text() { # Prints the centre of the first element on screen whose text is exactly $1.
   $ADB shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
-  local xy
-  xy=$($ADB shell cat /sdcard/ui.xml | python3 -c '
+  $ADB shell cat /sdcard/ui.xml | python3 -c '
 import sys, re, xml.etree.ElementTree as ET
 for n in ET.fromstring(sys.stdin.read()).iter("node"):
     if n.get("text") == sys.argv[1]:
-        x1, y1, x2, y2 = map(int, re.findall(r"\d+", n.get("bounds"))); print((x1 + x2) // 2, (y1 + y2) // 2)' "$1")
+        x1, y1, x2, y2 = map(int, re.findall(r"\d+", n.get("bounds"))); print((x1 + x2) // 2, (y1 + y2) // 2); break' "$1"
+}
+
+tap_text() {
+  local xy
+  xy=$(find_text "$1")
   [ -n "$xy" ] || { echo "Button not found: $1" >&2; return 1; }
   $ADB shell input tap $xy
 }
@@ -58,7 +62,9 @@ case "${1:-}" in
     sleep 1
     tap_text "A waiting period" && tap_text Continue || exit 1
     sleep 1
-    tap_text Continue && sleep 1 && tap_text "Lock now" || exit 1
+    # Only builds with our own lists ask about the extra categories.
+    if [ -n "$(find_text "Block more?")" ]; then tap_text Continue && sleep 1 || exit 1; fi
+    tap_text "Lock now" || exit 1
     for _ in $(seq 60); do $ADB logcat -d -s FilterVpn | grep -q Loaded && break; sleep 1; done
     $ADB logcat -d -s FilterVpn | grep Loaded ;;
   lookups)

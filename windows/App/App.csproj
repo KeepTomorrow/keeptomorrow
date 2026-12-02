@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationDefaultFont>Segoe UI, 10pt</ApplicationDefaultFont>
+    <AssemblyName>KeepTomorrow</AssemblyName>
+    <RootNamespace>KeepTomorrow.App</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Filter/Filter.csproj" />
+    <ProjectReference Include="../Lock/Lock.csproj" />
+  </ItemGroup>
+</Project>

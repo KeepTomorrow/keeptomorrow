@@ -1,0 +1,304 @@
+/* KeepTomorrow website. Colours from the app icon: a pale sun rising over calm green. */
+
+:root {
+  color-scheme: light dark;
+  --bg: #f3f7f5;
+  --surface: #ffffff;
+  --ink: #132a24;
+  --muted: #4a6058;
+  --line: #cfdcd6;
+  --accent: #2b6a5c;
+  --on-accent: #ffffff;
+  --sky: #2b6a5c;
+  --on-sky: #ffffff;
+  --on-sky-muted: #d6ebe3;
+  --sun: #ffe9b0;
+  --on-sun: #1d4a40;
+  --error: #a3362b;
+  --track: color-mix(in srgb, var(--accent) 45%, transparent);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "URW Palladio L", P052, "Book Antiqua", serif;
+  --sans: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "DejaVu Sans", source-sans-pro, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1d19;
+    --surface: #152b26;
+    --ink: #e2ece8;
+    --muted: #a3b8b0;
+    --line: #2a423b;
+    --accent: #8bd0be;
+    --on-accent: #00382e;
+    --sky: #1a4239;
+    --on-sky-muted: #c5ddd5;
+    --error: #f2a193;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+[hidden] { display: none !important; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 1.125rem/1.6 var(--sans);
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3 {
+  margin: 0 0 0.5em;
+  font-family: var(--serif);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.5rem); font-weight: 400; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.25rem); font-weight: 400; }
+h3 { font-size: 1.3125rem; font-weight: 700; line-height: 1.3; }
+* + h2 { margin-top: 1.6em; }
+* + h3 { margin-top: 1.5em; }
+
+p, ul, ol, dl, pre, figure { margin: 0 0 1em; }
+ul, ol { padding-left: 1.25em; }
+li + li { margin-top: 0.35em; }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.sky :focus-visible { outline-color: var(--sun); }
+
+code, pre { font-family: var(--mono); font-size: 0.875em; }
+pre {
+  padding: 1rem 1.125rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.wrap { width: min(68rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.prose { max-width: 38rem; }
+.lead { font-size: 1.3125rem; line-height: 1.5; }
+.muted { color: var(--muted); }
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 1;
+  padding: 0.5rem 1rem;
+  background: var(--sun);
+  color: var(--on-sun);
+}
+.skip:focus { top: 1rem; }
+
+/* The green sky band at the top of every page; the horizon is its pale lower edge. */
+.sky { background: var(--sky); color: var(--on-sky); }
+.horizon { border-bottom: 0.375rem solid var(--sun); }
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 0.875rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-block: 0.25rem;
+  color: inherit;
+  font: 1.375rem/1 var(--serif);
+  text-decoration: none;
+}
+.mark { width: 1.75rem; height: 1.75rem; fill: currentColor; }
+.brand .mark { color: var(--sun); }
+
+.bar ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; list-style: none; }
+.bar li + li { margin-top: 0; }
+.bar nav a { display: block; padding-block: 0.5rem; color: var(--on-sky); font-size: 1rem; text-decoration: none; }
+.bar nav a:hover, .bar nav a[aria-current="page"] {
+  text-decoration: underline 2px var(--sun);
+  text-underline-offset: 0.35em;
+}
+
+/* Home page hero: the sun rises once on load. */
+.hero .wrap { display: grid; gap: 1rem 3rem; }
+.hero-text { padding-block: clamp(2rem, 6vw, 4.5rem) 1rem; }
+.hero h1 { max-width: 13em; }
+.hero .lead { max-width: 30em; color: var(--on-sky-muted); }
+.hero .muted { color: var(--on-sky-muted); font-size: 1rem; }
+.sunrise { display: block; width: min(75%, 24rem); margin: 0 auto; align-self: end; color: var(--sun); }
+@media (min-width: 52rem) {
+  .hero .wrap { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .hero-text { padding-bottom: clamp(3rem, 7vw, 5rem); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sunrise .disc { animation: rise 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .sunrise .rays { animation: shine 1.2s ease-out 1.6s both; }
+}
+@keyframes rise { from { transform: translateY(30px); } }
+@keyframes shine { from { opacity: 0; } }
+
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-block: 2rem 1.25rem; }
+.actions a:not(.button), .hero .muted a { color: inherit; }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.625rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 600 1.0625rem/1.2 var(--sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { text-decoration: underline; text-underline-offset: 0.2em; }
+.button:disabled { opacity: 0.6; cursor: progress; }
+.sky .button { background: var(--sun); color: var(--on-sun); }
+
+/* Page sections */
+main > section { padding-top: clamp(3rem, 7vw, 5rem); }
+main > section:last-child { padding-bottom: clamp(3rem, 7vw, 5rem); }
+.page { padding-block: clamp(2.5rem, 6vw, 4rem); }
+.page > .wrap > :last-child { margin-bottom: 0; }
+
+.split { display: grid; gap: 0 3rem; max-width: 60rem; }
+@media (min-width: 46rem) { .split { grid-template-columns: 1fr 1fr; } }
+.split > div > h3 { margin-top: 1.5em; }
+
+/* Real sequences only: setup steps and the unlock timeline. */
+.steps { max-width: 38rem; padding: 0; list-style: none; counter-reset: step; }
+.steps > li { position: relative; padding-left: 3.25rem; counter-increment: step; }
+.steps > li + li { margin-top: 1.5rem; }
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: -0.2rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font: 1.25rem/2.15rem var(--serif);
+  text-align: center;
+}
+.steps strong, .timeline strong { display: block; }
+
+.timeline { max-width: 60rem; margin-block: 1.5rem 2rem; padding: 0; list-style: none; }
+.timeline > li { position: relative; padding: 0 0 1.5rem 2rem; border-left: 2px solid var(--track); margin: 0 0 0 0.4375rem; }
+.timeline > li:last-child { border-left-color: transparent; }
+.timeline > li::before {
+  content: "";
+  position: absolute;
+  left: -0.5625rem;
+  top: 0.3rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+.timeline > li:last-child::before { background: var(--accent); }
+@media (min-width: 52rem) {
+  .timeline { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .timeline > li { margin: 0; padding: 2rem 1.5rem 0 0; border-left: 0; border-top: 2px solid var(--track); }
+  .timeline > li:last-child { border-top-color: transparent; }
+  .timeline > li::before { left: 0; top: -0.5625rem; }
+}
+
+/* The "KeepTomorrow is on" notification, drawn as it looks on the phone. */
+.notice { max-width: 24rem; margin-block: 1.5rem 2rem; }
+.split > .notice { align-self: center; }
+.notice-card {
+  display: flex;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.notice-card p { margin: 0; }
+.notice-card span { display: block; color: var(--muted); font-size: 0.875rem; }
+.notice-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--sky);
+  color: var(--sun);
+}
+.notice-icon .mark { width: 1.375rem; height: 1.375rem; }
+.notice figcaption { margin-top: 0.5rem; color: var(--muted); font-size: 1rem; }
+
+.help { padding: 0; list-style: none; }
+.help li + li { margin-top: 0.75rem; }
+
+/* Download, pay, confirm and stop panels */
+.panel {
+  max-width: 38rem;
+  margin-block: 1.5rem 2rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+.panel > :last-child { margin-bottom: 0; }
+.panel h2 { margin-top: 0; font-size: 1.75rem; }
+.panel .button { margin-bottom: 1rem; }
+
+.badge {
+  display: inline-block;
+  padding: 0.125rem 0.625rem;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--on-sun);
+  font: 600 0.875rem/1.5 var(--sans);
+  vertical-align: middle;
+}
+
+.fingerprint { font-size: 1.0625rem; overflow-wrap: anywhere; }
+
+.amount { display: block; margin-bottom: 0.25rem; font: 4rem/1.1 var(--serif); }
+.price label { font-weight: 600; }
+input[type="range"] { display: block; width: 100%; margin: 1rem 0 0.25rem; accent-color: var(--accent); }
+.scale { display: flex; justify-content: space-between; margin-bottom: 1.5rem; color: var(--muted); font-size: 1rem; }
+
+.consent { display: flex; gap: 0.75rem; align-items: flex-start; margin-bottom: 1.5rem; cursor: pointer; }
+.consent input { flex: none; width: 1.25rem; height: 1.25rem; margin: 0.25rem 0 0; accent-color: var(--accent); }
+
+.error { color: var(--error); font-weight: 600; }
+.result:focus { outline: none; }
+
+/* Legal pages */
+.facts { display: grid; gap: 0.25rem 1.5rem; max-width: 46rem; }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0 0 0.75rem; }
+@media (min-width: 46rem) {
+  .facts { grid-template-columns: 9rem 1fr; }
+  .facts dd { margin-bottom: 0.5rem; }
+}
+address { font-style: normal; }
+
+footer { padding-block: 2.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 1rem; }
+footer ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+footer li + li { margin-top: 0; }
+footer p { margin: 0; }

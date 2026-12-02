@@ -1,0 +1,5 @@
+# LF everywhere, so the shell scripts run in WSL
+* text=auto eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.keystore binary

@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>KeepTomorrow.Filter</AssemblyName>
+    <RootNamespace>KeepTomorrow.Filter</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="KeepTomorrow.Tests" />
+  </ItemGroup>
+</Project>

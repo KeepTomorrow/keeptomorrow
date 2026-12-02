@@ -1,0 +1,26 @@
+package app.keeptomorrow.ui
+
+import app.keeptomorrow.lock.UnlockMode
+import app.keeptomorrow.ui.LockStep.CATEGORIES
+import app.keeptomorrow.ui.LockStep.CONFIRM
+import app.keeptomorrow.ui.LockStep.EMAIL
+import app.keeptomorrow.ui.LockStep.MODE
+import app.keeptomorrow.ui.LockStep.PIN
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class LockUiTest {
+
+    @Test
+    fun aNewLockOffersTheCategories() {
+        assertEquals(listOf(MODE, PIN, EMAIL, CATEGORIES, CONFIRM), lockSteps(UnlockMode.TRUSTED_PERSON, changing = false))
+        assertEquals(listOf(MODE, CATEGORIES, CONFIRM), lockSteps(UnlockMode.WAITING_PERIOD, changing = false))
+    }
+
+    @Test
+    fun changingALockLeavesTheCategoriesAlone() {
+        // Switching one off there would be a second action from one unlock.
+        assertEquals(listOf(MODE, PIN, EMAIL, CONFIRM), lockSteps(UnlockMode.TRUSTED_PERSON, changing = true))
+        assertEquals(listOf(MODE, CONFIRM), lockSteps(UnlockMode.WAITING_PERIOD, changing = true))
+    }
+}

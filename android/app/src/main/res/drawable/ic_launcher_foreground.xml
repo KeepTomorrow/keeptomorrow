@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A sun rising over the horizon. Everything stays inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFE9B0"
+        android:pathData="M36,66 A18,18 0 0,1 72,66 Z" />
+    <path
+        android:fillColor="#FFE9B0"
+        android:pathData="M32,68 H76 A2,2 0 0,1 76,72 H32 A2,2 0 0,1 32,68 Z" />
+    <path
+        android:pathData="M54,44 V37 M69.56,50.44 L74.51,45.49 M38.44,50.44 L33.49,45.49"
+        android:strokeWidth="4"
+        android:strokeColor="#FFE9B0"
+        android:strokeLineCap="round" />
+</vector>

@@ -1,0 +1,59 @@
+import { cron } from "./cron";
+import { authenticate, checkIn, event, register, remove, setMode, status, type Device } from "./devices";
+import type { Env } from "./env";
+import { download, files } from "./files";
+import { HttpError, json, readJson, type Body } from "./http";
+import { cancelRelease, fetchCode, requestRelease, storeCode } from "./recovery";
+import { report } from "./reports";
+import { confirm, setTrusted, stop } from "./trusted";
+
+// Public endpoints, by "METHOD path".
+const publicRoutes: Record<string, (env: Env, body: Body) => Promise<Response>> = {
+  "POST /api/devices": register,
+  "POST /api/report": report,
+  "POST /api/trusted/confirm": confirm,
+  "POST /api/trusted/stop": stop,
+};
+
+// Endpoints under /api/devices/:id, by "METHOD rest-of-path". They need the device's secret.
+const deviceRoutes: Record<string, (env: Env, device: Device, body: Body) => Promise<Response>> = {
+  "GET ": status,
+  "PATCH ": setMode,
+  "DELETE ": remove,
+  "POST /check-in": checkIn,
+  "POST /events": event,
+  "PUT /trusted": setTrusted,
+  "PUT /recovery": storeCode,
+  "GET /recovery": fetchCode,
+  "POST /recovery/release": requestRelease,
+  "DELETE /recovery/release": cancelRelease,
+};
+
+async function api(request: Request, env: Env, path: string) {
+  const handler = publicRoutes[`${request.method} ${path}`];
+  if (handler) return handler(env, await readJson(request));
+  const [, id, rest = ""] = path.match(/^\/api\/devices\/([^/]+)(\/.*)?$/) ?? [];
+  const deviceHandler = id && deviceRoutes[`${request.method} ${rest}`];
+  if (!deviceHandler) throw new HttpError(404, "not found");
+  return deviceHandler(env, await authenticate(request, env, id), await readJson(request));
+}
+
+export default {
+  async fetch(request, env) {
+    const path = new URL(request.url).pathname;
+    if (path.startsWith("/lists/") || path.startsWith("/app/")) return files(request, env, path);
+    if (path === "/download") return download(request, env);
+    if (!path.startsWith("/api/")) return env.ASSETS.fetch(request);
+    try {
+      return await api(request, env, path);
+    } catch (error) {
+      if (error instanceof HttpError) return json({ error: error.message, ...error.extra }, error.status);
+      console.error(error);
+      return json({ error: "server error" }, 500);
+    }
+  },
+
+  async scheduled(_controller, env) {
+    await cron(env);
+  },
+} satisfies ExportedHandler<Env>;

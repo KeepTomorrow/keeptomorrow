@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>KeepTomorrow.Service</AssemblyName>
+    <RootNamespace>KeepTomorrow.Service</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- .NET has no Ed25519, which checks the signature on list updates. The same library as on Android. -->
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" GeneratePathProperty="true" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.15" />
+    <PackageReference Include="System.DirectoryServices.AccountManagement" Version="10.0.15" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.15" />
+    <ProjectReference Include="../Filter/Filter.csproj" />
+    <ProjectReference Include="../Lock/Lock.csproj" />
+    <InternalsVisibleTo Include="KeepTomorrow.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The same lists as the Android app, in the same folders, put in place by scripts/update-lists.sh. -->
+    <None Include="../../android/app/src/main/assets/blocklist/*.txt;../../android/app/src/main/assets/blocklist/*.hashes" LinkBase="lists/blocklist" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../android/app/src/main/assets/categories/*.txt;../../android/app/src/main/assets/categories/*.hashes" LinkBase="lists/categories" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../android/app/src/main/assets/lists.version" Link="lists/lists.version" CopyToOutputDirectory="PreserveNewest" Condition="Exists('../../android/app/src/main/assets/lists.version')" />
+    <!-- HaGeZi's lists are GPL-3.0 and ship with their licence, Bouncy Castle with its MIT licence. -->
+    <None Include="../../android/app/src/main/assets/licenses/*.txt" LinkBase="licenses" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="$(PkgBouncyCastle_Cryptography)/LICENSE.md" Link="licenses/bouncycastle-mit.md" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Debug builds also block example.org, to test without touching gambling sites. -->
+    <None Include="../../android/app/src/debug/assets/blocklist/test.txt" LinkBase="lists/blocklist" CopyToOutputDirectory="PreserveNewest" Condition="'$(Configuration)' == 'Debug'" />
+  </ItemGroup>
+  <!-- A self-contained build ships the .NET runtime, which is MIT-licensed, so its licence and notices go along. -->
+  <Target Name="AddRuntimeLicence" AfterTargets="ResolveFrameworkReferences" Condition="'$(SelfContained)' == 'true'">
+    <ItemGroup>
+      <None Include="%(ResolvedRuntimePack.PackageDirectory)/LICENSE.TXT" Link="licenses/dotnet-mit.txt" CopyToPublishDirectory="PreserveNewest" Condition="'%(ResolvedRuntimePack.FrameworkName)' == 'Microsoft.NETCore.App'" />
+      <None Include="%(ResolvedRuntimePack.PackageDirectory)/THIRD-PARTY-NOTICES.TXT" Link="licenses/dotnet-third-party-notices.txt" CopyToPublishDirectory="PreserveNewest" Condition="'%(ResolvedRuntimePack.FrameworkName)' == 'Microsoft.NETCore.App'" />
+    </ItemGroup>
+  </Target>
+</Project>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Confirm your email address</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script src="/trusted.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="sky horizon">
+  <div class="wrap bar">
+    <a class="brand" href="/"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15a6 6 0 0 1 12 0zM3 16h18v2H3z"/><path d="M12 7V4.5m5.66 4.84 1.76-1.76M6.34 9.34 4.58 7.58" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>KeepTomorrow</a>
+  </div>
+</header>
+
+<main id="main" class="page">
+  <div class="wrap">
+    <div class="prose">
+      <h1>Confirm your email address</h1>
+      <p class="lead">Someone chose you as their trusted person in KeepTomorrow, a self-exclusion tool that blocks gambling sites on their phone or computer. Your PIN is what unlocks it.</p>
+      <p>If you confirm, we'll email you only when:</p>
+      <ul>
+        <li>they ask for an unlock without your PIN. It opens after 30 days. You can't stop it, and you don't have to do anything, but you'll know, so you can talk if you want to.</li>
+        <li>the lock is removed.</li>
+        <li>their device stops checking in for about 48 hours, for example after a factory reset.</li>
+      </ul>
+      <p>The emails are about the lock only. They never say which sites they visited or which were blocked. You can stop them at any time with the link in every email, and that deletes your address. The <a href="/privacy.html">privacy policy</a> has the details.</p>
+
+      <div class="panel">
+        <noscript><p>This page needs JavaScript to send your confirmation.</p></noscript>
+        <form data-endpoint="/api/trusted/confirm" hidden>
+          <!-- The server stores these exact words as the record of consent (CONSENT in server/src/trusted.ts). Change both together. -->
+          <label class="consent">
+            <input type="checkbox" required>
+            <span>I agree that KeepTomorrow keeps my email address and sends me emails about this lock: when they ask for an unlock without my PIN, when the lock is removed, and when their device stops checking in for about 48 hours. I can stop them at any time.</span>
+          </label>
+          <button class="button" type="submit">Confirm my address</button>
+          <p class="error" role="alert" hidden></p>
+        </form>
+
+        <div class="result" id="done" tabindex="-1" hidden>
+          <h2>Your address is confirmed</h2>
+          <p>Thank you for being there for them. You'll only hear from us if one of the things above happens.</p>
+        </div>
+        <div class="result" id="used" tabindex="-1" hidden>
+          <h2>This link has already been used or has expired</h2>
+          <p>If you already confirmed your address, there's nothing more to do. Unconfirmed addresses are deleted after 7 days. If that happened, ask them to add your address again in KeepTomorrow.</p>
+        </div>
+        <div class="result" id="broken" tabindex="-1" hidden>
+          <h2>This link is incomplete</h2>
+          <p>Open the link from the email again. If you copied it, make sure you copied all of it.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="More">
+      <ul>
+        <li><a href="/privacy.html">Privacy</a></li>
+      </ul>
+    </nav>
+    <p>KeepTomorrow is a self-exclusion tool for gambling. Free software under the GPL-3.0 licence.</p>
+  </div>
+</footer>
+</body>
+</html>

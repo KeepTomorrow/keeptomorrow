@@ -1,0 +1,161 @@
+package app.keeptomorrow.ui
+
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import app.keeptomorrow.BuildConfig
+import app.keeptomorrow.alerts.AlertJob
+import app.keeptomorrow.alerts.Alerts
+import app.keeptomorrow.alerts.Trusted
+import app.keeptomorrow.filter.Category
+import app.keeptomorrow.filter.FilterVpnService
+import app.keeptomorrow.filter.Reports
+import app.keeptomorrow.lock.Lock
+import app.keeptomorrow.lock.LockState
+import kotlinx.coroutines.launch
+
+/** What the user sees while locked: that the phone is protected, extra categories, and the ways out. */
+@Composable
+fun HomeScreen(lock: LockState, onUnlock: () -> Unit) {
+    val context = LocalContext.current
+    var problems by remember { mutableStateOf(emptyList<String>()) }
+    var enabled by remember { mutableStateOf(Category.enabled(context)) }
+    var confirm by remember { mutableStateOf<Category?>(null) }
+    var reporting by remember { mutableStateOf(false) }
+    val filtering by FilterVpnService.active.collectAsState()
+    val proxy by FilterVpnService.proxyBlocked.collectAsState()
+    LaunchedEffect(Unit) { problems = io { Lock.reapply(context) } } // Also restarts the filter if needed.
+
+    if (reporting) return ReportScreen { reporting = false }
+
+    Page(
+        when {
+            problems.isNotEmpty() -> "Not fully protected"
+            !filtering -> "Starting protection…"
+            else -> "Protected"
+        },
+        buttons = {
+            OtherButton("Report a wrongly blocked site") { reporting = true }
+            OtherButton("Unlock options", onClick = onUnlock)
+            Text( // So testers can tell which version they run.
+                "Version ${BuildConfig.VERSION_NAME}",
+                Modifier.align(Alignment.CenterHorizontally),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodySmall,
+            )
+        },
+    ) {
+        Paragraph(
+            if (filtering) "Gambling sites are blocked on this phone."
+            else "If this doesn't change within a minute, restart your phone.",
+        )
+        if (problems.isNotEmpty()) {
+            Text("Some protection is missing:", color = MaterialTheme.colorScheme.error)
+            Bullets(problems)
+        }
+        if (proxy) Paragraph("A proxy is set for this network. KeepTomorrow blocks it, because it could skip the filter.")
+        TrustedPersonEmails()
+        Heading("Also block")
+        for (category in Category.entries) {
+            Toggle(category.title, category.description, on = category in enabled) { wantOn ->
+                if (wantOn) confirm = category
+                else context.toast("Switching it off needs an unlock first.")
+            }
+        }
+        Paragraph("Unlocking or switching one off needs ${approvalBy(lock.mode)}.")
+    }
+
+    confirm?.let { category ->
+        AlertDialog(
+            onDismissRequest = { confirm = null },
+            title = { Text("Block ${category.title}?") },
+            text = { Text("Switching it off later needs ${approvalBy(lock.mode)}.") },
+            confirmButton = {
+                TextButton({
+                    Category.set(context, category, on = true)
+                    FilterVpnService.send(context, FilterVpnService.ACTION_RELOAD)
+                    enabled = Category.enabled(context)
+                    confirm = null
+                }) { Text("Block") }
+            },
+            dismissButton = { TextButton({ confirm = null }) { Text("Cancel") } },
+        )
+    }
+}
+
+/** Whether the trusted person gets lock emails, if the user chose to email them. */
+@Composable
+private fun TrustedPersonEmails() {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val changes by Alerts.changes.collectAsState()
+    val (email, trusted) = remember(changes) { Alerts.status(context) } ?: return
+    // They may have confirmed while the app was in the background.
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { if (trusted == Trusted.WAITING) AlertJob.soon(context) }
+    Heading("Trusted person")
+    Paragraph(
+        when (trusted) {
+            Trusted.SENDING -> "Emailing $email to ask them to confirm…"
+            Trusted.WAITING -> "We emailed $email. Waiting for them to confirm."
+            Trusted.CONFIRMED -> "$email gets lock emails."
+            Trusted.STOPPED -> "$email doesn't get lock emails: they stopped them, or didn't confirm within 7 days."
+            Trusted.LIMITED -> "Too many confirm emails were sent today. We'll try again tomorrow."
+            Trusted.NOT_SENT -> "The email to $email couldn't be sent. We'll keep trying."
+        },
+    )
+    if (trusted == Trusted.WAITING || trusted == Trusted.STOPPED) {
+        OtherButton("Send the confirm email again") { scope.launch { io { Alerts.resend(context) } } }
+    }
+}
+
+@Composable
+private fun ReportScreen(onDone: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var input by remember { mutableStateOf("") }
+    var sending by remember { mutableStateOf(false) }
+    val domain = Reports.domainFrom(input)
+    Page(
+        "Report a wrongly blocked site",
+        onBack = onDone,
+        buttons = {
+            MainButton("Send report", enabled = domain != null && !sending) {
+                sending = true
+                scope.launch {
+                    val sent = io { Reports.send(domain!!) }
+                    context.toast(if (sent) "Thank you. We'll check it." else "Couldn't send the report. Please try again later.")
+                    onDone()
+                }
+            }
+        },
+    ) {
+        Paragraph("Tell us which site is blocked by mistake, and we'll fix the list for everyone.")
+        OutlinedTextField(
+            input,
+            onValueChange = { input = it },
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text("Site, for example example.com") },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Uri),
+        )
+        Paragraph("Only the site's name is sent, and our server doesn't keep IP addresses.")
+    }
+}

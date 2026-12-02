@@ -1,0 +1,2 @@
+# Debug builds only: a harmless domain to check blocking without touching gambling sites.
+example.org

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72">
+  <!-- The app icon: a sun rising over the horizon, on calm green. -->
+  <rect x="18" y="18" width="72" height="72" rx="16" fill="#2B6A5C"/>
+  <path fill="#FFE9B0" d="M36 66a18 18 0 0 1 36 0zM32 68h44a2 2 0 0 1 0 4H32a2 2 0 0 1 0-4z"/>
+  <path fill="none" stroke="#FFE9B0" stroke-width="4" stroke-linecap="round" d="M54 44v-7m15.56 13.44 4.95-4.95M38.44 50.44l-4.95-4.95"/>
+</svg>

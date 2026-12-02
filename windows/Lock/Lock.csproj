@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>KeepTomorrow.Lock</AssemblyName>
+    <RootNamespace>KeepTomorrow.Lock</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="KeepTomorrow.Tests" />
+  </ItemGroup>
+</Project>

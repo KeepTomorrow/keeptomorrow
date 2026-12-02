@@ -1,0 +1,53 @@
+namespace KeepTomorrow.Tests;
+
+/// <summary>Checks the always-on lists put in place by scripts/update-lists.sh.</summary>
+public class BundledListTests
+{
+    private static readonly Blocklist List =
+        Blocklist.FromFiles(Blocklist.FilesIn(Path.Combine(AppContext.BaseDirectory, "lists", "blocklist")));
+
+    [Theory]
+    [InlineData("csgoroll.com")]
+    [InlineData("clash.gg")]
+    [InlineData("hellcase.com")]
+    [InlineData("key-drop.com")]
+    [InlineData("rustclash.com")]
+    [InlineData("bandit.camp")]
+    public void BlocksCaseBattleAndSkinSites(string site) => Assert.True(List.IsBlocked("www." + site));
+
+    [Theory]
+    [InlineData("chrome.cloudflare-dns.com")]
+    [InlineData("dns.google")]
+    [InlineData("dns.nextdns.io")]
+    public void BlocksEncryptedDnsThatCouldSkipTheFilter(string host) => Assert.True(List.IsBlocked(host));
+
+    [Theory]
+    [InlineData("google.com")]
+    [InlineData("microsoft.com")]
+    [InlineData("windowsupdate.com")]
+    [InlineData("youtube.com")]
+    [InlineData("steampowered.com")]
+    [InlineData("steamcommunity.com")]
+    [InlineData("discord.com")]
+    [InlineData("twitch.tv")]
+    [InlineData("paypal.com")]
+    [InlineData("wikipedia.org")]
+    public void LeavesEverydaySitesAlone(string site) => Assert.False(List.IsBlocked(site));
+
+#if PRIVATE_LISTS
+    private const string? WithoutOwnLists = null;
+#else
+    private const string WithoutOwnLists = "Needs our own lists from lists/private, which isn't public.";
+#endif
+
+    [Fact(Skip = WithoutOwnLists)]
+    public void EveryCategoryHasItsOwnList()
+    {
+        var folder = Path.Combine(AppContext.BaseDirectory, "lists", "categories");
+        foreach (var category in Enum.GetValues<Category>())
+        {
+            var files = Blocklist.FilesIn(folder).Where(path => Path.GetFileNameWithoutExtension(path) == category.ToString().ToLowerInvariant());
+            Assert.True(Blocklist.FromFiles(files).Count > 0, $"No list for {category}");
+        }
+    }
+}

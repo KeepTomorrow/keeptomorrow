@@ -323,26 +323,82 @@ nav a {
 }
 
 .why {
-  display: inline;
+  display: inline-block;
+  position: relative;
+  vertical-align: middle;
 }
 
 .why summary {
-  min-height: 26px;
+  min-height: 32px;
   padding-inline: 3px;
   color: #174e91;
   font-size: 0.875rem;
   text-decoration: underline;
 }
 
+.why[open] {
+  z-index: 2;
+}
+
+.why.positioned[open]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top: 0;
+  border-bottom-color: var(--ink);
+  pointer-events: none;
+}
+
 .why p {
-  max-width: 46ch;
-  margin-top: 6px;
-  padding: 10px 14px;
-  border-left: 2px solid var(--sky);
-  background: var(--paper);
-  color: var(--ink);
+  position: absolute;
+  top: 100%;
+  left: var(--why-left, 0px);
+  width: min(21rem, var(--why-width, calc(100vw - 24px)));
+  max-height: var(--why-height, 60vh);
+  overflow: auto;
+  padding: 12px 16px;
+  border-radius: 9px;
+  background: var(--ink);
+  color: white;
+  box-shadow: 0 4px 16px #143b3333;
   font-size: 1rem;
   line-height: 1.5;
+}
+
+.why:not(.positioned) p {
+  position: fixed;
+  inset: auto 12px 12px;
+  margin-inline: auto;
+}
+
+.why p a {
+  color: var(--morning);
+}
+
+.why p a:focus-visible {
+  outline-color: white;
+}
+
+.why.above p {
+  top: auto;
+  bottom: 100%;
+}
+
+.why.positioned.above::after {
+  top: 0;
+  bottom: auto;
+  transform: translateX(-50%) rotate(180deg);
+}
+
+@media (pointer: coarse) {
+  .why summary {
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+  }
 }
 
 /* Home: live stats strip nestled directly below the hero CTA. */
@@ -651,7 +707,7 @@ nav a {
   margin-top: 16px;
 }
 
-.row details {
+.row details:not(.why) {
   margin-top: clamp(10px, 0.674vw + 7.37px, 16px);
 }
 

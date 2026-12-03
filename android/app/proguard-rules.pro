@@ -6,3 +6,6 @@
 
 # Enum names are saved in settings and used in file names, so they must not change.
 -keepclassmembers enum app.keeptomorrow.** { <fields>; }
+
+# Native DNS entry points use this class and its method names.
+-keep class app.keeptomorrow.filter.TcpDnsEndpoint { *; }

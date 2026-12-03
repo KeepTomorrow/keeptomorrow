@@ -8,14 +8,17 @@ namespace KeepTomorrow.Service;
 /// <summary>
 /// The lock on Windows. The locked user becomes a standard user, and the only admin account left is
 /// ours. Its password, the recovery code, goes only to the trusted person, if there is one.
+/// Waiting periods count by our server's clock (<see cref="ServerClock"/>), the PIN's waits by this PC's.
 /// </summary>
-internal sealed class WindowsLock(LockStore store, Alerts alerts, Lists lists, ILogger<WindowsLock> log)
+internal sealed class WindowsLock(LockStore store, Alerts alerts, Lists lists, SafetyNet safetyNet, ServerClock clock, ILogger<WindowsLock> log)
 {
     private const string WrongPin = "Wrong PIN.";
     private const string TooManyTries = "Too many wrong tries.";
+    private const string NoServerTime = "Starting the wait needs the internet, to check the date. Please connect and try again.";
 
     private readonly object gate = new();
     private Action<IReadOnlyList<Category>>? categoriesChanged;
+    private DateTimeOffset askedTime;
 
     public Response Handle(Request request, string callerSid)
     {
@@ -23,8 +26,9 @@ internal sealed class WindowsLock(LockStore store, Alerts alerts, Lists lists, I
         {
             var now = DateTimeOffset.UtcNow;
             var state = store.Load();
+            AskTimeIfNeeded(state, request.Command, now);
             var requested = state?.UnlockRequestedAt;
-            if (state is not null && Unlock.HasLapsed(state, now))
+            if (state is not null && Unlock.HasLapsed(state, clock.Now()))
             {
                 Unlock.CancelRequest(state);
                 store.Save(state);
@@ -39,7 +43,7 @@ internal sealed class WindowsLock(LockStore store, Alerts alerts, Lists lists, I
                 Command.Lock when state is null => Lock(null, request, callerSid, now),
                 _ when state is null => Fail("Not locked.", state, now),
                 Command.Unlock => TryPin(state, request.Pin ?? "", now),
-                Command.RequestUnlock => Update(state, s => Unlock.Request(s, now), now),
+                Command.RequestUnlock => RequestUnlock(state, now),
                 Command.CancelUnlock => Update(state, Unlock.CancelRequest, now),
                 Command.ResendConfirmEmail => Resend(state, now),
                 Command.SetCategories or Command.Lock or Command.Remove => Change(state, request, now),
@@ -54,6 +58,21 @@ internal sealed class WindowsLock(LockStore store, Alerts alerts, Lists lists, I
     public LockState? State()
     {
         lock (gate) return store.Load();
+    }
+
+    /// <summary>
+    /// Asks our server for the time if it isn't known yet but a waiting period needs it: before a new request starts
+    /// one, and in the background, at most once a minute, while one runs.
+    /// </summary>
+    private void AskTimeIfNeeded(LockState? state, Command command, DateTimeOffset now)
+    {
+        if (clock.Now() is not null || state is null) return;
+        if (command == Command.RequestUnlock) clock.AskAsync().GetAwaiter().GetResult();
+        else if (state.UnlockRequestedAt is not null && now - askedTime > TimeSpan.FromMinutes(1))
+        {
+            askedTime = now;
+            _ = clock.AskAsync();
+        }
     }
 
     /// <summary>Calls <paramref name="apply"/> with the extra categories now, and again whenever they change.</summary>
@@ -106,7 +125,7 @@ internal sealed class WindowsLock(LockStore store, Alerts alerts, Lists lists, I
     /// <summary>A change to the lock, if <see cref="Unlock.Approve"/> allows it. The change saves the state.</summary>
     private Response Change(LockState state, Request request, DateTimeOffset now)
     {
-        var approval = Unlock.Approve(state, request, now);
+        var approval = Unlock.Approve(state, request, now, clock.Now());
         if (approval is Unlock.Approval.WrongPin or Unlock.Approval.TryLater) store.Save(state); // Wrong tries count.
         return approval switch
         {
@@ -146,19 +165,17 @@ internal sealed class WindowsLock(LockStore store, Alerts alerts, Lists lists, I
         Accounts.CreateAdmin(password); // Before taking the user's rights, so there's always an admin.
         store.SavePassword(password);
         store.Save(state);
-        if (old is null)
+        try
         {
-            try
-            {
-                Accounts.SetAdmin(user, false);
-            }
-            catch
-            {
-                Remove(state, now);
-                throw;
-            }
-            categoriesChanged?.Invoke(state.Categories);
+            safetyNet.Arm(user, Unlock.WaitingDays(mode));
+            if (old is null) Accounts.SetAdmin(user, false);
         }
+        catch when (old is null)
+        {
+            Remove(state, now);
+            throw;
+        }
+        if (old is null) categoriesChanged?.Invoke(state.Categories);
         alerts.Choose(mode == UnlockMode.TrustedPerson ? request.Contact : null); // A waiting period emails no one.
         return new Response(true, Status: StatusOf(state, now), RecoveryCode: mode == UnlockMode.TrustedPerson ? password : null);
     }
@@ -169,6 +186,11 @@ internal sealed class WindowsLock(LockStore store, Alerts alerts, Lists lists, I
         alerts.Refresh();
         return Ok(state, now);
     }
+
+    /// <summary>The wait starts by our server's clock, or this PC's if that's later, so neither clock running behind can shorten it.</summary>
+    private Response RequestUnlock(LockState state, DateTimeOffset now) => clock.Now() is { } serverNow
+        ? Update(state, s => Unlock.Request(s, serverNow > now ? serverNow : now), now)
+        : Fail(NoServerTime, state, now);
 
     private Response Resend(LockState state, DateTimeOffset now)
     {
@@ -209,6 +231,7 @@ internal sealed class WindowsLock(LockStore store, Alerts alerts, Lists lists, I
         if (state.UserWasAdmin) Accounts.SetAdmin(state.User, true);
         Accounts.DeleteAdmin();
         store.Clear();
+        safetyNet.Disarm();
         alerts.Removed();
         categoriesChanged?.Invoke([]);
         return Ok(null, now);
@@ -237,6 +260,6 @@ internal sealed class WindowsLock(LockStore store, Alerts alerts, Lists lists, I
         if (state is null) return new LockStatus(false, Missing: Protection.Missing()) { Available = lists.Available() };
         var trusted = alerts.Status();
         return new LockStatus(true, state.Mode, Unlock.ReadyAt(state), state.WaitUntil > now ? state.WaitUntil : null,
-            Unlock.IsReady(state, now), state.Categories, Protection.Missing(), trusted?.Contact, trusted?.State) { Available = lists.Available() };
+            Unlock.IsReady(state, clock.Now()), state.Categories, Protection.Missing(), trusted?.Contact, trusted?.State) { Available = lists.Available() };
     }
 }

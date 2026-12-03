@@ -9,6 +9,7 @@ internal static class Program
     {
         using var open = new Mutex(false, "KeepTomorrowApp"); // Tells the installer the app is open (AppMutex).
         ApplicationConfiguration.Initialize();
+        Application.SetDefaultFont(Theme.Body);
         Application.Run(new MainForm(new ServiceClient()));
     }
 }

@@ -14,6 +14,8 @@
     <ProjectReference Include="../Filter/Filter.csproj" />
     <ProjectReference Include="../Lock/Lock.csproj" />
     <InternalsVisibleTo Include="KeepTomorrow.Tests" />
+    <!-- The service copies it into its own folder when locking (SafetyNet.cs). -->
+    <EmbeddedResource Include="safety-net.ps1" LogicalName="safety-net.ps1" />
   </ItemGroup>
   <ItemGroup>
     <!-- The same lists as the Android app, in the same folders, put in place by scripts/update-lists.sh. -->

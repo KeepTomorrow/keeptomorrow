@@ -7,7 +7,7 @@ using Microsoft.Extensions.Logging;
 namespace KeepTomorrow.Service;
 
 /// <summary>Runs the DNS filter on this PC's loopback addresses and keeps Windows pointed at it.</summary>
-internal sealed class FilterService(WindowsLock windowsLock, Lists lists, ILogger<FilterService> log) : BackgroundService
+internal sealed class FilterService(WindowsLock windowsLock, Lists lists, SafetyNet safetyNet, ILogger<FilterService> log) : BackgroundService
 {
     private static readonly TimeSpan CheckEvery = TimeSpan.FromMinutes(5);
 
@@ -48,13 +48,29 @@ internal sealed class FilterService(WindowsLock windowsLock, Lists lists, ILogge
         using var timer = new PeriodicTimer(CheckEvery);
         try
         {
-            do Protection.Ensure(log);
-            while (await timer.WaitForNextTickAsync(stop));
+            Protection.Ensure(log);
+            while (await timer.WaitForNextTickAsync(stop))
+            {
+                Beat(); // Not at start, so a service that keeps crashing never looks alive.
+                Protection.Ensure(log);
+            }
         }
         catch (OperationCanceledException)
         {
             // Stopping.
         }
         await serving;
+    }
+
+    private void Beat()
+    {
+        try
+        {
+            safetyNet.Beat();
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            log.LogError(e, "Couldn't tell the safety net that the service runs");
+        }
     }
 }

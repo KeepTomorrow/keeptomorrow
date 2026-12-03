@@ -1,13 +1,19 @@
 # Builds the Windows installer. Publishes the service and the app (self-contained, x64) into
 # bin\publish, then compiles KeepTomorrow.iss with Inno Setup 6 if it's installed. From the repo:
-#   powershell -ExecutionPolicy Bypass -File windows\installer\build.ps1 [-Version 1.0.0]
-param([string]$Version = '1.0.0')
+#   powershell -ExecutionPolicy Bypass -File windows\installer\build.ps1 [-Version 1.0.0] [-Configuration Debug]
+# A debug build talks to a server on the PC itself and trusts the sandbox test's update key, so it's only for the sandbox.
+param(
+    [ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version = '1.0.0',
+    [ValidateSet('Release', 'Debug')][string]$Configuration = 'Release',
+    [ValidatePattern('^[0-9a-fA-F]{40}$')][string]$SignerThumbprint
+)
 $ErrorActionPreference = 'Stop'
+if ($SignerThumbprint -and $Configuration -eq 'Debug') { throw 'Only release builds can be signed.' }
 $publish = "$PSScriptRoot\bin\publish"
 if (Test-Path $publish) { Remove-Item $publish -Recurse -Force }
 
 foreach ($project in 'Service\Service.csproj', 'App\App.csproj') {
-    dotnet publish "$PSScriptRoot\..\$project" -c Release -r win-x64 --self-contained -p:DebugType=none "-p:Version=$Version" -o $publish
+    dotnet publish "$PSScriptRoot\..\$project" -c $Configuration -r win-x64 --self-contained -p:DebugType=none "-p:Version=$Version" -o $publish
     if ($LASTEXITCODE) { throw "Publishing $project failed." }
 }
 
@@ -26,8 +32,20 @@ foreach ($list in $lists) {
 $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe", "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" |
     Where-Object { Test-Path $_ } | Select-Object -First 1
 if (-not $iscc) {
+    if ($SignerThumbprint) { throw 'Install Inno Setup 6 to build the signed installer.' }
     Write-Host "Published to $publish. Install Inno Setup 6 to build the installer from it."
     return
 }
-& $iscc "/DAppVersion=$Version" "$PSScriptRoot\KeepTomorrow.iss"
+$defines = @("/DAppVersion=$Version")
+if ($Configuration -eq 'Debug') { $defines += '/DDebug' }
+if ($SignerThumbprint) {
+    $sign = (Resolve-Path "$PSScriptRoot\..\sign.ps1").Path
+    foreach ($name in 'KeepTomorrow.exe', 'KeepTomorrow.Service.exe') {
+        & $sign -Path (Join-Path $publish $name) -Thumbprint $SignerThumbprint
+    }
+    $shell = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+    $defines += '/DSignRelease', "/O$PSScriptRoot\bin\signed"
+    $defines += '/Skt=$q{0}$q -NoProfile -ExecutionPolicy Bypass -File $q{1}$q -Thumbprint {2} -Path $f' -f $shell, $sign.Replace('$','$$'), $SignerThumbprint
+}
+& $iscc @defines "$PSScriptRoot\KeepTomorrow.iss"
 if ($LASTEXITCODE) { throw 'Inno Setup failed.' }

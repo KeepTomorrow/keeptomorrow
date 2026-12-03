@@ -2,6 +2,7 @@
   <Project Path="App/App.csproj" />
   <Project Path="Filter/Filter.csproj" />
   <Project Path="Lock/Lock.csproj" />
+  <Project Path="PhoneSetup/PhoneSetup.csproj" />
   <Project Path="Service/Service.csproj" />
   <Project Path="Tests/Tests.csproj" />
 </Solution>

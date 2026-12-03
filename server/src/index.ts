@@ -4,10 +4,13 @@ import type { Env } from "./env";
 import { download, files } from "./files";
 import { HttpError, json, readJson, type Body } from "./http";
 import { report } from "./reports";
+import { stats } from "./stats";
 import { confirm, setTrusted, stop } from "./trusted";
+import { windowsDownload } from "./windows-download";
 
 // Public endpoints, by "METHOD path".
 const publicRoutes: Record<string, (env: Env, body: Body) => Promise<Response>> = {
+  "GET /api/stats": stats,
   "POST /api/devices": register,
   "POST /api/report": report,
   "POST /api/trusted/confirm": confirm,
@@ -36,8 +39,10 @@ async function api(request: Request, env: Env, path: string) {
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
-    if (path.startsWith("/lists/") || path.startsWith("/app/")) return files(request, env, path);
+    if (path.startsWith("/lists/") || path.startsWith("/app/") || path.startsWith("/windows/")) return files(request, env, path);
     if (path === "/download") return download(request, env);
+    if (path === "/download/windows") return windowsDownload(request, env, "windows");
+    if (path === "/download/phone-setup") return windowsDownload(request, env, "phone-setup");
     if (!path.startsWith("/api/")) return env.ASSETS.fetch(request);
     try {
       return await api(request, env, path);

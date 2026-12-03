@@ -48,4 +48,19 @@ class DnsFilterTest {
         val packet = query("example.com", port = 443)
         assertSame(DnsFilter.Result.Drop, filter.handle(packet, packet.size))
     }
+
+    @Test
+    fun bothTransportsApplyTheCurrentListCanaryAndProxyRules() {
+        var hosts = setOf("proxy.test")
+        val shared = DnsFilter(Blocklist.Builder().add(sequenceOf("blocked.test")).build()) { hosts }
+        for (name in listOf("child.blocked.test", "use-application-dns.net", "proxy.test")) {
+            val tcp = shared.decide(dnsQuery(name)) as DnsFilter.Decision.Reply
+            val packet = query(name)
+            val udp = (shared.handle(packet, packet.size) as DnsFilter.Result.Reply).packet
+            assertArrayEquals(tcp.payload, Packets.parseUdp(udp, udp.size)!!.payload)
+        }
+        hosts = emptySet()
+        assertSame(DnsFilter.Decision.Forward, shared.decide(dnsQuery("proxy.test")))
+        assertSame(DnsFilter.Decision.Drop, shared.decide(byteArrayOf(0, 1)))
+    }
 }

@@ -3,10 +3,16 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
-    <ApplicationDefaultFont>Segoe UI, 10pt</ApplicationDefaultFont>
     <AssemblyName>KeepTomorrow</AssemblyName>
     <RootNamespace>KeepTomorrow.App</RootNamespace>
+    <ApplicationIcon>KeepTomorrow.ico</ApplicationIcon>
   </PropertyGroup>
+  <ItemGroup>
+    <!-- For the window too, in every size (MainForm.cs). -->
+    <EmbeddedResource Include="KeepTomorrow.ico" LogicalName="KeepTomorrow.ico" />
+    <!-- The website's fonts with their licences, next to the exe (Theme.cs). -->
+    <None Include="fonts\*" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="../Filter/Filter.csproj" />
     <ProjectReference Include="../Lock/Lock.csproj" />

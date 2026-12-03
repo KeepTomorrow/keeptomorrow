@@ -1,12 +1,13 @@
 # KeepTomorrow server
 
-One Cloudflare Worker serves the website (`../website`), the JSON API under `/api/`, signed list updates under `/lists/v1/` and app updates under `/app/v1/`. Data lives in D1, lists and app updates in R2, and emails go out through Resend's HTTP API. There are no runtime dependencies.
+One Cloudflare Worker serves the website (`../website`), the JSON API under `/api/`, signed list updates under `/lists/v1/`, and app updates under `/app/v1/` (Android) and `/windows/v1/`. Data lives in D1, lists and app updates in R2, and emails go out through Resend's HTTP API. There are no runtime dependencies.
 
 ## What it keeps
 
 - The trusted person's email address, when they confirmed and what they agreed to, and an optional first name the user picks for the emails.
 - Per device: a random id, a hash of its secret, platform, lock mode, lock state and the time of the last check-in.
 - Reports: only the domain name, a count and the first and last time.
+- Download count: one running total of how often `/download` was opened, with no user data.
 
 Never IP addresses, browsing, which sites were blocked, or phone numbers. Removing the lock deletes the device and the trusted person's address, and so do 90 days without a check-in. Stopping emails deletes the address too, and unconfirmed addresses are deleted after 7 days.
 
@@ -55,6 +56,10 @@ Emails are plain text and about the lock only: the confirm link, an unlock was r
 
 `POST /api/report` with `{"domain": "example.com"}` answers `200 {"ok": true}`. Anything but a plain lowercase domain name (a scheme, port, path, IP address or uppercase letter) gets `400 {"error": "invalid domain"}`.
 
+### Stats
+
+`GET /api/stats` (cached for 1 minute) returns `{"blocked", "added", "updatedAt", "downloads"}` for the home page's top bar: blocklist numbers from `v1/stats.json` in R2 (written by `scripts/publish-lists.sh`, falling back to `v1/manifest`'s version time) and the anonymous download count from D1.
+
 ### Lists
 
 `GET /lists/v1/manifest` and `/lists/v1/manifest.sig` (cached for 5 minutes) and `/lists/v1/<sha256>` (cached for good, since the name is the content's hash) come from the R2 bucket's `v1/` folder. They carry an `ETag`, and `If-None-Match` gets `304`. Anything else is `404`; the bucket is never listed.
@@ -74,7 +79,21 @@ sha256 <64 hex characters>
 
 The Android app checks it daily while locked and installs a newer version itself, as device owner. The manifest isn't signed: Android only installs an update signed with the app's own key.
 
-`GET /download` redirects (`302`, cached for 5 minutes) to the APK the manifest names, so the website's download link never changes; without a manifest it's `404`.
+`GET /download` redirects (`302`, `Cache-Control: no-store`) to the APK the manifest names and increments the download counter; without a manifest it's `404`.
+
+### Windows updates
+
+`GET /windows/v1/manifest` and `/windows/v1/manifest.sig` (cached for 5 minutes) and `/windows/v1/KeepTomorrow-<version>-setup.exe` (cached for good) come from the bucket's `windows/v1/` folder, with `ETag` and `304` as above. The manifest is plain text from `scripts/publish-windows.ps1`, signed with our Windows update key (Ed25519):
+
+```
+keeptomorrow-windows 1
+version 1.0.0
+file KeepTomorrow-1.0.0-setup.exe
+size 42196513
+sha256 <64 hex characters>
+```
+
+The Windows service checks it daily and runs a newer setup silently, as SYSTEM, also while the PC is locked. That's why it's signed.
 
 ## Develop
 
@@ -135,3 +154,19 @@ npx wrangler r2 object put keeptomorrow-lists/app/v1/manifest --file ../dist/app
 ```
 
 Locked phones install it within a day on Wi-Fi, or within about a week on mobile data. Phones never install a lower version, so fix a bad release with a higher one.
+
+### Publishing a Windows update
+
+Build, test and sign the release as described in [Windows release signing](../windows/SIGNING.md). Stage the blocker with `scripts\publish-windows.ps1`, or pass `-PhoneSetup` to stage the Android phone helper. For each approved release, upload the EXE first, then the signature, then the manifest. Keep each versioned EXE immutable.
+
+```bash
+cd server
+setup=$(sed -n 's/^file //p' ../dist/windows/v1/manifest)
+npx wrangler r2 object put "keeptomorrow-lists/windows/v1/$setup" --file "../dist/windows/v1/$setup" --remote
+npx wrangler r2 object put keeptomorrow-lists/windows/v1/manifest.sig --file ../dist/windows/v1/manifest.sig --remote
+npx wrangler r2 object put keeptomorrow-lists/windows/v1/manifest --file ../dist/windows/v1/manifest --remote
+```
+
+PCs install it within a day. A setup that fails puts the old version back and is tried again a day later, so fix a bad release with a higher version.
+
+The Android phone helper uses the same upload order under `phone-setup/v1/` in R2, from `dist/phone-setup/v1/`. The website probes `HEAD /download/windows` and `HEAD /download/phone-setup` independently. Each link appears only when its production-signed manifest names an existing EXE with the matching size and SHA-256. A GET downloads that versioned file. Installed blockers still use `/windows/v1/` for automatic updates.

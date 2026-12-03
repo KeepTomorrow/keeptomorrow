@@ -30,13 +30,15 @@ public sealed class LockStoreTests : IDisposable
         var path = Path.Combine(folder, "lock.json");
         var left = new FileInfo(path + ".new");
         File.WriteAllText(left.FullName, "left by someone who wants to read the next lock file");
+        var guests = new SecurityIdentifier(WellKnownSidType.BuiltinGuestsSid, null);
         var open = left.GetAccessControl();
-        open.AddAccessRule(new FileSystemAccessRule(new SecurityIdentifier(WellKnownSidType.BuiltinGuestsSid, null), FileSystemRights.FullControl,
-            AccessControlType.Allow));
+        open.AddAccessRule(new FileSystemAccessRule(guests, FileSystemRights.FullControl, AccessControlType.Allow));
         left.SetAccessControl(open);
         LockStore.Replace(path, "new state"u8.ToArray());
 
-        Assert.Empty(new FileInfo(path).GetAccessControl().GetAccessRules(includeExplicit: true, includeInherited: false, typeof(SecurityIdentifier)));
+        // Software on a PC may add rules of its own to new files, so this only looks for the one that was left.
+        var rules = new FileInfo(path).GetAccessControl().GetAccessRules(includeExplicit: true, includeInherited: true, typeof(SecurityIdentifier));
+        Assert.DoesNotContain(rules.Cast<FileSystemAccessRule>(), rule => rule.IdentityReference.Equals(guests));
     }
 
     [Fact]
@@ -65,6 +67,7 @@ public sealed class LockStoreTests : IDisposable
     private WindowsLock NewLock()
     {
         var store = new LockStore(folder);
-        return new WindowsLock(store, new Alerts(store, new Api(new HttpClient())), new Lists(folder, new HttpClient()), NullLogger<WindowsLock>.Instance);
+        return new WindowsLock(store, new Alerts(store, new Api(new HttpClient())), new Lists(folder, new HttpClient()), new SafetyNet(store),
+            new ServerClock(), NullLogger<WindowsLock>.Instance);
     }
 }

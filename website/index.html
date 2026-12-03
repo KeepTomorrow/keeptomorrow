@@ -8,12 +8,24 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#2B6A5C">
 <title>KeepTomorrow</title>
-<meta name="description" content="A gambling blocker you can’t switch off on impulse. Free and open source, for Android.">
+<meta name="description" content="KeepTomorrow is a free, open-source gambling blocker you can’t switch off on impulse.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeepTomorrow">
+<meta property="og:title" content="KeepTomorrow">
+<meta property="og:description" content="A gambling blocker you can’t switch off on impulse. Free and open source.">
+<meta property="og:url" content="https://keeptomorrow.app/">
+<meta property="og:image" content="https://keeptomorrow.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script src="/home.js" defer></script>
+<script src="/why.js" defer></script>
+<script src="/donate.js" defer></script>
+<script src="/windows-downloads.js" defer></script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -38,54 +50,108 @@
     <section class="hero">
       <h1>A gambling blocker you can’t switch off on impulse.</h1>
       <div class="cta">
-        <a class="button" href="/download">Download for Android</a>
-        <p class="small">Free, and still a beta. Windows is next.</p>
+        <a class="button" href="/get-android">Download for Android</a>
+        <span data-windows-fallback>
+          <span class="small">Windows download coming soon</span>
+          <template data-windows-download><a class="button" href="/download/windows">Download for Windows (x64)</a></template>
+        </span>
+        <a href="/android-setup">Android setup guide</a>
+        <p class="small">For Android phones and Windows PCs only. We’re working on an iOS version and will share it here as soon as it’s ready.</p>
+        <div class="small funding-note">
+          Free, forever. Optional donations keep KeepTomorrow running. Thank you!
+          <details class="why funding-why">
+            <summary aria-label="Why is KeepTomorrow free?">Why?</summary>
+            <p>We’re here to help people stop gambling. We don’t want to make money from anyone’s struggle with addiction. <a href="/privacy#contributions">How optional contributions work</a>.</p>
+          </details>
+        </div>
       </div>
+    </section>
+
+    <section class="tracker" aria-label="Live figures">
+      <dl class="tracker-grid">
+        <div class="stat stat-live">
+          <dt class="stat-label"><span class="live-dot" aria-hidden="true"></span>Lost to gambling globally today</dt>
+          <dd class="stat-value" id="stat-losses" aria-label="Estimated global gambling losses today, about 17,000 US dollars per second">~$17,000/s</dd>
+          <dd class="stat-note">~$17k/sec · <a href="https://www.who.int/news-room/fact-sheets/detail/gambling" target="_blank" rel="noopener noreferrer">WHO / H2 est.</a></dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-label">KeepTomorrow addresses blocked</dt>
+          <dd class="stat-value" id="stat-blocked">729,625</dd>
+          <dd class="stat-note">Gambling domains</dd>
+        </div>
+        <div class="stat">
+          <dt class="stat-label">List updated</dt>
+          <dd class="stat-value stat-updated"><span id="stat-updated">3 Dec 2026</span><span class="stat-added" id="stat-added" title="Addresses added in the last 7 days" hidden></span></dd>
+        </div>
+      </dl>
     </section>
 
     <div class="rows">
       <section class="row">
         <h2>It blocks gambling.</h2>
         <div>
-          <p>Casinos, betting, lotteries and skin gambling: about 770,000 addresses, on a list that updates itself. Crypto, trading and skin-trading sites are extras you can switch on.</p>
+          <p>Casinos, betting, lotteries, skin gambling and live card-breaking platforms: over 700,000 addresses, on a list that updates itself. Crypto, trading and skin-trading sites are extras you can switch on.</p>
         </div>
       </section>
 
       <section class="row">
         <h2>It stays on.</h2>
         <div>
-          <p>Once you lock it, there’s no off switch. It can’t be uninstalled, and restarting in safe mode doesn’t get around it.</p>
+          <div>Once you lock it, you need to complete your chosen unlock process before you can uninstall it.
+            <details class="why">
+              <summary aria-label="Why does the blocker stay on?">Why?</summary>
+              <p>You choose the boundary in advance, so you don’t have to make the same decision each time an urge hits. Blocking tools and self-exclusion are among the practical options in <a href="https://www.nice.org.uk/guidance/ng248/chapter/Recommendations#initial-support-for-people-experiencing-gambling-related-harms">NICE’s guidance on gambling harms</a>.</p>
+            </details>
+          </div>
         </div>
       </section>
 
       <section class="row">
-        <h2>Unlocking takes a week, or someone you trust.</h2>
+        <h2 id="unlock-choices">Unlocking takes a week, or someone you trust.</h2>
         <div>
-          <p>Before you lock, you choose: a person you trust keeps the PIN, or you set a 7-day wait.</p>
+          <div>Before you lock, you choose a person you trust to keep the PIN or a 7-day wait.
+            <details class="why">
+              <summary aria-label="Why choose a PIN or a waiting period?">Why?</summary>
+              <p>An urge to gamble can pass. A wait gives you time to decide whether you still want to unlock. Researchers studying bank gambling blocks found that people valued time to reconsider. Seven days is KeepTomorrow’s choice. <a href="https://www.bristol.ac.uk/news/2020/july/gambling-card-blockers.html">University of Bristol research</a>.</p>
+            </details>
+          </div>
           <div class="timeline" aria-hidden="true">
             <div class="ends"><span>You ask to unlock</span><span>It opens</span></div>
             <ol class="days">
               <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
             </ol>
           </div>
-          <p class="when"><span id="when">Ask today and it opens in 7 days.</span> You can cancel on any day in between.</p>
-          <p class="small">With a trusted person, unlocking without their PIN takes 30 days. If you gave us their email address and they agreed, we tell them when you ask.</p>
+          <p class="when"><span id="when">Ask today and you can unlock in 7 days.</span> Changed your mind? Choose <strong>Cancel the request</strong> in the app. Protection stays on, and a future request starts the full wait again.</p>
+          <div class="small">With a trusted person, unlocking without their PIN takes 30 days. If you both agreed to email alerts, we tell them when you ask.
+            <details class="why">
+              <summary aria-label="Why involve a trusted person?">Why?</summary>
+              <p>An alert gives someone you trust a chance to check in while you decide what to do. NICE recommends involving someone close to you in support when you both want that. We chose a 30-day fallback so you can still unlock if you lose touch. <a href="https://www.nice.org.uk/guidance/ng248/chapter/Recommendations#general-principles-of-treatment">NICE guidance, recommendation 1.5.2</a>.</p>
+            </details>
+          </div>
         </div>
       </section>
 
       <section class="row">
         <h2>It keeps to itself.</h2>
         <div>
-          <p>Sites are checked on your phone, and what you visit never reaches us. No account, no ads, no trackers. The privacy page lists <a href="/privacy">everything we keep</a>.</p>
+          <p>KeepTomorrow checks site names on your device. The app doesn’t send us a browsing history. No account, no ads, no trackers. Read <a href="/privacy">how DNS and optional reports work</a>.</p>
         </div>
       </section>
 
       <section class="row">
-        <h2>Before you install</h2>
+        <h2>Support for gambling addiction</h2>
+        <div>
+          <p>Gambling addiction is a serious health condition. It isn’t your fault, and you deserve support. Wherever you live, you can <a href="https://gordonmoody.org.uk/gambling-therapy/">talk privately with a gambling support adviser</a> through Gordon Moody.</p>
+          <p>People treated for gambling disorder in Norway were about five times as likely to die by suicide as the general population. <a href="https://doi.org/10.1016/j.lanepe.2024.101127">Read the study</a>.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Before you install on Android</h2>
         <div>
           <ul>
             <li>Use it on your own phone, with Android 11 or newer.</li>
-            <li>Setup needs Wi-Fi and a few steps in the phone’s developer options. The app walks you through them.</li>
+            <li>Connect to Wi-Fi and follow the <a href="/android-setup">step-by-step Android setup guide</a>.</li>
             <li>Accounts on the phone, Google included, are removed during setup and added back after. Know your passwords.</li>
             <li>Phones with a Secure Folder or a work profile may not work.</li>
             <li>It won’t catch every site, and we can’t unlock your phone for you.</li>
@@ -96,7 +162,7 @@
       </section>
 
       <section class="row">
-        <h2>Check your download</h2>
+        <h2>Check your Android download</h2>
         <div>
           <p>The app is signed with our key. This is the SHA-256 fingerprint of its certificate:</p>
           <p class="print">81:77:83:7C:D7:FC:D7:2A<br>CD:FF:46:EA:F2:B0:80:A7<br>97:94:6C:79:84:F4:DD:9D<br>19:11:27:70:53:D7:EC:4D</p>
@@ -106,6 +172,17 @@
           </details>
         </div>
       </section>
+
+      <template id="donations">
+        <section class="row">
+          <h2>Help keep KeepTomorrow free</h2>
+          <div>
+            <p>Optional contributions help cover our monthly running costs and support further development of the app.</p>
+            <a class="button" rel="noreferrer">Support KeepTomorrow</a>
+            <p class="small">Voluntary contribution via Stripe. Not a tax-deductible charity donation.</p>
+          </div>
+        </section>
+      </template>
     </div>
   </div>
 </main>

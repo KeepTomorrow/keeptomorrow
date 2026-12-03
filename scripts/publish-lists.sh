@@ -10,7 +10,13 @@ shopt -s nullglob
 cd "$(dirname "$0")/.."
 
 KEY=$(realpath -m "${1:-../keeptomorrow-signing/lists-ed25519.pem}")
+ROOT=$PWD
 OUT=$PWD/dist/lists/v1
+PREV=$(mktemp)
+trap 'rm -f "$PREV"' EXIT
+if [ -f "$OUT/stats.json" ]; then
+  cp "$OUT/stats.json" "$PREV"
+fi
 cd android/app/src/main/assets
 FILES=(blocklist/*.txt blocklist/*.hashes categories/*.hashes)
 
@@ -40,4 +46,5 @@ mkdir -p "$OUT"
   done
 } > "$OUT/manifest"
 openssl pkeyutl -sign -inkey "$KEY" -rawin -in "$OUT/manifest" -out "$OUT/manifest.sig"
+python3 -I "$ROOT/scripts/list_stats.py" "$PWD" "$OUT/stats.json" "$PREV"
 echo "Signed ${#FILES[@]} list files into $OUT"

@@ -22,6 +22,9 @@ internal sealed class FakeServer(Func<FakeServer.Asked, (int Status, byte[] Body
     /// <summary>False to fail every request, as without a network.</summary>
     public bool Online { get; set; } = true;
 
+    /// <summary>The time the answers carry in their Date header, as servers do.</summary>
+    public DateTimeOffset? Date { get; set; }
+
     public List<Asked> Requests { get; } = [];
 
     /// <summary>What was asked, as "METHOD /path".</summary>
@@ -38,6 +41,6 @@ internal sealed class FakeServer(Func<FakeServer.Asked, (int Status, byte[] Body
             request.Content is null ? "" : await request.Content.ReadAsStringAsync(stop));
         lock (Requests) Requests.Add(asked);
         var (status, body) = answer(asked);
-        return new HttpResponseMessage((HttpStatusCode)status) { Content = new ByteArrayContent(body) };
+        return new HttpResponseMessage((HttpStatusCode)status) { Content = new ByteArrayContent(body), Headers = { Date = Date } };
     }
 }

@@ -12,6 +12,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.ParcelFileDescriptor
+import android.os.SystemClock
 import android.system.ErrnoException
 import android.system.Os
 import android.system.OsConstants
@@ -29,6 +30,7 @@ import java.net.DatagramPacket
 import java.net.DatagramSocket
 import java.net.Inet6Address
 import java.net.InetAddress
+import java.net.InetSocketAddress
 import java.util.concurrent.ArrayBlockingQueue
 import java.util.concurrent.Executors
 import java.util.concurrent.ThreadPoolExecutor
@@ -58,9 +60,11 @@ class FilterVpnService : VpnService() {
     private val upstream = ThreadPoolExecutor(
         4, 8, 30, TimeUnit.SECONDS, ArrayBlockingQueue(256), ThreadPoolExecutor.DiscardOldestPolicy(),
     )
+    private val tcpWorkers = TcpDnsUpstream.newWorkerPool()
     private val bypassApps = BypassApps(this)
     private val main = Handler(Looper.getMainLooper())
-    private val proxies = Proxies(this) { found ->
+    private val networkRevision = AtomicInteger()
+    private val proxies = Proxies(this, { networkRevision.incrementAndGet() }) { found ->
         blockingProxy.value = found.isNotEmpty()
         main.post { restartTunnel() }
     }
@@ -76,10 +80,7 @@ class FilterVpnService : VpnService() {
         showNotice()
         if (intent?.action == ACTION_RELOAD) {
             reloadWanted = true
-            if (filter != null) {
-                scheduleReload()
-                return START_STICKY
-            }
+            if (filter != null) scheduleReload()
         }
         val current = generation.get()
         if (worker?.isAlive != true || workerGeneration != current) {
@@ -102,6 +103,7 @@ class FilterVpnService : VpnService() {
         proxies.stopWatching()
         reloads.shutdownNow()
         upstream.shutdownNow()
+        tcpWorkers.shutdownNow()
         super.onDestroy()
     }
 
@@ -148,6 +150,24 @@ class FilterVpnService : VpnService() {
         ListLoader.load(this).also { Log.i(TAG, "Loaded ${it.size} blocked domains") }
 
     private fun runFilter(gen: Int) {
+        try {
+            runTunnel(gen)
+        } catch (_: IOException) {
+            // The tunnel was closed.
+        } catch (_: ErrnoException) {
+            // The tunnel was closed.
+        } catch (e: RuntimeException) {
+            Log.e(TAG, "DNS filter stopped", e)
+        } finally {
+            markActive(gen, false)
+        }
+    }
+
+    private fun markActive(gen: Int, active: Boolean) = synchronized(tunnelLock) {
+        if (generation.get() == gen) running.value = active
+    }
+
+    private fun runTunnel(gen: Int) {
         // Tunnel first: lookups wait (unanswered) while the list loads, instead of slipping past.
         val fd = synchronized(tunnelLock) {
             if (generation.get() != gen) return // A newer tunnel or a stop came first.
@@ -156,11 +176,10 @@ class FilterVpnService : VpnService() {
             tunnel = opened
             opened
         }
-        val current = filter ?: DnsFilter(loadList())
+        val current = filter ?: DnsFilter(loadList()) { proxies.hosts }
         synchronized(tunnelLock) {
             if (generation.get() != gen) return // The newer tunnel's worker, or the stop, closes this one.
             filter = current
-            running.value = true
         }
         main.post {
             scheduleReload() // In case one was asked for while the list loaded.
@@ -172,25 +191,67 @@ class FilterVpnService : VpnService() {
             this.fd = fd.fileDescriptor
             events = OsConstants.POLLIN.toShort()
         }
-        val buf = ByteArray(MTU)
-        try {
+        val failure = try {
             while (generation.get() == gen) {
-                if (Os.poll(arrayOf(ready), POLL_MS) == 0) continue // Wake up now and then to notice a stop.
-                val len = input.read(buf)
-                if (len < 0) break
-                when (val result = current.handle(buf, len)) {
-                    is DnsFilter.Result.Reply -> write(output, result.packet)
-                    is DnsFilter.Result.Forward -> forward(output, result.query)
-                    DnsFilter.Result.Drop -> Unit
+                serveNetwork(gen, networkRevision.get(), current, input, output, ready)
+            }
+            return
+        } catch (e: LinkageError) {
+            e
+        } catch (e: RuntimeException) {
+            e
+        }
+        Log.e(TAG, "TCP DNS unavailable; keeping UDP filtering active", failure)
+        markActive(gen, false)
+        pump(gen, null, current, input, output, ready) { _, _ -> POLL_MS }
+    }
+
+    private fun serveNetwork(
+        gen: Int, network: Int, filter: DnsFilter, input: FileInputStream, output: FileOutputStream, ready: StructPollfd,
+    ) {
+        val replies = ArrayDeque<Pair<Long, ByteArray?>>()
+        TcpDnsUpstream(tcpWorkers, ::tcpResolvers).use { upstream ->
+            TcpDnsEndpoint(DNS_DESTINATIONS, { write(output, it) }, { token, query ->
+                when (val decision = filter.decide(query)) {
+                    is DnsFilter.Decision.Reply -> replies.add(token to decision.payload)
+                    DnsFilter.Decision.Drop -> replies.add(token to null)
+                    DnsFilter.Decision.Forward -> if (!upstream.submit(token, query)) replies.add(token to null)
+                }
+            }).use { tcp ->
+                markActive(gen, true)
+                pump(gen, network, filter, input, output, ready) { packet, len ->
+                    var wait = tcp.tick(packet, len, SystemClock.elapsedRealtime()).coerceIn(0, POLL_MS)
+                    upstream.collect { token, payload -> replies.add(token to payload) }
+                    if (replies.isNotEmpty()) wait = 0 // Let the stack send the answers immediately.
+                    while (replies.isNotEmpty()) {
+                        val (token, payload) = replies.removeFirst()
+                        tcp.answer(token, payload)
+                    }
+                    if (upstream.pending) minOf(wait, 25) else wait
                 }
             }
-        } catch (_: IOException) {
-            // The tunnel was closed.
-        } catch (_: ErrnoException) {
-            // The tunnel was closed.
         }
-        // The tunnel broke while current: don't show "Protected" until the next start opens a new one.
-        synchronized(tunnelLock) { if (generation.get() == gen) running.value = false }
+    }
+
+    private fun pump(
+        gen: Int, network: Int?, filter: DnsFilter, input: FileInputStream, output: FileOutputStream, ready: StructPollfd,
+        tick: (ByteArray?, Int) -> Int,
+    ) {
+        val buf = ByteArray(MTU)
+        val poll = arrayOf(ready)
+        var len = 0
+        while (generation.get() == gen && (network == null || networkRevision.get() == network)) {
+            val wait = tick(if (len > 0) buf else null, len)
+            len = 0
+            if (Os.poll(poll, wait) == 0) continue
+            val size = input.read(buf)
+            if (size < 0) throw IOException("Tunnel closed")
+            when (val result = filter.handle(buf, size)) {
+                is DnsFilter.Result.Reply -> write(output, result.packet)
+                is DnsFilter.Result.Forward -> forward(output, result.query)
+                DnsFilter.Result.Drop -> len = size // The TCP endpoint accepts only its DNS destinations on port 53.
+            }
+        }
     }
 
     private fun openTunnel(): ParcelFileDescriptor? {
@@ -217,11 +278,9 @@ class FilterVpnService : VpnService() {
         return builder.establish()?.also { routedProxies = proxyRoutes } // Skipped ones too, or it would retry forever.
     }
 
-    /** A proxy's name gets "no such domain", so a new address can't skip the routes. The rest goes upstream. */
     private fun forward(output: FileOutputStream, query: UdpPacket) {
-        val proxy = Dns.parseQuestion(query.payload)?.takeIf { it.name in proxies.hosts }
-        if (proxy != null) return write(output, Packets.reply(query, Dns.nxdomain(query.payload, proxy)))
-        upstream.execute { resolve(query.payload)?.let { write(output, Packets.reply(query, it)) } }
+        val limit = MTU - (if (query.src.size == 16) 40 else 20) - 8
+        upstream.execute { resolve(query.payload, limit)?.let { write(output, Packets.reply(query, it)) } }
     }
 
     private fun write(output: FileOutputStream, packet: ByteArray) = synchronized(output) {
@@ -233,23 +292,31 @@ class FilterVpnService : VpnService() {
     }
 
     /** Asks the real network's DNS servers, outside the tunnel. */
-    private fun resolve(query: ByteArray): ByteArray? {
+    private fun resolve(query: ByteArray, limit: Int): ByteArray? {
         for ((network, server) in upstreamServers()) {
             try {
                 DatagramSocket().use { socket ->
-                    protect(socket)
+                    if (!protect(socket)) throw IOException("DNS socket could not leave the tunnel")
                     network?.bindSocket(socket)
+                    socket.connect(server, 53)
                     socket.soTimeout = TIMEOUT_MS
                     socket.send(DatagramPacket(query, query.size, server, 53))
-                    val answer = DatagramPacket(ByteArray(4096), 4096)
+                    val answer = DatagramPacket(ByteArray(limit + 1), limit + 1)
                     socket.receive(answer)
-                    return Dns.capTtls(answer.data.copyOf(answer.length), MAX_TTL_S)
+                    Dns.upstreamAnswer(query, answer.data.copyOf(answer.length), limit)?.let { return it }
                 }
             } catch (_: IOException) {
                 // Try the next server.
             }
         }
         return null
+    }
+
+    private fun tcpResolvers(): List<TcpResolver> = upstreamServers().map { (network, ip) ->
+        TcpResolver(InetSocketAddress(ip, 53)) { socket ->
+            if (!protect(socket)) throw IOException("DNS socket could not leave the tunnel")
+            network?.bindSocket(socket)
+        }
     }
 
     /** Each real network's own DNS servers (Wi-Fi first), then public fallbacks. */
@@ -275,7 +342,6 @@ class FilterVpnService : VpnService() {
         private const val MTU = 1500
         private const val POLL_MS = 2000
         private const val TIMEOUT_MS = 2000
-        private const val MAX_TTL_S = 60L // List and category changes reach cached names within a minute.
         private const val TUNNEL_V4 = "10.111.222.1"
         private const val DNS_V4 = "10.111.222.2"
         private const val TUNNEL_V6 = "fd00:6262:6262::1"
@@ -310,5 +376,6 @@ class FilterVpnService : VpnService() {
             "208.67.222.222", "208.67.220.220",
             "94.140.14.14", "94.140.15.15",
         )
+        private val DNS_DESTINATIONS = (PUBLIC_DNS + listOf(DNS_V4, DNS_V6)).toTypedArray()
     }
 }

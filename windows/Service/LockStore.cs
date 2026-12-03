@@ -15,15 +15,13 @@ namespace KeepTomorrow.Service;
 internal sealed class LockStore(string folder)
 {
     private const string StateFile = "lock.json";
+    private const string PasswordFile = "admin-password"; // Encrypted, kept on this PC only.
 
     public LockStore() : this(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "KeepTomorrow"))
     {
     }
 
     public string Folder => folder;
-
-    /// <summary>The admin password, encrypted, kept on this PC only.</summary>
-    private string PasswordPath => Path.Combine(folder, "admin-password");
 
     public LockState? Load() => Load<LockState>(StateFile);
 
@@ -36,16 +34,23 @@ internal sealed class LockStore(string folder)
         return File.Exists(path) ? JsonSerializer.Deserialize<T>(File.ReadAllBytes(path), Protocol.Json) : null;
     }
 
-    public void Save<T>(string file, T value) => Write(Path.Combine(folder, file), JsonSerializer.SerializeToUtf8Bytes(value, Protocol.Json));
+    public void Save<T>(string file, T value) => Write(file, JsonSerializer.SerializeToUtf8Bytes(value, Protocol.Json));
 
     public void SavePassword(string password) =>
-        Write(PasswordPath, ProtectedData.Protect(Encoding.UTF8.GetBytes(password), null, DataProtectionScope.LocalMachine));
+        Write(PasswordFile, ProtectedData.Protect(Encoding.UTF8.GetBytes(password), null, DataProtectionScope.LocalMachine));
 
     /// <summary>Lifts the lock's files. What the server was told stays, so it can still hear that the lock was removed.</summary>
     public void Clear()
     {
         File.Delete(Path.Combine(folder, StateFile));
-        File.Delete(PasswordPath);
+        File.Delete(Path.Combine(folder, PasswordFile));
+    }
+
+    /// <summary>Writes a file in the folder (see <see cref="Replace"/>).</summary>
+    public void Write(string file, byte[] bytes)
+    {
+        CreateFolder();
+        Replace(Path.Combine(folder, file), bytes);
     }
 
     /// <summary>Creates the folder if needed, open to SYSTEM and administrators only, and returns it.</summary>
@@ -53,12 +58,6 @@ internal sealed class LockStore(string folder)
     {
         Protect(Directory.CreateDirectory(folder));
         return folder;
-    }
-
-    private void Write(string path, byte[] bytes)
-    {
-        CreateFolder();
-        Replace(path, bytes);
     }
 
     /// <summary>

@@ -140,6 +140,20 @@ public class AlertsTests
             Events(server));
     }
 
+    [Theory]
+    [InlineData(0, 30)]
+    [InlineData(2, 32)]
+    public async Task ReportsRemainingDaysWhenTheRequestClockIsAhead(int wholeDaysAhead, int expectedDays)
+    {
+        var server = NewServer();
+        var (choice, state) = Chosen(new(Id, Secret));
+        Unlock.Request(locked, Now.AddDays(wholeDaysAhead).AddMilliseconds(500));
+
+        await Sync(server, choice, state, locked, Now);
+
+        Assert.Equal($$"""{"type":"unlock_requested","days":{{expectedDays}}}""", Assert.Single(Events(server)));
+    }
+
     [Fact]
     public async Task TellsTheServerAboutANewRequestMadeBeforeItHeardTheOldOneEnded()
     {
@@ -242,7 +256,7 @@ public class AlertsTests
             File.WriteAllBytes(Path.Combine(folder, "alerts.json"), new byte[100]); // Zeros, as a power cut can leave.
             var alerts = new Alerts(new LockStore(folder), new Api(NewServer().Client()));
             Assert.Null(alerts.Status());
-            await Assert.ThrowsAsync<JsonException>(() => alerts.SyncAsync(locked, CancellationToken.None)); // So check-ins stop.
+            await Assert.ThrowsAsync<JsonException>(() => alerts.SyncAsync(locked, Now, CancellationToken.None)); // So check-ins stop.
         }
         finally
         {
@@ -261,7 +275,8 @@ public class AlertsTests
             File.WriteAllBytes(Path.Combine(folder, "server.json"), JsonSerializer.SerializeToUtf8Bytes(state, Protocol.Json));
             var store = new LockStore(folder);
             var alerts = new Alerts(store, new Api(NewServer().Client()));
-            var windowsLock = new WindowsLock(store, alerts, new Lists(folder, new HttpClient()), NullLogger<WindowsLock>.Instance);
+            var windowsLock = new WindowsLock(store, alerts, new Lists(folder, new HttpClient()), new SafetyNet(store), new ServerClock(),
+                NullLogger<WindowsLock>.Instance);
             var asked = 0;
             alerts.Changed += () => asked++;
 

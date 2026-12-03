@@ -16,7 +16,11 @@ import java.util.concurrent.Executors
  * lookups of its name with "no such domain": apps then fall back to direct connections, which are
  * filtered. An auto-config (PAC) proxy is blocked by its script's server, so the script can't load.
  */
-class Proxies(private val context: Context, private val onChange: (Set<InetAddress>) -> Unit) {
+class Proxies(
+    private val context: Context,
+    private val networkChanged: () -> Unit,
+    private val onChange: (Set<InetAddress>) -> Unit,
+) {
     private val cm by lazy { context.getSystemService(ConnectivityManager::class.java) } // Not before the service is set up.
     private val worker = Executors.newSingleThreadExecutor()
     private var watching = false
@@ -30,8 +34,15 @@ class Proxies(private val context: Context, private val onChange: (Set<InetAddre
         private set
 
     private val callback = object : ConnectivityManager.NetworkCallback() {
-        override fun onLinkPropertiesChanged(network: Network, properties: LinkProperties) = check()
-        override fun onLost(network: Network) = check()
+        override fun onLinkPropertiesChanged(network: Network, properties: LinkProperties) {
+            networkChanged()
+            check()
+        }
+
+        override fun onLost(network: Network) {
+            networkChanged()
+            check()
+        }
     }
 
     fun watch() {

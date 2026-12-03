@@ -1,7 +1,21 @@
 package app.keeptomorrow.filter
 
 /** Decides what happens to each packet that enters the tunnel. */
-class DnsFilter(@Volatile var blocklist: Blocklist) {
+class DnsFilter(@Volatile var blocklist: Blocklist, private val proxyHosts: () -> Set<String> = { emptySet() }) {
+
+    sealed interface Decision {
+        class Reply(val payload: ByteArray) : Decision
+        data object Forward : Decision
+        data object Drop : Decision
+    }
+
+    fun decide(query: ByteArray): Decision {
+        val question = Dns.parseQuestion(query) ?: return Decision.Drop
+        if (question.name == FIREFOX_DOH_CANARY || question.name in proxyHosts() || blocklist.isBlocked(question.name)) {
+            return Decision.Reply(Dns.nxdomain(query, question))
+        }
+        return Decision.Forward
+    }
 
     sealed interface Result {
         class Reply(val packet: ByteArray) : Result
@@ -12,11 +26,11 @@ class DnsFilter(@Volatile var blocklist: Blocklist) {
     fun handle(buf: ByteArray, len: Int): Result {
         val packet = Packets.parseUdp(buf, len) ?: return Result.Drop
         if (packet.dstPort != 53) return Result.Drop
-        val question = Dns.parseQuestion(packet.payload) ?: return Result.Drop
-        if (question.name == FIREFOX_DOH_CANARY || blocklist.isBlocked(question.name)) {
-            return Result.Reply(Packets.reply(packet, Dns.nxdomain(packet.payload, question)))
+        return when (val decision = decide(packet.payload)) {
+            is Decision.Reply -> Result.Reply(Packets.reply(packet, decision.payload))
+            Decision.Forward -> Result.Forward(packet)
+            Decision.Drop -> Result.Drop
         }
-        return Result.Forward(packet)
     }
 
     private companion object {

@@ -28,10 +28,17 @@ internal sealed class MainForm : Form
     {
         this.service = service;
         Text = "KeepTomorrow";
+        Icon = new Icon(typeof(MainForm).Assembly.GetManifestResourceStream("KeepTomorrow.ico")!);
+        if (Theme.Colored)
+        {
+            BackColor = Theme.Morning;
+            ForeColor = Theme.Ink;
+        }
         StartPosition = FormStartPosition.CenterScreen;
-        ClientSize = LogicalToDeviceUnits(new Size(560, 640));
+        ClientSize = LogicalToDeviceUnits(new Size(620, 640)); // Wide enough for three buttons in a row.
         MinimumSize = LogicalToDeviceUnits(new Size(420, 480));
         Controls.Add(current);
+        Controls.Add(new Band()); // After the page, so it docks first and the page fills the rest.
         var clock = new System.Windows.Forms.Timer { Interval = 30_000, Enabled = true };
         clock.Tick += (_, _) => current.Tick?.Invoke();
         Resize += (_, _) =>
@@ -50,6 +57,12 @@ internal sealed class MainForm : Form
         };
         Shown += async (_, _) => await ShowState();
         Activated += async (_, _) => await service.SendAsync(new Request(Command.Refresh)); // Like Android on resume, not on a timer.
+    }
+
+    protected override void OnHandleCreated(EventArgs e)
+    {
+        base.OnHandleCreated(e);
+        Theme.StyleTitleBar(Handle);
     }
 
     protected override void WndProc(ref Message m)
@@ -211,7 +224,7 @@ internal sealed class MainForm : Form
             badEmail.Text = email.Text.Trim().Length > 0 && Contact.ParseEmail(email.Text) is null ? "That isn't an email address." : "";
             var nameOk = Contact.IsName(name.Text);
             nameHint.Text = nameOk ? "Shown in emails so they know who it's about." : "Only letters, spaces, hyphens and apostrophes, up to 40.";
-            nameHint.ForeColor = nameOk ? SystemColors.ControlText : Color.Firebrick;
+            nameHint.ForeColor = nameOk ? Color.Empty : Theme.Error; // Empty: the page's colour.
             next.Enabled = agreed.Checked && Contact.Of(email.Text, name.Text) is not null;
         }
         email.TextChanged += (_, _) => Check();
@@ -247,7 +260,11 @@ internal sealed class MainForm : Form
         var page = new Page("Ready to lock", unlocked: setup.Changing);
         List<string> points = ["Gambling sites are blocked on this PC."];
         if (extras.Any()) points.Add($"Also blocked: {string.Join(", ", extras.Select(Texts.Title))}.");
-        if (!setup.Changing) points.Add("Your Windows account becomes a standard account, so KeepTomorrow can't be uninstalled or stopped.");
+        if (!setup.Changing)
+        {
+            points.Add("Your Windows account becomes a standard account, so KeepTomorrow can't be uninstalled or stopped.");
+            points.Add("Apps that get around the filter, like Tor Browser, Psiphon and Opera, are closed.");
+        }
         points.Add($"To unlock you need {Texts.ApprovalBy(mode)}.");
         if (mode == UnlockMode.TrustedPerson)
         {
@@ -264,7 +281,7 @@ internal sealed class MainForm : Form
             if (!response.Ok) error.Text = response.Error;
             else if (response.RecoveryCode is { } code) Open(HandOver(code, setup.Changing));
             else Open(Locked(setup.Changing));
-        }); // Not on Enter: locking is a step to take on purpose.
+        }, filled: true); // Not on Enter: locking is a step to take on purpose.
         page.Button("Back", () => Open(StepPage(setup, Step.Confirm, -1)));
         return page;
     }
@@ -299,7 +316,7 @@ internal sealed class MainForm : Form
         var page = new Page("Locked");
         page.Paragraph("Gambling sites are blocked on this PC.");
         page.Paragraph("One last step: please sign out of Windows once. Until you do, this sign-in still has admin rights. Save your work first.");
-        page.Button("Sign out now", SignOut);
+        page.Button("Sign out now", SignOut, filled: true);
         page.Button("Later", () => Open(Home(null)));
         return page;
     }
@@ -349,7 +366,7 @@ internal sealed class MainForm : Form
         page.Paragraph(offered ? $"Unlocking or switching one off needs {Texts.ApprovalBy(mode)}." : $"Unlocking needs {Texts.ApprovalBy(mode)}.");
         page.Button("Unlock options", () => Open(UnlockOptions()));
         page.Button("Report a wrongly blocked site", () => Open(Report()));
-        if (signedInAsAdmin) page.Button("Sign out now", SignOut);
+        if (signedInAsAdmin) page.Button("Sign out now", SignOut, filled: true);
         return page;
     }
 
@@ -438,12 +455,16 @@ internal sealed class MainForm : Form
         else
         {
             var left = page.Paragraph("");
-            void Show() => left.Text = $"You asked for an unlock. It opens in {Texts.Duration(readyAt - DateTimeOffset.UtcNow)}, on {readyAt.ToLocalTime():f}.";
+            void Show() => left.Text = DateTimeOffset.UtcNow < readyAt
+                ? $"You asked for an unlock. It opens in {Texts.Duration(readyAt - DateTimeOffset.UtcNow)}, on {readyAt.ToLocalTime():f}."
+                : "You asked for an unlock. It opens as soon as KeepTomorrow can check the date online, so keep this PC connected.";
             Show();
             page.Tick = async () =>
             {
-                if (DateTimeOffset.UtcNow < readyAt) Show();
-                else Open(UnlockOptions((await Send(new Request(Command.Status))).Error));
+                Show();
+                if (DateTimeOffset.UtcNow < readyAt) return;
+                var response = await Send(new Request(Command.Status)); // The service decides: it goes by our server's clock.
+                if (current == page && (status.Ready || status.ReadyAt != readyAt)) Open(UnlockOptions(response.Error));
             };
             page.ContentButton("Cancel the request", async () => Open(UnlockPage((await Send(new Request(Command.CancelUnlock))).Error)));
         }
@@ -486,6 +507,7 @@ internal sealed class MainForm : Form
         var old = current;
         current = next;
         Controls.Add(next);
+        next.BringToFront(); // Docks after the band.
         // Focus moves before the old page goes, or Windows would pick a control itself, and picking a
         // radio button checks it. Only a text field gets it, so a held Enter key can't press anything else.
         ActiveControl = next.FirstField;

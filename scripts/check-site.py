@@ -28,7 +28,7 @@ threading.Thread(target=httpd.serve_forever, daemon=True).start()
 BASE = f"http://127.0.0.1:{httpd.server_port}/"
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 SVG_SELF_CLOSING_OK = {"path", "circle", "rect", "line", "polyline", "polygon", "use", "stop", "ellipse"}
-EXPECTED_MISSING = {"/download"}  # the Worker redirects it to the current APK
+EXPECTED_MISSING = {"/download", "/download/windows", "/download/phone-setup"}  # Served by the Worker.
 FORBIDDEN = re.compile(r"\b(treatment|therapy|therapeutic|relapse prevention|cure|guarantee[sd]? (it|that))\b", re.I)
 
 problems = []

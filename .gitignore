@@ -23,7 +23,7 @@ android/app/src/main/assets/blocklist/own-*
 android/app/src/main/assets/categories/
 android/app/src/main/assets/lists.version
 
-# Signed list updates and app updates, made by scripts/publish-lists.sh and publish-app.sh
+# Signed list updates and app updates, made by scripts/publish-*
 dist/
 
 # Python

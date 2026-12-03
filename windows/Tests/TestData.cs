@@ -1,9 +1,25 @@
 using System.Text;
+using Org.BouncyCastle.Math.EC.Rfc8032;
 
 namespace KeepTomorrow.Tests;
 
 internal static class TestData
 {
+    /// <summary>Signs <paramref name="message"/> with an Ed25519 test key, as our publish scripts do with ours.</summary>
+    public static byte[] Sign(byte[] key, byte[] message)
+    {
+        var signature = new byte[Ed25519.SignatureSize];
+        Ed25519.Sign(key, 0, message, 0, message.Length, signature, 0);
+        return signature;
+    }
+
+    public static byte[] PublicKey(byte[] key)
+    {
+        var publicKey = new byte[Ed25519.PublicKeySize];
+        Ed25519.GeneratePublicKey(key, 0, publicKey, 0);
+        return publicKey;
+    }
+
     /// <summary>A standard DNS query for one name, with "recursion desired".</summary>
     public static byte[] Query(string name, int type = 1, int id = 0x1234)
     {

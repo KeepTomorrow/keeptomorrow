@@ -3,16 +3,17 @@
 A gambling self-exclusion tool that's hard to switch off on impulse. Once it's locked, only a
 trusted person's PIN or a waiting period unlocks it.
 
-The Android app (Android 11 or newer) is in beta. A Windows app is coming. More at
-https://keeptomorrow.app.
+The Android beta is available at https://keeptomorrow.app. On Android 11 or newer you can
+set it up entirely on the phone. The Windows blocker and Android setup helper are in testing.
 
 ## How it works
 
 - A DNS filter runs on the device and answers blocked names as if they didn't exist. It decides on
   the device, and nothing about your browsing is sent to us.
 - On Android the app becomes device owner, so it can block uninstalling, safe mode, factory reset
-  from Settings and changes to the VPN or Private DNS. Setup needs no computer: the app pairs with the phone's own
-  Wireless debugging, using [Kadb](https://github.com/Flyfish233/Kadb).
+  from Settings and changes to the VPN or Private DNS. On-phone setup pairs with Android's
+  wireless debugging using [Kadb](https://github.com/Flyfish233/Kadb). The Windows helper
+  guides you through the same setup over Wi-Fi or, on Android 10 and newer, a USB data cable.
 - On Windows a service runs the filter, and the user's account becomes a standard account while
   it's locked.
 - The waiting period is 7 days. With a trusted person, a 30-day wait is the fallback if they can't
@@ -23,8 +24,8 @@ https://keeptomorrow.app.
 
 ## Layout
 
-- `android/`: the Android app (Kotlin, Jetpack Compose)
-- `windows/`: the Windows service and app (C#, .NET 10)
+- `android/`: the Android app (Kotlin, Jetpack Compose) and its TCP DNS endpoint (Rust)
+- `windows/`: the Windows service, app and Android setup helper (C#, .NET 10)
 - `server/`: the backend, a Cloudflare Worker (TypeScript). Its [README](server/README.md) has the API.
 - `website/`: keeptomorrow.app, served by the same Worker
 - `scripts/`: list downloads, publishing and tests
@@ -36,7 +37,10 @@ Python 3.10 or newer):
 
     bash scripts/update-lists.sh
 
-- Android (JDK 17, Android SDK): `cd android && ./gradlew :app:assembleDebug`. Debug builds also
+- Android (JDK 17, Android SDK, NDK 28.2.13676358, Rust and cargo-ndk): install the
+  native build tools once with `cargo install cargo-ndk --version 4.1.2 --locked` and
+  `rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android`.
+  Build with `cd android && ./gradlew :app:assembleDebug`. Debug builds also
   block example.org, to test the filter without visiting gambling sites.
 - Windows (.NET 10 SDK): `dotnet build windows/KeepTomorrow.slnx`. The service changes DNS and
   firewall settings, so try it in Windows Sandbox (`windows/sandbox/run.ps1`), not on your own PC.

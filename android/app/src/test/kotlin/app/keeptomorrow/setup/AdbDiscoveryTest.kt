@@ -7,7 +7,6 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -67,8 +66,16 @@ class AdbDiscoveryTest {
     @Test
     fun triesAServiceOnlyOnce() = runBlocking {
         val tries = mutableListOf<String>()
-        assertNull(withTimeoutOrNull(500) { AdbDiscovery.firstEndpoint(services("other phone")) { tries += it; null } })
-        assertEquals(listOf("other phone"), tries)
+        val services = services("other phone")
+        val endpoint = async(start = CoroutineStart.UNDISPATCHED) {
+            AdbDiscovery.firstEndpoint(services) { service ->
+                tries += service
+                service.takeIf { tries.size > 1 }
+            }
+        }
+        services.found("this phone", "this phone")
+        assertEquals("this phone", endpoint.await())
+        assertEquals(listOf("other phone", "this phone"), tries)
     }
 
     @Test

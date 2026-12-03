@@ -17,28 +17,52 @@ internal static class Installer
             Console.Error.WriteLine("Run this as administrator.");
             return 1;
         }
-        if (command == "install") Install();
-        else Uninstall();
+        if (command == "install") return Install() ? 0 : 1;
+        Uninstall();
         return 0;
     }
 
-    private static void Install()
+    /// <summary>
+    /// Registers the service, or sets it up again after an update, and starts it. False if it doesn't answer
+    /// within two minutes, so setup can put the old version back.
+    /// </summary>
+    private static bool Install()
     {
-        Sc("create", Protocol.ServiceName, "binPath=", $"\"{Environment.ProcessPath}\"", "start=", "auto", "DisplayName=", "KeepTomorrow");
+        var path = $"\"{Environment.ProcessPath}\"";
+        Sc("create", Protocol.ServiceName, "binPath=", path, "start=", "auto", "DisplayName=", "KeepTomorrow");
+        Sc("config", Protocol.ServiceName, "binPath=", path, "start=", "auto"); // If it was there already.
         Sc("description", Protocol.ServiceName, "Blocks gambling sites.");
         Sc("failure", Protocol.ServiceName, "reset=", "86400", "actions=", "restart/1000/restart/1000/restart/5000"); // Come back if it crashes.
         using (var safeMode = Registry.LocalMachine.CreateSubKey(SafeModeKey)) safeMode.SetValue("", "Service"); // Run in safe mode too.
         Sc("start", Protocol.ServiceName);
+
+        var client = new ServiceClient();
+        for (var deadline = DateTime.UtcNow.AddMinutes(2); DateTime.UtcNow < deadline; Thread.Sleep(1000))
+        {
+            if (client.SendAsync(new Request(Command.Status)).GetAwaiter().GetResult().Ok) return true;
+        }
+        Console.Error.WriteLine("The service didn't answer.");
+        return false;
     }
 
     private static void Uninstall()
     {
         Sc("stop", Protocol.ServiceName);
         var store = new LockStore();
-        using var http = Server.Client();
+        var clock = new ServerClock();
+        using var http = Server.Client(clock);
         var alerts = new Alerts(store, new Api(http));
-        var lifted = new WindowsLock(store, alerts, new Lists(store.Folder, http), NullLogger<WindowsLock>.Instance).RemoveIfLocked();
-        if (!lifted) Console.Error.WriteLine("The lock file can't be read, so the accounts are left as they are.");
+        var lifted = false;
+        try
+        {
+            lifted = new WindowsLock(store, alerts, new Lists(store.Folder, http), new SafetyNet(store), clock, NullLogger<WindowsLock>.Instance)
+                .RemoveIfLocked();
+            if (!lifted) Console.Error.WriteLine("The lock file can't be read, so the accounts are left as they are.");
+        }
+        catch (Exception e) // Say a damaged install. The rest has to go all the same.
+        {
+            Console.Error.WriteLine($"The lock couldn't be lifted: {e.Message}");
+        }
         Protection.Remove(); // Always, so the PC never keeps a DNS redirect to a service that's gone.
         Registry.LocalMachine.DeleteSubKeyTree(SafeModeKey, throwOnMissingSubKey: false);
         Sc("delete", Protocol.ServiceName);
@@ -56,7 +80,7 @@ internal static class Installer
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(30));
         try
         {
-            alerts.SyncAsync(null, timeout.Token).GetAwaiter().GetResult();
+            alerts.SyncAsync(null, DateTimeOffset.UtcNow, timeout.Token).GetAwaiter().GetResult();
         }
         catch (Exception e)
         {

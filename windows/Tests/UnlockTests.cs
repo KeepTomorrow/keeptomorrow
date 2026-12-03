@@ -46,6 +46,11 @@ public class UnlockTests
         Assert.True(Unlock.IsReady(waiting, Day(8)));
         Unlock.CancelRequest(waiting);
         Assert.False(Unlock.IsReady(waiting, Day(9)));
+        Unlock.Request(waiting, Day(9));
+        Unlock.CancelRequest(waiting);
+        Assert.Null(Unlock.ReadyAt(waiting));
+        Unlock.Request(waiting, Day(11));
+        Assert.Equal(Day(18), Unlock.ReadyAt(waiting));
     }
 
     [Fact]
@@ -79,7 +84,7 @@ public class UnlockTests
     public void OnlySwitchingACategoryOnGoesAheadWithoutAnUnlock()
     {
         state.Categories = [Category.Skins];
-        Assert.Equal(Unlock.Approval.NotNeeded, Unlock.Approve(state, new(Command.SetCategories, Categories: [Category.Skins, Category.Crypto]), Start));
+        Assert.Equal(Unlock.Approval.NotNeeded, Unlock.Approve(state, new(Command.SetCategories, Categories: [Category.Skins, Category.Crypto]), Start, Start));
         Request[] changes =
         [
             new(Command.SetCategories, Categories: []),
@@ -87,16 +92,16 @@ public class UnlockTests
             new(Command.Lock, Mode: UnlockMode.WaitingPeriod),
             new(Command.Remove),
         ];
-        foreach (var change in changes) Assert.Equal(Unlock.Approval.NeedsUnlock, Unlock.Approve(state, change, Start));
+        foreach (var change in changes) Assert.Equal(Unlock.Approval.NeedsUnlock, Unlock.Approve(state, change, Start, Start));
     }
 
     [Fact]
     public void ThePinApprovesAChangeAndEndsAnUnlockRequest()
     {
         Unlock.Request(state, Day(1));
-        Assert.Equal(Unlock.Approval.WrongPin, Unlock.Approve(state, new(Command.Remove, "1111"), Day(2)));
+        Assert.Equal(Unlock.Approval.WrongPin, Unlock.Approve(state, new(Command.Remove, "1111"), Day(2), null));
         Assert.Equal(1, state.Failures);
-        Assert.Equal(Unlock.Approval.Approved, Unlock.Approve(state, new(Command.Remove, "4821"), Day(2)));
+        Assert.Equal(Unlock.Approval.Approved, Unlock.Approve(state, new(Command.Remove, "4821"), Day(2), null)); // Works offline too.
         Assert.Null(Unlock.ReadyAt(state));
     }
 
@@ -105,9 +110,19 @@ public class UnlockTests
     {
         var waiting = new LockState { Mode = UnlockMode.WaitingPeriod, Categories = [Category.Skins] };
         Unlock.Request(waiting, Day(1));
-        Assert.Equal(Unlock.Approval.NeedsUnlock, Unlock.Approve(waiting, new(Command.Remove), Day(7)));
-        Assert.Equal(Unlock.Approval.Approved, Unlock.Approve(waiting, new(Command.SetCategories, Categories: []), Day(8)));
-        Assert.Equal(Unlock.Approval.NeedsUnlock, Unlock.Approve(waiting, new(Command.Remove), Day(8))); // Used up.
+        Assert.Equal(Unlock.Approval.NeedsUnlock, Unlock.Approve(waiting, new(Command.Remove), Day(7), Day(7)));
+        Assert.Equal(Unlock.Approval.Approved, Unlock.Approve(waiting, new(Command.SetCategories, Categories: []), Day(8), Day(8)));
+        Assert.Equal(Unlock.Approval.NeedsUnlock, Unlock.Approve(waiting, new(Command.Remove), Day(8), Day(8))); // Used up.
+    }
+
+    [Fact]
+    public void TheWaitCountsByTheServersTimeOnly()
+    {
+        var waiting = new LockState { Mode = UnlockMode.WaitingPeriod };
+        Unlock.Request(waiting, Day(1));
+        Assert.Equal(Unlock.Approval.NeedsUnlock, Unlock.Approve(waiting, new(Command.Remove), Day(9), Day(2))); // This PC's clock set ahead.
+        Assert.Equal(Unlock.Approval.NeedsUnlock, Unlock.Approve(waiting, new(Command.Remove), Day(9), null)); // The server not reached yet.
+        Assert.False(Unlock.HasLapsed(waiting, null));
     }
 
     [Fact]

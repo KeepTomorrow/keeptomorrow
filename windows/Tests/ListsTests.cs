@@ -27,7 +27,7 @@ public sealed class ListsTests : IDisposable
     public ListsTests()
     {
         server = new FakeServer(asked => published.TryGetValue(asked.Path, out var body) ? (200, body) : (404, Array.Empty<byte>()));
-        lists = new Lists(Bundled, Folder, server.Client(), PublicKey(key));
+        lists = new Lists(Bundled, Folder, server.Client(), TestData.PublicKey(key));
         Write(Path.Combine(Bundled, "blocklist", "gambling.txt"), "bundled.example");
         Write(Path.Combine(Bundled, "categories", "crypto.txt"), "old-crypto.example");
         Write(Path.Combine(Bundled, "categories", "skins.txt"), "skins.example");
@@ -48,10 +48,10 @@ public sealed class ListsTests : IDisposable
     {
         var message = Encoding.UTF8.GetBytes(Manifest);
         var signature = Sign(message);
-        Assert.True(Lists.Verify(message, signature, PublicKey(key)));
-        Assert.False(Lists.Verify([.. message, (byte)'\n'], signature, PublicKey(key)));
-        Assert.False(Lists.Verify(message, signature, PublicKey(RandomNumberGenerator.GetBytes(Ed25519.SecretKeySize))));
-        Assert.False(Lists.Verify(message, signature[..63], PublicKey(key)));
+        Assert.True(Lists.Verify(message, signature, TestData.PublicKey(key)));
+        Assert.False(Lists.Verify([.. message, (byte)'\n'], signature, TestData.PublicKey(key)));
+        Assert.False(Lists.Verify(message, signature, TestData.PublicKey(RandomNumberGenerator.GetBytes(Ed25519.SecretKeySize))));
+        Assert.False(Lists.Verify(message, signature[..63], TestData.PublicKey(key)));
     }
 
     [Fact]
@@ -131,7 +131,7 @@ public sealed class ListsTests : IDisposable
         Publish(200, ("blocklist/gambling.txt", "downloaded.example"));
         await lists.UpdateAsync(None);
         Assert.Equal(200, lists.Installed(Downloaded)?.Version);
-        Assert.Null(new Lists(Bundled, Folder, server.Client(), PublicKey(RandomNumberGenerator.GetBytes(32))).Installed(Downloaded));
+        Assert.Null(new Lists(Bundled, Folder, server.Client(), TestData.PublicKey(RandomNumberGenerator.GetBytes(32))).Installed(Downloaded));
 
         var file = Path.Combine(Downloaded, "blocklist", "gambling.txt");
         File.WriteAllText(file, "allowed.example.xx"); // Changed, at the same size.
@@ -177,7 +177,8 @@ public sealed class ListsTests : IDisposable
     public void TellsTheAppWhichCategoriesHaveAList()
     {
         var store = new LockStore(Folder);
-        var windowsLock = new WindowsLock(store, new Alerts(store, new Api(new HttpClient())), lists, NullLogger<WindowsLock>.Instance);
+        var windowsLock = new WindowsLock(store, new Alerts(store, new Api(new HttpClient())), lists, new SafetyNet(store), new ServerClock(),
+            NullLogger<WindowsLock>.Instance);
         Assert.Equal([Category.Crypto, Category.Skins], windowsLock.Handle(new Request(Command.Status), "").Status!.Available);
     }
 
@@ -194,19 +195,7 @@ public sealed class ListsTests : IDisposable
         published["/lists/v1/manifest.sig"] = Sign(published["/lists/v1/manifest"]);
     }
 
-    private byte[] Sign(byte[] message)
-    {
-        var signature = new byte[Ed25519.SignatureSize];
-        Ed25519.Sign(key, 0, message, 0, message.Length, signature, 0);
-        return signature;
-    }
-
-    private static byte[] PublicKey(byte[] privateKey)
-    {
-        var publicKey = new byte[Ed25519.PublicKeySize];
-        Ed25519.GeneratePublicKey(privateKey, 0, publicKey, 0);
-        return publicKey;
-    }
+    private byte[] Sign(byte[] message) => TestData.Sign(key, message);
 
     private static Lists.Manifest? Parse(string text) => Lists.Parse(Encoding.UTF8.GetBytes(text));
 

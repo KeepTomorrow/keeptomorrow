@@ -24,6 +24,12 @@ describe("app updates", () => {
     expect(new Uint8Array(await response.arrayBuffer())).toEqual(new Uint8Array([1, 2, 3]));
     expect(response.headers.get("Content-Type")).toBe("application/vnd.android.package-archive");
     expect(response.headers.get("Cache-Control")).toBe("public, max-age=31536000, immutable");
+
+    const head = await request("/app/v1/KeepTomorrow-2.apk", { method: "HEAD" });
+    expect(head.status).toBe(200);
+    expect(head.headers.get("Content-Type")).toBe("application/vnd.android.package-archive");
+    expect(head.headers.get("Content-Length")).toBe("3");
+    expect((await head.arrayBuffer()).byteLength).toBe(0);
   });
 
   it("answers 304 when the client already has the file", async () => {
@@ -32,11 +38,11 @@ describe("app updates", () => {
     expect(response.status).toBe(304);
   });
 
-  it("redirects /download to the APK the manifest names, with a short cache", async () => {
+  it("redirects /download to the APK the manifest names without caching the redirect", async () => {
     const response = await request("/download", { redirect: "manual" });
     expect(response.status).toBe(302);
     expect(response.headers.get("Location")).toBe(`${SITE}/app/v1/KeepTomorrow-2.apk`);
-    expect(response.headers.get("Cache-Control")).toBe("public, max-age=300");
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
     await env.LISTS.put("app/v1/manifest", MANIFEST.replaceAll("-2.apk", "-3.apk"));
     expect((await request("/download", { redirect: "manual" })).headers.get("Location")).toBe(`${SITE}/app/v1/KeepTomorrow-3.apk`);
   });

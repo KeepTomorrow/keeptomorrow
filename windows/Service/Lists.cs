@@ -1,5 +1,4 @@
 using System.Globalization;
-using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -22,7 +21,6 @@ internal sealed partial class Lists(string bundled, string folder, HttpClient ht
 {
     private const string Header = "keeptomorrow-lists 1";
     private const long MaxFile = 64L << 20;
-    private static readonly TimeSpan MaxDownload = TimeSpan.FromMinutes(10);
 
     /// <summary>The public half of the list signing key, the same as in the Android app. The private half never leaves our computers.</summary>
     private static readonly byte[] ListKey = Convert.FromHexString("2656e96cd0c784db0fca372f0974897db17fda21cc07de0b15626b339690bcf2");
@@ -74,8 +72,8 @@ internal sealed partial class Lists(string bundled, string folder, HttpClient ht
         await updating.WaitAsync(stop); // One at a time: they share lists.new.
         try
         {
-            var text = await DownloadAsync("/lists/v1/manifest", 1 << 16, stop);
-            var signature = await DownloadAsync("/lists/v1/manifest.sig", 64, stop);
+            var text = await Download.BytesAsync(http, "/lists/v1/manifest", 1 << 16, stop);
+            var signature = await Download.BytesAsync(http, "/lists/v1/manifest.sig", 64, stop);
             if (!Verify(text, signature, publicKey)) throw new InvalidDataException("Bad signature");
             var manifest = Parse(text) ?? throw new InvalidDataException("Bad manifest");
             var installed = Installed(Downloaded);
@@ -89,7 +87,7 @@ internal sealed partial class Lists(string bundled, string folder, HttpClient ht
                 Directory.CreateDirectory(Path.GetDirectoryName(target)!);
                 // Unchanged files are copied from the current set, or downloaded if the copy doesn't match.
                 if (installed?.Entries.Contains(entry) == true && await TryCopyAsync(Path.Combine(Downloaded, entry.Path), entry, target, stop)) continue;
-                await GetAsync($"/lists/v1/{entry.Sha256}", (input, token) => SaveAsync(input, entry, target, token), stop);
+                await Download.FileAsync(http, $"/lists/v1/{entry.Sha256}", target, entry.Size, entry.Sha256, stop);
             }
             LockStore.Replace(Path.Combine(next, "manifest.sig"), signature);
             LockStore.Replace(Path.Combine(next, "manifest"), text); // Written last: a folder without it is never used.
@@ -176,63 +174,18 @@ internal sealed partial class Lists(string bundled, string folder, HttpClient ht
         return file.Length == entry.Size && Convert.ToHexStringLower(SHA256.HashData(file)) == entry.Sha256;
     }
 
-    private async Task<byte[]> DownloadAsync(string path, int limit, CancellationToken stop)
-    {
-        using var bytes = new MemoryStream();
-        await GetAsync(path, (input, token) => CopyAsync(input, bytes, limit, token), stop);
-        return bytes.ToArray();
-    }
-
-    /// <summary>Hands the body of <paramref name="path"/> on our server to <paramref name="read"/>. A stalled download ends after 10 minutes.</summary>
-    private async Task GetAsync(string path, Func<Stream, CancellationToken, Task> read, CancellationToken stop)
-    {
-        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(stop);
-        timeout.CancelAfter(MaxDownload);
-        using var response = await http.GetAsync(path, HttpCompletionOption.ResponseHeadersRead, timeout.Token);
-        if (response.StatusCode != HttpStatusCode.OK) throw new HttpRequestException($"HTTP {(int)response.StatusCode}: {path}");
-        await read(await response.Content.ReadAsStreamAsync(timeout.Token), timeout.Token);
-    }
-
     private static async Task<bool> TryCopyAsync(string source, Entry entry, string target, CancellationToken stop)
     {
         try
         {
             await using var input = File.OpenRead(source);
-            await SaveAsync(input, entry, target, stop);
+            await Download.SaveAsync(input, target, entry.Size, entry.Sha256, stop);
             return true;
         }
         catch (Exception e) when (e is IOException or InvalidDataException)
         {
             return false;
         }
-    }
-
-    /// <summary>Writes <paramref name="input"/> to <paramref name="target"/> and checks its size and SHA-256. Flushed, so a power cut right after can't leave an empty file.</summary>
-    private static async Task SaveAsync(Stream input, Entry entry, string target, CancellationToken stop)
-    {
-        string sha256;
-        await using (var output = new FileStream(target, FileMode.Create, FileAccess.Write))
-        {
-            sha256 = await CopyAsync(input, output, entry.Size, stop);
-            output.Flush(flushToDisk: true);
-        }
-        if (new FileInfo(target).Length != entry.Size || sha256 != entry.Sha256) throw new InvalidDataException($"Corrupt: {entry.Path}");
-    }
-
-    /// <summary>Copies at most <paramref name="limit"/> bytes and returns their SHA-256.</summary>
-    private static async Task<string> CopyAsync(Stream input, Stream output, long limit, CancellationToken stop)
-    {
-        using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
-        var buffer = new byte[1 << 16];
-        long size = 0;
-        int n;
-        while ((n = await input.ReadAsync(buffer, stop)) > 0)
-        {
-            if ((size += n) > limit) throw new InvalidDataException("Too large");
-            hash.AppendData(buffer, 0, n);
-            await output.WriteAsync(buffer.AsMemory(0, n), stop);
-        }
-        return Convert.ToHexStringLower(hash.GetHashAndReset());
     }
 
     private static bool TryParse(string text, out long value) => long.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out value);

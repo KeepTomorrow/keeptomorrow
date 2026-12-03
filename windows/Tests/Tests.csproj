@@ -20,6 +20,7 @@
     <Using Include="KeepTomorrow.Lock" />
     <ProjectReference Include="../Filter/Filter.csproj" />
     <ProjectReference Include="../Lock/Lock.csproj" />
+    <ProjectReference Include="../PhoneSetup/PhoneSetup.csproj" />
     <!-- Also brings the service's lists, the same as the Android app's. -->
     <ProjectReference Include="../Service/Service.csproj" />
   </ItemGroup>

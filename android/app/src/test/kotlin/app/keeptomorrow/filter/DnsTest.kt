@@ -27,18 +27,19 @@ class DnsTest {
     @Test
     fun capsCacheTimes() {
         val answer = response(ttl = 3600, rdata = byteArrayOf(93, 184.toByte(), 216.toByte(), 34))
-        val capped = Dns.capTtls(answer, 60)
+        val query = dnsQuery("example.com")
+        val capped = Dns.upstreamAnswer(query, answer)!!
         val ttlAt = answer.size - 4 - 2 - 4 // Before rdlength and the 4-byte address
         assertEquals(60L, capped.u32(ttlAt))
-        assertEquals(30L, Dns.capTtls(response(ttl = 30, rdata = ByteArray(4)), 60).u32(ttlAt))
+        assertEquals(30L, Dns.upstreamAnswer(query, response(ttl = 30, rdata = ByteArray(4)))!!.u32(ttlAt))
     }
 
     @Test
-    fun leavesUnreadableAnswersAlone() {
+    fun dropsUnreadableAnswers() {
         val answer = response(ttl = 3600, rdata = ByteArray(4))
         val cut = answer.copyOf(answer.size - 3)
-        assertArrayEquals(cut, Dns.capTtls(cut, 60))
-        assertArrayEquals(ByteArray(5), Dns.capTtls(ByteArray(5), 60))
+        assertNull(Dns.upstreamAnswer(dnsQuery("example.com"), cut))
+        assertNull(Dns.upstreamAnswer(dnsQuery("example.com"), ByteArray(5)))
     }
 
     @Test

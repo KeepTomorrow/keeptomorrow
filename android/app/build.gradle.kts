@@ -14,13 +14,14 @@ android {
     namespace = "app.keeptomorrow"
     compileSdk = 37
     compileSdkMinor = 1
+    ndkVersion = "28.2.13676358"
 
     defaultConfig {
         applicationId = "app.keeptomorrow"
         minSdk = 29
         targetSdk = 36
-        versionCode = 3 // Locked phones update themselves only to a higher one (AppUpdates).
-        versionName = "1.0.0-beta.2"
+        versionCode = 4 // Locked phones update themselves only to a higher one (AppUpdates).
+        versionName = "1.0.0-beta.3"
         buildConfigField("String", "SERVER_URL", "\"https://keeptomorrow.app\"")
     }
 
@@ -74,5 +75,36 @@ val checkLists = tasks.register("checkLists") {
     doLast {
         check(list.length() > 1_000_000) { "Gambling list missing or too small. Run scripts/update-lists.sh first." }
     }
+}
+abstract class BuildTcpDns : Exec() {
+    @get:OutputDirectory abstract val jniLibs: DirectoryProperty
+}
+
+val nativeSource = rootProject.file("tcp-dns")
+val ndkDirectory = androidComponents.sdkComponents.ndkDirectory
+val cargoHome = providers.environmentVariable("CARGO_HOME").orNull?.let { nativeSource.resolve(it) }
+    ?: File(System.getProperty("user.home"), ".cargo")
+val inheritedRustFlags = providers.environmentVariable("CARGO_ENCODED_RUSTFLAGS").orNull
+    ?: providers.environmentVariable("RUSTFLAGS").orNull.orEmpty().trim().split(Regex("\\s+")).joinToString("\u001f")
+// Rust includes source locations in panic messages even in stripped release libraries.
+val rustFlags = listOf(
+    inheritedRustFlags,
+    "--remap-path-prefix=${cargoHome.canonicalPath}=cargo",
+    "--remap-path-prefix=${rootProject.projectDir.parentFile.canonicalPath}=source",
+).filter { it.isNotEmpty() }.joinToString("\u001f")
+androidComponents.onVariants { variant ->
+    val buildTcpDns = tasks.register<BuildTcpDns>("build${variant.name.replaceFirstChar { it.uppercase() }}TcpDns") {
+        workingDir(nativeSource)
+        inputs.files(fileTree(nativeSource) { include("Cargo.toml", "Cargo.lock", "src/**/*.rs") })
+        inputs.property("ndkVersion", android.ndkVersion!!)
+        inputs.property("rustFlags", rustFlags)
+        environment("CARGO_ENCODED_RUSTFLAGS", rustFlags)
+        doFirst {
+            environment("ANDROID_NDK_HOME", ndkDirectory.get().asFile)
+            commandLine("cargo", "ndk", "--platform", "29", "-t", "arm64-v8a", "-t", "armeabi-v7a",
+                "-t", "x86", "-t", "x86_64", "-o", jniLibs.get().asFile, "build", "--release", "--locked")
+        }
+    }
+    variant.sources.jniLibs?.addGeneratedSourceDirectory(buildTcpDns, BuildTcpDns::jniLibs)
 }
 tasks.named("preBuild") { dependsOn(checkLists) }

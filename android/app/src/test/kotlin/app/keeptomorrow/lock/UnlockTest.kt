@@ -46,6 +46,11 @@ class UnlockTest {
         assertTrue(Unlock.isReady(waiting, now = 8 * day))
         Unlock.cancelRequest(waiting)
         assertFalse(Unlock.isReady(waiting, now = 9 * day))
+        Unlock.request(waiting, now = 9 * day)
+        Unlock.cancelRequest(waiting)
+        assertNull(Unlock.readyAt(waiting))
+        Unlock.request(waiting, now = 11 * day)
+        assertEquals(18 * day, Unlock.readyAt(waiting))
     }
 
     @Test

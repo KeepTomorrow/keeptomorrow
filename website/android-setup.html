@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Set up KeepTomorrow on your Android phone</title>
+<meta name="description" content="Install KeepTomorrow on your own Android phone, pair it using Wi-Fi, and choose how to unlock it. Follow the steps without a computer.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeepTomorrow">
+<meta property="og:title" content="Set up KeepTomorrow on Android">
+<meta property="og:description" content="Install KeepTomorrow on your own Android phone, pair it using Wi-Fi, and choose how to unlock it.">
+<meta property="og:url" content="https://keeptomorrow.app/android-setup">
+<meta property="og:image" content="https://keeptomorrow.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/windows-downloads.js" defer></script>
+<script src="/why.js" defer></script>
+</head>
+<body class="text">
+<a class="skip" href="#main">Skip to content</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/" aria-label="KeepTomorrow, home"><span class="k">K</span>eepTomorrow</a>
+    <nav aria-label="Main">
+      <a href="https://github.com/KeepTomorrow/keeptomorrow">Source code</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Set up KeepTomorrow on Android</h1>
+      <p class="lead">Have your Android phone and Wi-Fi ready. On Android 11 or newer you can follow these five steps on the phone.</p>
+      <template data-windows-download>
+        <details>
+          <summary>Can I use a Windows PC to help?</summary>
+          <p><a class="button" href="/download/phone-setup">Download Android Phone Setup for Windows</a></p>
+          <p>Open <strong>KeepTomorrow Phone Setup</strong> on your Windows PC (x64). Choose Wi-Fi (Android 11 or newer) or a USB data cable (Android 10 or newer). Follow the prompts to connect and select your phone.</p>
+          <p>The helper checks accounts, profiles and device management. Follow each item that needs attention, then choose <strong>Check again</strong>. When the phone is ready, review and approve setup. Finish by choosing your lock on the phone in step 5.</p>
+        </details>
+      </template>
+    </div>
+
+    <div class="rows">
+      <section class="row">
+        <h2>1. Get your accounts ready</h2>
+        <div>
+          <div>Android asks you to temporarily remove Google and other personal accounts from this phone during setup. First sync or back up anything you want to keep. Make sure you know your passwords and can get your sign-in codes.
+            <details class="why">
+              <summary aria-label="Why does setup need a phone without accounts?">Why?</summary>
+              <p>Android checks for existing accounts before it gives an app device-owner permissions. These permissions let KeepTomorrow protect the lock. You can sign back in after setup. <a href="https://developer.android.com/work/guide">Android’s device-owner requirements</a>.</p>
+            </details>
+          </div>
+          <p>If you have a work profile, a Secure Folder, another user, or an existing blocker, leave it in place and <a href="mailto:hello@keeptomorrow.app">ask us about your setup</a> first.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>2. Install the app</h2>
+        <div>
+          <p>On your phone, <a href="/download">download KeepTomorrow for Android</a>. Open the downloaded file. Its name ends in <strong>.apk</strong>, Android’s app installer. If Android asks for permission, tap <strong>Settings</strong> and allow this browser to install the file. Return and tap <strong>Install</strong>.</p>
+          <p>Open KeepTomorrow, read the welcome screen and tap <strong>Continue</strong>. Allow notifications so you can enter the pairing code.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>3. Pair KeepTomorrow with your phone</h2>
+        <div>
+          <details class="why">
+            <summary aria-label="Why does Android ask for a pairing code?">Why?</summary>
+            <p>The six-digit code authorizes a connection for setup. Android shows it on your phone so you can choose what connects. KeepTomorrow turns off debugging when you lock. <a href="https://developer.android.com/tools/adb#wireless-android11-command-line">Android’s wireless pairing guide</a>.</p>
+          </details>
+          <ol>
+            <li>In the app, tap <strong>Open phone info</strong>. On Samsung, open <strong>Software information</strong>. Tap <strong>Build number</strong> seven times and enter your screen lock if asked.</li>
+            <li>Return to KeepTomorrow. Tap <strong>Open developer options</strong>, turn on <strong>Wireless debugging</strong> and allow your Wi-Fi network. Return to the app.</li>
+            <li>When the app says <strong>Pair with a code</strong>, open <strong>Wireless debugging</strong> again and tap <strong>Pair device with pairing code</strong>. Leave the code on screen. Swipe down to your notifications, tap <strong>Enter pairing code</strong> on KeepTomorrow’s notification and enter the six digits there.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>4. Follow the account prompt</h2>
+        <div>
+          <p>If KeepTomorrow lists personal accounts, tap <strong>Open accounts</strong>. Select each listed account and choose <strong>Remove account</strong>. This removes its local copy. The online account stays yours. Return to KeepTomorrow and tap <strong>Check again</strong>.</p>
+          <p><a href="https://support.google.com/android/answer/7664951">Google’s guide to removing and adding accounts</a></p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>5. Choose your lock</h2>
+        <div>
+          <p>Choose a seven-day wait after you request an unlock, or hand the phone to someone you trust. They choose a PIN, enter it twice and keep it. Without their PIN, you can request a 30-day wait. Emails are optional. <a href="/#unlock-choices">Why these choices?</a></p>
+          <p>Choose any extra categories, review what will be locked and tap <strong>Lock now</strong>. KeepTomorrow switches off debugging. When you see <strong>Protected</strong>, open your phone’s account settings, tap <strong>Add account</strong> and sign back into each account you removed.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="More">
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/security">Security</a>
+    </nav>
+    <p>KeepTomorrow is a self-exclusion tool for gambling. Free software under the <span class="nowrap">GPL-3.0</span> licence.</p>
+  </div>
+</footer>
+</body>
+</html>

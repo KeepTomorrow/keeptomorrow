@@ -9,13 +9,16 @@ public static class Server
     public const string Url = "https://keeptomorrow.app";
 #endif
 
-    /// <summary>A client for our server. It names itself only as KeepTomorrow.</summary>
+    /// <summary>All the apps tell our server about themselves.</summary>
+    public const string UserAgent = "KeepTomorrow";
+
+    /// <summary>A client for our server.</summary>
     public static HttpClient Client(HttpMessageHandler? handler = null)
     {
         var client = handler is null ? new HttpClient() : new HttpClient(handler);
         client.BaseAddress = new Uri(Url);
         client.Timeout = TimeSpan.FromSeconds(30);
-        client.DefaultRequestHeaders.UserAgent.ParseAdd("KeepTomorrow");
+        client.DefaultRequestHeaders.UserAgent.ParseAdd(UserAgent);
         return client;
     }
 }

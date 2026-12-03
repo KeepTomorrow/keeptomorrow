@@ -33,7 +33,6 @@ internal sealed class Alerts(LockStore store, Api api)
 {
     private const string ChoiceFile = "alerts.json";
     private const string ServerFile = "server.json";
-    private static readonly TimeSpan Day = TimeSpan.FromDays(1);
 
     private readonly object files = new();
     private readonly SemaphoreSlim syncing = new(1, 1);
@@ -83,8 +82,11 @@ internal sealed class Alerts(LockStore store, Api api)
         Changed?.Invoke();
     }
 
-    /// <summary>Brings the server up to date with <paramref name="lockState"/>. Throws if something must be tried again.</summary>
-    public async Task SyncAsync(LockState? lockState, CancellationToken stop)
+    /// <summary>
+    /// Brings the server up to date with <paramref name="lockState"/>, at <paramref name="now"/> by the server's clock.
+    /// Throws if something must be tried again.
+    /// </summary>
+    public async Task SyncAsync(LockState? lockState, DateTimeOffset now, CancellationToken stop)
     {
         await syncing.WaitAsync(stop);
         try
@@ -96,7 +98,7 @@ internal sealed class Alerts(LockStore store, Api api)
                 choice = LoadChoice();
                 state = LoadServer();
             }
-            await SyncAsync(choice, state, lockState, api, DateTimeOffset.UtcNow, () =>
+            await SyncAsync(choice, state, lockState, api, now, () =>
             {
                 lock (files) store.Save(ServerFile, state);
             }, stop);
@@ -185,9 +187,10 @@ internal sealed class Alerts(LockStore store, Api api)
         }
         if (requested is not null && state.UnlockSentFor is null)
         {
-            // The days still to wait (0 once it's open), so the email is right even if it goes out late.
-            var days = Math.Ceiling((Unlock.ReadyAt(lockState)!.Value - now) / Day);
-            await api.UnlockRequestedAsync(device, (int)Math.Clamp(days, 0, 60), stop);
+            // Count whole elapsed days. A request clock just ahead of the server hasn't added a day.
+            var elapsedDays = (now - requested.Value).Days;
+            var days = Unlock.WaitingDays(lockState.Mode) - elapsedDays;
+            await api.UnlockRequestedAsync(device, Math.Clamp(days, 0, 60), stop);
             state.UnlockSentFor = requested;
             save();
         }
@@ -255,13 +258,20 @@ internal sealed class AlertJob : DailyJob
 {
     private readonly Alerts alerts;
     private readonly WindowsLock windowsLock;
+    private readonly ServerClock clock;
 
-    public AlertJob(Alerts alerts, WindowsLock windowsLock, ILogger<AlertJob> log) : base(log)
+    public AlertJob(Alerts alerts, WindowsLock windowsLock, ServerClock clock, ILogger<AlertJob> log) : base(log)
     {
         this.alerts = alerts;
         this.windowsLock = windowsLock;
+        this.clock = clock;
         alerts.Changed += Soon;
     }
 
-    protected override Task WorkAsync(CancellationToken stop) => alerts.SyncAsync(windowsLock.State(), stop);
+    /// <summary>Without the server's time, it can't reach the server either, so this PC's time is never used for long.</summary>
+    protected override async Task WorkAsync(CancellationToken stop)
+    {
+        if (clock.Now() is null) await clock.AskAsync();
+        await alerts.SyncAsync(windowsLock.State(), clock.Now() ?? DateTimeOffset.UtcNow, stop);
+    }
 }

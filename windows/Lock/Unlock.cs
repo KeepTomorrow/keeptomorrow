@@ -38,10 +38,11 @@ public static class Unlock
     public static DateTimeOffset? ReadyAt(LockState state) =>
         state.UnlockRequestedAt + TimeSpan.FromDays(WaitingDays(state.Mode));
 
-    public static bool IsReady(LockState state, DateTimeOffset now) =>
+    /// <summary>Never while <paramref name="now"/> is unknown.</summary>
+    public static bool IsReady(LockState state, DateTimeOffset? now) =>
         ReadyAt(state) is { } at && now >= at && now < at + UseWithin;
 
-    public static bool HasLapsed(LockState state, DateTimeOffset now) =>
+    public static bool HasLapsed(LockState state, DateTimeOffset? now) =>
         ReadyAt(state) is { } at && now >= at + UseWithin;
 
     /// <summary>Switching a category on is instant; switching one off needs an unlock, so blocking can't be undone on impulse.</summary>
@@ -53,10 +54,12 @@ public static class Unlock
     /// Whether a change to a locked PC may go ahead: with the trusted person's PIN or, without one, after a
     /// finished waiting period. Each approval allows one change, so it ends the unlock request.
     /// </summary>
-    public static Approval Approve(LockState state, Request request, DateTimeOffset now)
+    /// <param name="now">This PC's time, for the wait after wrong PINs.</param>
+    /// <param name="waitNow">The time the waiting period counts by, or null if it isn't known.</param>
+    public static Approval Approve(LockState state, Request request, DateTimeOffset now, DateTimeOffset? waitNow)
     {
         if (request.Command == Command.SetCategories && !IsNeededFor(state.Categories, request.Categories ?? [])) return Approval.NotNeeded;
-        var approval = request.Pin is null ? (IsReady(state, now) ? Approval.Approved : Approval.NeedsUnlock)
+        var approval = request.Pin is null ? (IsReady(state, waitNow) ? Approval.Approved : Approval.NeedsUnlock)
             : TryPin(state, request.Pin, now) switch
             {
                 PinResult.Ok => Approval.Approved,

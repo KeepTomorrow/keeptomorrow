@@ -31,7 +31,7 @@
     <div class="intro">
       <h1>Privacy policy</h1>
       <p class="lead">KeepTomorrow is built to know as little about you as possible. This page lists everything we keep, why, and for how long.</p>
-      <p class="small">Last updated: 2 December 2026</p>
+      <p class="small">Last updated: 3 December 2026</p>
     </div>
 
     <div class="rows">
@@ -39,10 +39,10 @@
         <h2>Our promise</h2>
         <div>
           <ul>
-            <li>Your browsing stays on your device. We never see the sites you visit or which ones were blocked.</li>
+            <li>KeepTomorrow checks site names on your device. The app doesn’t send us a browsing history or a record of blocked sites.</li>
             <li>No ads, no trackers, no analytics, no cookies, in the apps or on this website.</li>
-            <li>We never sell, rent or share your data. Only our hosting (Cloudflare) and email (Resend and Proton) providers handle it for us.</li>
-            <li>We keep only what a lock needs, listed below, and delete it when the lock is removed. We don’t keep IP addresses.</li>
+            <li>We don’t sell or rent your data. Below we explain who handles DNS lookups, hosting, email and optional contributions.</li>
+            <li>Removing a lock deletes its device record from our live database.</li>
           </ul>
         </div>
       </section>
@@ -62,14 +62,15 @@
       <section class="row">
         <h2>This website</h2>
         <div>
-          <p>When you open this website, our host Cloudflare processes your IP address and basic request data for a short time, to deliver the pages and protect them from attacks. We don’t keep logs of visits. The legal basis is our legitimate interest in running a secure website (Art. 6(1)(f) GDPR).</p>
+          <p>When you open this website, our host Cloudflare processes your IP address and basic request data to deliver the pages and protect them from attacks. KeepTomorrow doesn’t keep a log of visits. The legal basis is our legitimate interest in running a secure website (Art. 6(1)(f) GDPR).</p>
         </div>
       </section>
 
       <section class="row">
         <h2>The app on your device</h2>
         <div>
-          <p>KeepTomorrow checks each site name on your device, against lists stored on your device. Nothing about your browsing is sent to us: not the sites you visit, and not which ones were blocked.</p>
+          <p>KeepTomorrow checks each domain against lists stored on your device and answers blocked lookups locally. For an allowed domain, it asks your network’s DNS resolver for the address. It can fall back to Quad9 or Cloudflare. These lookups use unencrypted DNS on port 53. The resolver can see the requested domain, as can observers on the network path.</p>
+          <p>KeepTomorrow’s server doesn’t receive those lookups. If you choose to report a wrongly blocked site, the app sends us the domain you report.</p>
           <p>The app downloads list and app updates from our server. These downloads carry no device id. Like any request to us, they pass through Cloudflare, as described above.</p>
         </div>
       </section>
@@ -77,7 +78,7 @@
       <section class="row">
         <h2>What our server keeps</h2>
         <div>
-          <p>Only what’s needed to run a lock and send the emails it promises. You don’t have to give us any of it, but without it, the feature it’s for can’t work.</p>
+          <p>The sections below describe lock records, optional reports and the download count. Their retention periods refer to our live database.</p>
 
           <h3>About each locked device</h3>
           <dl class="facts">
@@ -110,7 +111,7 @@
             <dt>Legal basis</dt>
             <dd>Their consent, given on our confirmation page after a confirmation email (Art. 6(1)(a) GDPR). We keep the record of it to show they agreed (Art. 7(1) GDPR). Before they confirm, we use their address only to send the confirmation email and to limit how many of those we send, so no one gets flooded with them. That rests on the legitimate interest in reaching the person you chose and in preventing misuse (Art. 6(1)(f) GDPR).</dd>
             <dt>How long</dt>
-            <dd>Until they stop the emails, which they can do at any time with the link in every email, until you choose someone else or a waiting period instead, or until the lock is removed or its device is deleted after 90 days without a check-in. Each of these deletes a confirmed address. Addresses that aren’t confirmed are deleted after 7 days.</dd>
+            <dd>We delete a confirmed address when the trusted person stops the emails, you choose someone else or a waiting period instead, the lock is removed, or the device goes 90 days without a check-in. We delete unconfirmed addresses after seven days.</dd>
           </dl>
 
           <h3>Reports of wrongly blocked sites</h3>
@@ -120,7 +121,17 @@
             <dt>Why</dt>
             <dd>To fix the blocklists.</dd>
             <dt>How long</dt>
-            <dd>As long as it’s useful for the lists. A report contains no personal data.</dd>
+            <dd>As long as the domain is useful for maintaining the lists.</dd>
+          </dl>
+
+          <h3>Download count</h3>
+          <dl class="facts">
+            <dt>What</dt>
+            <dd>One total count of how often the download link was opened. Nothing about who opened it or when.</dd>
+            <dt>Why</dt>
+            <dd>To know how many times the app has been downloaded.</dd>
+            <dt>How long</dt>
+            <dd>Kept as a running total. It contains no personal data.</dd>
           </dl>
         </div>
       </section>
@@ -128,32 +139,41 @@
       <section class="row">
         <h2>Emails we send</h2>
         <div>
-          <p>Only to a trusted person, and only about the lock. First, one email asks them to confirm their address. Once they’ve confirmed, we email them when:</p>
+          <p>If you give us a trusted person’s address, we send an invitation asking them to confirm it. They can ignore the invitation. If they confirm and agree, we send alerts when:</p>
           <ul>
             <li>an unlock is requested without their PIN, through the 30-day waiting period. They can’t cancel it, but they’ll know.</li>
-            <li>the lock is removed.</li>
+            <li>the lock is removed. This final email tells them we’ve deleted their address.</li>
             <li>a locked device has missed its daily check-ins for about 48 hours, for example after a factory reset.</li>
           </ul>
-          <p>The emails never mention browsing or blocked sites.</p>
+          <p>Emails about an unlock request or missed check-ins include a stop link. The emails don’t list the sites you visit or the ones KeepTomorrow blocks.</p>
         </div>
       </section>
 
       <section class="row">
-        <h2>What we never keep</h2>
+        <h2>What the lock records leave out</h2>
         <div>
-          <p>IP addresses (beyond Cloudflare’s own short-lived handling), your browsing, which sites were blocked, and phone numbers.</p>
+          <p>KeepTomorrow’s lock records contain no IP addresses, browsing history, blocked-site history or phone numbers.</p>
         </div>
       </section>
 
       <section class="row">
-        <h2>Who processes data for us</h2>
+        <h2>Who handles your data</h2>
         <div>
           <ul>
-            <li>Cloudflare hosts this website and our server, including its database.</li>
-            <li>Resend sends our emails.</li>
+            <li>Cloudflare hosts this website, our server and its database. Deleted records can remain in database recovery history. <a href="https://developers.cloudflare.com/d1/reference/time-travel/">Cloudflare’s D1 recovery windows</a> are 7 days on Free and 30 days on Paid.</li>
+            <li>Resend delivers invitations and lock alerts. It receives the recipient’s address and the message, including any action links. Resend <a href="https://resend.com/security/gdpr/">keeps email and log data for 30 days</a> on its Free, Pro and Scale plans.</li>
             <li>Proton hosts our mailbox, <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a>.</li>
+            <li>Stripe hosts checkout if you choose to contribute.</li>
           </ul>
-          <p>All three work for us under data processing agreements (Art. 28 GDPR). Cloudflare and Resend are based in the USA, so data may be processed there. These transfers are covered by the EU-US Data Privacy Framework or the EU’s standard contractual clauses (Art. 45 and 46 GDPR). Proton is based in Switzerland, which the EU recognises as protecting data adequately (Art. 45 GDPR).</p>
+          <p>Cloudflare, Resend and Stripe may process data in the USA. They describe their safeguards for international transfers in their published data protection terms. See <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Cloudflare</a>, <a href="https://resend.com/legal/dpa">Resend</a> and <a href="https://stripe.com/en-de/legal/dpa">Stripe</a>. Proton is based in Switzerland, which the EU recognises as protecting data adequately (Art. 45 GDPR).</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2 id="contributions">If you contribute</h2>
+        <div>
+          <p>You enter your payment details on Stripe’s checkout page. Stripe processes payment data on our instructions for some purposes and acts as an independent controller for purposes such as preventing fraud and meeting legal obligations. See <a href="https://stripe.com/privacy">Stripe’s privacy policy</a>.</p>
+          <p>KeepTomorrow doesn’t receive your full card number or security code. We keep the payment record Stripe provides, including the amount, date and any name or email you give, for the period required by accounting and tax law (Art. 6(1)(c) GDPR).</p>
         </div>
       </section>
 
@@ -167,7 +187,7 @@
       <section class="row">
         <h2>Security</h2>
         <div>
-          <p>All connections are encrypted. Device secrets are stored only as hashes.</p>
+          <p>The apps connect to KeepTomorrow’s server over HTTPS. Our server stores only a hash of each device secret.</p>
         </div>
       </section>
 
@@ -183,7 +203,7 @@
             <li>object to processing based on our legitimate interests (Art. 21),</li>
             <li>withdraw your consent at any time, with effect for the future (Art. 7(3)).</li>
           </ul>
-          <p>Write to <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a>. We don’t know who you are, because the device id is random, so we may ask you to act through the app or an email link to show the data is yours. The quickest ways to delete it yourself: remove the lock in the app, or use the stop link in any email to the trusted person.</p>
+          <p>Write to <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a>. We don’t know who you are, because the device id is random, so we may ask you to act through the app or an email link to show the data is yours. Removing the lock deletes its device record. Trusted people can delete their confirmed address using the stop link in an unlock request or missed check-in alert.</p>
           <p>We don’t make automated decisions about you or build profiles (Art. 22 GDPR).</p>
         </div>
       </section>

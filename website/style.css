@@ -1027,6 +1027,14 @@ summary:hover {
   color: rgba(20, 59, 51, 0.45);
 }
 
+.levels-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 20px;
+}
+
 .levels-foot {
   padding: 14px clamp(20px, 2.4vw, 28px);
   border-top: 1px solid rgba(20, 59, 51, 0.12);

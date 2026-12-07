@@ -1,4 +1,4 @@
-name: Apple Core Tests
+name: Apple Build and Tests
 
 on:
   push:
@@ -10,10 +10,45 @@ on:
       - "apple/**"
 
 jobs:
-  test-core:
+  apple:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+
       - name: Run KeepTomorrowCore Swift tests
         working-directory: apple/KeepTomorrowCore
         run: swift test
+
+      - name: Run MacDaemon Swift tests
+        working-directory: apple/MacDaemon
+        run: swift test
+
+      - name: Generate Xcode project
+        working-directory: apple
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build KeepTomorrow for iOS Simulator
+        working-directory: apple
+        run: |
+          xcodebuild \
+            -project KeepTomorrow.xcodeproj \
+            -scheme KeepTomorrow \
+            -configuration Release \
+            -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+      - name: Build KeepTomorrow for macOS
+        working-directory: apple
+        run: |
+          xcodebuild \
+            -project KeepTomorrow.xcodeproj \
+            -scheme KeepTomorrow \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            build

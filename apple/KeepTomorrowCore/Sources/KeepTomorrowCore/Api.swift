@@ -1,7 +1,7 @@
 import Foundation
 
 /// HTTP client for KeepTomorrow's server (device alerts and anonymous site reports).
-public final class KeepTomorrowApi: Sendable {
+public final class KeepTomorrowApi: AlertsTransport, Sendable {
     public enum Platform: String, Sendable {
         case ios
         case macos
@@ -10,6 +10,16 @@ public final class KeepTomorrowApi: Sendable {
     public struct DeviceCredentials: Codable, Equatable, Sendable {
         public let id: String
         public let secret: String
+
+        public init(id: String, secret: String) {
+            self.id = id
+            self.secret = secret
+        }
+    }
+
+    private struct StatusEnvelope: Decodable {
+        struct TrustedInfo: Decodable { let confirmed: Bool }
+        let trusted: TrustedInfo?
     }
 
     public let baseURL: URL
@@ -36,6 +46,11 @@ public final class KeepTomorrowApi: Sendable {
         _ = try await send(path: "/api/devices/\(device.id)/check-in", method: "POST", bearer: device.secret)
     }
 
+    public func confirmedStatus(device: DeviceCredentials) async throws -> Bool? {
+        let (data, _) = try await sendRaw(path: "/api/devices/\(device.id)", method: "GET", bearer: device.secret)
+        return try JSONDecoder().decode(StatusEnvelope.self, from: data).trusted?.confirmed
+    }
+
     public func unlockRequested(device: DeviceCredentials, days: Int) async throws {
         let clamped = max(0, min(60, days))
         let payload = try JSONSerialization.data(withJSONObject: ["type": "unlock_requested", "days": clamped])
@@ -44,6 +59,10 @@ public final class KeepTomorrowApi: Sendable {
 
     public func unlockCancelled(device: DeviceCredentials) async throws {
         _ = try await send(path: "/api/devices/\(device.id)/events", method: "POST", bearer: device.secret, body: ["type": "unlock_cancelled"])
+    }
+
+    public func leave(device: DeviceCredentials) async throws {
+        _ = try await send(path: "/api/devices/\(device.id)", method: "PATCH", bearer: device.secret, body: ["mode": "waiting"])
     }
 
     public func remove(device: DeviceCredentials) async throws {

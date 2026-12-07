@@ -3,11 +3,28 @@ import KeepTomorrowCore
 import Network
 import NetworkExtension
 
-/// Local DNS-only VPN extension for iOS, iPadOS and macOS.
-/// Answers blocked domain queries with NXDOMAIN and forwards allowed queries to upstream DNS.
+/// Local DNS-only VPN extension for iOS, iPadOS and macOS (IPv4 + IPv6 UDP DNS).
+/// Routes only DNS queries (and popular public DNS resolver IPs) into the tunnel, answers
+/// blocked domains with NXDOMAIN, and forwards allowed queries to upstream DNS.
 final class PacketTunnelProvider: NEPacketTunnelProvider {
+    private static let appGroup = "group.app.keeptomorrow"
     private static let tunnelV4 = "10.111.222.1"
     private static let dnsV4 = "10.111.222.2"
+    private static let tunnelV6 = "fd00:6262:6262::1"
+    private static let dnsV6 = "fd00:6262:6262::2"
+
+    /// Cloudflare, Google, Quad9, OpenDNS and AdGuard IPs (same as Android and Windows) so apps cannot bypass via hardcoded DNS.
+    private static let publicDnsV4 = [
+        "1.1.1.1", "1.0.0.1", "8.8.8.8", "8.8.4.4",
+        "9.9.9.9", "149.112.112.112", "208.67.222.222", "208.67.220.220",
+        "94.140.14.14", "94.140.15.15",
+    ]
+    private static let publicDnsV6 = [
+        "2606:4700:4700::1111", "2606:4700:4700::1001",
+        "2001:4860:4860::8888", "2001:4860:4860::8844",
+        "2620:fe::fe", "2620:fe::9",
+    ]
+
     private static let upstreamHost = NWEndpoint.Host("9.9.9.9")
     private static let upstreamPort = NWEndpoint.Port(integerLiteral: 53)
 
@@ -20,10 +37,18 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
 
         let settings = NEPacketTunnelNetworkSettings(tunnelRemoteAddress: Self.dnsV4)
         let ipv4 = NEIPv4Settings(addresses: [Self.tunnelV4], subnetMasks: ["255.255.255.255"])
-        ipv4.includedRoutes = [NEIPv4Route(destinationAddress: Self.dnsV4, subnetMask: "255.255.255.255")]
+        ipv4.includedRoutes = ([Self.dnsV4] + Self.publicDnsV4).map {
+            NEIPv4Route(destinationAddress: $0, subnetMask: "255.255.255.255")
+        }
         settings.ipv4Settings = ipv4
 
-        let dns = NEDNSSettings(servers: [Self.dnsV4])
+        let ipv6 = NEIPv6Settings(addresses: [Self.tunnelV6], networkPrefixLengths: [128])
+        ipv6.includedRoutes = ([Self.dnsV6] + Self.publicDnsV6).map {
+            NEIPv6Route(destinationAddress: $0, networkPrefixLength: 128)
+        }
+        settings.ipv6Settings = ipv6
+
+        let dns = NEDNSSettings(servers: [Self.dnsV4, Self.dnsV6])
         dns.matchDomains = [""] // Intercept all DNS queries on the device.
         settings.dnsSettings = dns
         settings.mtu = 1500
@@ -48,20 +73,21 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         packetFlow.readPackets { [weak self] packets, protocols in
             guard let self, self.running else { return }
             for (packet, proto) in zip(packets, protocols) {
-                if proto.intValue == AF_INET {
-                    self.handleIPv4(packet)
+                switch proto.intValue {
+                case Int(AF_INET): self.handleIPv4(packet)
+                case Int(AF_INET6): self.handleIPv6(packet)
+                default: break
                 }
             }
             self.readPackets()
         }
     }
 
-    /// Parses IPv4 UDP port 53 packets, returns NXDOMAIN for blocked domains, or forwards allowed queries.
     private func handleIPv4(_ packet: Data) {
         guard packet.count >= 28 else { return }
         let version = packet[0] >> 4
         let ihl = Int(packet[0] & 0x0F) * 4
-        guard version == 4, ihl >= 20, packet.count >= ihl + 8, packet[9] == 17 else { return } // UDP only
+        guard version == 4, ihl >= 20, packet.count >= ihl + 8, packet[9] == 17 else { return }
         let dstPort = (UInt16(packet[ihl + 2]) << 8) | UInt16(packet[ihl + 3])
         guard dstPort == 53 else { return }
         let dnsQuery = Data(packet[(ihl + 8)...])
@@ -81,24 +107,52 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         }
     }
 
+    private func handleIPv6(_ packet: Data) {
+        guard packet.count >= 48 else { return }
+        let version = packet[0] >> 4
+        guard version == 6, packet[6] == 17 else { return } // Fixed 40-byte IPv6 header + UDP next header.
+        let dstPort = (UInt16(packet[42]) << 8) | UInt16(packet[43])
+        guard dstPort == 53 else { return }
+        let dnsQuery = Data(packet[48...])
+        guard let name = Dns.queryName(from: dnsQuery) else { return }
+
+        if blocklist.isBlocked(name) {
+            if let nx = Dns.nxdomain(for: dnsQuery), let response = buildIPv6UdpReply(request: packet, payload: nx) {
+                packetFlow.writePackets([response], withProtocols: [NSNumber(value: AF_INET6)])
+            }
+            return
+        }
+
+        forwardDns(dnsQuery) { [weak self] reply in
+            guard let self, let reply,
+                  let wrapped = self.buildIPv6UdpReply(request: packet, payload: reply) else { return }
+            self.packetFlow.writePackets([wrapped], withProtocols: [NSNumber(value: AF_INET6)])
+        }
+    }
+
     private func forwardDns(_ query: Data, completion: @escaping @Sendable (Data?) -> Void) {
         let connection = NWConnection(host: Self.upstreamHost, port: Self.upstreamPort, using: .udp)
+        var finished = false
+        let finish: @Sendable (Data?) -> Void = { data in
+            guard !finished else { return }
+            finished = true
+            connection.cancel()
+            completion(data)
+        }
         connection.stateUpdateHandler = { state in
             switch state {
             case .ready:
                 connection.send(content: query, completion: .contentProcessed { error in
                     guard error == nil else {
-                        connection.cancel()
-                        completion(nil)
+                        finish(nil)
                         return
                     }
                     connection.receiveMessage { data, _, _, _ in
-                        connection.cancel()
-                        completion(data)
+                        finish(data)
                     }
                 })
             case .failed, .cancelled:
-                completion(nil)
+                finish(nil)
             default:
                 break
             }
@@ -111,18 +165,16 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         let totalLen = 20 + udpLen
         guard totalLen <= 65_535 else { return nil }
         var out = Data(count: totalLen)
-        out[0] = 0x45 // IPv4, IHL=5
+        out[0] = 0x45
         out[2] = UInt8(totalLen >> 8)
         out[3] = UInt8(totalLen & 0xFF)
-        out[8] = 64 // TTL
-        out[9] = 17 // UDP
-        // Swap src and dst IPv4 addresses.
+        out[8] = 64
+        out[9] = 17
         out.replaceSubrange(12..<16, with: request[16..<20])
         out.replaceSubrange(16..<20, with: request[12..<16])
-        let csum = ipv4Checksum(out[0..<20])
+        let csum = onesComplementChecksum(out[0..<20])
         out[10] = UInt8(csum >> 8)
         out[11] = UInt8(csum & 0xFF)
-        // UDP header: swap ports, set length, checksum 0 (valid for IPv4 UDP).
         out[20] = request[ihl + 2]
         out[21] = request[ihl + 3]
         out[22] = request[ihl]
@@ -133,30 +185,79 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         return out
     }
 
-    private func ipv4Checksum(_ header: Data) -> UInt16 {
+    private func buildIPv6UdpReply(request: Data, payload: Data) -> Data? {
+        let udpLen = 8 + payload.count
+        guard udpLen <= 65_535 else { return nil }
+        var out = Data(count: 40 + udpLen)
+        out[0] = 0x60 // IPv6
+        out[4] = UInt8(udpLen >> 8)
+        out[5] = UInt8(udpLen & 0xFF)
+        out[6] = 17 // UDP
+        out[7] = 64 // Hop limit
+        // Swap src (8..<24) and dst (24..<40) IPv6 addresses.
+        out.replaceSubrange(8..<24, with: request[24..<40])
+        out.replaceSubrange(24..<40, with: request[8..<24])
+        // UDP header
+        out[40] = request[42]
+        out[41] = request[43]
+        out[42] = request[40]
+        out[43] = request[41]
+        out[44] = UInt8(udpLen >> 8)
+        out[45] = UInt8(udpLen & 0xFF)
+        out.replaceSubrange(48..<(40 + udpLen), with: payload)
+
+        // IPv6 UDP checksum is mandatory (RFC 2460): pseudo-header + UDP segment.
+        var pseudo = Data(capacity: 40 + udpLen)
+        pseudo.append(out[8..<24])
+        pseudo.append(out[24..<40])
+        var lenBE = UInt32(udpLen).bigEndian
+        withUnsafeBytes(of: &lenBE) { pseudo.append(contentsOf: $0) }
+        pseudo.append(contentsOf: [0, 0, 0, 17])
+        pseudo.append(out[40..<(40 + udpLen)])
+        let csum = onesComplementChecksum(pseudo)
+        let finalSum: UInt16 = csum == 0 ? 0xFFFF : csum
+        out[46] = UInt8(finalSum >> 8)
+        out[47] = UInt8(finalSum & 0xFF)
+        return out
+    }
+
+    private func onesComplementChecksum(_ data: Data) -> UInt16 {
         var sum: UInt32 = 0
-        var i = header.startIndex
-        while i + 1 < header.endIndex {
-            sum += (UInt32(header[i]) << 8) | UInt32(header[i + 1])
+        var i = data.startIndex
+        while i + 1 < data.endIndex {
+            sum += (UInt32(data[i]) << 8) | UInt32(data[i + 1])
             i += 2
         }
+        if i < data.endIndex { sum += UInt32(data[i]) << 8 }
         while (sum >> 16) != 0 { sum = (sum & 0xFFFF) + (sum >> 16) }
         return ~UInt16(sum & 0xFFFF)
     }
 
+    /// Loads whichever verified list set is newer: App Group downloaded updates or bundled lists.
     private func loadBlocklists() -> Blocklist {
+        let fm = FileManager.default
+        let bundledRoot = Bundle.main.resourceURL
+        let bundledVersion: Int64 = bundledRoot
+            .flatMap { try? String(contentsOf: $0.appendingPathComponent("lists.version"), encoding: .utf8) }
+            .flatMap { Int64($0.trimmingCharacters(in: .whitespacesAndNewlines)) } ?? 0
+
+        let downloadedDir = fm.containerURL(forSecurityApplicationGroupIdentifier: Self.appGroup)?
+            .appendingPathComponent("lists", isDirectory: true)
+        let useDownloaded = downloadedDir.flatMap { ListUpdates.installed(in: $0) }
+            .map { $0.version > bundledVersion } ?? false
+
+        let activeRoot = useDownloaded ? downloadedDir : bundledRoot
         var list = Blocklist()
-        let bundle = Bundle.main
-        if let dir = bundle.resourceURL?.appendingPathComponent("blocklist"),
-           let files = try? FileManager.default.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil) {
+        if let dir = activeRoot?.appendingPathComponent("blocklist"),
+           let files = try? fm.contentsOfDirectory(at: dir, includingPropertiesForKeys: nil) {
             let texts = files.filter { $0.pathExtension == "txt" }.compactMap { try? String(contentsOf: $0, encoding: .utf8) }
             let hashes = files.filter { $0.pathExtension == "hashes" }.compactMap { try? Data(contentsOf: $0) }
             list = list.merging(Blocklist.parsePlain(texts)).merging(Blocklist.parseHashes(hashes))
         }
-        let defaults = UserDefaults(suiteName: "group.app.keeptomorrow") ?? .standard
+        let defaults = UserDefaults(suiteName: Self.appGroup) ?? .standard
         if let raw = defaults.data(forKey: "lock_state"),
            let state = try? JSONDecoder().decode(LockState.self, from: raw),
-           let catDir = bundle.resourceURL?.appendingPathComponent("categories") {
+           let catDir = activeRoot?.appendingPathComponent("categories") {
             let catBlobs = state.categories.compactMap { try? Data(contentsOf: catDir.appendingPathComponent($0.fileName)) }
             list = list.merging(Blocklist.parseHashes(catBlobs))
         }

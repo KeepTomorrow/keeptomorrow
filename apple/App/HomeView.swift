@@ -6,7 +6,6 @@ struct HomeView: View {
     @State private var showUnlock = false
     @State private var showUpgrade = false
     @State private var showReport = false
-    @State private var upgradeTarget: RestrictionLevel = .standard
     @State private var errorNote: String?
 
     var body: some View {
@@ -26,6 +25,14 @@ struct HomeView: View {
                         Task { await model.startVpn() }
                     }
                     .buttonStyle(.borderedProminent)
+                }
+
+                if let (contact, status) = model.trustedStatus {
+                    trustedStatusCard(contact: contact, status: status)
+                }
+
+                if model.state.level == .strict {
+                    strictEnforcementCard
                 }
 
                 Text("Also block").font(.headline).padding(.top, 6)
@@ -48,10 +55,22 @@ struct HomeView: View {
                     }
                 }
 
+                HStack {
+                    Text(model.listVersion.map { "Blocklist v\($0) (verified)" } ?? "Bundled blocklists")
+                        .font(.caption)
+                        .foregroundStyle(KTTheme.sky)
+                    Spacer()
+                    Button(model.updatingLists ? "Checking..." : "Check for list updates") {
+                        Task { await model.refreshLists(force: true) }
+                    }
+                    .font(.caption)
+                    .disabled(model.updatingLists)
+                }
+                .padding(.top, 4)
+
                 VStack(alignment: .leading, spacing: 10) {
                     if model.state.level < .strict {
                         Button(model.state.level == .light ? "Upgrade restriction level" : "Upgrade to Strict") {
-                            upgradeTarget = model.state.level == .light ? .standard : .strict
                             showUpgrade = true
                         }
                         .buttonStyle(.borderedProminent)
@@ -73,26 +92,153 @@ struct HomeView: View {
         .background(KTTheme.morning.ignoresSafeArea())
         .sheet(isPresented: $showUnlock) { UnlockView().environmentObject(model) }
         .sheet(isPresented: $showReport) { ReportView().environmentObject(model) }
-        .sheet(isPresented: $showUpgrade) {
+        .sheet(isPresented: $showUpgrade) { UpgradeView().environmentObject(model) }
+    }
+
+    @ViewBuilder
+    private func trustedStatusCard(contact: Contact, status: TrustedStatus) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("Trusted person alerts").font(.headline)
+            Text(trustedDescription(contact: contact, status: status))
+                .font(.subheadline)
+                .foregroundStyle(KTTheme.ink)
+            if status == .waiting || status == .stopped || status == .notSent {
+                Button(status == .notSent ? "Try sending again" : "Send confirmation again") {
+                    model.resendConfirmEmail()
+                }
+                .buttonStyle(.bordered)
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(KTTheme.paper)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+
+    private func trustedDescription(contact: Contact, status: TrustedStatus) -> String {
+        switch status {
+        case .sending: return "Sending a confirmation email to \(contact.email)."
+        case .waiting: return "Waiting for \(contact.email) to click the confirmation link."
+        case .confirmed: return "Alerts active for \(contact.email)."
+        case .stopped: return "\(contact.email) stopped alert emails."
+        case .limited: return "Too many confirmation emails sent recently. Try again tomorrow."
+        case .notSent: return "Couldn't send the confirmation email to \(contact.email)."
+        }
+    }
+
+    @ViewBuilder
+    private var strictEnforcementCard: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text("Strict device lock").font(.headline)
+            #if os(macOS)
+            Text("Install the KeepTomorrow Strict helper package so your Mac runs as a standard account with PF DNS blocking and browser DoH lock.")
+                .font(.subheadline)
+                .foregroundStyle(KTTheme.ink)
+            #else
+            Text("For full Strict enforcement on iPhone or iPad, supervise the device with Apple Configurator and install the Strict profile below.")
+                .font(.subheadline)
+                .foregroundStyle(KTTheme.ink)
+            if let url = model.supervisedProfileURL() {
+                ShareLink(item: url) {
+                    Label("Export Strict .mobileconfig profile", systemImage: "square.and.arrow.up")
+                }
+                .buttonStyle(.bordered)
+            }
+            #endif
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(KTTheme.paper)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+}
+
+struct UpgradeView: View {
+    @EnvironmentObject var model: ProtectionModel
+    @Environment(\.dismiss) var dismiss
+    @State private var target: RestrictionLevel = .standard
+    @State private var mode: UnlockMode = .waitingPeriod
+    @State private var pin = ""
+    @State private var pinAgain = ""
+    @State private var email = ""
+    @State private var name = ""
+    @State private var emailConsent = false
+
+    private var needsUnlockSetup: Bool {
+        !model.state.level.requiresUnlock
+    }
+
+    private var minAllowed: RestrictionLevel {
+        model.state.level == .light ? .standard : .strict
+    }
+
+    private var valid: Bool {
+        if !needsUnlockSetup || mode == .waitingPeriod { return true }
+        let pinOk = Pin.isValid(pin) && pin == pinAgain
+        let emailEmpty = email.trimmingCharacters(in: .whitespaces).isEmpty
+        let emailOk = emailEmpty || (emailConsent && Contact.make(email: email, name: name) != nil)
+        return pinOk && emailOk
+    }
+
+    var body: some View {
+        ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Upgrade restriction level").font(.title2.bold())
-                LevelPickerView(
-                    selected: $upgradeTarget,
-                    minLevel: model.state.level == .light ? .standard : .strict
-                )
+                LevelPickerView(selected: $target, minLevel: minAllowed)
+
+                if needsUnlockSetup {
+                    Text("Who can unlock it?").font(.headline).padding(.top, 4)
+                    Picker("Unlock method", selection: $mode) {
+                        Text("7-day waiting period").tag(UnlockMode.waitingPeriod)
+                        Text("Trusted person (PIN)").tag(UnlockMode.trustedPerson)
+                    }
+                    .pickerStyle(.segmented)
+
+                    if mode == .trustedPerson {
+                        SecureField("Trusted person PIN (4+ digits)", text: $pin)
+                            .textFieldStyle(.roundedBorder)
+                        SecureField("PIN again", text: $pinAgain)
+                            .textFieldStyle(.roundedBorder)
+                        Text("Optional email alerts").font(.headline).padding(.top, 4)
+                        TextField("Their email address", text: $email)
+                            .textFieldStyle(.roundedBorder)
+                        TextField("Your first name (optional)", text: $name)
+                            .textFieldStyle(.roundedBorder)
+                        if !email.trimmingCharacters(in: .whitespaces).isEmpty {
+                            Toggle("I agree that this device sends lock alerts and daily check-ins to KeepTomorrow's server.", isOn: $emailConsent)
+                        }
+                    }
+                } else {
+                    Text("Your existing unlock settings and categories stay unchanged.")
+                        .font(.caption)
+                        .foregroundStyle(KTTheme.sky)
+                }
+
                 HStack {
-                    Button("Cancel") { showUpgrade = false }.buttonStyle(.bordered)
-                    Button("Upgrade to \(upgradeTarget.title)") {
+                    Button("Cancel") { dismiss() }.buttonStyle(.bordered)
+                    Button("Upgrade to \(target.title)") {
+                        let contact = (needsUnlockSetup && mode == .trustedPerson && emailConsent)
+                            ? Contact.make(email: email, name: name)
+                            : nil
                         Task {
-                            await model.upgrade(to: upgradeTarget)
-                            showUpgrade = false
+                            await model.upgrade(
+                                to: target,
+                                mode: needsUnlockSetup ? mode : nil,
+                                pin: (needsUnlockSetup && mode == .trustedPerson) ? pin : nil,
+                                contact: contact
+                            )
+                            dismiss()
                         }
                     }
                     .buttonStyle(.borderedProminent)
+                    .disabled(!valid)
                 }
             }
             .padding(24)
-            .background(KTTheme.morning.ignoresSafeArea())
+        }
+        .background(KTTheme.morning.ignoresSafeArea())
+        .onAppear {
+            target = minAllowed
         }
     }
 }

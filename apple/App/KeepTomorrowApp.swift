@@ -20,6 +20,7 @@ struct KeepTomorrowApp: App {
 
 struct RootView: View {
     @EnvironmentObject var model: ProtectionModel
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         NavigationStack {
@@ -32,6 +33,11 @@ struct RootView: View {
             }
         }
         .background(KTTheme.morning.ignoresSafeArea())
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active {
+                Task { await model.onForeground() }
+            }
+        }
     }
 }
 

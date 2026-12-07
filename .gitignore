@@ -33,3 +33,12 @@ __pycache__/
 server/node_modules/
 .wrangler/
 .dev.vars
+
+# Apple generated build outputs and fetched lists
+apple/KeepTomorrow.xcodeproj/
+apple/KeepTomorrowCore/.build/
+apple/MacDaemon/.build/
+apple/DnsFilter/BundledLists/
+apple/App/Info.plist
+apple/App/KeepTomorrow.entitlements
+apple/DnsFilter/DnsFilter.entitlements

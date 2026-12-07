@@ -236,7 +236,9 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     /// Loads whichever verified list set is newer: App Group downloaded updates or bundled lists.
     private func loadBlocklists() -> Blocklist {
         let fm = FileManager.default
-        let bundledRoot = Bundle.main.resourceURL
+        let rawBundled = Bundle.main.resourceURL
+        let nestedBundled = rawBundled?.appendingPathComponent("BundledLists", isDirectory: true)
+        let bundledRoot = (nestedBundled.map { fm.fileExists(atPath: $0.path) } == true) ? nestedBundled : rawBundled
         let bundledVersion: Int64 = bundledRoot
             .flatMap { try? String(contentsOf: $0.appendingPathComponent("lists.version"), encoding: .utf8) }
             .flatMap { Int64($0.trimmingCharacters(in: .whitespacesAndNewlines)) } ?? 0

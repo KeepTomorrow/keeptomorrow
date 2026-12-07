@@ -17,19 +17,36 @@ targets:
       - path: App
         excludes:
           - "**/*.entitlements"
+          - Info.plist
     dependencies:
       - package: KeepTomorrowCore
       - target: DnsFilter
         embed: true
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: KeepTomorrow
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.utilities
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
     settings:
       base:
         SWIFT_VERSION: "5.9"
         PRODUCT_BUNDLE_IDENTIFIER: app.keeptomorrow
         MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: 1
-        GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: KeepTomorrow
-        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.utilities
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     entitlements:
       path: App/KeepTomorrow.entitlements
       properties:
@@ -45,7 +62,12 @@ targets:
       - path: DnsFilter
         excludes:
           - Info.plist
+          - BundledLists
           - "**/*.entitlements"
+      - path: DnsFilter/BundledLists
+        optional: true
+        type: folder
+        buildPhase: resources
     dependencies:
       - package: KeepTomorrowCore
     settings:

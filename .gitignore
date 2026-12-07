@@ -38,7 +38,9 @@ server/node_modules/
 apple/KeepTomorrow.xcodeproj/
 apple/KeepTomorrowCore/.build/
 apple/MacDaemon/.build/
-apple/DnsFilter/BundledLists/
+apple/DnsFilter/BundledLists/blocklist/
+apple/DnsFilter/BundledLists/categories/
+apple/DnsFilter/BundledLists/lists.version
 apple/App/Info.plist
 apple/App/KeepTomorrow.entitlements
 apple/DnsFilter/DnsFilter.entitlements

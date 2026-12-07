@@ -1,0 +1,19 @@
+name: Apple Core Tests
+
+on:
+  push:
+    paths:
+      - "apple/**"
+      - ".github/workflows/apple.yml"
+  pull_request:
+    paths:
+      - "apple/**"
+
+jobs:
+  test-core:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run KeepTomorrowCore Swift tests
+        working-directory: apple/KeepTomorrowCore
+        run: swift test

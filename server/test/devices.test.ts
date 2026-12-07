@@ -21,7 +21,7 @@ describe("devices", () => {
   });
 
   it("rejects a bad registration", async () => {
-    expect((await call("POST", "/api/devices", { platform: "ios", mode: "trusted" })).status).toBe(400);
+    expect((await call("POST", "/api/devices", { platform: "linux", mode: "trusted" })).status).toBe(400);
     expect((await call("POST", "/api/devices", { platform: "android" })).status).toBe(400);
     expect((await call("POST", "/api/devices", "android")).status).toBe(400);
     expect(await sql("SELECT count(*) AS n FROM devices").first("n")).toBe(0);

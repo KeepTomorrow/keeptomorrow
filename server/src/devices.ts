@@ -17,7 +17,7 @@ const UNLOCK_EMAILS_PER_DAY = 3;
 
 /** POST /api/devices: {"platform", "mode"}. The device gets a random id and secret; only the secret's hash is kept. */
 export async function register(env: Env, body: Body) {
-  const platform = oneOf(body.platform, ["android", "windows"], "platform");
+  const platform = oneOf(body.platform, ["android", "windows", "ios", "macos"], "platform");
   const mode = oneOf(body.mode, MODES, "mode");
   const id = crypto.randomUUID();
   const secret = randomToken();

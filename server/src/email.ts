@@ -7,7 +7,7 @@ export interface Recipient {
   token: string;
 }
 
-export type Platform = "android" | "windows";
+export type Platform = "android" | "windows" | "ios" | "macos";
 
 interface Email {
   subject: string;
@@ -39,7 +39,8 @@ const email = (subject: string, ...paragraphs: string[]): Email => ({
   text: ["Hi,", ...paragraphs, "KeepTomorrow"].join("\n\n"),
 });
 
-const kind = (platform: Platform) => (platform === "android" ? "phone" : "computer");
+const kind = (platform: Platform) =>
+  platform === "android" ? "phone" : platform === "ios" ? "iPhone or iPad" : platform === "macos" ? "Mac" : "computer";
 
 /** "Alex's phone", or "the phone you're the trusted person for" without a name. */
 const theirDevice = (to: Recipient, platform: Platform) =>

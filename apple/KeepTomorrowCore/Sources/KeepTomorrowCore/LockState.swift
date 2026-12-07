@@ -15,7 +15,7 @@ public struct LockState: Codable, Equatable, Sendable {
     public var failures: Int
     public var waitUntil: Date?
     public var unlockRequestedAt: Date?
-    public var categories: [Category]
+    public var categories: [BlockCategory]
 
     public init(
         locked: Bool = false,
@@ -25,7 +25,7 @@ public struct LockState: Codable, Equatable, Sendable {
         failures: Int = 0,
         waitUntil: Date? = nil,
         unlockRequestedAt: Date? = nil,
-        categories: [Category] = []
+        categories: [BlockCategory] = []
     ) {
         self.locked = locked
         self.level = level

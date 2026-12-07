@@ -58,7 +58,7 @@ public enum Unlock {
     }
 
     /// Switching a category on is instant; switching one off needs an unlock at Standard or Strict.
-    public static func needsUnlockForCategories(level: RestrictionLevel, current: Set<Category>, wanted: Set<Category>) -> Bool {
+    public static func needsUnlockForCategories(level: RestrictionLevel, current: Set<BlockCategory>, wanted: Set<BlockCategory>) -> Bool {
         level.requiresUnlock && !current.subtracting(wanted).isEmpty
     }
 

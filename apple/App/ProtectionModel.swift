@@ -77,7 +77,7 @@ final class ProtectionModel: ObservableObject {
         defaults.set(true, forKey: Self.welcomeKey)
     }
 
-    func activate(level: RestrictionLevel, mode: UnlockMode, pin: String?, contact: Contact?, categories: [Category]) async {
+    func activate(level: RestrictionLevel, mode: UnlockMode, pin: String?, contact: Contact?, categories: [BlockCategory]) async {
         let hash = (level.requiresUnlock && mode == .trustedPerson && pin != nil) ? Pin.create(pin!) : nil
         state = LockState(
             locked: true,
@@ -128,7 +128,7 @@ final class ProtectionModel: ObservableObject {
         await syncAlerts()
     }
 
-    func setCategory(_ category: Category, on: Bool, approved: Bool = false) -> Bool {
+    func setCategory(_ category: BlockCategory, on: Bool, approved: Bool = false) -> Bool {
         let current = Set(state.categories)
         var wanted = current
         if on { wanted.insert(category) } else { wanted.remove(category) }

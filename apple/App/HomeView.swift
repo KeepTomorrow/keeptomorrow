@@ -36,7 +36,7 @@ struct HomeView: View {
                 }
 
                 Text("Also block").font(.headline).padding(.top, 6)
-                ForEach(Category.allCases, id: \.self) { category in
+                ForEach(BlockCategory.allCases, id: \.self) { category in
                     let isOn = model.state.categories.contains(category)
                     Toggle(isOn: Binding(
                         get: { isOn },

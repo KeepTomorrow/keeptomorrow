@@ -10,7 +10,7 @@ struct SetupFlowView: View {
     @State private var email = ""
     @State private var name = ""
     @State private var emailConsent = false
-    @State private var categories: Set<Category> = []
+    @State private var categories: Set<BlockCategory> = []
     @State private var step = 0
 
     var body: some View {
@@ -55,7 +55,7 @@ struct SetupFlowView: View {
                 } else {
                     Text("Block more?").font(.title2.bold())
                     Text("Gambling is always blocked. Choose any optional categories:")
-                    ForEach(Category.allCases, id: \.self) { category in
+                    ForEach(BlockCategory.allCases, id: \.self) { category in
                         Toggle(isOn: Binding(
                             get: { categories.contains(category) },
                             set: { on in if on { categories.insert(category) } else { categories.remove(category) } }

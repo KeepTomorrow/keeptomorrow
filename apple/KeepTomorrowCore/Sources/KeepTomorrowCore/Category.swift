@@ -1,12 +1,12 @@
 import Foundation
 
 /// Optional extra blocklists. Gambling itself is always on and is not a category.
-public enum Category: String, Codable, CaseIterable, Hashable, Comparable, Sendable {
+public enum BlockCategory: String, Codable, CaseIterable, Hashable, Comparable, Sendable {
     case crypto
     case trading
     case skins
 
-    public static func < (lhs: Category, rhs: Category) -> Bool {
+    public static func < (lhs: BlockCategory, rhs: BlockCategory) -> Bool {
         lhs.rawValue < rhs.rawValue
     }
 

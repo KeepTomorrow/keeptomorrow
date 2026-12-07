@@ -8,12 +8,12 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#2B6A5C">
 <title>Support &amp; Costs - KeepTomorrow</title>
-<meta name="description" content="Transparent breakdown of KeepTomorrow's running costs (hosting, domain, code-signing certificate, app stores), our non-profit intent, and our supporter list.">
+<meta name="description" content="Transparent monthly breakdown of KeepTomorrow's running costs (development and AI tools, testing and build infrastructure, licenses and certificates, hosting, email and domain), our non-profit intent, and our supporter list.">
 <link rel="canonical" href="https://keeptomorrow.app/support">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KeepTomorrow">
 <meta property="og:title" content="Support &amp; Costs - KeepTomorrow">
-<meta property="og:description" content="See exactly what it costs to keep KeepTomorrow free and open source, plus our optional anonymous-by-default supporter list.">
+<meta property="og:description" content="See the estimated monthly costs of keeping KeepTomorrow free and open source, plus our optional anonymous-by-default supporter list.">
 <meta property="og:url" content="https://keeptomorrow.app/support">
 <meta property="og:image" content="https://keeptomorrow.app/og.png">
 <meta property="og:image:width" content="1200">
@@ -45,9 +45,10 @@
   <div class="wrap">
     <section class="page-head">
       <h1>Support KeepTomorrow</h1>
-      <p class="lead">KeepTomorrow is free, open source, and not run for personal profit. Every voluntary contribution goes back into running and improving the project.</p>
+      <p class="lead">KeepTomorrow is free, open source, and not run for personal profit. Every voluntary contribution goes back into covering the project’s running costs.</p>
       <div class="cta">
         <a class="button" id="stripe-contribute" href="https://donate.stripe.com/3cIaEW9egd962y93DTaIM00" rel="noreferrer">Contribute via Stripe</a>
+        <a class="button secondary" href="https://github.com/KeepTomorrow/keeptomorrow">Help with the code on GitHub</a>
       </div>
       <p class="small support-note">Voluntary contribution via Stripe. Anonymous by default. Not a tax-deductible charity donation.</p>
     </section>
@@ -58,74 +59,72 @@
         <div class="cost-card">
           <div class="cost-head">
             <div>
-              <p class="cost-total" id="cost-total">€179</p>
-              <p class="small" id="cost-subtitle">First-year total (recurring €13.00/mo + €23 one-time setup)</p>
-            </div>
-            <div class="cost-toggle" role="group" aria-label="Cost view">
-              <button type="button" class="cost-tab" data-view="total" aria-pressed="true">First-year total</button>
-              <button type="button" class="cost-tab" data-view="monthly" aria-pressed="false">Monthly average</button>
+              <p class="cost-total" id="cost-total">~€285 / mo</p>
+              <p class="small">Estimated monthly average for direct running costs (my own work hours are free and not included)</p>
             </div>
           </div>
 
           <div class="cost-bar-wrap">
-            <svg class="cost-bar" id="cost-bar" viewBox="0 0 1000 28" preserveAspectRatio="none" role="img" aria-label="Colored breakdown of KeepTomorrow running costs">
-              <rect class="cost-seg-apple" data-seg="apple" x="0" y="0" width="514" height="28"></rect>
-              <rect class="cost-seg-cert" data-seg="cert" x="514" y="0" width="274" height="28"></rect>
-              <rect class="cost-seg-play" data-seg="play" x="788" y="0" width="128" height="28"></rect>
-              <rect class="cost-seg-domain" data-seg="domain" x="916" y="0" width="84" height="28"></rect>
-              <rect class="cost-seg-hosting" data-seg="hosting" x="1000" y="0" width="0" height="28"></rect>
+            <svg class="cost-bar" id="cost-bar" viewBox="0 0 1000 28" preserveAspectRatio="none" role="img" aria-label="Colored breakdown of KeepTomorrow estimated monthly running costs">
+              <rect class="cost-seg-dev" data-seg="dev" x="0" y="0" width="772" height="28"></rect>
+              <rect class="cost-seg-infra" data-seg="infra" x="772" y="0" width="105" height="28"></rect>
+              <rect class="cost-seg-licenses" data-seg="licenses" x="877" y="0" width="70" height="28"></rect>
+              <rect class="cost-seg-hosting" data-seg="hosting" x="947" y="0" width="53" height="28"></rect>
             </svg>
           </div>
 
           <ul class="cost-legend" id="cost-legend">
             <li>
-              <span class="swatch cost-seg-apple" aria-hidden="true"></span>
-              <span class="cost-name"><strong>Apple Developer Program</strong> (iPhone, iPad, Mac)</span>
-              <span class="cost-val" data-item="apple">€92 / yr</span>
+              <span class="swatch cost-seg-dev" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Development &amp; AI tools</strong> (AI-assisted blocklist updates and development tools)</span>
+              <span class="cost-val" data-item="dev">€220 / mo</span>
             </li>
             <li>
-              <span class="swatch cost-seg-cert" aria-hidden="true"></span>
-              <span class="cost-name"><strong>Windows code-signing certificate</strong> (Certum Open Source)</span>
-              <span class="cost-val" data-item="cert">€49 / yr</span>
+              <span class="swatch cost-seg-infra" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Builds &amp; testing</strong> (automated build runners and test overhead)</span>
+              <span class="cost-val" data-item="infra">€30 / mo</span>
             </li>
             <li>
-              <span class="swatch cost-seg-play" aria-hidden="true"></span>
-              <span class="cost-name"><strong>Google Play Console</strong> (Android Play Store account)</span>
-              <span class="cost-val" data-item="play">€23 one-time</span>
-            </li>
-            <li>
-              <span class="swatch cost-seg-domain" aria-hidden="true"></span>
-              <span class="cost-name"><strong>Domain</strong> (keeptomorrow.app)</span>
-              <span class="cost-val" data-item="domain">€15 / yr</span>
+              <span class="swatch cost-seg-licenses" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Licenses &amp; certificates</strong> (app store accounts and code-signing certificates)</span>
+              <span class="cost-val" data-item="licenses">€20 / mo</span>
             </li>
             <li>
               <span class="swatch cost-seg-hosting" aria-hidden="true"></span>
-              <span class="cost-name"><strong>Hosting &amp; email</strong> (Cloudflare Workers/D1/R2, Resend, Proton)</span>
-              <span class="cost-val" data-item="hosting">€0 / mo (free tiers)</span>
+              <span class="cost-name"><strong>Hosting, email &amp; domain</strong> (servers, mailbox, and domain)</span>
+              <span class="cost-val" data-item="hosting">€15 / mo</span>
             </li>
           </ul>
 
           <div class="coverage-box">
             <div class="coverage-head">
-              <span id="coverage-label">Contributions received so far: €0.00 of €179 first-year costs</span>
+              <span id="coverage-label">Contributions received so far: €0.00 (monthly target: €285/mo)</span>
               <span class="small" id="coverage-pct">0%</span>
             </div>
             <div class="coverage-bar-wrap">
-              <svg class="coverage-bar" viewBox="0 0 1000 14" preserveAspectRatio="none" role="img" aria-label="Progress toward covering KeepTomorrow running costs">
+              <svg class="coverage-bar" viewBox="0 0 1000 14" preserveAspectRatio="none" role="img" aria-label="Contributions received compared to one month of running costs">
                 <rect class="coverage-fill" id="coverage-fill" x="0" y="0" width="0" height="14"></rect>
               </svg>
             </div>
           </div>
 
-          <p class="small">EUR figures for USD fees (Apple $99/yr, Google Play $25 one-time) are rounded estimates. Hosting and email currently run on free plans and will be updated here if usage outgrows them.</p>
+          <p class="small">Estimated monthly averages. Annual and one-time fees are averaged over 12 months. These figures cover direct operating expenses only; all development time is contributed for free.</p>
         </div>
       </section>
 
       <section class="row" id="promise">
         <h2>Where every contribution goes</h2>
         <div>
-          <p>KeepTomorrow is not run for personal profit. Voluntary contributions go toward keeping the project running: hosting, domain registration, email delivery, app store memberships, code-signing certificates, and ongoing open-source development.</p>
+          <p>KeepTomorrow is not run for personal profit. Voluntary contributions go toward keeping the project running: development and AI-assisted list updates, build and testing infrastructure, licenses and certificates, hosting, email, and domain costs.</p>
           <p>If contributions ever exceed KeepTomorrow’s running costs and a reserve for upcoming renewals, we plan to donate surplus funds to independent gambling-support organizations and publish receipts on this page. This is a voluntary intention, not a charitable trust or earmarked donation on your behalf.</p>
+        </div>
+      </section>
+
+      <section class="row" id="code">
+        <h2>Help with the code</h2>
+        <div>
+          <p>You don’t need to contribute money to support KeepTomorrow. Reviewing the source code, reporting bugs, suggesting improvements, or opening a pull request helps keep the blocker transparent and stronger for everyone.</p>
+          <p><a href="https://github.com/KeepTomorrow/keeptomorrow">Review or contribute to the code on GitHub</a>.</p>
         </div>
       </section>
 

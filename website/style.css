@@ -339,6 +339,18 @@ nav a {
   color: var(--morning);
 }
 
+.button.secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 2px solid var(--sky);
+}
+
+.button.secondary:hover,
+.button.secondary:focus-visible {
+  background: var(--sky);
+  color: var(--morning);
+}
+
 .button:disabled {
   opacity: 0.6;
   cursor: progress;
@@ -1162,32 +1174,6 @@ footer p {
   color: var(--ink);
 }
 
-.cost-toggle {
-  display: inline-flex;
-  padding: 3px;
-  border: 1.5px solid rgba(20, 59, 51, 0.18);
-  border-radius: 999px;
-  background: var(--morning);
-  gap: 3px;
-}
-
-.cost-tab {
-  border: 0;
-  border-radius: 999px;
-  padding: 7px 14px;
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: 0.9rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.cost-tab[aria-pressed="true"] {
-  background: var(--sky);
-  color: var(--morning);
-}
-
 .cost-bar-wrap {
   margin-top: 18px;
   border-radius: 999px;
@@ -1202,29 +1188,24 @@ footer p {
   height: 22px;
 }
 
-.cost-seg-apple {
+.cost-seg-dev {
   fill: #2b6a5c;
   background: #2b6a5c;
 }
 
-.cost-seg-cert {
+.cost-seg-infra {
+  fill: #6e8c58;
+  background: #6e8c58;
+}
+
+.cost-seg-licenses {
   fill: #c77b2a;
   background: #c77b2a;
 }
 
-.cost-seg-play {
-  fill: #7a5c8f;
-  background: #7a5c8f;
-}
-
-.cost-seg-domain {
+.cost-seg-hosting {
   fill: #3b8299;
   background: #3b8299;
-}
-
-.cost-seg-hosting {
-  fill: #6e8c58;
-  background: #6e8c58;
 }
 
 .cost-legend {

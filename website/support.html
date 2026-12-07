@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Support &amp; Costs - KeepTomorrow</title>
+<meta name="description" content="Transparent breakdown of KeepTomorrow's running costs (hosting, domain, code-signing certificate, app stores), our non-profit intent, and our supporter list.">
+<link rel="canonical" href="https://keeptomorrow.app/support">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeepTomorrow">
+<meta property="og:title" content="Support &amp; Costs - KeepTomorrow">
+<meta property="og:description" content="See exactly what it costs to keep KeepTomorrow free and open source, plus our optional anonymous-by-default supporter list.">
+<meta property="og:url" content="https://keeptomorrow.app/support">
+<meta property="og:image" content="https://keeptomorrow.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/support.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="sky">
+  <div class="wrap">
+    <div class="bar">
+      <a class="name" href="/"><span class="k">K</span>eepTomorrow</a>
+      <nav aria-label="Main">
+        <a href="/faq">FAQ</a>
+        <a href="https://github.com/KeepTomorrow/keeptomorrow">Source code</a>
+        <a href="/privacy">Privacy</a>
+        <a class="nav-support" href="/support" aria-current="page">Support</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <section class="page-head">
+      <h1>Support KeepTomorrow</h1>
+      <p class="lead">KeepTomorrow is free, open source, and not run for personal profit. Every voluntary contribution goes back into running and improving the project.</p>
+      <div class="cta">
+        <a class="button" id="stripe-contribute" href="https://donate.stripe.com/3cIaEW9egd962y93DTaIM00" rel="noreferrer">Contribute via Stripe</a>
+      </div>
+      <p class="small support-note">Voluntary contribution via Stripe. Anonymous by default. Not a tax-deductible charity donation.</p>
+    </section>
+
+    <div class="rows">
+      <section class="row" id="costs">
+        <h2>What KeepTomorrow costs</h2>
+        <div class="cost-card">
+          <div class="cost-head">
+            <div>
+              <p class="cost-total" id="cost-total">€179</p>
+              <p class="small" id="cost-subtitle">First-year total (recurring €13.00/mo + €23 one-time setup)</p>
+            </div>
+            <div class="cost-toggle" role="group" aria-label="Cost view">
+              <button type="button" class="cost-tab" data-view="total" aria-pressed="true">First-year total</button>
+              <button type="button" class="cost-tab" data-view="monthly" aria-pressed="false">Monthly average</button>
+            </div>
+          </div>
+
+          <div class="cost-bar-wrap">
+            <svg class="cost-bar" id="cost-bar" viewBox="0 0 1000 28" preserveAspectRatio="none" role="img" aria-label="Colored breakdown of KeepTomorrow running costs">
+              <rect class="cost-seg-apple" data-seg="apple" x="0" y="0" width="514" height="28"></rect>
+              <rect class="cost-seg-cert" data-seg="cert" x="514" y="0" width="274" height="28"></rect>
+              <rect class="cost-seg-play" data-seg="play" x="788" y="0" width="128" height="28"></rect>
+              <rect class="cost-seg-domain" data-seg="domain" x="916" y="0" width="84" height="28"></rect>
+              <rect class="cost-seg-hosting" data-seg="hosting" x="1000" y="0" width="0" height="28"></rect>
+            </svg>
+          </div>
+
+          <ul class="cost-legend" id="cost-legend">
+            <li>
+              <span class="swatch cost-seg-apple" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Apple Developer Program</strong> (iPhone, iPad, Mac)</span>
+              <span class="cost-val" data-item="apple">€92 / yr</span>
+            </li>
+            <li>
+              <span class="swatch cost-seg-cert" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Windows code-signing certificate</strong> (Certum Open Source)</span>
+              <span class="cost-val" data-item="cert">€49 / yr</span>
+            </li>
+            <li>
+              <span class="swatch cost-seg-play" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Google Play Console</strong> (Android Play Store account)</span>
+              <span class="cost-val" data-item="play">€23 one-time</span>
+            </li>
+            <li>
+              <span class="swatch cost-seg-domain" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Domain</strong> (keeptomorrow.app)</span>
+              <span class="cost-val" data-item="domain">€15 / yr</span>
+            </li>
+            <li>
+              <span class="swatch cost-seg-hosting" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Hosting &amp; email</strong> (Cloudflare Workers/D1/R2, Resend, Proton)</span>
+              <span class="cost-val" data-item="hosting">€0 / mo (free tiers)</span>
+            </li>
+          </ul>
+
+          <div class="coverage-box">
+            <div class="coverage-head">
+              <span id="coverage-label">Contributions received so far: €0.00 of €179 first-year costs</span>
+              <span class="small" id="coverage-pct">0%</span>
+            </div>
+            <div class="coverage-bar-wrap">
+              <svg class="coverage-bar" viewBox="0 0 1000 14" preserveAspectRatio="none" role="img" aria-label="Progress toward covering KeepTomorrow running costs">
+                <rect class="coverage-fill" id="coverage-fill" x="0" y="0" width="0" height="14"></rect>
+              </svg>
+            </div>
+          </div>
+
+          <p class="small">EUR figures for USD fees (Apple $99/yr, Google Play $25 one-time) are rounded estimates. Hosting and email currently run on free plans and will be updated here if usage outgrows them.</p>
+        </div>
+      </section>
+
+      <section class="row" id="promise">
+        <h2>Where every contribution goes</h2>
+        <div>
+          <p>KeepTomorrow is not run for personal profit. Voluntary contributions go toward keeping the project running: hosting, domain registration, email delivery, app store memberships, code-signing certificates, and ongoing open-source development.</p>
+          <p>If contributions ever exceed KeepTomorrow’s running costs and a reserve for upcoming renewals, we plan to donate surplus funds to independent gambling-support organizations and publish receipts on this page. This is a voluntary intention, not a charitable trust or earmarked donation on your behalf.</p>
+        </div>
+      </section>
+
+      <section class="row" id="supporters">
+        <h2>Supporters</h2>
+        <div>
+          <p>All supporters appear as <strong>Anonymous</strong> by default. Your billing name and email are never shown. If you would like a name or initials listed instead, enter it in the optional public name field during Stripe checkout. You can write to <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a> anytime to remove or anonymize your entry.</p>
+          <div class="supporter-card">
+            <ul class="supporter-list" id="supporter-list">
+              <li class="supporter-empty">Loading supporter list...</li>
+            </ul>
+          </div>
+          <p class="small"><a href="/privacy#contributions">Read how contribution data is handled in our Privacy Policy</a>.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="More">
+      <a href="/faq">FAQ</a>
+      <a href="/support" aria-current="page">Support</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/security">Security</a>
+    </nav>
+    <p>KeepTomorrow is a self-exclusion tool for gambling. Free software under the <span class="nowrap">GPL-3.0</span> licence.</p>
+  </div>
+</footer>
+</body>
+</html>

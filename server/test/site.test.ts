@@ -83,6 +83,13 @@ describe("website", () => {
     const donateJs = await (await request("/donate.js")).text();
     expect(donateJs).toContain("https://donate.stripe.com/3cIaEW9egd962y93DTaIM00");
     expect(donateJs).not.toContain("ko-fi.com");
+
+    const support = await request("/support");
+    expect(support.status).toBe(200);
+    const supportHtml = await support.text();
+    expect(supportHtml).toContain("What KeepTomorrow costs");
+    expect(supportHtml).toContain("Anonymous");
+    expect(supportHtml).toContain("https://donate.stripe.com/3cIaEW9egd962y93DTaIM00");
   });
 
   it("presents the Light, Standard and Strict restriction levels and comparison table", async () => {

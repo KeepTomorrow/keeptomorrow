@@ -5,12 +5,14 @@ import { download, files } from "./files";
 import { HttpError, json, readJson, type Body } from "./http";
 import { report } from "./reports";
 import { stats } from "./stats";
+import { listSupporters, stripeWebhook } from "./supporters";
 import { confirm, setTrusted, stop } from "./trusted";
 import { windowsDownload } from "./windows-download";
 
 // Public endpoints, by "METHOD path".
 const publicRoutes: Record<string, (env: Env, body: Body) => Promise<Response>> = {
   "GET /api/stats": stats,
+  "GET /api/supporters": listSupporters,
   "POST /api/devices": register,
   "POST /api/report": report,
   "POST /api/trusted/confirm": confirm,
@@ -28,6 +30,7 @@ const deviceRoutes: Record<string, (env: Env, device: Device, body: Body) => Pro
 };
 
 async function api(request: Request, env: Env, path: string) {
+  if (request.method === "POST" && path === "/api/stripe/webhook") return stripeWebhook(request, env);
   const handler = publicRoutes[`${request.method} ${path}`];
   if (handler) return handler(env, await readJson(request));
   const [, id, rest = ""] = path.match(/^\/api\/devices\/([^/]+)(\/.*)?$/) ?? [];

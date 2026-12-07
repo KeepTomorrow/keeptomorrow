@@ -14,6 +14,7 @@ export default defineConfig(async () => ({
           TEST_RELEASE_SIGNING_KEY: releaseKey.privateKey.export({ format: "der", type: "pkcs8" }).toString("base64"),
           TEST_MIGRATIONS: await readD1Migrations("./migrations"),
           RESEND_API_KEY: "re_test",
+          STRIPE_WEBHOOK_SECRET: "whsec_test_secret_keeptomorrow",
           DEV_LOG_EMAIL: "", // tests mock Resend, even with DEV_LOG_EMAIL=1 in a local .dev.vars
         },
       },

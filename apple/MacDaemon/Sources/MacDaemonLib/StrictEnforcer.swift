@@ -45,7 +45,7 @@ public enum StrictEnforcer {
     /// Generates PF rules blocking direct UDP/TCP 53, DoT 853, and public DoH endpoints for non-root users.
     /// Root (KeepTomorrow's local DNS daemon) and loopback traffic remain allowed.
     public static func pfAnchorRules() -> String {
-        var lines: [String] = [
+        let lines: [String] = [
             "# Managed by KeepTomorrow Strict mode. Removed automatically on unlock or downgrade.",
             "table <kt_doh> const { \(blockedDohEndpoints.joined(separator: ", ")) }",
             "pass quick on lo0 all",

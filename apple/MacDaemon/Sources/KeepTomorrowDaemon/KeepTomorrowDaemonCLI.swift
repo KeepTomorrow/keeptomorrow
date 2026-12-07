@@ -33,7 +33,8 @@ struct KeepTomorrowDaemonCLI {
                 exit(1)
             }
             let user = args[1]
-            let days = args.count >= 3 ? (Int(args[2]) ?? Unlock.waitingPeriodDays) : Unlock.waitingPeriodDays
+            let defaultDays = Unlock.waitingDays(for: .waitingPeriod)
+            let days = args.count >= 3 ? (Int(args[2]) ?? defaultDays) : defaultDays
             do {
                 let code = StrictEnforcer.generateRecoveryCode()
                 guard let commands = StrictEnforcer.lockCommands(username: user, recoveryPassword: code) else {
@@ -79,7 +80,8 @@ struct KeepTomorrowDaemonCLI {
                 exit(1)
             }
             let user = args[1]
-            let days = args.count >= 3 ? (Int(args[2]) ?? Unlock.waitingPeriodDays) : Unlock.waitingPeriodDays
+            let defaultDays = Unlock.waitingDays(for: .waitingPeriod)
+            let days = args.count >= 3 ? (Int(args[2]) ?? defaultDays) : defaultDays
             do {
                 try writeHeartbeat(user: user, waitingDays: days)
             } catch {

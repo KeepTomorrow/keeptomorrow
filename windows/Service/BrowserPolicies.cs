@@ -12,33 +12,59 @@ internal static class BrowserPolicies
     private const string Firefox = @"SOFTWARE\Policies\Mozilla\Firefox";
     private const string NoProxy = """{"ProxyMode":"direct"}""";
 
-    private static readonly (string Path, string Name, object Value)[] Values =
+    private static readonly (string Path, string Name, object Value)[] DnsValues =
     [
-        .. new[] { @"SOFTWARE\Policies\Google\Chrome", @"SOFTWARE\Policies\Microsoft\Edge", Brave }.SelectMany(chromium =>
-            new (string, string, object)[] { (chromium, "DnsOverHttpsMode", "off"), (chromium, "ProxySettings", NoProxy) }),
-        (Brave, "TorDisabled", 1),
+        .. new[] { @"SOFTWARE\Policies\Google\Chrome", @"SOFTWARE\Policies\Microsoft\Edge", Brave }
+            .Select(chromium => (chromium, "DnsOverHttpsMode", (object)"off")),
         (Firefox + @"\DNSOverHTTPS", "Enabled", 0),
         (Firefox + @"\DNSOverHTTPS", "Locked", 1),
+    ];
+
+    private static readonly (string Path, string Name, object Value)[] ProxyValues =
+    [
+        .. new[] { @"SOFTWARE\Policies\Google\Chrome", @"SOFTWARE\Policies\Microsoft\Edge", Brave }
+            .Select(chromium => (chromium, "ProxySettings", (object)NoProxy)),
+        (Brave, "TorDisabled", 1),
         (Firefox + @"\Proxy", "Mode", "none"),
         (Firefox + @"\Proxy", "Locked", 1),
         (@"SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\Internet Settings", "ProxySettingsPerUser", 0),
     ];
 
-    public static bool AreApplied() => Values.All(value => Read(value.Path, value.Name)?.Equals(value.Value) == true);
+    public static bool AreApplied(bool blockProxies = true) =>
+        DnsValues.All(Has) && (blockProxies ? ProxyValues.All(Has) : ProxyValues.All(Absent));
 
-    public static void Apply()
+    public static void Apply(bool blockProxies = true)
     {
-        foreach (var (path, name, value) in Values)
+        Write(DnsValues);
+        if (blockProxies) Write(ProxyValues);
+        else Delete(ProxyValues);
+    }
+
+    /// <summary>Removes our values, and the keys they leave empty.</summary>
+    public static void Remove()
+    {
+        Delete(DnsValues);
+        Delete(ProxyValues);
+    }
+
+    private static bool Has((string Path, string Name, object Value) item) =>
+        Read(item.Path, item.Name)?.Equals(item.Value) == true;
+
+    private static bool Absent((string Path, string Name, object Value) item) =>
+        Read(item.Path, item.Name) is null;
+
+    private static void Write(IEnumerable<(string Path, string Name, object Value)> items)
+    {
+        foreach (var (path, name, value) in items)
         {
             using var key = Registry.LocalMachine.CreateSubKey(path);
             key.SetValue(name, value);
         }
     }
 
-    /// <summary>Removes our values, and the keys they leave empty.</summary>
-    public static void Remove()
+    private static void Delete(IEnumerable<(string Path, string Name, object Value)> items)
     {
-        foreach (var (path, name, _) in Values)
+        foreach (var (path, name, _) in items)
         {
             using (var key = Registry.LocalMachine.OpenSubKey(path, writable: true))
             {

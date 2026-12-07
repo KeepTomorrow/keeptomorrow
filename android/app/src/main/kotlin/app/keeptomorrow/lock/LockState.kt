@@ -6,9 +6,21 @@ import java.util.Base64
 /** How the lock can be lifted: by a trusted person's PIN, or by the user after a waiting period. */
 enum class UnlockMode { TRUSTED_PERSON, WAITING_PERIOD }
 
+/** How strict protection is: from a simple VPN filter to full device-owner lockdown. */
+enum class RestrictionLevel {
+    LIGHT, STANDARD, STRICT;
+
+    /** True when loosening or removing protection requires a PIN or waiting period. */
+    val requiresUnlock: Boolean get() = this >= STANDARD
+
+    /** True when Android device-owner policies must be in place. */
+    val requiresDeviceOwner: Boolean get() = this == STRICT
+}
+
 /** Everything the lock remembers. Plain, so the rules can be unit-tested. */
 class LockState(
     var locked: Boolean = false,
+    var level: RestrictionLevel = RestrictionLevel.STRICT,
     var mode: UnlockMode = UnlockMode.TRUSTED_PERSON,
     var pin: Pin.Hash? = null,
     var failures: Int = 0,
@@ -25,6 +37,7 @@ class LockState(
             val hash = p.getString("pin_hash", null)
             return LockState(
                 locked = p.getBoolean("locked", false),
+                level = RestrictionLevel.valueOf(p.getString("level", RestrictionLevel.STRICT.name)!!),
                 mode = UnlockMode.valueOf(p.getString("mode", UnlockMode.TRUSTED_PERSON.name)!!),
                 pin = if (salt != null && hash != null) {
                     Pin.Hash(decode(salt), decode(hash), p.getInt("pin_iterations", 0))
@@ -40,6 +53,7 @@ class LockState(
             context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
                 .clear()
                 .putBoolean("locked", state.locked)
+                .putString("level", state.level.name)
                 .putString("mode", state.mode.name)
                 .apply {
                     state.pin?.let {

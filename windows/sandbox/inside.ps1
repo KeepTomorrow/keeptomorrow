@@ -210,6 +210,22 @@ Log '== lock'
 Log "status: $(Ask @{ command = 'Status' })"
 Log "app before locking: $(App unlocked)"
 Log "bypass test app before locking: $(BypassApp)"
+
+# Restriction levels: Light -> Standard -> Strict (upgrades need no unlock), then Strict -> Standard (needs PIN).
+Log '== restriction levels'
+$light = Ask @{ command = 'Lock'; level = 'Light'; categories = @('Crypto') } | ConvertFrom-Json
+Log "light: ok=$($light.ok) level=$($light.status.level) admins=$(Admins) state=$(State) bypass=$(BypassApp)"
+Log "light toggle categories off without unlock: $(Ask @{ command = 'SetCategories'; categories = @() })"
+$std = Ask @{ command = 'Lock'; level = 'Standard'; mode = 'TrustedPerson'; newPin = '2580' } | ConvertFrom-Json
+Log "upgrade light -> standard: ok=$($std.ok) level=$($std.status.level) admins=$(Admins) state=$(State) bypass=$(BypassApp)"
+Log "standard remove without unlock: $(Ask @{ command = 'Remove' })"
+$upStrict = Ask @{ command = 'Lock'; level = 'Strict' } | ConvertFrom-Json
+Log "upgrade standard -> strict (no PIN): ok=$($upStrict.ok) level=$($upStrict.status.level) recoveryCode=$(if ($upStrict.recoveryCode) { 'given' } else { 'missing' }) admins=$(Admins) safetyNet=$(SafetyNet)"
+Log "strict downgrade without PIN: $(Ask @{ command = 'Lock'; level = 'Standard' })"
+$downStd = Ask @{ command = 'Lock'; pin = '2580'; level = 'Standard' } | ConvertFrom-Json
+Log "downgrade strict -> standard with PIN: ok=$($downStd.ok) level=$($downStd.status.level) admins=$(Admins) safetyNet=$(SafetyNet)"
+Log "remove standard with PIN: $(Ask @{ command = 'Remove'; pin = '2580' })"
+
 New-LocalUser kttest2 -Password (ConvertTo-SecureString $password -AsPlainText -Force) | Out-Null
 Add-LocalGroupMember -SID S-1-5-32-544 -Member kttest2
 Log "lock with a second admin around: $(Ask @{ command = 'Lock'; mode = 'TrustedPerson'; newPin = '2580' })"

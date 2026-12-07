@@ -12,12 +12,12 @@ namespace KeepTomorrow.Service;
 /// what our server was told (with this PC's secret there) and downloaded lists. The password is also encrypted
 /// for this PC (DPAPI), so a copy of the disk doesn't give it away.
 /// </summary>
-internal sealed class LockStore(string folder)
+internal sealed class LockStore(string folder, bool protectFolder = true)
 {
     private const string StateFile = "lock.json";
     private const string PasswordFile = "admin-password"; // Encrypted, kept on this PC only.
 
-    public LockStore() : this(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "KeepTomorrow"))
+    public LockStore() : this(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "KeepTomorrow"), protectFolder: true)
     {
     }
 
@@ -39,6 +39,8 @@ internal sealed class LockStore(string folder)
     public void SavePassword(string password) =>
         Write(PasswordFile, ProtectedData.Protect(Encoding.UTF8.GetBytes(password), null, DataProtectionScope.LocalMachine));
 
+    public void ClearPassword() => File.Delete(Path.Combine(folder, PasswordFile));
+
     /// <summary>Lifts the lock's files. What the server was told stays, so it can still hear that the lock was removed.</summary>
     public void Clear()
     {
@@ -56,7 +58,8 @@ internal sealed class LockStore(string folder)
     /// <summary>Creates the folder if needed, open to SYSTEM and administrators only, and returns it.</summary>
     public string CreateFolder()
     {
-        Protect(Directory.CreateDirectory(folder));
+        var dir = Directory.CreateDirectory(folder);
+        if (protectFolder) Protect(dir);
         return folder;
     }
 

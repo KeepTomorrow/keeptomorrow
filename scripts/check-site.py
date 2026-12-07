@@ -2,6 +2,7 @@
 
 Usage: python scripts/check-site.py
 """
+import json
 import re
 import sys
 import threading
@@ -41,6 +42,7 @@ class Page(HTMLParser):
         self.title = self.lang = None
         self.in_title = False
         self.inline = []
+        self.ldjson = None
         self.cur_label = self.consent = None
 
     def handle_starttag(self, tag, attrs):
@@ -61,7 +63,10 @@ class Page(HTMLParser):
         if any(n.startswith("on") for n in names):
             self.inline.append(f"handler on <{tag}>")
         if tag == "script" and "src" not in a:
-            self.inline.append("inline script")
+            if a.get("type") == "application/ld+json":
+                self.ldjson = []
+            else:
+                self.inline.append("inline script")
         for attr in ("href", "src"):
             if a.get(attr):
                 self.links.append(a[attr])
@@ -80,6 +85,12 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        if tag == "script" and self.ldjson is not None:
+            try:
+                json.loads("".join(self.ldjson))
+            except json.JSONDecodeError as e:
+                problems.append(f"{self.url}: invalid JSON-LD ({e})")
+            self.ldjson = None
         if tag == "label" and self.cur_label is not None:
             self.consent = " ".join("".join(self.cur_label).split())
             self.cur_label = None
@@ -98,6 +109,8 @@ class Page(HTMLParser):
     def handle_data(self, data):
         if self.in_title:
             self.title = (self.title or "") + data
+        if self.ldjson is not None:
+            self.ldjson.append(data)
         if self.cur_label is not None:
             self.cur_label.append(data)
 
@@ -147,6 +160,8 @@ for name in pages:
     visible = re.sub(r"<[^>]+>", " ", text)
     if forbidden := FORBIDDEN.search(visible):
         problems.append(f"{name}: forbidden word {forbidden.group(0)!r}")
+    if "\u2014" in text:
+        problems.append(f"{name}: contains em dash")
     parsed[name] = p
     for link in p.links:
         u = urlparse(urljoin(BASE + name, link))

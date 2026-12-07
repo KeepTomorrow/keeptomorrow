@@ -1,5 +1,9 @@
 package app.keeptomorrow.ui
 
+import android.app.Activity
+import android.net.VpnService
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.CircularProgressIndicator
@@ -20,6 +24,7 @@ import app.keeptomorrow.alerts.Contact
 import app.keeptomorrow.filter.Category
 import app.keeptomorrow.lock.Lock
 import app.keeptomorrow.lock.Pin
+import app.keeptomorrow.lock.RestrictionLevel
 import app.keeptomorrow.lock.Unlock
 import app.keeptomorrow.lock.UnlockMode
 import kotlinx.coroutines.launch
@@ -27,23 +32,37 @@ import kotlinx.coroutines.launch
 internal enum class LockStep { MODE, PIN, EMAIL, CATEGORIES, CONFIRM }
 
 /**
- * Choose how to unlock, the trusted person's PIN and whether they get emails, extra categories, then
- * lock. With [onCancel], it changes how a locked phone unlocks instead.
+ * Choose how to unlock (for Standard/Strict), the trusted person's PIN and whether they get emails,
+ * extra categories, then activate protection. With [onCancel], changes how a locked phone unlocks
+ * or upgrades an existing Light installation.
  */
 @Composable
-fun LockSetupScreen(onCancel: (() -> Unit)? = null, onLocked: () -> Unit) {
+fun LockSetupScreen(
+    level: RestrictionLevel = RestrictionLevel.STRICT,
+    upgrading: Boolean = false,
+    onCancel: (() -> Unit)? = null,
+    onBackToLevel: (() -> Unit)? = null,
+    onLocked: () -> Unit,
+) {
     val context = LocalContext.current
-    var step by remember { mutableStateOf(LockStep.MODE) }
+    val changing = onCancel != null && !upgrading
+    val available = remember { Category.available(context) }
+    val initialSteps = remember(level, changing, upgrading, available) {
+        lockSteps(mode = null, changing = changing || upgrading, categories = available, level = level)
+    }
+    var step by remember(level) { mutableStateOf(initialSteps.first()) }
     var mode by remember { mutableStateOf<UnlockMode?>(null) }
     var pin by remember { mutableStateOf<String?>(null) }
     var contact by remember { mutableStateOf(Alerts.contact(context)) }
     fun move(by: Int) {
-        val steps = lockSteps(mode, changing = onCancel != null, Category.available(context))
-        step = steps[steps.indexOf(step) + by]
+        val steps = lockSteps(mode, changing = changing || upgrading, available, level)
+        val nextIndex = steps.indexOf(step) + by
+        if (nextIndex < 0) (onCancel ?: onBackToLevel)?.invoke()
+        else step = steps[nextIndex]
     }
 
     when (step) {
-        LockStep.MODE -> ChooseMode(mode, onCancel, onChoose = { mode = it }) { move(1) }
+        LockStep.MODE -> ChooseMode(mode, onCancel ?: onBackToLevel, onChoose = { mode = it }) { move(1) }
         LockStep.PIN -> ChoosePin(onBack = { move(-1) }) {
             pin = it
             move(1)
@@ -52,22 +71,28 @@ fun LockSetupScreen(onCancel: (() -> Unit)? = null, onLocked: () -> Unit) {
             contact = it
             move(1)
         }
-        LockStep.CATEGORIES -> ChooseCategories(mode!!, onBack = { move(-1) }) { move(1) }
+        LockStep.CATEGORIES -> ChooseCategories(level, mode, onBack = { move(-1) }) { move(1) }
         LockStep.CONFIRM -> {
-            val emails = contact.takeIf { mode == UnlockMode.TRUSTED_PERSON } // A waiting period emails no one.
-            ConfirmLock(mode!!, pin, emails, onBack = { move(-1) }, onLocked)
+            val effectiveMode = if (level.requiresUnlock) mode!! else UnlockMode.WAITING_PERIOD
+            val emails = contact.takeIf { level.requiresUnlock && effectiveMode == UnlockMode.TRUSTED_PERSON }
+            ConfirmLock(level, effectiveMode, pin, emails, upgrading, onBack = { move(-1) }, onLocked)
         }
     }
 }
 
 /**
- * The steps in order. Changing a lock leaves the categories alone: Home switches them on, and
- * switching them off is an unlock action of its own. A build without category lists skips them.
+ * The steps in order. Light skips unlock mode/PIN/email. Changing or upgrading a lock leaves
+ * categories alone. A build without category lists skips them.
  */
-internal fun lockSteps(mode: UnlockMode?, changing: Boolean, categories: List<Category>) = listOfNotNull(
-    LockStep.MODE,
-    LockStep.PIN.takeIf { mode == UnlockMode.TRUSTED_PERSON },
-    LockStep.EMAIL.takeIf { mode == UnlockMode.TRUSTED_PERSON },
+internal fun lockSteps(
+    mode: UnlockMode?,
+    changing: Boolean,
+    categories: List<Category>,
+    level: RestrictionLevel = RestrictionLevel.STRICT,
+) = listOfNotNull(
+    LockStep.MODE.takeIf { level.requiresUnlock },
+    LockStep.PIN.takeIf { level.requiresUnlock && mode == UnlockMode.TRUSTED_PERSON },
+    LockStep.EMAIL.takeIf { level.requiresUnlock && mode == UnlockMode.TRUSTED_PERSON },
     LockStep.CATEGORIES.takeIf { !changing && categories.isNotEmpty() },
     LockStep.CONFIRM,
 )
@@ -169,7 +194,7 @@ private fun ChooseEmail(chosen: Contact?, onBack: () -> Unit, onDone: (Contact?)
 }
 
 @Composable
-private fun ChooseCategories(mode: UnlockMode, onBack: () -> Unit, onNext: () -> Unit) {
+private fun ChooseCategories(level: RestrictionLevel, mode: UnlockMode?, onBack: () -> Unit, onNext: () -> Unit) {
     val context = LocalContext.current
     var enabled by remember { mutableStateOf(Category.enabled(context)) }
     Page("Block more?", onBack = onBack, buttons = { MainButton("Continue", onClick = onNext) }) {
@@ -180,39 +205,77 @@ private fun ChooseCategories(mode: UnlockMode, onBack: () -> Unit, onNext: () ->
                 enabled = Category.enabled(context)
             }
         }
-        Paragraph("Once locked, switching one off needs ${approvalBy(mode)}.")
+        Paragraph(
+            if (level.requiresUnlock && mode != null) "Once locked, switching one off needs ${approvalBy(mode)}."
+            else "At Light level, you can switch these on or off anytime.",
+        )
     }
 }
 
 @Composable
-private fun ConfirmLock(mode: UnlockMode, pin: String?, contact: Contact?, onBack: () -> Unit, onLocked: () -> Unit) {
+private fun ConfirmLock(
+    level: RestrictionLevel,
+    mode: UnlockMode,
+    pin: String?,
+    contact: Contact?,
+    upgrading: Boolean,
+    onBack: () -> Unit,
+    onLocked: () -> Unit,
+) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var locking by remember { mutableStateOf(false) }
     val extras = Category.enabled(context).joinToString { it.title }
+
+    fun finishLock() {
+        locking = true
+        scope.launch {
+            val problems = io {
+                Lock.lock(context, mode, pin, level).also {
+                    if (level.requiresUnlock) Alerts.choose(context, contact)
+                }
+            }
+            val doneText = if (level.requiresUnlock) "Locked." else "Light protection is on."
+            context.toast(if (problems.isEmpty()) doneText else problems.joinToString("\n"))
+            onLocked()
+        }
+    }
+
+    val vpnPermission = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == Activity.RESULT_OK) finishLock()
+        else context.toast("Allow VPN permission so KeepTomorrow can block gambling sites.")
+    }
+
+    val actionLabel = when {
+        !level.requiresUnlock -> "Turn on Light protection"
+        upgrading -> "Upgrade to ${levelTitle(level)}"
+        else -> "Lock now"
+    }
+
     Page(
-        "Ready to lock",
+        if (level.requiresUnlock) "Ready to lock" else "Ready to protect",
         onBack = onBack.takeUnless { locking },
         buttons = {
-            MainButton("Lock now", enabled = !locking) {
-                locking = true
-                scope.launch {
-                    val problems = io { Lock.lock(context, mode, pin).also { Alerts.choose(context, contact) } }
-                    context.toast(if (problems.isEmpty()) "Locked." else problems.joinToString("\n"))
-                    onLocked()
-                }
+            MainButton(actionLabel, enabled = !locking) {
+                val consent = if (level.requiresDeviceOwner) null else VpnService.prepare(context)
+                if (consent != null) vpnPermission.launch(consent)
+                else finishLock()
             }
         },
     ) {
         Bullets(
             listOfNotNull(
+                "Restriction level: ${levelTitle(level)} (Free).",
                 "Gambling sites are blocked on this phone.",
                 if (extras.isNotEmpty()) "Also blocked: $extras." else null,
-                "KeepTomorrow can't be uninstalled or stopped.",
-                "Safe mode, factory reset, other VPNs and Private DNS are blocked.",
-                "To unlock you need ${approvalBy(mode)}.",
+                when (level) {
+                    RestrictionLevel.LIGHT -> "No device-owner setup. You can switch protection off or uninstall anytime."
+                    RestrictionLevel.STANDARD -> "No device-owner setup. In-app changes require your unlock, and you can upgrade to Strict anytime."
+                    RestrictionLevel.STRICT -> "KeepTomorrow can't be uninstalled or stopped. Safe mode, factory reset, other VPNs and Private DNS are blocked."
+                },
+                if (level.requiresUnlock) "To unlock, downgrade or remove the lock you need ${approvalBy(mode)}." else null,
                 when {
-                    mode != UnlockMode.TRUSTED_PERSON -> null
+                    !level.requiresUnlock || mode != UnlockMode.TRUSTED_PERSON -> null
                     contact != null -> "${contact.email} gets lock emails once they confirm."
                     else -> "No one gets lock emails."
                 },

@@ -20,4 +20,12 @@ public class LockStatusTests
         Assert.Equal([Category.Skins], status.On());
         Assert.Empty((status with { Available = [] }).On());
     }
+
+    [Fact]
+    public void CarriesRestrictionLevelAndDefaultsOlderPayloadsToStrict()
+    {
+        var light = JsonSerializer.Serialize(new LockStatus(true, Level: RestrictionLevel.Light), Protocol.Json);
+        Assert.Equal(RestrictionLevel.Light, JsonSerializer.Deserialize<LockStatus>(light, Protocol.Json)!.Level);
+        Assert.Equal(RestrictionLevel.Strict, JsonSerializer.Deserialize<LockStatus>("""{"locked":true}""", Protocol.Json)!.Level);
+    }
 }

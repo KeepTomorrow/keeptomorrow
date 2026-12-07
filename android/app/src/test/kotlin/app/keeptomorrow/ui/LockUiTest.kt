@@ -1,6 +1,7 @@
 package app.keeptomorrow.ui
 
 import app.keeptomorrow.filter.Category
+import app.keeptomorrow.lock.RestrictionLevel
 import app.keeptomorrow.lock.UnlockMode
 import app.keeptomorrow.ui.LockStep.CATEGORIES
 import app.keeptomorrow.ui.LockStep.CONFIRM
@@ -31,5 +32,11 @@ class LockUiTest {
     fun aBuildWithoutCategoryListsSkipsThem() {
         assertEquals(listOf(MODE, PIN, EMAIL, CONFIRM), lockSteps(UnlockMode.TRUSTED_PERSON, changing = false, emptyList()))
         assertEquals(listOf(MODE, CONFIRM), lockSteps(UnlockMode.WAITING_PERIOD, changing = false, emptyList()))
+    }
+
+    @Test
+    fun lightLevelSkipsUnlockSteps() {
+        assertEquals(listOf(CATEGORIES, CONFIRM), lockSteps(null, changing = false, all, RestrictionLevel.LIGHT))
+        assertEquals(listOf(CONFIRM), lockSteps(null, changing = false, emptyList(), RestrictionLevel.LIGHT))
     }
 }

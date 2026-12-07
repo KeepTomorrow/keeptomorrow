@@ -53,4 +53,14 @@ object Unlock {
 
     fun hasLapsed(state: LockState, now: Long): Boolean =
         readyAt(state)?.let { now >= it + USE_WITHIN_MS } == true
+
+    /** True when moving from [current] to [wanted] tightens restrictions (always allowed). */
+    fun isUpgrade(current: RestrictionLevel, wanted: RestrictionLevel): Boolean = wanted > current
+
+    /** True when moving from [current] to [wanted] loosens restrictions (requires an unlock). */
+    fun isDowngrade(current: RestrictionLevel, wanted: RestrictionLevel): Boolean = wanted < current
+
+    /** True when changing from [current] to [wanted] requires approval (PIN or waiting period). */
+    fun needsUnlockForLevel(current: RestrictionLevel, wanted: RestrictionLevel): Boolean =
+        current.requiresUnlock && isDowngrade(current, wanted)
 }

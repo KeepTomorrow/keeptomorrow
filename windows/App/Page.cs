@@ -136,6 +136,13 @@ internal sealed class Page : Panel
         return field;
     }
 
+    /// <summary>Adds a custom control that stretches to the page's content width.</summary>
+    public T FullWidth<T>(T control, Action<int> resize) where T : Control
+    {
+        control.Tag = resize;
+        return Add(control);
+    }
+
     /// <summary>
     /// A button along the bottom. The first one added sits on the right. The main one, which Enter presses, is
     /// filled, and so is one marked <paramref name="filled"/>: the step to take, but too big a step for Enter.
@@ -182,7 +189,14 @@ internal sealed class Page : Panel
     private bool Fit(Control control)
     {
         var width = content.Width - SystemInformation.VerticalScrollBarWidth - content.Padding.Horizontal - control.Margin.Horizontal;
-        if (control is not (Label or CheckBox or RadioButton) || width <= 0 || control.MaximumSize.Width == width) return false;
+        if (width <= 0) return false;
+        if (control.Tag is Action<int> resize)
+        {
+            if (control.Width == width) return false;
+            resize(width);
+            return true;
+        }
+        if (control is not (Label or CheckBox or RadioButton) || control.MaximumSize.Width == width) return false;
         control.MaximumSize = new Size(width, 0);
         return true;
     }

@@ -4,8 +4,11 @@ param(
     [ValidatePattern('^[0-9a-fA-F]{40}$')][string]$SignerThumbprint
 )
 $ErrorActionPreference = 'Stop'
+$dotnet = (Get-Command dotnet -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -First 1)
+if (-not $dotnet) { $dotnet = "$env:LOCALAPPDATA\Microsoft\dotnet\dotnet.exe" }
+if (-not (Test-Path $dotnet)) { throw 'Install the .NET 10 SDK first.' }
 $out = Join-Path $PSScriptRoot 'bin\portable'
-dotnet publish "$PSScriptRoot\PhoneSetup.csproj" -c Release -r win-x64 --self-contained -o $out `
+& $dotnet publish "$PSScriptRoot\PhoneSetup.csproj" -c Release -r win-x64 --self-contained -o $out `
     -p:PublishSingleFile=true -p:IncludeAllContentForSelfExtract=true -p:EnableCompressionInSingleFile=true `
     "-p:Version=$Version"
 if ($LASTEXITCODE) { throw 'Building Phone Setup failed.' }

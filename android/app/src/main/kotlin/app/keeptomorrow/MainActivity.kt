@@ -10,6 +10,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import app.keeptomorrow.lock.Policies
+import app.keeptomorrow.lock.RestrictionLevel
 import app.keeptomorrow.setup.PairingNotification
 import app.keeptomorrow.setup.PhoneSetup
 import app.keeptomorrow.ui.App
@@ -42,8 +43,11 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun refresh() {
-        // Only once notifications are on: the pairing code is typed into one.
-        if (Welcome.isDone(this) && !Policies.isOwner(this) && PairingNotification.canShow(this)) PhoneSetup.refresh(this)
+        // Only run device-owner pairing when the user actually chose Strict in the full build.
+        val wantsStrict = BuildConfig.SUPPORTS_STRICT && Welcome.chosenLevel(this) == RestrictionLevel.STRICT
+        if (Welcome.isDone(this) && wantsStrict && !Policies.isOwner(this) && PairingNotification.canShow(this)) {
+            PhoneSetup.refresh(this)
+        }
         update()
     }
 

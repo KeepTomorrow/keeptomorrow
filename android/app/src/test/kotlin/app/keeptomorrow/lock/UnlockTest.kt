@@ -68,4 +68,19 @@ class UnlockTest {
         assertFalse(Unlock.isReady(state, now = 30 * day))
         assertTrue(Unlock.isReady(state, now = 31 * day))
     }
+
+    @Test
+    fun upgradingLevelNeedsNoUnlockButDowngradingDoes() {
+        assertTrue(Unlock.isUpgrade(RestrictionLevel.LIGHT, RestrictionLevel.STANDARD))
+        assertTrue(Unlock.isUpgrade(RestrictionLevel.STANDARD, RestrictionLevel.STRICT))
+        assertFalse(Unlock.needsUnlockForLevel(RestrictionLevel.LIGHT, RestrictionLevel.STANDARD))
+        assertFalse(Unlock.needsUnlockForLevel(RestrictionLevel.STANDARD, RestrictionLevel.STRICT))
+
+        assertTrue(Unlock.isDowngrade(RestrictionLevel.STRICT, RestrictionLevel.STANDARD))
+        assertTrue(Unlock.isDowngrade(RestrictionLevel.STRICT, RestrictionLevel.LIGHT))
+        assertTrue(Unlock.isDowngrade(RestrictionLevel.STANDARD, RestrictionLevel.LIGHT))
+        assertTrue(Unlock.needsUnlockForLevel(RestrictionLevel.STRICT, RestrictionLevel.STANDARD))
+        assertTrue(Unlock.needsUnlockForLevel(RestrictionLevel.STRICT, RestrictionLevel.LIGHT))
+        assertTrue(Unlock.needsUnlockForLevel(RestrictionLevel.STANDARD, RestrictionLevel.LIGHT))
+    }
 }

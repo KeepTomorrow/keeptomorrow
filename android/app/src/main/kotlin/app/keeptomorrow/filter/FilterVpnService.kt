@@ -20,6 +20,7 @@ import android.system.StructPollfd
 import android.util.Log
 import app.keeptomorrow.lock.BypassApps
 import app.keeptomorrow.lock.LockState
+import app.keeptomorrow.lock.Policies
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -128,7 +129,9 @@ class FilterVpnService : VpnService() {
         val notice = ProtectionNotice.build(this)
         runCatching {
             if (Build.VERSION.SDK_INT >= 34) {
-                startForeground(ProtectionNotice.ID, notice, ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED)
+                val type = if (Policies.isOwner(this)) ServiceInfo.FOREGROUND_SERVICE_TYPE_SYSTEM_EXEMPTED
+                else ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE
+                startForeground(ProtectionNotice.ID, notice, type)
             } else {
                 startForeground(ProtectionNotice.ID, notice)
             }

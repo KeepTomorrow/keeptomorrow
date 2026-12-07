@@ -10,15 +10,51 @@ namespace KeepTomorrow.Service;
 /// ours. Its password, the recovery code, goes only to the trusted person, if there is one.
 /// Waiting periods count by our server's clock (<see cref="ServerClock"/>), the PIN's waits by this PC's.
 /// </summary>
-internal sealed class WindowsLock(LockStore store, Alerts alerts, Lists lists, SafetyNet safetyNet, ServerClock clock, ILogger<WindowsLock> log)
+internal sealed class WindowsLock
 {
+    internal sealed record HostOps(
+        Func<string, List<string>> OtherAdmins,
+        Func<string, bool> IsAdmin,
+        Action<string, bool> SetAdmin,
+        Action<string> CreateAdmin,
+        Action DeleteAdmin,
+        Action<string, int> ArmSafetyNet,
+        Action DisarmSafetyNet,
+        Func<RestrictionLevel, string[]> MissingProtection);
+
     private const string WrongPin = "Wrong PIN.";
     private const string TooManyTries = "Too many wrong tries.";
     private const string NoServerTime = "Starting the wait needs the internet, to check the date. Please connect and try again.";
 
+    private readonly LockStore store;
+    private readonly Alerts alerts;
+    private readonly Lists lists;
+    private readonly ServerClock clock;
+    private readonly ILogger<WindowsLock> log;
+    private readonly HostOps host;
     private readonly object gate = new();
     private Action<IReadOnlyList<Category>>? categoriesChanged;
     private DateTimeOffset askedTime;
+
+    public WindowsLock(LockStore store, Alerts alerts, Lists lists, SafetyNet safetyNet, ServerClock clock, ILogger<WindowsLock> log)
+        : this(store, alerts, lists, clock, log, new HostOps(
+            Accounts.OtherAdmins, Accounts.IsAdmin, Accounts.SetAdmin, Accounts.CreateAdmin, Accounts.DeleteAdmin,
+            safetyNet.Arm, safetyNet.Disarm, Protection.Missing))
+    {
+    }
+
+    internal WindowsLock(LockStore store, Alerts alerts, Lists lists, ServerClock clock, ILogger<WindowsLock> log, HostOps host)
+    {
+        this.store = store;
+        this.alerts = alerts;
+        this.lists = lists;
+        this.clock = clock;
+        this.log = log;
+        this.host = host;
+    }
+
+    /// <summary>Raised when the active restriction level changes, so protection rules update right away.</summary>
+    public event Action<RestrictionLevel>? LevelChanged;
 
     public Response Handle(Request request, string callerSid)
     {
@@ -37,9 +73,7 @@ internal sealed class WindowsLock(LockStore store, Alerts alerts, Lists lists, S
             {
                 Command.Status => Ok(state, now),
                 Command.Refresh => Refresh(state, now),
-                Command.Lock when request.Mode != UnlockMode.WaitingPeriod && !Pin.IsValid(request.NewPin ?? "") =>
-                    Fail($"The PIN needs at least {Pin.MinLength} digits.", state, now),
-                Command.Lock when request.Contact?.IsValid() == false => Fail("That email address or first name can't be used.", state, now),
+                Command.Lock when InvalidLockRequest(state, request) is { } error => Fail(error, state, now),
                 Command.Lock when state is null => Lock(null, request, callerSid, now),
                 _ when state is null => Fail("Not locked.", state, now),
                 Command.Unlock => TryPin(state, request.Pin ?? "", now),
@@ -58,6 +92,34 @@ internal sealed class WindowsLock(LockStore store, Alerts alerts, Lists lists, S
     public LockState? State()
     {
         lock (gate) return store.Load();
+    }
+
+    /// <summary>The level whose system protection rules should be enforced right now.</summary>
+    public RestrictionLevel EffectiveLevel()
+    {
+        try
+        {
+            return State()?.Level ?? RestrictionLevel.Strict;
+        }
+        catch (JsonException)
+        {
+            return RestrictionLevel.Strict;
+        }
+    }
+
+    private static bool KeepsUnlock(LockState? old, Request request, RestrictionLevel targetLevel) =>
+        old is not null && Levels.RequiresUnlock(old.Level) && Levels.RequiresUnlock(targetLevel)
+        && request.Mode is null && request.NewPin is null && request.Contact is null;
+
+    private static string? InvalidLockRequest(LockState? old, Request request)
+    {
+        var targetLevel = request.Level ?? old?.Level ?? RestrictionLevel.Strict;
+        if (!Levels.RequiresUnlock(targetLevel) || KeepsUnlock(old, request, targetLevel)) return null;
+        if (request.Mode != UnlockMode.WaitingPeriod && !Pin.IsValid(request.NewPin ?? ""))
+            return $"The PIN needs at least {Pin.MinLength} digits.";
+        if (request.Contact?.IsValid() == false)
+            return "That email address or first name can't be used.";
+        return null;
     }
 
     /// <summary>
@@ -142,42 +204,111 @@ internal sealed class WindowsLock(LockStore store, Alerts alerts, Lists lists, S
     }
 
     /// <summary>
-    /// Locks the PC, or changes how an existing lock (<paramref name="old"/>) unlocks and keeps its
-    /// categories. Either way our admin account gets a new password, so an earlier recovery code stops working.
+    /// Locks the PC at the chosen restriction level, or changes the level or unlock rules of an existing lock
+    /// (<paramref name="old"/>) while keeping its categories. Entering Strict takes admin rights and gives
+    /// our admin account a new password; leaving Strict restores admin rights and disarms the safety net.
     /// </summary>
     private Response Lock(LockState? old, Request request, string user, DateTimeOffset now)
     {
-        var mode = request.Mode ?? UnlockMode.TrustedPerson;
-        if (old is null && Accounts.OtherAdmins(user) is { Count: > 0 } others)
+        var level = request.Level ?? old?.Level ?? RestrictionLevel.Strict;
+        var wasStrict = old is not null && Levels.LocksAdminAccount(old.Level);
+        var willBeStrict = Levels.LocksAdminAccount(level);
+        var keepUnlock = KeepsUnlock(old, request, level);
+        var targetUser = old?.User ?? user;
+
+        if (willBeStrict && !wasStrict && host.OtherAdmins(targetUser) is { Count: > 0 } others)
         {
-            return Fail($"Make these accounts standard users first: {string.Join(", ", others)}.", null, now);
+            return Fail($"Make these accounts standard users first: {string.Join(", ", others)}.", old, now);
         }
 
-        var state = new LockState
+        LockState state;
+        if (!Levels.RequiresUnlock(level))
         {
-            Mode = mode,
-            PinHash = mode == UnlockMode.TrustedPerson ? Pin.Create(request.NewPin!) : null,
-            Categories = old?.Categories ?? Sorted(request.Categories),
-            User = user,
-            UserWasAdmin = old?.UserWasAdmin ?? Accounts.IsAdmin(user),
-        };
-        var password = NewRecoveryCode();
-        Accounts.CreateAdmin(password); // Before taking the user's rights, so there's always an admin.
-        store.SavePassword(password);
-        store.Save(state);
-        try
-        {
-            safetyNet.Arm(user, Unlock.WaitingDays(mode));
-            if (old is null) Accounts.SetAdmin(user, false);
+            state = new LockState
+            {
+                Level = level,
+                Mode = UnlockMode.WaitingPeriod,
+                Categories = old?.Categories ?? Sorted(request.Categories),
+                User = targetUser,
+            };
         }
-        catch when (old is null)
+        else if (keepUnlock)
         {
-            Remove(state, now);
-            throw;
+            state = new LockState
+            {
+                Level = level,
+                Mode = old!.Mode,
+                PinHash = old.PinHash,
+                Failures = old.Failures,
+                WaitUntil = old.WaitUntil,
+                UnlockRequestedAt = old.UnlockRequestedAt,
+                Categories = old.Categories,
+                User = targetUser,
+                UserWasAdmin = wasStrict ? old.UserWasAdmin : (willBeStrict && host.IsAdmin(targetUser)),
+            };
         }
+        else
+        {
+            var mode = request.Mode ?? UnlockMode.TrustedPerson;
+            state = new LockState
+            {
+                Level = level,
+                Mode = mode,
+                PinHash = mode == UnlockMode.TrustedPerson ? Pin.Create(request.NewPin!) : null,
+                Categories = old?.Categories ?? Sorted(request.Categories),
+                User = targetUser,
+                UserWasAdmin = wasStrict ? old!.UserWasAdmin : (willBeStrict && host.IsAdmin(targetUser)),
+            };
+        }
+
+        string? recoveryCode = null;
+        if (willBeStrict)
+        {
+            var password = NewRecoveryCode();
+            host.CreateAdmin(password); // Before taking the user's rights, so there's always an admin.
+            store.SavePassword(password);
+            store.Save(state);
+            try
+            {
+                host.ArmSafetyNet(targetUser, Unlock.WaitingDays(state.Mode));
+                if (!wasStrict) host.SetAdmin(targetUser, false);
+            }
+            catch when (!wasStrict)
+            {
+                if (state.UserWasAdmin) host.SetAdmin(targetUser, true);
+                host.DeleteAdmin();
+                host.DisarmSafetyNet();
+                store.ClearPassword();
+                if (old is not null) store.Save(old);
+                else store.Clear();
+                throw;
+            }
+            if (state.Mode == UnlockMode.TrustedPerson) recoveryCode = password;
+        }
+        else
+        {
+            store.Save(state);
+            if (wasStrict)
+            {
+                if (old!.UserWasAdmin) host.SetAdmin(targetUser, true);
+                host.DeleteAdmin();
+                host.DisarmSafetyNet();
+                store.ClearPassword();
+            }
+        }
+
         if (old is null) categoriesChanged?.Invoke(state.Categories);
-        alerts.Choose(mode == UnlockMode.TrustedPerson ? request.Contact : null); // A waiting period emails no one.
-        return new Response(true, Status: StatusOf(state, now), RecoveryCode: mode == UnlockMode.TrustedPerson ? password : null);
+        if (old?.Level != state.Level) LevelChanged?.Invoke(state.Level);
+        if (!Levels.RequiresUnlock(level))
+        {
+            if (old is not null && Levels.RequiresUnlock(old.Level)) alerts.Removed();
+            else alerts.Choose(null);
+        }
+        else if (!keepUnlock)
+        {
+            alerts.Choose(state.Mode == UnlockMode.TrustedPerson ? request.Contact : null); // A waiting period emails no one.
+        }
+        return new Response(true, Status: StatusOf(state, now), RecoveryCode: recoveryCode);
     }
 
     /// <summary>The trusted person may have confirmed since the last check-in, so the app coming to the front asks the server.</summary>
@@ -228,12 +359,16 @@ internal sealed class WindowsLock(LockStore store, Alerts alerts, Lists lists, S
     /// <summary>Admin rights back first, then our account goes, so there's always an admin.</summary>
     private Response Remove(LockState state, DateTimeOffset now)
     {
-        if (state.UserWasAdmin) Accounts.SetAdmin(state.User, true);
-        Accounts.DeleteAdmin();
+        if (Levels.LocksAdminAccount(state.Level))
+        {
+            if (state.UserWasAdmin) host.SetAdmin(state.User, true);
+            host.DeleteAdmin();
+            host.DisarmSafetyNet();
+        }
         store.Clear();
-        safetyNet.Disarm();
-        alerts.Removed();
+        if (Levels.RequiresUnlock(state.Level)) alerts.Removed();
         categoriesChanged?.Invoke([]);
+        LevelChanged?.Invoke(RestrictionLevel.Strict);
         return Ok(null, now);
     }
 
@@ -257,9 +392,9 @@ internal sealed class WindowsLock(LockStore store, Alerts alerts, Lists lists, S
 
     private LockStatus StatusOf(LockState? state, DateTimeOffset now)
     {
-        if (state is null) return new LockStatus(false, Missing: Protection.Missing()) { Available = lists.Available() };
-        var trusted = alerts.Status();
+        if (state is null) return new LockStatus(false, Missing: host.MissingProtection(RestrictionLevel.Strict)) { Available = lists.Available() };
+        var trusted = Levels.RequiresUnlock(state.Level) ? alerts.Status() : null;
         return new LockStatus(true, state.Mode, Unlock.ReadyAt(state), state.WaitUntil > now ? state.WaitUntil : null,
-            Unlock.IsReady(state, clock.Now()), state.Categories, Protection.Missing(), trusted?.Contact, trusted?.State) { Available = lists.Available() };
+            Unlock.IsReady(state, clock.Now()), state.Categories, host.MissingProtection(state.Level), trusted?.Contact, trusted?.State, state.Level) { Available = lists.Available() };
     }
 }

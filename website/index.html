@@ -7,12 +7,13 @@
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#2B6A5C">
-<title>KeepTomorrow</title>
-<meta name="description" content="KeepTomorrow is a free, open-source gambling blocker you can’t switch off on impulse.">
+<title>KeepTomorrow - Free Gambling Blocker for Android &amp; Windows</title>
+<meta name="description" content="Free, open-source gambling blocker for Android and Windows where you choose your restriction level, from a light filter to a full lock you can’t switch off on impulse.">
+<link rel="canonical" href="https://keeptomorrow.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KeepTomorrow">
-<meta property="og:title" content="KeepTomorrow">
-<meta property="og:description" content="A gambling blocker you can’t switch off on impulse. Free and open source.">
+<meta property="og:title" content="KeepTomorrow - Free Gambling Blocker for Android &amp; Windows">
+<meta property="og:description" content="Free, open-source gambling blocker for Android and Windows where you choose your restriction level: Light, Standard or Strict. Blocks 700,000+ gambling sites.">
 <meta property="og:url" content="https://keeptomorrow.app/">
 <meta property="og:image" content="https://keeptomorrow.app/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,9 +24,47 @@
 <link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
 <script src="/home.js" defer></script>
+<script src="/levels.js" defer></script>
 <script src="/why.js" defer></script>
 <script src="/donate.js" defer></script>
 <script src="/windows-downloads.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "KeepTomorrow",
+      "url": "https://keeptomorrow.app/",
+      "downloadUrl": "https://keeptomorrow.app/get-android",
+      "image": "https://keeptomorrow.app/og.png",
+      "description": "Free, open-source gambling blocker for Android and Windows where you choose your level of restriction, from a light filter to a full lock you can’t switch off on impulse. Blocks over 700,000 casinos, betting, skin gambling and live card-breaking sites.",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Android 11+, Windows 10, Windows 11",
+      "softwareVersion": "1.0.0-beta.4",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+      "author": {
+        "@type": "Person",
+        "name": "Mattias Schmidt"
+      },
+      "sameAs": [
+        "https://github.com/KeepTomorrow/keeptomorrow"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "name": "KeepTomorrow",
+      "url": "https://keeptomorrow.app/"
+    }
+  ]
+}
+</script>
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -33,6 +72,7 @@
   <div class="wrap">
     <div class="bar">
       <nav aria-label="Main">
+        <a href="/faq">FAQ</a>
         <a href="https://github.com/KeepTomorrow/keeptomorrow">Source code</a>
         <a href="/privacy">Privacy</a>
       </nav>
@@ -48,15 +88,17 @@
 <main id="main">
   <div class="wrap">
     <section class="hero">
-      <h1>A gambling blocker you can’t switch off on impulse.</h1>
+      <h1>A gambling blocker as strict as you choose.</h1>
+      <p class="lead">Start with a light filter you can install in seconds, or lock down your device so you can’t switch it off on impulse. Every level is free.</p>
       <div class="cta">
         <a class="button" href="/get-android">Download for Android</a>
         <span data-windows-fallback>
           <span class="small">Windows download coming soon</span>
           <template data-windows-download><a class="button" href="/download/windows">Download for Windows (x64)</a></template>
         </span>
-        <a href="/android-setup">Android setup guide</a>
-        <p class="small">For Android phones and Windows PCs only. We’re working on an iOS version and will share it here as soon as it’s ready.</p>
+        <a href="#levels">Compare levels</a>
+        <a href="/android-setup">Strict Android setup</a>
+        <p class="small">For Android phones and Windows PCs. Light and Standard editions are being prepared for Google Play, and we’re working on an iOS version too.</p>
         <div class="small funding-note">
           Free, forever. Optional donations keep KeepTomorrow running. Thank you!
           <details class="why funding-why">
@@ -86,18 +128,144 @@
       </dl>
     </section>
 
+    <section class="expand-section" id="what-makes-it-different">
+      <details class="expand">
+        <summary>
+          <h2>What makes KeepTomorrow different</h2>
+        </summary>
+        <div class="expand-body">
+          <ul>
+            <li><strong>You choose the level of restriction.</strong> Not everyone wants to hand over full device control on day one. Start with <strong>Light</strong> or <strong>Standard</strong> (quick setup, ready for Google Play), or go all the way to <strong>Strict</strong>, our hardest lock. Every level is free; you can upgrade anytime, and downgrading requires your unlock.</li>
+            <li><strong>Our hardest level closes real bypasses.</strong> Play Store blockers can’t use Android’s device-owner mode, leaving bypasses like Safe Mode and Private DNS open. In Strict mode, Android itself blocks uninstalling, Safe Mode, factory reset from Settings, Private DNS and VPN changes, and debugging. On Windows, Strict turns your account into a standard user so the service can’t be stopped on impulse.</li>
+            <li><strong>Accountability and cooling-off.</strong> On Standard and Strict, choose a 7-day wait that you can cancel, or give the unlock PIN to someone you trust, with optional email alerts if you start a 30-day fallback unlock or remove the lock.</li>
+            <li><strong>Wider, fresher blocklist.</strong> Over 700,000 domains updated automatically, covering CS2, Rust and Roblox skin gambling, case battles and live card-breaking apps like Whatnot, plus optional crypto and trading toggles while keeping normal banks unblocked.</li>
+            <li><strong>Open source and verifiable.</strong> Published under the <span class="nowrap">GPL-3.0</span> licence with no subscription and no gambling-industry funding. All app and server code is <a href="https://github.com/KeepTomorrow/keeptomorrow">public on GitHub</a> to inspect or build from source, DNS filtering runs locally with zero browsing logs, and our signing fingerprint is published below.</li>
+          </ul>
+          <p class="small">More answers, including how it compares to Gamban and BetBlocker, are in the <a href="/faq">FAQ</a>.</p>
+        </div>
+      </details>
+    </section>
+
+    <section class="levels" id="levels" data-level="strict" aria-labelledby="levels-heading">
+      <div class="levels-head">
+        <h2 id="levels-heading">Choose your level of restriction</h2>
+        <p class="small">Every level is free. Slide or select a level to compare what each one enforces.</p>
+      </div>
+      <div class="levels-card">
+        <div class="level-control">
+          <div class="level-stops" role="group" aria-label="Restriction levels">
+            <button type="button" class="level-stop" data-level-stop="0" aria-pressed="false">Light<span>Filter only</span></button>
+            <button type="button" class="level-stop" data-level-stop="1" aria-pressed="false">Standard<span>PIN or 7-day wait</span></button>
+            <button type="button" class="level-stop is-active" data-level-stop="2" aria-pressed="true">Strict<span>Full device lock</span></button>
+          </div>
+          <div class="level-slider-wrap">
+            <label class="sr-only" for="level-range">Restriction level</label>
+            <input class="level-range" id="level-range" type="range" min="0" max="2" step="1" value="2" aria-label="Restriction level">
+          </div>
+          <p class="level-summary" id="level-summary" aria-live="polite">Our full lock: Android device-owner mode or a Windows standard account so KeepTomorrow cannot be stopped or uninstalled on impulse.</p>
+        </div>
+        <div class="plan-scroll">
+          <table class="plan-table">
+            <thead>
+              <tr>
+                <th scope="col">Feature</th>
+                <th scope="col" data-level-col="light">
+                  <button type="button" class="plan-pick" data-level-pick="light">
+                    <span class="plan-name">Light</span>
+                    <span class="plan-price">Free</span>
+                    <span class="plan-tag">Play Store soon</span>
+                  </button>
+                </th>
+                <th scope="col" data-level-col="standard">
+                  <button type="button" class="plan-pick" data-level-pick="standard">
+                    <span class="plan-name">Standard</span>
+                    <span class="plan-price">Free</span>
+                    <span class="plan-tag">Play Store soon</span>
+                  </button>
+                </th>
+                <th scope="col" class="is-active" data-level-col="strict">
+                  <button type="button" class="plan-pick" data-level-pick="strict">
+                    <span class="plan-name">Strict</span>
+                    <span class="plan-price">Free</span>
+                    <span class="plan-tag">Direct APK &amp; Windows</span>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">700,000+ gambling sites blocked</th>
+                <td class="plan-yes" data-level-col="light">Yes</td>
+                <td class="plan-yes" data-level-col="standard">Yes</td>
+                <td class="plan-yes is-active" data-level-col="strict">Yes</td>
+              </tr>
+              <tr>
+                <th scope="row">Optional crypto, trading &amp; skins</th>
+                <td class="plan-yes" data-level-col="light">Yes</td>
+                <td class="plan-yes" data-level-col="standard">Yes</td>
+                <td class="plan-yes is-active" data-level-col="strict">Yes</td>
+              </tr>
+              <tr>
+                <th scope="row">Quick install (no account removal)</th>
+                <td class="plan-yes" data-level-col="light">Yes</td>
+                <td class="plan-yes" data-level-col="standard">Yes</td>
+                <td class="plan-no is-active" data-level-col="strict">No (Android)</td>
+              </tr>
+              <tr>
+                <th scope="row">7-day wait or trusted-person PIN</th>
+                <td class="plan-no" data-level-col="light">No</td>
+                <td class="plan-yes" data-level-col="standard">Yes</td>
+                <td class="plan-yes is-active" data-level-col="strict">Yes</td>
+              </tr>
+              <tr>
+                <th scope="row">Optional trusted-person email alerts</th>
+                <td class="plan-no" data-level-col="light">No</td>
+                <td class="plan-yes" data-level-col="standard">Yes</td>
+                <td class="plan-yes is-active" data-level-col="strict">Yes</td>
+              </tr>
+              <tr>
+                <th scope="row">Blocks proxies, encrypted DNS &amp; bypass apps</th>
+                <td class="plan-no" data-level-col="light">No</td>
+                <td data-level-col="standard">Windows</td>
+                <td class="plan-yes is-active" data-level-col="strict">Yes</td>
+              </tr>
+              <tr>
+                <th scope="row">Blocks uninstall, Safe Mode &amp; admin changes</th>
+                <td class="plan-no" data-level-col="light">No</td>
+                <td class="plan-no" data-level-col="standard">No</td>
+                <td class="plan-yes is-active" data-level-col="strict">Yes</td>
+              </tr>
+              <tr>
+                <th scope="row">Upgrade to a stricter level</th>
+                <td class="plan-yes" data-level-col="light">Anytime</td>
+                <td class="plan-yes" data-level-col="standard">Anytime</td>
+                <td class="is-active" data-level-col="strict">Max level</td>
+              </tr>
+              <tr>
+                <th scope="row">Downgrade or remove</th>
+                <td data-level-col="light">Anytime</td>
+                <td class="plan-yes" data-level-col="standard">Needs unlock</td>
+                <td class="plan-yes is-active" data-level-col="strict">Needs unlock</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="levels-foot">You can always upgrade to a stricter level right away. Downgrading or removing a Standard or Strict lock requires your PIN or waiting period.</p>
+      </div>
+    </section>
+
     <div class="rows">
       <section class="row">
         <h2>It blocks gambling.</h2>
         <div>
-          <p>Casinos, betting, lotteries, skin gambling and live card-breaking platforms: over 700,000 addresses, on a list that updates itself. Crypto, trading and skin-trading sites are extras you can switch on.</p>
+          <p>Casinos, betting, lotteries, skin gambling and live card-breaking platforms: over 700,000 addresses, on a list that updates itself. Crypto, trading and skin-trading sites are extras you can switch on at any level.</p>
         </div>
       </section>
 
       <section class="row">
-        <h2>It stays on.</h2>
+        <h2>You choose how hard it is to undo.</h2>
         <div>
-          <div>Once you lock it, you need to complete your chosen unlock process before you can uninstall it.
+          <div>Light can be switched off anytime. On Standard and Strict, once you lock it, you need to complete your chosen unlock process before you can downgrade or remove it.
             <details class="why">
               <summary aria-label="Why does the blocker stay on?">Why?</summary>
               <p>You choose the boundary in advance, so you don’t have to make the same decision each time an urge hits. Blocking tools and self-exclusion are among the practical options in <a href="https://www.nice.org.uk/guidance/ng248/chapter/Recommendations#initial-support-for-people-experiencing-gambling-related-harms">NICE’s guidance on gambling harms</a>.</p>
@@ -150,12 +318,12 @@
         <h2>Before you install on Android</h2>
         <div>
           <ul>
-            <li>Use it on your own phone, with Android 11 or newer.</li>
-            <li>Connect to Wi-Fi and follow the <a href="/android-setup">step-by-step Android setup guide</a>.</li>
-            <li>Accounts on the phone, Google included, are removed during setup and added back after. Know your passwords.</li>
-            <li>Phones with a Secure Folder or a work profile may not work.</li>
-            <li>It won’t catch every site, and we can’t unlock your phone for you.</li>
-            <li>To remove it later: unlock, tap “Remove the lock”, then uninstall.</li>
+            <li>Use it on your own phone.</li>
+            <li><strong>Light and Standard:</strong> install and allow the local VPN. No account removal or pairing needed.</li>
+            <li><strong>Strict (device-owner lock):</strong> needs Android 11 or newer over Wi-Fi (or Android 10+ with a Windows PC), and temporarily removes personal accounts during setup. Follow the <a href="/android-setup">Strict Android setup guide</a>.</li>
+            <li>Phones with a Secure Folder or a work profile may not work with Strict mode.</li>
+            <li>It won’t catch every site, and we can’t unlock a Standard or Strict lock for you.</li>
+            <li>To downgrade or remove a locked setup later: unlock, choose your action in the app, then uninstall.</li>
             <li>Something broke? Write to <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a> with your phone model and Android version.</li>
           </ul>
         </div>
@@ -179,7 +347,7 @@
           <div>
             <p>Optional contributions help cover our monthly running costs and support further development of the app.</p>
             <a class="button" rel="noreferrer">Support KeepTomorrow</a>
-            <p class="small">Voluntary contribution via Stripe. Not a tax-deductible charity donation.</p>
+            <p class="small">Voluntary contribution via Ko-fi (PayPal). Not a tax-deductible charity donation.</p>
           </div>
         </section>
       </template>
@@ -190,6 +358,7 @@
 <footer>
   <div class="wrap">
     <nav aria-label="More">
+      <a href="/faq">FAQ</a>
       <a href="/privacy">Privacy</a>
       <a href="/terms">Terms</a>
       <a href="/impressum">Impressum</a>

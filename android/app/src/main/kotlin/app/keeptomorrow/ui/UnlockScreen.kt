@@ -21,6 +21,7 @@ import app.keeptomorrow.alerts.Alerts
 import app.keeptomorrow.filter.Category
 import app.keeptomorrow.lock.Lock
 import app.keeptomorrow.lock.LockState
+import app.keeptomorrow.lock.RestrictionLevel
 import app.keeptomorrow.lock.Unlock
 import app.keeptomorrow.lock.UnlockMode
 import kotlinx.coroutines.delay
@@ -47,7 +48,7 @@ fun UnlockScreen(lock: LockState, approved: MutableState<Boolean>, refresh: () -
     }
 
     if (approved.value || Unlock.isReady(lock, now)) {
-        return Unlocked(refresh) {
+        return Unlocked(lock, refresh) {
             approved.value = false
             onBack()
         }
@@ -108,13 +109,36 @@ private fun WaitingPeriod(lock: LockState, now: Long, refresh: () -> Unit) {
 
 /** One approved action, then the app locks again. A waiting-period unlock is used up by it. */
 @Composable
-private fun Unlocked(refresh: () -> Unit, onDone: () -> Unit) {
+private fun Unlocked(lock: LockState, refresh: () -> Unit, onDone: () -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
     var confirmRemove by remember { mutableStateOf(false) }
     var changing by remember { mutableStateOf(false) } // Kept here, so it ends with the unlock.
-    if (changing) return LockSetupScreen(onCancel = onDone) { onDone(); refresh() }
+    var downgrading by remember { mutableStateOf(false) }
+    if (changing) return LockSetupScreen(level = lock.level, onCancel = onDone) { onDone(); refresh() }
+    if (downgrading) {
+        val maxLevel = RestrictionLevel.entries[lock.level.ordinal - 1]
+        var picked by remember { mutableStateOf(maxLevel) }
+        return Page(
+            "Change restriction level",
+            onBack = { if (!busy) downgrading = false },
+            buttons = {
+                MainButton("Switch to ${levelTitle(picked)}", enabled = !busy) {
+                    busy = true
+                    scope.launch {
+                        val problems = io { Lock.downgrade(context, picked) }
+                        context.toast(if (problems.isEmpty()) "Switched to ${levelTitle(picked)}." else problems.joinToString("\n"))
+                        onDone()
+                        refresh()
+                    }
+                }
+            },
+        ) {
+            Paragraph("Choose a lighter level. After this change, KeepTomorrow locks again (or switches to Light filter mode).")
+            LevelPicker(selected = picked, maxLevel = maxLevel) { picked = it }
+        }
+    }
     val run = { done: String, work: () -> List<String> ->
         busy = true
         scope.launch {
@@ -127,13 +151,18 @@ private fun Unlocked(refresh: () -> Unit, onDone: () -> Unit) {
     // Back waits for a running action: leaving would skip the refresh that shows the unlock is used up.
     Page("Unlocked", onBack = { if (!busy) onDone() }) {
         Paragraph("Choose one thing to do. After that, KeepTomorrow locks again.")
-        OtherButton("Allow developer options for 1 hour", enabled = !busy) {
-            run("Developer options are allowed for 1 hour.") { Lock.allowMaintenance(context) }
+        if (lock.level.requiresDeviceOwner) {
+            OtherButton("Allow developer options for 1 hour", enabled = !busy) {
+                run("Developer options are allowed for 1 hour.") { Lock.allowMaintenance(context) }
+            }
         }
         if (Category.enabled(context).isNotEmpty()) {
             OtherButton("Switch off the extra categories", enabled = !busy) {
                 run("Extra categories are off.") { Lock.clearCategories(context); emptyList() }
             }
+        }
+        if (lock.level.ordinal > 0) {
+            OtherButton("Change restriction level", enabled = !busy) { downgrading = true }
         }
         OtherButton("Change who can unlock it", enabled = !busy) { changing = true }
         OtherButton("Remove the lock", enabled = !busy) { confirmRemove = true }

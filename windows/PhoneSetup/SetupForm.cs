@@ -70,8 +70,8 @@ internal sealed class SetupForm : Form
 
     private void Welcome()
     {
-        var page = Open(Prepare, "Set up your Android phone");
-        page.Paragraph("Install KeepTomorrow from this PC, then choose your lock on the phone.");
+        var page = Open(Prepare, "Set up Strict mode on Android");
+        page.Paragraph("Install KeepTomorrow from this PC for Strict (device-owner) protection, then choose your lock on the phone. Light and Standard levels don’t need a PC.");
         page.Heading("What you’ll need");
         page.Bullets(["Your personal Android phone. Use Wi-Fi on Android 11 or newer, or a USB data cable on Android 10 or newer.",
             "A recent backup, your passwords and access to sign-in codes. You may need to remove accounts from the phone temporarily.",

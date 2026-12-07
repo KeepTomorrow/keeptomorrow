@@ -53,4 +53,53 @@ describe("website", () => {
     expect(response.headers.get("X-Frame-Options")).toBe("DENY");
     expect(response.headers.get("Referrer-Policy")).toBe("no-referrer");
   });
+
+  it("serves SEO metadata, FAQ, sitemap and robots.txt", async () => {
+    const home = await (await request("/")).text();
+    expect(home).toContain('<link rel="canonical" href="https://keeptomorrow.app/">');
+    expect(home).toContain('"@type": "SoftwareApplication"');
+    expect(home).toContain("What makes KeepTomorrow different");
+
+    const faq = await request("/faq");
+    expect(faq.status).toBe(200);
+    expect(faq.headers.get("Content-Type")).toContain("text/html");
+    const faqHtml = await faq.text();
+    expect(faqHtml).toContain('<link rel="canonical" href="https://keeptomorrow.app/faq">');
+    expect(faqHtml).toContain('"@type": "FAQPage"');
+
+    const sitemap = await request("/sitemap.xml");
+    expect(sitemap.status).toBe(200);
+    const sitemapXml = await sitemap.text();
+    expect(sitemapXml).toContain("https://keeptomorrow.app/faq");
+    expect(sitemapXml).toContain("https://keeptomorrow.app/android-setup");
+    expect(sitemapXml).not.toContain("/impressum");
+
+    const robots = await request("/robots.txt");
+    expect(robots.status).toBe(200);
+    const robotsTxt = await robots.text();
+    expect(robotsTxt).toContain("Sitemap: https://keeptomorrow.app/sitemap.xml");
+    expect(robotsTxt).toContain("Disallow: /api/");
+
+    const donateJs = await (await request("/donate.js")).text();
+    expect(donateJs).toContain("https://ko-fi.com/mattiassch");
+    expect(donateJs).not.toContain("stripe.com");
+  });
+
+  it("presents the Light, Standard and Strict restriction levels and comparison table", async () => {
+    const home = await (await request("/")).text();
+    expect(home).toContain('id="levels"');
+    expect(home).toContain('id="level-range"');
+    expect(home).toContain('src="/levels.js"');
+    expect(home).toContain("Light");
+    expect(home).toContain("Standard");
+    expect(home).toContain("Strict");
+    expect(home).toContain("Downgrading or removing a Standard or Strict lock requires your PIN or waiting period.");
+
+    const levelsJs = await request("/levels.js");
+    expect(levelsJs.status).toBe(200);
+    expect(await levelsJs.text()).toContain("level-range");
+
+    const faq = await (await request("/faq")).text();
+    expect(faq).toContain('id="restriction-levels"');
+  });
 });

@@ -14,7 +14,7 @@ namespace KeepTomorrow.App;
 /// </summary>
 internal sealed class MainForm : Form
 {
-    private enum Step { Mode, Pin, Email, Categories, Confirm }
+    private enum Step { Level, Mode, Pin, Email, Categories, Confirm }
 
     private const int WmActivateApp = 0x001C;
 
@@ -35,8 +35,8 @@ internal sealed class MainForm : Form
             ForeColor = Theme.Ink;
         }
         StartPosition = FormStartPosition.CenterScreen;
-        ClientSize = LogicalToDeviceUnits(new Size(620, 640)); // Wide enough for three buttons in a row.
-        MinimumSize = LogicalToDeviceUnits(new Size(420, 480));
+        ClientSize = LogicalToDeviceUnits(new Size(680, 680)); // Wide enough for the level comparison table and three buttons.
+        MinimumSize = LogicalToDeviceUnits(new Size(500, 500));
         Controls.Add(current);
         Controls.Add(new Band()); // After the page, so it docks first and the page fills the rest.
         var clock = new System.Windows.Forms.Timer { Interval = 30_000, Enabled = true };
@@ -97,50 +97,70 @@ internal sealed class MainForm : Form
     {
         var page = new Page("KeepTomorrow");
         if (note is not null) page.Paragraph(note);
-        page.Paragraph("A self-exclusion tool for gambling. It blocks gambling sites on this PC, in every browser and app.");
+        page.Paragraph("A free self-exclusion tool for gambling. It blocks gambling sites on this PC, in every browser and app.");
         page.Heading("What it blocks");
         var extras = status.Available.Length > 0 ? $" If you like, also {Texts.InSentence(status.Available)}." : "";
         page.Paragraph("Casinos, betting, lotteries, and case-opening and skin-gambling sites." + extras);
-        page.Heading("Hard to undo, on purpose");
-        page.Paragraph("Once locked, your Windows account becomes a standard account, so KeepTomorrow can't be uninstalled or switched off on a bad day.");
-        page.Paragraph($"To unlock, you need your trusted person's PIN, or you ask and wait {Unlock.WaitingDays(UnlockMode.WaitingPeriod)} days.");
+        page.Heading("Choose your level of restriction");
+        page.Paragraph("Pick Light for a simple filter you can turn off anytime, Standard for an unlock barrier while keeping admin rights, or Strict for a full lock that turns your account into a standard user.");
+        page.Paragraph("Every level is free. You can upgrade to a stricter level anytime; downgrading requires your unlock.");
         page.Heading("Private");
         page.Paragraph("The filter runs on this PC. What you look up is never sent to us.");
-        var agree = page.Check("This is my own PC, and I understand the lock is hard to undo.");
-        var next = page.Button("Continue", () => Open(ChooseMode(new Setup(changing: false))), main: true);
+        var agree = page.Check("This is my own PC, and I understand how KeepTomorrow works.");
+        var next = page.Button("Continue", () => Open(ChooseLevel(new Setup(changing: false))), main: true);
         next.Enabled = false;
         agree.CheckedChanged += (_, _) => next.Enabled = agree.Checked;
         return page;
     }
 
-    /// <summary>Choices on the way to locking, or to changing who can unlock it (an unlock allows that).</summary>
-    private sealed class Setup(bool changing)
+    /// <summary>Choices on the way to locking, upgrading, or changing who can unlock it.</summary>
+    private sealed class Setup(bool changing, bool upgrading = false)
     {
         public bool Changing { get; } = changing;
+        public bool Upgrading { get; } = upgrading;
+        public RestrictionLevel Level { get; set; } = RestrictionLevel.Strict;
         public UnlockMode? Mode { get; set; }
         public string? Pin { get; set; }
         public Contact? Contact { get; set; }
         public HashSet<Category> Categories { get; } = [];
     }
 
-    /// <summary>The setup steps in order. Changing a lock leaves its categories alone, like on Android. A build without category lists skips them.</summary>
+    /// <summary>The setup steps in order. Changing or upgrading a lock leaves its categories alone. A build without category lists skips them.</summary>
     private Page StepPage(Setup setup, Step from, int by)
     {
+        var needsUnlock = Levels.RequiresUnlock(setup.Level);
         List<Step> steps =
         [
-            Step.Mode,
-            .. setup.Mode == UnlockMode.TrustedPerson ? new[] { Step.Pin, Step.Email } : [],
-            .. setup.Changing || status.Available.Length == 0 ? [] : new[] { Step.Categories },
+            .. setup.Changing ? [] : new[] { Step.Level },
+            .. needsUnlock ? new[] { Step.Mode } : [],
+            .. needsUnlock && setup.Mode == UnlockMode.TrustedPerson ? new[] { Step.Pin, Step.Email } : [],
+            .. setup.Changing || setup.Upgrading || status.Available.Length == 0 ? [] : new[] { Step.Categories },
             Step.Confirm,
         ];
         return steps[steps.IndexOf(from) + by] switch
         {
+            Step.Level => ChooseLevel(setup),
             Step.Mode => ChooseMode(setup),
             Step.Pin => ChoosePin(setup),
             Step.Email => ChooseEmail(setup),
             Step.Categories => ChooseCategories(setup),
             _ => ConfirmLock(setup),
         };
+    }
+
+    private Page ChooseLevel(Setup setup)
+    {
+        var min = setup.Upgrading ? (RestrictionLevel)((int)status.Level + 1) : RestrictionLevel.Light;
+        if (setup.Level < min) setup.Level = min;
+        var page = new Page(setup.Upgrading ? "Upgrade restriction level" : "Choose your restriction level");
+        page.Paragraph(setup.Upgrading
+            ? "You can always move to a stricter level right away. Downgrading later requires an unlock."
+            : "Slide or click a column to compare levels. Every level is free. You can always upgrade later; downgrading requires an unlock.");
+        var picker = AddLevelPicker(page, setup.Level, min: min);
+        picker.LevelChanged += level => setup.Level = level;
+        page.Button("Continue", () => Open(StepPage(setup, Step.Level, 1)), main: true);
+        page.Button("Back", () => Open(setup.Upgrading ? Home(null) : Welcome(null)));
+        return page;
     }
 
     private Page ChooseMode(Setup setup)
@@ -165,7 +185,7 @@ internal sealed class MainForm : Form
             });
         }
         if (setup.Changing) page.Button("Cancel", () => Open(Home(null))); // Ends the unlock.
-        else page.Button("Back", () => Open(Welcome(null)));
+        else page.Button("Back", () => Open(StepPage(setup, Step.Mode, -1)));
         return page;
     }
 
@@ -247,7 +267,9 @@ internal sealed class MainForm : Form
                 else setup.Categories.Remove(category);
             };
         }
-        page.Paragraph($"Once locked, switching one off needs {Texts.ApprovalBy(setup.Mode!.Value)}.");
+        page.Paragraph(Levels.RequiresUnlock(setup.Level)
+            ? $"Once locked, switching one off needs {Texts.ApprovalBy(setup.Mode!.Value)}."
+            : "At Light level, you can switch these on or off anytime.");
         page.Button("Continue", () => Open(StepPage(setup, Step.Categories, 1)), main: true);
         page.Button("Back", () => Open(StepPage(setup, Step.Categories, -1)));
         return page;
@@ -255,32 +277,58 @@ internal sealed class MainForm : Form
 
     private Page ConfirmLock(Setup setup)
     {
-        var mode = setup.Mode!.Value;
-        IEnumerable<Category> extras = setup.Changing ? status.On() : setup.Categories.Order();
-        var page = new Page("Ready to lock", unlocked: setup.Changing);
-        List<string> points = ["Gambling sites are blocked on this PC."];
+        var level = setup.Changing ? status.Level : setup.Level;
+        var needsUnlock = Levels.RequiresUnlock(level);
+        var mode = setup.Mode ?? UnlockMode.WaitingPeriod;
+        IEnumerable<Category> extras = setup.Changing || setup.Upgrading ? status.On() : setup.Categories.Order();
+        var page = new Page(needsUnlock ? "Ready to lock" : "Ready to protect", unlocked: setup.Changing);
+        List<string> points =
+        [
+            $"Restriction level: {Texts.LevelTitle(level)} (Free).",
+            "Gambling sites are blocked on this PC.",
+        ];
         if (extras.Any()) points.Add($"Also blocked: {string.Join(", ", extras.Select(Texts.Title))}.");
         if (!setup.Changing)
         {
-            points.Add("Your Windows account becomes a standard account, so KeepTomorrow can't be uninstalled or stopped.");
-            points.Add("Apps that get around the filter, like Tor Browser, Psiphon and Opera, are closed.");
+            if (Levels.LocksAdminAccount(level))
+            {
+                points.Add("Your Windows account becomes a standard account, so KeepTomorrow can't be uninstalled or stopped.");
+                points.Add("Apps that get around the filter, like Tor Browser, Psiphon and Opera, are closed.");
+            }
+            else if (Levels.BlocksBypasses(level))
+            {
+                points.Add("Your Windows account stays an administrator.");
+                points.Add("Apps that get around the filter, like Tor Browser, Psiphon and Opera, are closed.");
+            }
+            else
+            {
+                points.Add("Your Windows account stays an administrator, and you can switch protection off or uninstall anytime.");
+            }
         }
-        points.Add($"To unlock you need {Texts.ApprovalBy(mode)}.");
-        if (mode == UnlockMode.TrustedPerson)
+        if (needsUnlock)
         {
-            points.Add("Your trusted person gets a recovery code to write down.");
-            points.Add(setup.Contact is { } contact ? $"{contact.Email} gets lock emails once they confirm." : "No one gets lock emails.");
+            points.Add($"To unlock, downgrade or remove the lock you need {Texts.ApprovalBy(mode)}.");
+            if (mode == UnlockMode.TrustedPerson)
+            {
+                if (Levels.LocksAdminAccount(level)) points.Add("Your trusted person gets a recovery code to write down.");
+                points.Add(setup.Contact is { } contact ? $"{contact.Email} gets lock emails once they confirm." : "No one gets lock emails.");
+            }
         }
-        if (setup.Changing && status.Mode == UnlockMode.TrustedPerson) points.Add("The old recovery code stops working.");
+        if (setup.Changing && status.Mode == UnlockMode.TrustedPerson && Levels.LocksAdminAccount(level))
+            points.Add("The old recovery code stops working.");
         page.Bullets(points);
         var error = page.Error();
-        var emails = mode == UnlockMode.TrustedPerson ? setup.Contact : null; // A waiting period emails no one.
-        page.Button("Lock now", async () =>
+        var emails = needsUnlock && mode == UnlockMode.TrustedPerson ? setup.Contact : null;
+        var actionText = !needsUnlock ? "Turn on Light protection" : setup.Upgrading ? $"Upgrade to {Texts.LevelTitle(level)}" : "Lock now";
+        page.Button(actionText, async () =>
         {
-            var response = await Send(new Request(Command.Lock, unlockPin, mode, setup.Pin, [.. setup.Categories], emails));
+            var req = needsUnlock
+                ? new Request(Command.Lock, unlockPin, mode, setup.Pin, [.. setup.Categories], emails, level)
+                : new Request(Command.Lock, Categories: [.. setup.Categories], Level: RestrictionLevel.Light);
+            var response = await Send(req);
             if (!response.Ok) error.Text = response.Error;
             else if (response.RecoveryCode is { } code) Open(HandOver(code, setup.Changing));
-            else Open(Locked(setup.Changing));
+            else Open(Locked(setup.Changing, level));
         }, filled: true); // Not on Enter: locking is a step to take on purpose.
         page.Button("Back", () => Open(StepPage(setup, Step.Confirm, -1)));
         return page;
@@ -302,16 +350,17 @@ internal sealed class MainForm : Form
         page.Paragraph("Please write it down and keep it somewhere safe. It's shown only once.");
         page.Paragraph($"If KeepTomorrow ever stops working, this is the password of the Windows account {Protocol.AdminAccount}, which can remove it.");
         var written = page.Check("I wrote it down.");
-        var done = page.Button("Done", () => Open(Locked(changing)), main: true);
+        var done = page.Button("Done", () => Open(Locked(changing, RestrictionLevel.Strict)), main: true);
         done.Enabled = false;
         written.CheckedChanged += (_, _) => done.Enabled = written.Checked;
         return page;
     }
 
-    /// <summary>Locking takes the account's admin rights, but the open sign-in keeps them until it ends.</summary>
-    private Page Locked(bool changing)
+    /// <summary>Strict locking takes the account's admin rights, but the open sign-in keeps them until it ends.</summary>
+    private Page Locked(bool changing, RestrictionLevel level)
     {
         if (changing) return Home("Locked again.");
+        if (!Levels.LocksAdminAccount(level)) return Home($"{Texts.LevelTitle(level)} protection is on.");
         if (!SignInIsAdmin()) return Home("Locked.");
         var page = new Page("Locked");
         page.Paragraph("Gambling sites are blocked on this PC.");
@@ -321,28 +370,80 @@ internal sealed class MainForm : Form
         return page;
     }
 
-    /// <summary>What the user sees while locked: whether it's protected, extra categories, and the ways out.</summary>
+    /// <summary>Instant upgrade from Standard to Strict, keeping the existing unlock mode, PIN and trusted person.</summary>
+    private Page UpgradeToStrict()
+    {
+        var page = new Page("Upgrade to Strict");
+        page.Paragraph("You can always upgrade to a stricter level right away. Your existing unlock method, categories and trusted person stay the same.");
+        AddLevelPicker(page, RestrictionLevel.Strict, min: RestrictionLevel.Strict);
+        var error = page.Error();
+        page.Button("Upgrade to Strict", async () =>
+        {
+            var response = await Send(new Request(Command.Lock, Level: RestrictionLevel.Strict));
+            if (!response.Ok) error.Text = response.Error;
+            else if (response.RecoveryCode is { } code) Open(HandOver(code, changing: false));
+            else Open(Locked(changing: false, RestrictionLevel.Strict));
+        }, filled: true);
+        page.Button("Back", () => Open(Home(null)));
+        return page;
+    }
+
+    /// <summary>Downgrading to a lighter restriction level after an unlock has been approved.</summary>
+    private Page DowngradeLevel()
+    {
+        var max = (RestrictionLevel)((int)status.Level - 1);
+        var picked = max;
+        var page = new Page("Change restriction level", unlocked: true);
+        page.Paragraph("Choose a lighter level. After this change, KeepTomorrow locks again (or switches to Light filter mode).");
+        var picker = AddLevelPicker(page, picked, max: max);
+        var error = page.Error();
+        var apply = page.Button($"Switch to {Texts.LevelTitle(picked)}", async () =>
+        {
+            var leavingStrict = Levels.LocksAdminAccount(status.Level);
+            var response = await Send(new Request(Command.Lock, unlockPin, Level: picked));
+            if (!response.Ok)
+            {
+                error.Text = response.Error;
+                return;
+            }
+            var note = leavingStrict
+                ? $"Switched to {Texts.LevelTitle(picked)}. Sign out of Windows once to restore admin rights."
+                : $"Switched to {Texts.LevelTitle(picked)}.";
+            Open(Home(note));
+        }, main: true);
+        picker.LevelChanged += level =>
+        {
+            picked = level;
+            apply.Text = $"Switch to {Texts.LevelTitle(level)}";
+        };
+        page.Button("Back", () => Open(Unlocked()));
+        return page;
+    }
+
+    /// <summary>What the user sees while protected: level, extra categories, upgrade path and ways out.</summary>
     private Page Home(string? note)
     {
-        var mode = status.Mode!.Value;
+        var level = status.Level;
+        var needsUnlock = Levels.RequiresUnlock(level);
+        var mode = status.Mode ?? UnlockMode.WaitingPeriod;
         var categories = status.Categories ?? [];
         List<string> problems = [];
         if (status.Missing is { Length: > 0 } missing)
         {
             problems.Add($"Not in place: {string.Join(", ", missing)}. KeepTomorrow puts it back within a few minutes. If it stays, please restart the PC.");
         }
-        var signedInAsAdmin = SignInIsAdmin();
+        var signedInAsAdmin = Levels.LocksAdminAccount(level) && SignInIsAdmin();
         if (signedInAsAdmin) problems.Add("This sign-in still has admin rights. Please sign out of Windows once.");
 
         var page = new Page(problems.Count == 0 ? "Protected" : "Not fully protected");
         if (note is not null) page.Paragraph(note);
-        page.Paragraph("Gambling sites are blocked on this PC.");
+        page.Paragraph($"Gambling sites are blocked on this PC. Restriction level: {Texts.LevelTitle(level)}.");
         if (problems.Count > 0)
         {
             page.Error().Text = "Some protection is missing:";
             page.Bullets(problems);
         }
-        TrustedPersonEmails(page);
+        if (needsUnlock) TrustedPersonEmails(page);
         var offered = status.Available.Length > 0; // Builds from the public repo have no category lists.
         if (offered) page.Heading("Also block");
         var message = page.Error();
@@ -354,17 +455,46 @@ internal sealed class MainForm : Form
             {
                 if (box.Checked)
                 {
-                    message.Text = "Switching it off needs an unlock first.";
+                    if (needsUnlock)
+                    {
+                        message.Text = "Switching it off needs an unlock first.";
+                        return;
+                    }
+                    var off = await Send(new Request(Command.SetCategories, Categories: [.. categories.Where(c => c != category)]));
+                    if (off.Ok) Open(Home(null));
+                    else message.Text = off.Error;
                     return;
                 }
-                if (!Confirm($"Block {Texts.Title(category)}?", $"Switching it off later needs {Texts.ApprovalBy(mode)}.", "Block")) return;
+                if (needsUnlock && !Confirm($"Block {Texts.Title(category)}?", $"Switching it off later needs {Texts.ApprovalBy(mode)}.", "Block")) return;
                 var response = await Send(new Request(Command.SetCategories, Categories: [.. categories, category]));
                 if (response.Ok) Open(Home(null));
                 else message.Text = response.Error;
             };
         }
-        page.Paragraph(offered ? $"Unlocking or switching one off needs {Texts.ApprovalBy(mode)}." : $"Unlocking needs {Texts.ApprovalBy(mode)}.");
-        page.Button("Unlock options", () => Open(UnlockOptions()));
+        if (needsUnlock)
+        {
+            page.Paragraph(offered ? $"Unlocking, downgrading or switching one off needs {Texts.ApprovalBy(mode)}." : $"Unlocking or downgrading needs {Texts.ApprovalBy(mode)}.");
+        }
+        else
+        {
+            page.Paragraph("At Light level you can switch categories off, turn protection off, or upgrade to a stricter level anytime.");
+        }
+        if (level == RestrictionLevel.Light)
+        {
+            page.ContentButton("Upgrade restriction level", () => Open(ChooseLevel(new Setup(changing: false, upgrading: true) { Level = RestrictionLevel.Standard })));
+            page.Button("Turn off protection", async () =>
+            {
+                if (!Confirm("Turn off protection?", "Gambling sites won't be blocked anymore, and you can uninstall KeepTomorrow.", "Turn off")) return;
+                var response = await Send(new Request(Command.Remove));
+                if (response.Ok) Open(Welcome("Protection is off."));
+                else message.Text = response.Error;
+            });
+        }
+        else
+        {
+            if (level == RestrictionLevel.Standard) page.ContentButton("Upgrade to Strict", () => Open(UpgradeToStrict()));
+            page.Button("Unlock options", () => Open(UnlockOptions()));
+        }
         page.Button("Report a wrongly blocked site", () => Open(Report()));
         if (signedInAsAdmin) page.Button("Sign out now", SignOut, filled: true);
         return page;
@@ -488,17 +618,31 @@ internal sealed class MainForm : Form
                 else error.Text = response.Error;
             });
         }
-        page.ContentButton("Change who can unlock it", () => Open(ChooseMode(new Setup(changing: true) { Contact = status.Contact })));
+        page.ContentButton("Change restriction level", () => Open(DowngradeLevel()));
+        page.ContentButton("Change who can unlock it", () => Open(ChooseMode(new Setup(changing: true) { Level = status.Level, Contact = status.Contact })));
         page.ContentButton("Remove the lock", async () =>
         {
-            if (!Confirm("Remove the lock?", "Your Windows account gets its admin rights back, and KeepTomorrow can be uninstalled.", "Remove")) return;
+            var removeText = Levels.LocksAdminAccount(status.Level)
+                ? "Your Windows account gets its admin rights back, and KeepTomorrow can be uninstalled."
+                : "Gambling sites won't be blocked anymore, and KeepTomorrow can be uninstalled.";
+            if (!Confirm("Remove the lock?", removeText, "Remove")) return;
             if (current != page) return; // The window was left while asking, which ended the unlock.
             var response = await Send(new Request(Command.Remove, unlockPin));
-            if (response.Ok) Open(Welcome("The lock is removed. Sign out of Windows once, then you can uninstall KeepTomorrow."));
+            var doneText = Levels.LocksAdminAccount(status.Level)
+                ? "The lock is removed. Sign out of Windows once, then you can uninstall KeepTomorrow."
+                : "The lock is removed. You can uninstall KeepTomorrow now.";
+            if (response.Ok) Open(Welcome(doneText));
             else error.Text = response.Error;
         });
         page.Button("Back", () => Open(Home(null)));
         return page;
+    }
+
+    private static LevelPicker AddLevelPicker(Page page, RestrictionLevel initial,
+        RestrictionLevel min = RestrictionLevel.Light, RestrictionLevel max = RestrictionLevel.Strict)
+    {
+        var picker = new LevelPicker(initial, min, max);
+        return page.FullWidth(picker, picker.ResizeTo);
     }
 
     private void Open(Page next)

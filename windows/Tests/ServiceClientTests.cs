@@ -15,7 +15,7 @@ public class ServiceClientTests
         var received = Serve(new Response(true, Status: new LockStatus(true, UnlockMode.TrustedPerson, Categories: [Category.Skins])));
         var answer = await new ServiceClient(pipe, () => Environment.ProcessId).SendAsync(new Request(Command.Unlock, "2580"));
 
-        Assert.Equal("""{"command":"Unlock","pin":"2580","mode":null,"newPin":null,"categories":null,"contact":null}""", await received.WaitAsync(Wait));
+        Assert.Equal("""{"command":"Unlock","pin":"2580","mode":null,"newPin":null,"categories":null,"contact":null,"level":null}""", await received.WaitAsync(Wait));
         Assert.True(answer.Ok);
         Assert.Equal([Category.Skins], answer.Status!.Categories);
     }

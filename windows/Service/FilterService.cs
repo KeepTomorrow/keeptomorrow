@@ -48,11 +48,12 @@ internal sealed class FilterService(WindowsLock windowsLock, Lists lists, Safety
         using var timer = new PeriodicTimer(CheckEvery);
         try
         {
-            Protection.Ensure(log);
+            Protection.Ensure(log, windowsLock.EffectiveLevel());
+            windowsLock.LevelChanged += level => Protection.Ensure(log, level);
             while (await timer.WaitForNextTickAsync(stop))
             {
                 Beat(); // Not at start, so a service that keeps crashing never looks alive.
-                Protection.Ensure(log);
+                Protection.Ensure(log, windowsLock.EffectiveLevel());
             }
         }
         catch (OperationCanceledException)

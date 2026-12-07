@@ -16,24 +16,24 @@ import app.keeptomorrow.setup.PhoneSetup.Step
 
 /** Makes the app device owner, one step per screen. The steps come from [PhoneSetup]. */
 @Composable
-fun PhoneSetupScreen(step: Step, refresh: () -> Unit) {
+fun PhoneSetupScreen(step: Step, refresh: () -> Unit, onBack: (() -> Unit)? = null) {
     val context = LocalContext.current
     val open = { action: String -> context.startActivity(Intent(action)) }
     val checkAgain = @Composable { OtherButton("Check again", onClick = refresh) }
 
     when {
-        Build.VERSION.SDK_INT < 30 -> Page("This phone needs a computer") {
+        Build.VERSION.SDK_INT < 30 -> Page("This phone needs a computer", onBack = onBack) {
             Paragraph("Setting up without a computer needs Android 11 or newer. This phone has an older version.")
         }
 
-        step == Step.NeedWifi -> Page("Connect to Wi-Fi", buttons = {
+        step == Step.NeedWifi -> Page("Connect to Wi-Fi", onBack = onBack, buttons = {
             MainButton("Open Wi-Fi settings") { open(Settings.ACTION_WIFI_SETTINGS) }
             checkAgain()
         }) {
             Paragraph("Setup uses an Android feature that only works on Wi-Fi. Any network will do, even one without internet.")
         }
 
-        step == Step.NeedDeveloperOptions -> Page("Turn on developer options", buttons = {
+        step == Step.NeedDeveloperOptions -> Page("Turn on developer options", onBack = onBack, buttons = {
             MainButton("Open phone info") { open(Settings.ACTION_DEVICE_INFO_SETTINGS) }
             checkAgain()
         }) {
@@ -45,7 +45,7 @@ fun PhoneSetupScreen(step: Step, refresh: () -> Unit) {
             )
         }
 
-        step == Step.NeedWirelessDebugging -> Page("Turn on Wireless debugging", buttons = {
+        step == Step.NeedWirelessDebugging -> Page("Turn on Wireless debugging", onBack = onBack, buttons = {
             MainButton("Open developer options") { open(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS) }
             checkAgain()
         }) {
@@ -57,7 +57,7 @@ fun PhoneSetupScreen(step: Step, refresh: () -> Unit) {
             Paragraph("KeepTomorrow uses it once, to give itself the rights it needs. Once the lock is on, it's switched off.")
         }
 
-        step == Step.WaitingForCode -> Page("Pair with a code", buttons = {
+        step == Step.WaitingForCode -> Page("Pair with a code", onBack = onBack, buttons = {
             MainButton("Open developer options") { open(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS) }
             checkAgain()
         }) {
@@ -68,7 +68,7 @@ fun PhoneSetupScreen(step: Step, refresh: () -> Unit) {
             )
         }
 
-        step is Step.NeedCleanup -> Page("Remove accounts for now", buttons = {
+        step is Step.NeedCleanup -> Page("Remove accounts for now", onBack = onBack, buttons = {
             MainButton("Open accounts") { open(Settings.ACTION_SYNC_SETTINGS) }
             checkAgain()
         }) {
@@ -77,11 +77,11 @@ fun PhoneSetupScreen(step: Step, refresh: () -> Unit) {
             Paragraph("Your data stays in each account. You can sign in again right after setup.")
         }
 
-        step is Step.Failed -> Page("That didn't work", buttons = { MainButton("Try again", onClick = refresh) }) {
+        step is Step.Failed -> Page("That didn't work", onBack = onBack, buttons = { MainButton("Try again", onClick = refresh) }) {
             Paragraph(step.reason)
         }
 
-        else -> Page("Setting up") {
+        else -> Page("Setting up", onBack = onBack) {
             CircularProgressIndicator()
             Paragraph((step as? Step.Working)?.what ?: "One moment…")
         }
@@ -89,7 +89,7 @@ fun PhoneSetupScreen(step: Step, refresh: () -> Unit) {
 }
 
 @Composable
-fun NotificationsScreen(refresh: () -> Unit) {
+fun NotificationsScreen(refresh: () -> Unit, onBack: (() -> Unit)? = null) {
     val context = LocalContext.current
     val openSettings = {
         context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName))
@@ -98,7 +98,7 @@ fun NotificationsScreen(refresh: () -> Unit) {
         if (!PairingNotification.canShow(context)) openSettings() // Refused, or a channel is off: only Settings can help now.
         refresh()
     }
-    Page("Allow notifications", buttons = {
+    Page("Allow notifications", onBack = onBack, buttons = {
         MainButton("Allow notifications") {
             // The permission exists from Android 13. Without it to ask for, notifications were turned off in Settings.
             val canAsk = Build.VERSION.SDK_INT >= 33 &&

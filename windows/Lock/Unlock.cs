@@ -48,17 +48,37 @@ public static class Unlock
     /// <summary>Switching a category on is instant; switching one off needs an unlock, so blocking can't be undone on impulse.</summary>
     public static bool IsNeededFor(IEnumerable<Category> current, IEnumerable<Category> wanted) => current.Except(wanted).Any();
 
+    /// <summary>True when moving to a stricter restriction level.</summary>
+    public static bool IsUpgrade(RestrictionLevel current, RestrictionLevel wanted) => wanted > current;
+
+    /// <summary>True when moving to a lighter restriction level.</summary>
+    public static bool IsDowngrade(RestrictionLevel current, RestrictionLevel wanted) => wanted < current;
+
+    /// <summary>
+    /// True when <paramref name="request"/> only tightens the restriction level without changing who can unlock it.
+    /// </summary>
+    public static bool IsPureUpgrade(LockState state, Request request) =>
+        request.Command == Command.Lock
+        && request.Level is { } next
+        && IsUpgrade(state.Level, next)
+        && request.Mode is null
+        && request.NewPin is null
+        && request.Contact is null;
+
     public enum Approval { NotNeeded, Approved, NeedsUnlock, WrongPin, TryLater }
 
     /// <summary>
     /// Whether a change to a locked PC may go ahead: with the trusted person's PIN or, without one, after a
-    /// finished waiting period. Each approval allows one change, so it ends the unlock request.
+    /// finished waiting period. Light level needs no unlock, and upgrading to a stricter level without changing
+    /// who can unlock it is always allowed. Each approval allows one change, so it ends the unlock request.
     /// </summary>
     /// <param name="now">This PC's time, for the wait after wrong PINs.</param>
     /// <param name="waitNow">The time the waiting period counts by, or null if it isn't known.</param>
     public static Approval Approve(LockState state, Request request, DateTimeOffset now, DateTimeOffset? waitNow)
     {
+        if (!Levels.RequiresUnlock(state.Level)) return Approval.NotNeeded;
         if (request.Command == Command.SetCategories && !IsNeededFor(state.Categories, request.Categories ?? [])) return Approval.NotNeeded;
+        if (IsPureUpgrade(state, request)) return Approval.NotNeeded;
         var approval = request.Pin is null ? (IsReady(state, waitNow) ? Approval.Approved : Approval.NeedsUnlock)
             : TryPin(state, request.Pin, now) switch
             {

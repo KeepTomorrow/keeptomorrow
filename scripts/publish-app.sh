@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-APK=${1:-android/app/build/outputs/apk/release/app-release.apk}
+APK=${1:-android/app/build/outputs/apk/full/release/app-full-release.apk}
 OUT=$PWD/dist/app/v1
 TOOLS=$(ls -d ~/Android/Sdk/build-tools/*/ | sort -V | tail -1)
 PACKAGE="name='app\.keeptomorrow' versionCode='([0-9]+)' versionName='([^']+)'"

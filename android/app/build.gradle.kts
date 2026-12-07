@@ -20,9 +20,22 @@ android {
         applicationId = "app.keeptomorrow"
         minSdk = 29
         targetSdk = 36
-        versionCode = 4 // Locked phones update themselves only to a higher one (AppUpdates).
-        versionName = "1.0.0-beta.3"
+        versionCode = 5 // Locked phones update themselves only to a higher one (AppUpdates).
+        versionName = "1.0.0-beta.4"
         buildConfigField("String", "SERVER_URL", "\"https://keeptomorrow.app\"")
+    }
+
+    flavorDimensions += "edition"
+    productFlavors {
+        create("full") {
+            dimension = "edition"
+            buildConfigField("Boolean", "SUPPORTS_STRICT", "true")
+        }
+        create("play") {
+            dimension = "edition"
+            applicationIdSuffix = ".play"
+            buildConfigField("Boolean", "SUPPORTS_STRICT", "false")
+        }
     }
 
     signingConfigs {

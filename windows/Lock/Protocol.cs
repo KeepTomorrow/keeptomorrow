@@ -51,9 +51,9 @@ public enum Command
 }
 
 /// <summary>
-/// <see cref="Pin"/> is the trusted person's PIN that unlocks. <see cref="Mode"/>, <see cref="NewPin"/> and
-/// <see cref="Contact"/> (who gets lock emails, or no one) are for <see cref="Command.Lock"/>, <see cref="Categories"/>
-/// for locking and <see cref="Command.SetCategories"/>.
+/// <see cref="Pin"/> is the trusted person's PIN that unlocks. <see cref="Mode"/>, <see cref="NewPin"/>,
+/// <see cref="Contact"/> (who gets lock emails, or no one) and <see cref="Level"/> are for <see cref="Command.Lock"/>,
+/// <see cref="Categories"/> for locking and <see cref="Command.SetCategories"/>.
 /// </summary>
 public sealed record Request(
     Command Command,
@@ -61,10 +61,11 @@ public sealed record Request(
     UnlockMode? Mode = null,
     string? NewPin = null,
     Category[]? Categories = null,
-    Contact? Contact = null);
+    Contact? Contact = null,
+    RestrictionLevel? Level = null);
 
 /// <summary>
-/// <see cref="RecoveryCode"/> comes once, when locking with a trusted person, for them to keep.
+/// <see cref="RecoveryCode"/> comes once, when locking with a trusted person at Strict level, for them to keep.
 /// Without a <see cref="Status"/>, the service couldn't be reached.
 /// </summary>
 public sealed record Response(bool Ok, string? Error = null, LockStatus? Status = null, string? RecoveryCode = null);
@@ -83,7 +84,8 @@ public sealed record LockStatus(
     Category[]? Categories = null,
     string[]? Missing = null,
     Contact? Contact = null,
-    Trusted? Trusted = null)
+    Trusted? Trusted = null,
+    RestrictionLevel Level = RestrictionLevel.Strict)
 {
     /// <summary>
     /// The categories that have a list on this PC, the only ones the app offers. Builds from the public repo have

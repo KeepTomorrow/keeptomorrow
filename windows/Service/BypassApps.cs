@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Security.Cryptography;
 using System.Security.Cryptography.X509Certificates;
 using System.Text.Json;
+using KeepTomorrow.Lock;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
@@ -54,7 +55,7 @@ internal sealed class BypassApps(WindowsLock windowsLock, ILogger<BypassApps> lo
     {
         try
         {
-            return windowsLock.State() is not null;
+            return windowsLock.State() is { } state && Levels.BlocksBypasses(state.Level);
         }
         catch (JsonException)
         {

@@ -8,17 +8,34 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import app.keeptomorrow.filter.Category
+import app.keeptomorrow.lock.RestrictionLevel
 
-/** Remembers that the user read the welcome screen and agreed. */
+/** Remembers that the user read the welcome screen and whether they chose Strict setup. */
 object Welcome {
     private const val PREFS = "app"
     private const val KEY = "welcome_done"
+    private const val LEVEL = "chosen_level"
 
     fun isDone(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(KEY, false)
 
     fun done(context: Context) = set(context, true)
 
-    fun reset(context: Context) = set(context, false)
+    fun reset(context: Context) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit()
+            .putBoolean(KEY, false)
+            .remove(LEVEL)
+            .apply()
+    }
+
+    fun chosenLevel(context: Context): RestrictionLevel? =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(LEVEL, null)
+            ?.let { runCatching { RestrictionLevel.valueOf(it) }.getOrNull() }
+
+    fun chooseLevel(context: Context, level: RestrictionLevel?) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().apply {
+            if (level == null) remove(LEVEL) else putString(LEVEL, level.name)
+        }.apply()
+    }
 
     private fun set(context: Context, done: Boolean) =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(KEY, done).apply()
@@ -31,15 +48,15 @@ fun WelcomeScreen(onAgree: () -> Unit) {
         "KeepTomorrow",
         buttons = { MainButton("Continue", enabled = agreed, onClick = onAgree) },
     ) {
-        Paragraph("A self-exclusion tool for gambling. It blocks gambling sites on this phone, in every browser and app.")
+        Paragraph("A free self-exclusion tool for gambling. It blocks gambling sites on this phone, in every browser and app.")
         Heading("What it blocks")
         Paragraph(whatItBlocks(Category.available(LocalContext.current)))
-        Heading("Hard to undo, on purpose")
-        Paragraph("Once locked, KeepTomorrow can't be uninstalled or switched off on a bad day. Safe mode, factory reset and other ways around it are blocked too.")
-        Paragraph("To unlock, you need your trusted person's PIN, or you ask and wait 7 days.")
+        Heading("Choose your level of restriction")
+        Paragraph("Pick Light for a simple filter, Standard for a PIN or 7-day wait without removing accounts, or Strict for a full device-owner lock.")
+        Paragraph("Every level is free. You can upgrade to a stricter level anytime; downgrading requires your unlock.")
         Heading("Private")
         Paragraph("The filter runs on this phone. What you look up is never sent to us.")
-        Agree("This is my own phone, and I understand the lock is hard to undo.", agreed) { agreed = it }
+        Agree("This is my own phone, and I understand how KeepTomorrow works.", agreed) { agreed = it }
     }
 }
 

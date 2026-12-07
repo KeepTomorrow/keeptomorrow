@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /lists/
+Disallow: /app/
+Disallow: /windows/
+Disallow: /download
+Disallow: /confirm
+Disallow: /stop
+
+Sitemap: https://keeptomorrow.app/sitemap.xml

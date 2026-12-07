@@ -139,4 +139,38 @@ public class UnlockTests
     [Fact]
     public void AStateWithoutCategoriesHasNone() =>
         Assert.Empty(JsonSerializer.Deserialize<LockState>("""{"mode":"WaitingPeriod"}""", Protocol.Json)!.Categories);
+
+    [Fact]
+    public void OlderStateWithoutLevelDefaultsToStrict() =>
+        Assert.Equal(RestrictionLevel.Strict, JsonSerializer.Deserialize<LockState>("""{"mode":"WaitingPeriod"}""", Protocol.Json)!.Level);
+
+    [Fact]
+    public void LightLevelNeedsNoUnlockForChangesOrRemoval()
+    {
+        var light = new LockState { Level = RestrictionLevel.Light, Categories = [Category.Skins] };
+        Assert.Equal(Unlock.Approval.NotNeeded, Unlock.Approve(light, new(Command.SetCategories, Categories: []), Start, Start));
+        Assert.Equal(Unlock.Approval.NotNeeded, Unlock.Approve(light, new(Command.Remove), Start, Start));
+        Assert.Equal(Unlock.Approval.NotNeeded, Unlock.Approve(light, new(Command.Lock, Mode: UnlockMode.WaitingPeriod, Level: RestrictionLevel.Standard), Start, Start));
+        Assert.Equal(Unlock.Approval.NotNeeded, Unlock.Approve(light, new(Command.Lock, Mode: UnlockMode.WaitingPeriod, Level: RestrictionLevel.Strict), Start, Start));
+    }
+
+    [Fact]
+    public void PureLevelUpgradeNeedsNoUnlockButDowngradeOrModeChangeDoes()
+    {
+        var standard = new LockState { Level = RestrictionLevel.Standard, Mode = UnlockMode.TrustedPerson, PinHash = Pin.Create("4821") };
+        // Upgrading Standard -> Strict keeping unlock mode needs no PIN.
+        Assert.Equal(Unlock.Approval.NotNeeded, Unlock.Approve(standard, new(Command.Lock, Level: RestrictionLevel.Strict), Start, Start));
+        // Upgrading while trying to weaken unlock mode MUST still need an unlock.
+        Assert.Equal(Unlock.Approval.NeedsUnlock, Unlock.Approve(standard, new(Command.Lock, Mode: UnlockMode.WaitingPeriod, Level: RestrictionLevel.Strict), Start, Start));
+        // Downgrading Standard -> Light needs an unlock.
+        Assert.Equal(Unlock.Approval.NeedsUnlock, Unlock.Approve(standard, new(Command.Lock, Level: RestrictionLevel.Light), Start, Start));
+        Assert.Equal(Unlock.Approval.Approved, Unlock.Approve(standard, new(Command.Lock, Pin: "4821", Level: RestrictionLevel.Light), Start, Start));
+
+        // Downgrading Strict -> Standard or Light needs an unlock.
+        var strict = new LockState { Level = RestrictionLevel.Strict, Mode = UnlockMode.WaitingPeriod };
+        Assert.Equal(Unlock.Approval.NeedsUnlock, Unlock.Approve(strict, new(Command.Lock, Level: RestrictionLevel.Standard), Start, Start));
+        Assert.Equal(Unlock.Approval.NeedsUnlock, Unlock.Approve(strict, new(Command.Lock, Level: RestrictionLevel.Light), Start, Start));
+        Unlock.Request(strict, Day(1));
+        Assert.Equal(Unlock.Approval.Approved, Unlock.Approve(strict, new(Command.Lock, Level: RestrictionLevel.Standard), Day(8), Day(8)));
+    }
 }

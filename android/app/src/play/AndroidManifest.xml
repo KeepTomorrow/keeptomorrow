@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Play Store edition runs Light and Standard without device-owner or self-update privileges. -->
+    <uses-permission
+        android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED"
+        tools:node="remove" />
+
+    <application>
+        <service
+            android:name=".filter.FilterVpnService"
+            android:foregroundServiceType="specialUse"
+            tools:replace="android:foregroundServiceType" />
+
+        <receiver
+            android:name=".lock.AdminReceiver"
+            tools:node="remove" />
+        <receiver
+            android:name=".setup.PairingCodeReceiver"
+            tools:node="remove" />
+        <service
+            android:name=".update.AppUpdateJob"
+            tools:node="remove" />
+        <receiver
+            android:name=".update.InstallResult"
+            tools:node="remove" />
+    </application>
+</manifest>

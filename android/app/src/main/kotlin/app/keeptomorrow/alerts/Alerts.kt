@@ -120,7 +120,7 @@ object Alerts {
             state.removalsSent = state.removals
             save()
         }
-        if (!lock.locked || lock.mode != UnlockMode.TRUSTED_PERSON || state.contact == null) {
+        if (!lock.locked || !lock.level.requiresUnlock || lock.mode != UnlockMode.TRUSTED_PERSON || state.contact == null) {
             val device = state.device ?: return
             if (lock.locked) end { api.leave(device) } // Ends the trusted person first, so deleting emails no one.
             end { api.remove(device) }

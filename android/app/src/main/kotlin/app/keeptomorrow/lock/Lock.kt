@@ -2,7 +2,9 @@ package app.keeptomorrow.lock
 
 import android.content.Context
 import android.content.pm.ApplicationInfo
+import android.net.VpnService
 import android.util.Log
+import app.keeptomorrow.BuildConfig
 import app.keeptomorrow.alerts.AlertJob
 import app.keeptomorrow.alerts.Alerts
 import app.keeptomorrow.filter.Category
@@ -19,29 +21,89 @@ object Lock {
     private const val MAINTENANCE_MS = 60 * 60 * 1000L
 
     /**
-     * Locks the phone, or changes how it unlocks while locked. With a trusted person, [pin] is
-     * required. Returns problems, if any.
+     * Activates protection at [level], or changes how it unlocks while locked. With a trusted person
+     * at Standard or Strict, [pin] is required. Returns problems, if any.
      */
     @Synchronized
-    fun lock(context: Context, mode: UnlockMode, pin: String?): List<String> {
-        require(mode == UnlockMode.WAITING_PERIOD || (pin != null && Pin.isValid(pin))) { "A valid PIN is needed" }
-        LockState.save(context, LockState(locked = true, mode = mode, pin = pin?.let { Pin.hash(it) }))
+    fun lock(
+        context: Context,
+        mode: UnlockMode,
+        pin: String?,
+        level: RestrictionLevel = RestrictionLevel.STRICT,
+    ): List<String> {
+        require(!level.requiresUnlock || mode == UnlockMode.WAITING_PERIOD || (pin != null && Pin.isValid(pin))) {
+            "A valid PIN is needed"
+        }
+        val state = if (!level.requiresUnlock) {
+            LockState(locked = true, level = RestrictionLevel.LIGHT, mode = UnlockMode.WAITING_PERIOD)
+        } else {
+            LockState(locked = true, level = level, mode = mode, pin = pin?.let { Pin.hash(it) })
+        }
+        LockState.save(context, state)
         return reapply(context).also {
             FilterVpnService.send(context, FilterVpnService.ACTION_RELOAD) // Categories may have changed.
         }
     }
 
-    /** Applies the rules again and restarts the filter if it isn't running. Returns problems, if any. */
+    /**
+     * Upgrades an existing Standard lock to Strict once device-owner setup is complete,
+     * keeping the existing unlock method, PIN and trusted person.
+     */
+    @Synchronized
+    fun upgradeToStrict(context: Context): List<String> {
+        val state = LockState.load(context)
+        if (!state.locked || state.level != RestrictionLevel.STANDARD) return emptyList()
+        state.level = RestrictionLevel.STRICT
+        LockState.save(context, state)
+        return reapply(context)
+    }
+
+    /**
+     * Downgrades to a lighter [target] level after an unlock has been approved.
+     * Leaving Strict removes device-owner policies while keeping the VPN filter active.
+     */
+    @Synchronized
+    fun downgrade(context: Context, target: RestrictionLevel): List<String> {
+        val state = LockState.load(context)
+        require(Unlock.isDowngrade(state.level, target)) { "Not a downgrade" }
+        val wasStrict = state.level.requiresDeviceOwner
+        val problems = mutableListOf<String>()
+        if (wasStrict) {
+            AppUpdateJob.cancel(context)
+            if (Policies.isOwner(context)) problems += Policies.remove(context)
+        }
+        if (!target.requiresUnlock) {
+            Alerts.removed(context)
+            LockState.save(context, LockState(locked = true, level = RestrictionLevel.LIGHT, mode = UnlockMode.WAITING_PERIOD))
+        } else {
+            state.level = target
+            Unlock.cancelRequest(state) // A waiting-period unlock is used up by one action.
+            LockState.save(context, state)
+        }
+        return problems + reapply(context)
+    }
+
+    /** Applies the rules for the active level and restarts the filter if needed. Returns problems, if any. */
     @Synchronized
     fun reapply(context: Context): List<String> {
         val state = LockState.load(context)
-        if (!state.locked || !Policies.isOwner(context)) return emptyList()
+        if (!state.locked) return emptyList()
         ReapplyJob.schedule(context)
         ListUpdateJob.schedule(context)
-        AppUpdateJob.schedule(context)
-        AlertJob.schedule(context)
-        val maintenance = System.currentTimeMillis() < state.maintenanceUntil || isDebugBuild(context)
-        val problems = Policies.apply(context, maintenance).toMutableList()
+        val problems = mutableListOf<String>()
+        if (state.level.requiresDeviceOwner) {
+            if (!Policies.isOwner(context)) return listOf("Device-owner protection is not active.")
+            if (BuildConfig.SUPPORTS_STRICT) AppUpdateJob.schedule(context)
+            AlertJob.schedule(context)
+            val maintenance = System.currentTimeMillis() < state.maintenanceUntil || isDebugBuild(context)
+            problems += Policies.apply(context, maintenance)
+        } else {
+            if (state.level.requiresUnlock) AlertJob.schedule(context)
+            if (VpnService.prepare(context) != null) {
+                problems += "VPN permission is off. Allow VPN access to resume blocking."
+                return problems
+            }
+        }
         // Android doesn't restart the filter by itself if its process dies.
         runCatching { FilterVpnService.start(context) }.onFailure { problems += "Filter: ${it.message}" }
         if (problems.isNotEmpty()) Log.w(TAG, "Rules not applied: ${problems.joinToString()}")
@@ -81,15 +143,18 @@ object Lock {
         FilterVpnService.send(context, FilterVpnService.ACTION_RELOAD)
     }
 
-    /** Lifts the whole lock. Needs approval. */
+    /** Lifts the whole lock. Needs approval at Standard and Strict. */
     @Synchronized
     fun remove(context: Context): List<String> {
+        val state = LockState.load(context)
         ReapplyJob.cancel(context)
         ListUpdateJob.cancel(context)
         AppUpdateJob.cancel(context)
-        Alerts.removed(context)
+        if (state.level.requiresUnlock) Alerts.removed(context)
         LockState.save(context, LockState())
-        return Policies.remove(context).also { FilterVpnService.send(context, FilterVpnService.ACTION_STOP) }
+        val problems = if (Policies.isOwner(context)) Policies.remove(context) else emptyList()
+        FilterVpnService.send(context, FilterVpnService.ACTION_STOP)
+        return problems
     }
 
     private fun <T> update(context: Context, change: (LockState) -> T): T {

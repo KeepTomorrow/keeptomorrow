@@ -31,6 +31,20 @@ internal static class Texts
         return names.Length > 2 ? $"{string.Join(", ", names[..^1])}, and {names[^1]}" : string.Join(" and ", names);
     }
 
+    public static string LevelTitle(RestrictionLevel level) => level switch
+    {
+        RestrictionLevel.Light => "Light",
+        RestrictionLevel.Standard => "Standard",
+        _ => "Strict",
+    };
+
+    public static string LevelSummary(RestrictionLevel level) => level switch
+    {
+        RestrictionLevel.Light => "Blocks gambling sites on this PC. Keep your admin rights and switch off or uninstall anytime.",
+        RestrictionLevel.Standard => "Blocks gambling sites and bypass apps with a PIN or waiting period, while keeping your Windows admin rights.",
+        _ => "Full lock. Your Windows account becomes a standard user so KeepTomorrow cannot be stopped or uninstalled on impulse.",
+    };
+
     /// <summary>Who or what has to agree before the lock loosens.</summary>
     public static string ApprovalBy(UnlockMode mode) => mode == UnlockMode.TrustedPerson
         ? $"your trusted person's PIN, or a {Unlock.WaitingDays(mode)}-day wait if you can't reach them"

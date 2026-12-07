@@ -1,5 +1,9 @@
 package app.keeptomorrow.ui
 
+import android.app.Activity
+import android.net.VpnService
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
@@ -30,19 +34,36 @@ import app.keeptomorrow.filter.FilterVpnService
 import app.keeptomorrow.filter.Reports
 import app.keeptomorrow.lock.Lock
 import app.keeptomorrow.lock.LockState
+import app.keeptomorrow.lock.RestrictionLevel
 import kotlinx.coroutines.launch
 
-/** What the user sees while locked: that the phone is protected, extra categories, and the ways out. */
+/** What the user sees while protected: level, extra categories, upgrade option and ways out. */
 @Composable
-fun HomeScreen(lock: LockState, onUnlock: () -> Unit) {
+fun HomeScreen(
+    lock: LockState,
+    onUnlock: () -> Unit,
+    onUpgrade: () -> Unit = {},
+    onRemoved: () -> Unit = {},
+) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     var problems by remember { mutableStateOf(emptyList<String>()) }
     var enabled by remember { mutableStateOf(Category.enabled(context)) }
     var confirm by remember { mutableStateOf<Category?>(null) }
+    var confirmTurnOff by remember { mutableStateOf(false) }
     var reporting by remember { mutableStateOf(false) }
     val filtering by FilterVpnService.active.collectAsState()
     val proxy by FilterVpnService.proxyBlocked.collectAsState()
-    LaunchedEffect(Unit) { problems = io { Lock.reapply(context) } } // Also restarts the filter if needed.
+    val needsUnlock = lock.level.requiresUnlock
+    val needsVpnConsent = !lock.level.requiresDeviceOwner && VpnService.prepare(context) != null
+
+    val vpnPermission = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            scope.launch { problems = io { Lock.reapply(context) } }
+        }
+    }
+
+    LaunchedEffect(lock.level) { problems = io { Lock.reapply(context) } } // Also restarts the filter if needed.
 
     if (reporting) return ReportScreen { reporting = false }
 
@@ -53,8 +74,21 @@ fun HomeScreen(lock: LockState, onUnlock: () -> Unit) {
             else -> "Protected"
         },
         buttons = {
+            if (needsVpnConsent) {
+                MainButton("Allow VPN access") {
+                    VpnService.prepare(context)?.let { vpnPermission.launch(it) }
+                }
+            }
+            if (lock.level == RestrictionLevel.LIGHT) {
+                MainButton("Upgrade restriction level", onClick = onUpgrade)
+                OtherButton("Turn off protection") { confirmTurnOff = true }
+            } else {
+                if (lock.level == RestrictionLevel.STANDARD && BuildConfig.SUPPORTS_STRICT) {
+                    MainButton("Upgrade to Strict", onClick = onUpgrade)
+                }
+                OtherButton("Unlock options", onClick = onUnlock)
+            }
             OtherButton("Report a wrongly blocked site") { reporting = true }
-            OtherButton("Unlock options", onClick = onUnlock)
             Text( // So testers can tell which version they run.
                 "Version ${BuildConfig.VERSION_NAME}",
                 Modifier.align(Alignment.CenterHorizontally),
@@ -64,27 +98,48 @@ fun HomeScreen(lock: LockState, onUnlock: () -> Unit) {
         },
     ) {
         Paragraph(
-            if (filtering) "Gambling sites are blocked on this phone."
-            else "If this doesn't change within a minute, restart your phone.",
+            if (filtering) "Gambling sites are blocked on this phone. Restriction level: ${levelTitle(lock.level)}."
+            else "Restriction level: ${levelTitle(lock.level)}. If protection doesn't start within a minute, restart your phone.",
         )
+        if (lock.level == RestrictionLevel.STANDARD && !BuildConfig.SUPPORTS_STRICT) {
+            Paragraph("Want Strict (device-owner) protection? Get the direct APK for free at keeptomorrow.app/get-android.")
+        }
         if (problems.isNotEmpty()) {
             Text("Some protection is missing:", color = MaterialTheme.colorScheme.error)
             Bullets(problems)
         }
         if (proxy) Paragraph("A proxy is set for this network. KeepTomorrow blocks it, because it could skip the filter.")
-        TrustedPersonEmails()
+        if (needsUnlock) TrustedPersonEmails()
         val categories = Category.available(context)
         if (categories.isNotEmpty()) {
             Heading("Also block")
             for (category in categories) {
                 Toggle(category.title, category.description, on = category in enabled) { wantOn ->
-                    if (wantOn) confirm = category
-                    else context.toast("Switching it off needs an unlock first.")
+                    if (wantOn) {
+                        if (needsUnlock) confirm = category
+                        else {
+                            Category.set(context, category, on = true, approved = true)
+                            FilterVpnService.send(context, FilterVpnService.ACTION_RELOAD)
+                            enabled = Category.enabled(context)
+                        }
+                    } else if (!needsUnlock) {
+                        Category.set(context, category, on = false, approved = true)
+                        FilterVpnService.send(context, FilterVpnService.ACTION_RELOAD)
+                        enabled = Category.enabled(context)
+                    } else {
+                        context.toast("Switching it off needs an unlock first.")
+                    }
                 }
             }
-            Paragraph("Unlocking or switching one off needs ${approvalBy(lock.mode)}.")
+            Paragraph(
+                if (needsUnlock) "Unlocking, downgrading or switching one off needs ${approvalBy(lock.mode)}."
+                else "At Light level you can switch categories off, turn protection off, or upgrade anytime.",
+            )
         } else {
-            Paragraph("Unlocking needs ${approvalBy(lock.mode)}.")
+            Paragraph(
+                if (needsUnlock) "Unlocking or downgrading needs ${approvalBy(lock.mode)}."
+                else "At Light level you can turn protection off or upgrade to a stricter level anytime.",
+            )
         }
     }
 
@@ -102,6 +157,28 @@ fun HomeScreen(lock: LockState, onUnlock: () -> Unit) {
                 }) { Text("Block") }
             },
             dismissButton = { TextButton({ confirm = null }) { Text("Cancel") } },
+        )
+    }
+
+    if (confirmTurnOff) {
+        AlertDialog(
+            onDismissRequest = { confirmTurnOff = false },
+            title = { Text("Turn off protection?") },
+            text = { Text("Gambling sites won't be blocked anymore, and you can uninstall KeepTomorrow.") },
+            confirmButton = {
+                TextButton({
+                    confirmTurnOff = false
+                    scope.launch {
+                        io {
+                            Lock.remove(context)
+                            Welcome.reset(context)
+                        }
+                        context.toast("Protection is off.")
+                        onRemoved()
+                    }
+                }) { Text("Turn off") }
+            },
+            dismissButton = { TextButton({ confirmTurnOff = false }) { Text("Cancel") } },
         )
     }
 }

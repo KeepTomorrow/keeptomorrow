@@ -9,11 +9,14 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 if ($SignerThumbprint -and $Configuration -eq 'Debug') { throw 'Only release builds can be signed.' }
+$dotnet = (Get-Command dotnet -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Source -First 1)
+if (-not $dotnet) { $dotnet = "$env:LOCALAPPDATA\Microsoft\dotnet\dotnet.exe" }
+if (-not (Test-Path $dotnet)) { throw 'Install the .NET 10 SDK first.' }
 $publish = "$PSScriptRoot\bin\publish"
 if (Test-Path $publish) { Remove-Item $publish -Recurse -Force }
 
 foreach ($project in 'Service\Service.csproj', 'App\App.csproj') {
-    dotnet publish "$PSScriptRoot\..\$project" -c $Configuration -r win-x64 --self-contained -p:DebugType=none "-p:Version=$Version" -o $publish
+    & $dotnet publish "$PSScriptRoot\..\$project" -c $Configuration -r win-x64 --self-contained -p:DebugType=none "-p:Version=$Version" -o $publish
     if ($LASTEXITCODE) { throw "Publishing $project failed." }
 }
 

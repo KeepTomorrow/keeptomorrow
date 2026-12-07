@@ -21,6 +21,8 @@ internal static class Theme
     private static readonly FontFamily Sans = Family("Atkinson Hyperlegible Next");
     public static readonly Font Body = new(Sans, 11f);
     public static readonly Font Bold = new(Sans, 11f, FontStyle.Bold);
+    public static readonly Font Small = new(Sans, 9.5f);
+    public static readonly Font SmallBold = new(Sans, 9.5f, FontStyle.Bold);
     public static readonly Font Title = new(Serif, 20f);
     public static readonly Font Heading = new(Serif, 13.5f);
     public static readonly Font Name = new(Serif, 17f);

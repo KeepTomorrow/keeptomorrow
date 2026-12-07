@@ -6,7 +6,7 @@ given, which is laid out like the app's assets."""
 import sys
 from pathlib import Path
 
-# Never blocked, and neither is any domain above them.
+# Big platforms: never block these or a parent domain (subdomains like a hosted spam site may still be listed).
 PROTECTED = {
     "google.com", "play.google.com", "googleapis.com", "gstatic.com", "android.com", "gmail.com",
     "youtube.com", "apple.com", "icloud.com", "microsoft.com", "live.com", "outlook.com",
@@ -18,7 +18,22 @@ PROTECTED = {
     "netflix.com", "tiktok.com", "telegram.org", "t.me", "signal.org", "zoom.us", "samsung.com",
     "blogspot.com", "wordpress.com", "medium.com", "tumblr.com", "wixsite.com", "netlify.app",
     "vercel.app", "pages.dev", "web.app", "firebaseapp.com", "herokuapp.com", "azurewebsites.net",
-    "bit.ly", "tinyurl.com", "linktr.ee", "sites.google.com",
+    "bit.ly", "tinyurl.com", "linktr.ee", "sites.google.com", "keeptomorrow.app",
+}
+# Licensed retail banks, neobanks and everyday payment services: never block root or any subdomain.
+PROTECTED_BANKS = {
+    "traderepublic.com", "revolut.com", "n26.com", "wise.com", "bunq.com", "monzo.com",
+    "starlingbank.com", "klarna.com", "c24.de", "dkb.de", "ing.de", "ing.nl", "ing.com",
+    "comdirect.de", "consorsbank.de", "sparkasse.de", "deutsche-bank.de", "commerzbank.de",
+    "postbank.de", "volksbank.de", "vr.de", "hypovereinsbank.de", "targobank.de", "norisbank.de",
+    "ubs.com", "postfinance.ch", "raiffeisen.ch", "swissquote.com", "saxobank.com", "home.saxo",
+    "barclays.co.uk", "barclays.com", "hsbc.com", "hsbc.co.uk", "lloydsbank.com", "natwest.com",
+    "santander.co.uk", "santander.com", "santander.de", "rabobank.nl", "abnamro.nl", "nordea.com",
+    "danskebank.com", "bnpparibas.com", "societegenerale.com", "credit-agricole.fr", "unicredit.eu",
+    "intesasanpaolo.com", "chase.com", "jpmorgan.com", "bankofamerica.com", "wellsfargo.com",
+    "citi.com", "citibank.com", "capitalone.com", "usbank.com", "pnc.com", "td.com", "tdbank.com",
+    "schwab.com", "fidelity.com", "vanguard.com", "sofi.com", "ally.com", "discover.com",
+    "americanexpress.com", "visa.com", "mastercard.com", "cash.app", "venmo.com",
 }
 SECOND_LEVEL = {"co", "com", "net", "org", "gov", "ac", "edu", "gob", "or", "ne", "go"}
 
@@ -29,7 +44,9 @@ def unsafe(entry: str) -> bool:
         return True
     if len(labels) == 2 and labels[0] in SECOND_LEVEL and len(labels[1]) == 2:
         return True  # A whole country suffix like co.uk
-    return any(site == entry or site.endswith("." + entry) for site in PROTECTED)
+    if any(site == entry or site.endswith("." + entry) for site in PROTECTED):
+        return True
+    return any(bank == entry or entry.endswith("." + bank) or bank.endswith("." + entry) for bank in PROTECTED_BANKS)
 
 
 def clean(path: Path) -> int:

@@ -128,7 +128,7 @@ internal sealed class Alerts(LockStore store, Api api)
             state.RemovalsSent = choice.Removals;
             save();
         }
-        if (lockState?.Mode != UnlockMode.TrustedPerson || choice.Contact is null)
+        if (lockState is null || !Levels.RequiresUnlock(lockState.Level) || lockState.Mode != UnlockMode.TrustedPerson || choice.Contact is null)
         {
             if (state.Device is not { } device) return;
             if (lockState is not null) await EndAsync(api.LeaveAsync(device, stop)); // Ends the trusted person first, so deleting emails no one.

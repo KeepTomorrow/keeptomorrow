@@ -81,8 +81,8 @@ describe("website", () => {
     expect(robotsTxt).toContain("Disallow: /api/");
 
     const donateJs = await (await request("/donate.js")).text();
-    expect(donateJs).toContain("https://ko-fi.com/mattiassch");
-    expect(donateJs).not.toContain("stripe.com");
+    expect(donateJs).toContain("https://donate.stripe.com/3cIaEW9egd962y93DTaIM00");
+    expect(donateJs).not.toContain("ko-fi.com");
   });
 
   it("presents the Light, Standard and Strict restriction levels and comparison table", async () => {

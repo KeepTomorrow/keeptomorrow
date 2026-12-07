@@ -45,15 +45,19 @@ final class ProtectionModel: ObservableObject {
         } else {
             state = LockState()
         }
+        let initialContact: Contact?
         if let raw = store.data(forKey: Self.contactKey),
            let decoded = try? JSONDecoder().decode(Contact.self, from: raw) {
-            contact = decoded
+            initialContact = decoded
+        } else {
+            initialContact = nil
         }
+        contact = initialContact
         if let raw = store.data(forKey: Self.choiceKey),
            let decoded = try? JSONDecoder().decode(AlertChoice.self, from: raw) {
             choice = decoded
         } else {
-            choice = AlertChoice(contact: contact, confirmsWanted: contact != nil ? 1 : 0)
+            choice = AlertChoice(contact: initialContact, confirmsWanted: initialContact != nil ? 1 : 0)
         }
         if let raw = store.data(forKey: Self.serverKey),
            let decoded = try? JSONDecoder().decode(AlertServerState.self, from: raw) {

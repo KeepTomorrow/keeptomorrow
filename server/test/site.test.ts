@@ -88,7 +88,7 @@ describe("website", () => {
   it("presents the Light, Standard and Strict restriction levels and comparison table", async () => {
     const home = await (await request("/")).text();
     expect(home).toContain('id="levels"');
-    expect(home).toContain('id="level-range"');
+    expect(home).toContain('data-level-stop="0"');
     expect(home).toContain('src="/levels.js"');
     expect(home).toContain("Light");
     expect(home).toContain("Standard");
@@ -97,7 +97,7 @@ describe("website", () => {
 
     const levelsJs = await request("/levels.js");
     expect(levelsJs.status).toBe(200);
-    expect(await levelsJs.text()).toContain("level-range");
+    expect(await levelsJs.text()).toContain("data-level-stop");
 
     const faq = await (await request("/faq")).text();
     expect(faq).toContain('id="restriction-levels"');

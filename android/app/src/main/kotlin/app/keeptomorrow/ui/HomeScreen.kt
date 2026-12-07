@@ -102,7 +102,7 @@ fun HomeScreen(
             else "Restriction level: ${levelTitle(lock.level)}. If protection doesn't start within a minute, restart your phone.",
         )
         if (lock.level == RestrictionLevel.STANDARD && !BuildConfig.SUPPORTS_STRICT) {
-            Paragraph("Want Strict (device-owner) protection? Get the direct APK for free at keeptomorrow.app/get-android.")
+            Paragraph("Strict (device-owner) mode isn't available in the Google Play edition. Learn more at keeptomorrow.app.")
         }
         if (problems.isNotEmpty()) {
             Text("Some protection is missing:", color = MaterialTheme.colorScheme.error)

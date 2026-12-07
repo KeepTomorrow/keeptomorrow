@@ -21,7 +21,6 @@
     },
   ];
 
-  const range = document.getElementById('level-range');
   const summaryEl = document.getElementById('level-summary');
   const stops = [...section.querySelectorAll('[data-level-stop]')];
   const cols = [...section.querySelectorAll('[data-level-col]')];
@@ -30,10 +29,6 @@
     const clamped = Math.max(0, Math.min(levels.length - 1, Number(index) || 0));
     const current = levels[clamped];
     section.dataset.level = current.id;
-    if (range) {
-      range.value = String(clamped);
-      range.setAttribute('aria-valuetext', `${current.name} (Free)`);
-    }
     if (summaryEl) summaryEl.textContent = current.summary;
     stops.forEach((btn, i) => {
       const active = i === clamped;
@@ -43,11 +38,6 @@
     cols.forEach((el) => {
       el.classList.toggle('is-active', el.dataset.levelCol === current.id);
     });
-  }
-
-  if (range) {
-    range.addEventListener('input', () => select(range.value));
-    range.addEventListener('change', () => select(range.value));
   }
 
   stops.forEach((btn, i) => {
@@ -61,5 +51,5 @@
     });
   });
 
-  select(range ? range.value : 2);
+  select(2);
 })();

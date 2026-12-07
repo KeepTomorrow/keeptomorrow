@@ -181,7 +181,7 @@ fun LevelPicker(
 
         if (!BuildConfig.SUPPORTS_STRICT) {
             Text(
-                "Want Strict (device-owner) protection? Google Play doesn't allow device-owner apps. Get the direct APK for free at keeptomorrow.app/get-android.",
+                "Strict mode uses Android device-owner permissions, which aren't available in the Google Play edition. Learn more at keeptomorrow.app.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

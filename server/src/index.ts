@@ -1,6 +1,7 @@
 import { cron } from "./cron";
 import { authenticate, checkIn, event, register, remove, setMode, status, type Device } from "./devices";
 import type { Env } from "./env";
+import { submitFeedback } from "./feedback";
 import { download, files } from "./files";
 import { HttpError, json, readJson, type Body } from "./http";
 import { report } from "./reports";
@@ -14,6 +15,7 @@ const publicRoutes: Record<string, (env: Env, body: Body) => Promise<Response>> 
   "GET /api/stats": stats,
   "GET /api/supporters": listSupporters,
   "POST /api/devices": register,
+  "POST /api/feedback": submitFeedback,
   "POST /api/report": report,
   "POST /api/trusted/confirm": confirm,
   "POST /api/trusted/stop": stop,

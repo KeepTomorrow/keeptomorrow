@@ -1390,6 +1390,139 @@ footer p {
   color: var(--sky);
 }
 
+/* Floating feedback button and modal dialog */
+.feedback-fab {
+  position: fixed;
+  right: clamp(16px, 2.2vw, 28px);
+  bottom: clamp(16px, 2.2vw, 28px);
+  z-index: 40;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 2px solid var(--sky);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(20, 59, 51, 0.16);
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.feedback-fab:hover,
+.feedback-fab:focus-visible {
+  background: var(--sky);
+  color: var(--morning);
+  transform: translateY(-1px);
+}
+
+.feedback-dialog {
+  width: min(480px, calc(100vw - 32px));
+  padding: 0;
+  border: 2px solid rgba(20, 59, 51, 0.2);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 20px 56px rgba(20, 59, 51, 0.28);
+}
+
+.feedback-dialog::backdrop {
+  background: rgba(20, 59, 51, 0.45);
+}
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(20px, 2.8vw, 28px);
+}
+
+.feedback-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.feedback-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.feedback-close:hover {
+  background: rgba(20, 59, 51, 0.1);
+}
+
+.feedback-form label {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.feedback-form select,
+.feedback-form textarea,
+.feedback-form input[type="email"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid rgba(20, 59, 51, 0.25);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.feedback-form textarea {
+  resize: vertical;
+  min-height: 104px;
+}
+
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.feedback-status {
+  min-height: 1.4em;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.feedback-status.is-error {
+  color: var(--error);
+}
+
+.feedback-status.is-ok {
+  color: var(--sky);
+}
+
+.feedback-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.feedback-actions .button {
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 1rem;
+}
+
 @media (max-width: 719px) {
   .cta {
     flex-direction: column;

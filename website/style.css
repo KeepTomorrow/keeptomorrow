@@ -1027,12 +1027,65 @@ summary:hover {
   color: rgba(20, 59, 51, 0.45);
 }
 
-.levels-cta {
+.levels-action {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 16px;
-  margin-top: 20px;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: 22px;
+  padding: clamp(16px, 2vw, 22px);
+  border: 1.5px solid rgba(43, 106, 92, 0.24);
+  border-radius: 14px;
+  background: var(--morning);
+}
+
+.levels-action-copy {
+  flex: 1 1 280px;
+}
+
+.levels-action-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.levels-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--sky);
+  color: var(--morning);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.levels-action-copy .small {
+  margin-top: 6px;
+}
+
+.levels-action-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+}
+
+.levels-action-buttons .button {
+  min-height: 48px;
+  padding: 12px 22px;
+  font-size: 1rem;
+}
+
+.levels-guide-link {
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .levels-foot {

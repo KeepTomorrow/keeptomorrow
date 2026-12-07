@@ -6,8 +6,9 @@ import { request } from "./helpers";
 describe("website", () => {
   it("offers both ways to install Android and keeps Windows downloads behind the release check", async () => {
     const home = await (await request("/")).text();
-    expect(home).toContain('href="/get-android">Download for Android');
+    expect(home).toContain('id="level-cta" href="/get-android"');
     expect(home).toMatch(/<template data-windows-download>\s*<a[^>]+href="\/download\/windows"/);
+    expect(home).not.toContain('id="donations"');
     const chooser = await request("/get-android");
     expect(chooser.status).toBe(200);
     const page = await chooser.text();
@@ -80,16 +81,13 @@ describe("website", () => {
     expect(robotsTxt).toContain("Sitemap: https://keeptomorrow.app/sitemap.xml");
     expect(robotsTxt).toContain("Disallow: /api/");
 
-    const donateJs = await (await request("/donate.js")).text();
-    expect(donateJs).toContain("https://donate.stripe.com/3cIaEW9egd962y93DTaIM00");
-    expect(donateJs).not.toContain("ko-fi.com");
-
     const support = await request("/support");
     expect(support.status).toBe(200);
     const supportHtml = await support.text();
     expect(supportHtml).toContain("What KeepTomorrow costs");
     expect(supportHtml).toContain("Anonymous");
     expect(supportHtml).toContain("https://donate.stripe.com/3cIaEW9egd962y93DTaIM00");
+    expect(supportHtml).not.toContain("ko-fi.com");
   });
 
   it("presents the Light, Standard and Strict restriction levels and comparison table", async () => {

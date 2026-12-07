@@ -26,7 +26,6 @@
 <script src="/home.js" defer></script>
 <script src="/levels.js" defer></script>
 <script src="/why.js" defer></script>
-<script src="/donate.js" defer></script>
 <script src="/windows-downloads.js" defer></script>
 <script type="application/ld+json">
 {
@@ -92,16 +91,9 @@
       <h1>A gambling blocker as strict as you choose.</h1>
       <p class="lead">Start with a light filter in seconds, or lock your device so you can’t switch it off on impulse. Free at every level.</p>
       <div class="cta">
-        <a class="button" href="/get-android">Download for Android</a>
-        <span data-windows-fallback>
-          <span class="small">Windows coming soon</span>
-          <template data-windows-download><a class="button" href="/download/windows">Download for Windows (x64)</a></template>
-        </span>
-        <a href="#levels">Compare levels</a>
-        <a href="/android-setup">Strict setup</a>
-        <p class="small">Android and Windows. Google Play and Apple editions in preparation.</p>
+        <a class="button" href="#levels">Choose your level</a>
         <div class="small funding-note">
-          Free forever, supported by <a href="/support">voluntary contributions</a>.
+          Android, Windows and Apple soon. Free forever.
           <details class="why funding-why">
             <summary aria-label="Why is KeepTomorrow free?">Why?</summary>
             <p>We’re here to help people stop gambling, not profit from addiction. <a href="/support">See running costs and how contributions work</a>.</p>
@@ -247,10 +239,18 @@
             </tbody>
           </table>
         </div>
-        <div class="levels-cta">
-          <a class="button" id="level-cta" href="/get-android">Get Strict for Android (APK)</a>
-          <a class="button secondary" id="level-cta-secondary" href="/android-setup">Read Strict setup guide</a>
-          <span class="small" id="level-cta-note">Device-owner lock on Android. Windows Strict installer coming soon.</span>
+        <div class="levels-action">
+          <div class="levels-action-copy">
+            <p class="levels-action-title"><span class="levels-badge" id="level-badge">Strict</span> <span id="level-cta-heading">Full device lock</span></p>
+            <p class="small" id="level-cta-note">Device-owner lock on Android. Windows installer coming soon.</p>
+          </div>
+          <div class="levels-action-buttons">
+            <a class="button" id="level-cta" href="/get-android">Download Strict for Android</a>
+            <span data-windows-fallback>
+              <template data-windows-download><a class="button secondary" href="/download/windows">Download for Windows (x64)</a></template>
+            </span>
+            <a class="levels-guide-link" id="level-cta-secondary" href="/android-setup">Read Strict setup guide</a>
+          </div>
         </div>
         <p class="levels-foot">You can always upgrade to a stricter level right away. Downgrading or removing a Standard or Strict lock requires your PIN or waiting period.</p>
       </div>
@@ -313,17 +313,6 @@
           </details>
         </div>
       </section>
-
-      <template id="donations">
-        <section class="row">
-          <h2>Help keep KeepTomorrow free</h2>
-          <div>
-            <p>KeepTomorrow is not run for personal profit. <a href="/support">See monthly running costs, our supporter list, or help with the code</a>.</p>
-            <a class="button" rel="noreferrer">Support KeepTomorrow</a>
-            <p class="small">Voluntary contribution via Stripe. Not a tax-deductible charity donation.</p>
-          </div>
-        </section>
-      </template>
     </div>
   </div>
 </main>

@@ -1,4 +1,4 @@
-// Syncs the three restriction level buttons with the comparison table and tailored download CTA.
+// Syncs the three restriction level buttons with the comparison table and download dock.
 (() => {
   const section = document.getElementById('levels');
   if (!section) return;
@@ -6,34 +6,42 @@
   const levels = [
     {
       id: 'light',
+      badge: 'Light',
+      heading: 'Filter only',
       summary: 'A quick gambling filter you can turn off or uninstall anytime. No account removal or pairing, and ready for app stores.',
-      ctaText: 'Get Light for Android (APK)',
+      ctaText: 'Download Light for Android',
       ctaHref: '/get-android#on-your-phone',
       secondaryText: null,
       secondaryHref: null,
-      note: 'Quick local VPN setup. Google Play, Windows and Apple editions coming soon.',
+      note: 'Quick local VPN setup (APK). Google Play, Windows and Apple coming soon.',
     },
     {
       id: 'standard',
+      badge: 'Standard',
+      heading: 'PIN or 7-day wait',
       summary: 'Adds a 7-day wait or trusted-person PIN and optional email alerts while keeping quick setup and your Windows admin rights.',
-      ctaText: 'Get Standard for Android (APK)',
+      ctaText: 'Download Standard for Android',
       ctaHref: '/get-android#on-your-phone',
       secondaryText: null,
       secondaryHref: null,
-      note: 'Quick setup with 7-day wait or PIN. Google Play, Windows and Apple editions coming soon.',
+      note: 'Quick setup with 7-day wait or PIN (APK). Google Play, Windows and Apple coming soon.',
     },
     {
       id: 'strict',
+      badge: 'Strict',
+      heading: 'Full device lock',
       summary: 'Our full lock: Android device-owner mode or a Windows standard account so KeepTomorrow cannot be stopped or uninstalled on impulse.',
-      ctaText: 'Get Strict for Android (APK)',
+      ctaText: 'Download Strict for Android',
       ctaHref: '/get-android',
       secondaryText: 'Read Strict setup guide',
       secondaryHref: '/android-setup',
-      note: 'Device-owner lock on Android. Windows Strict installer coming soon.',
+      note: 'Device-owner lock on Android (APK). Windows installer coming soon.',
     },
   ];
 
   const summaryEl = document.getElementById('level-summary');
+  const badgeEl = document.getElementById('level-badge');
+  const headingEl = document.getElementById('level-cta-heading');
   const ctaEl = document.getElementById('level-cta');
   const secondaryEl = document.getElementById('level-cta-secondary');
   const noteEl = document.getElementById('level-cta-note');
@@ -45,6 +53,8 @@
     const current = levels[clamped];
     section.dataset.level = current.id;
     if (summaryEl) summaryEl.textContent = current.summary;
+    if (badgeEl) badgeEl.textContent = current.badge;
+    if (headingEl) headingEl.textContent = current.heading;
     if (ctaEl) {
       ctaEl.textContent = current.ctaText;
       ctaEl.href = current.ctaHref;

@@ -1,61 +1,51 @@
 # KeepTomorrow
 
-A gambling self-exclusion tool that's hard to switch off on impulse. Once it's locked, only a
-trusted person's PIN or a waiting period unlocks it.
+A free, open-source gambling blocker where you choose how strict the lock is: **Light**, **Standard**, or **Strict**. Every level is free.
 
-The Android beta is available at https://keeptomorrow.app. On Android 11 or newer you can
-set it up entirely on the phone. The Windows blocker and Android setup helper are in testing.
+Downloads, running costs, and setup guides live at https://keeptomorrow.app.
 
 ## How it works
 
-- A DNS filter runs on the device and answers blocked names as if they didn't exist. It decides on
-  the device, and nothing about your browsing is sent to us.
-- On Android the app becomes device owner, so it can block uninstalling, safe mode, factory reset
-  from Settings and changes to the VPN or Private DNS. On-phone setup pairs with Android's
-  wireless debugging using [Kadb](https://github.com/Flyfish233/Kadb). The Windows helper
-  guides you through the same setup over Wi-Fi or, on Android 10 and newer, a USB data cable.
-- On Windows a service runs the filter, and the user's account becomes a standard account while
-  it's locked.
-- The waiting period is 7 days. With a trusted person, a 30-day wait is the fallback if they can't
-  be reached.
-- The server sends the optional emails to the trusted person, takes reports of wrongly blocked
-  sites (only the domain) and serves list and app updates. See the
-  [privacy policy](https://keeptomorrow.app/privacy).
+- **Local DNS filter:** checks over 700,000 gambling domains on the device and answers blocked names with NXDOMAIN. Nothing about your browsing is sent to our server.
+- **Three free restriction levels:**
+  - **Light:** local DNS filter you can switch off or uninstall anytime.
+  - **Standard:** adds a 7-day wait or a trusted person's PIN (with optional email alerts and a 30-day fallback) while keeping quick setup and normal user rights.
+  - **Strict:** full device lock (Android device-owner mode, Windows standard user account, iOS/iPadOS supervised `.mobileconfig`, or macOS Strict daemon) so it cannot be stopped on impulse.
+  - Upgrading to a stricter level is instant; downgrading from Standard or Strict requires completing your unlock.
+- **Server:** sends optional trusted-person emails, accepts anonymous domain-only false-positive reports, serves signed blocklist and app updates, and hosts keeptomorrow.app. See the [privacy policy](https://keeptomorrow.app/privacy).
 
 ## Layout
 
-- `android/`: the Android app (Kotlin, Jetpack Compose) and its TCP DNS endpoint (Rust)
-- `windows/`: the Windows service, app and Android setup helper (C#, .NET 10)
-- `server/`: the backend, a Cloudflare Worker (TypeScript). Its [README](server/README.md) has the API.
-- `website/`: keeptomorrow.app, served by the same Worker
-- `scripts/`: list downloads, publishing and tests
+- `android/`: Android app (Kotlin, Jetpack Compose; `full` direct APK and `play` Google Play flavors) and TCP DNS endpoint (Rust)
+- `windows/`: Windows service, app, and Android Strict setup helper (C#, .NET 10)
+- `apple/`: iPhone, iPad, and Mac app (Swift, SwiftUI, `NEPacketTunnelProvider`) plus macOS Strict daemon (`apple/MacDaemon/`)
+- `server/`: Cloudflare Worker backend (TypeScript, D1, R2). See [server/README.md](server/README.md).
+- `website/`: keeptomorrow.app static site, served by the same Worker
+- `scripts/`: blocklist downloads, signed publishing, and site checks
 
 ## Building
 
-Both apps build from blocklists that aren't in the repo. Download them first (needs bash, curl and
-Python 3.10 or newer):
+Download the public blocklists first (requires bash, curl, and Python 3.10+):
 
     bash scripts/update-lists.sh
 
-- Android (JDK 17, Android SDK, NDK 28.2.13676358, Rust and cargo-ndk): install the
-  native build tools once with `cargo install cargo-ndk --version 4.1.2 --locked` and
-  `rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android`.
-  Build with `cd android && ./gradlew :app:assembleDebug`. Debug builds also
-  block example.org, to test the filter without visiting gambling sites.
-- Windows (.NET 10 SDK): `dotnet build windows/KeepTomorrow.slnx`. The service changes DNS and
-  firewall settings, so try it in Windows Sandbox (`windows/sandbox/run.ps1`), not on your own PC.
-- Server (Node.js 24): `cd server && npm install && npm test`.
+- **Android** (JDK 21, Android SDK, NDK 28.2.13676358, Rust, `cargo-ndk 4.1.2`):
+  `cd android && ./gradlew :app:assembleFullDebug :app:testFullDebugUnitTest :app:testPlayDebugUnitTest`
+  Debug builds also block `example.org` so you can test filtering without visiting gambling sites.
+- **Windows** (.NET 10 SDK):
+  `dotnet test windows/KeepTomorrow.slnx`
+  The service modifies DNS and firewall settings; test installs in Windows Sandbox (`windows/sandbox/run.ps1`), not on your host PC.
+- **Apple** (macOS 14+ with Xcode 16+ and XcodeGen):
+  `cd apple/KeepTomorrowCore && swift test && cd ../MacDaemon && swift test && cd .. && xcodegen generate`
+- **Server** (Node.js 24):
+  `cd server && npm install && npm test`
+- **Website check**:
+  `python3 scripts/check-site.py`
 
 ## Blocklists
 
-Gambling sites come from [HaGeZi's DNS blocklists](https://github.com/hagezi/dns-blocklists)
-(GPL-3.0) and from government blocklists of illegal gambling sites (Poland's Ministry of Finance,
-Italy's ADM, Switzerland's Gespa, Romania's ONJN through
-[a mirror](https://github.com/null-p4n/onjn-adblock-list), and Greece's HGC). Our own list and the
-optional categories (crypto, trading, skins) are private: our builds ship them only as hashes, and
-builds from this repo leave them out.
+Gambling domains come from [HaGeZi's DNS blocklists](https://github.com/hagezi/dns-blocklists) (GPL-3.0) and national regulator lists (Poland MF, Italy ADM, Switzerland Gespa, Romania ONJN via [mirror](https://github.com/null-p4n/onjn-adblock-list), and Greece HGC). Our curated additions and optional categories (crypto, trading, skins) ship as hashes in official releases and are omitted from public source builds.
 
 ## Licence
 
-GPL-3.0, see [LICENSE](LICENSE). Contact: hello@keeptomorrow.app. To report a security issue, see
-[SECURITY.md](SECURITY.md).
+GPL-3.0, see [LICENSE](LICENSE). Contact: hello@keeptomorrow.app. Security disclosures: [SECURITY.md](SECURITY.md).

@@ -1,4 +1,4 @@
-// Interactive restriction level slider synced with the plan comparison table.
+// Syncs the three restriction level buttons with the comparison table.
 (() => {
   const section = document.getElementById('levels');
   if (!section) return;

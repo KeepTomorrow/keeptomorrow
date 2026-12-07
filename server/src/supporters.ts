@@ -1,5 +1,5 @@
 import type { Env } from "./env";
-import { HttpError, json } from "./http";
+import { hex, HttpError, json } from "./http";
 
 const SIGNATURE_TOLERANCE_SECONDS = 300;
 const MAX_DISPLAY_NAME = 40;
@@ -32,24 +32,27 @@ interface StripeEvent {
 
 export async function listSupporters(env: Env): Promise<Response> {
   const totals = await env.DB.prepare(
-    "SELECT COALESCE(SUM(amount_cents), 0) AS total_cents, COUNT(*) AS count FROM supporters"
+    "SELECT COALESCE(SUM(CASE WHEN currency = 'eur' THEN amount_cents ELSE 0 END), 0) AS total_cents, COUNT(*) AS count FROM supporters"
   ).first<{ total_cents: number; count: number }>();
 
   const rows = await env.DB.prepare(
     "SELECT display_name, amount_cents, currency, created_at FROM supporters ORDER BY created_at DESC LIMIT 100"
   ).all<SupporterRow>();
 
-  return json({
-    total_cents: totals?.total_cents ?? 0,
-    currency: "eur",
-    count: totals?.count ?? 0,
-    supporters: (rows.results ?? []).map((row) => ({
-      name: row.display_name || "Anonymous",
-      amount_cents: row.amount_cents,
-      currency: row.currency,
-      created_at: row.created_at,
-    })),
-  });
+  return Response.json(
+    {
+      total_cents: totals?.total_cents ?? 0,
+      currency: "eur",
+      count: totals?.count ?? 0,
+      supporters: (rows.results ?? []).map((row) => ({
+        name: row.display_name || "Anonymous",
+        amount_cents: row.amount_cents,
+        currency: row.currency,
+        created_at: row.created_at,
+      })),
+    },
+    { headers: { "Cache-Control": "public, max-age=30" } }
+  );
 }
 
 export async function stripeWebhook(request: Request, env: Env): Promise<Response> {
@@ -144,10 +147,7 @@ export async function verifyStripeSignature(
 export async function hmacSha256Hex(secret: string, message: string): Promise<string> {
   const enc = new TextEncoder();
   const key = await crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(message));
-  return Array.from(new Uint8Array(sig))
-    .map((b) => b.toString(16).padStart(2, "0"))
-    .join("");
+  return hex(await crypto.subtle.sign("HMAC", key, enc.encode(message)));
 }
 
 function constantTimeEqual(a: string, b: string): boolean {

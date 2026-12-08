@@ -55,7 +55,7 @@ try {
     if ($wizard.MainWindowTitle -ne 'KeepTomorrow Phone Setup') { throw 'Wizard window did not appear.' }
     if (-not $wizard.WaitForInputIdle(15000)) { throw 'Wizard did not finish drawing its welcome page.' }
     $window = [Windows.Automation.AutomationElement]::FromHandle($wizard.MainWindowHandle)
-    $null = Control 'Set up your Android phone'
+    $null = Control 'Set up Strict mode on Android'
     $prepare = Control 'Prepare tools'
     $terms = (Control 'I accept the Android SDK License Agreement.').GetCurrentPattern([Windows.Automation.TogglePattern]::Pattern)
     if ($prepare.Current.IsEnabled -or $terms.Current.ToggleState -ne 'Off') { throw 'Unexpected initial license state.' }

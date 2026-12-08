@@ -15,4 +15,8 @@
     <EmbeddedResource Include="../App/KeepTomorrow.ico" LogicalName="KeepTomorrow.ico" />
     <None Include="../App/fonts/*" Link="fonts/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
+  <Target Name="SignSingleFileAssembly" BeforeTargets="GenerateSingleFileBundle" Condition="'$(SignerThumbprint)' != ''">
+    <Exec Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildProjectDirectory)\..\sign.ps1&quot; -Thumbprint $(SignerThumbprint) -Path &quot;%(FilesToBundle.Identity)&quot;"
+          Condition="'%(FilesToBundle.RelativePath)' == 'KeepTomorrow-Phone-Setup.dll'" />
+  </Target>
 </Project>

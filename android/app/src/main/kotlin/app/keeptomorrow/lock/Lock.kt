@@ -10,6 +10,7 @@ import app.keeptomorrow.alerts.Alerts
 import app.keeptomorrow.filter.Category
 import app.keeptomorrow.filter.FilterVpnService
 import app.keeptomorrow.filter.ListUpdateJob
+import app.keeptomorrow.filter.ProtectionNotice
 import app.keeptomorrow.update.AppUpdateJob
 
 /**
@@ -100,12 +101,16 @@ object Lock {
         } else {
             if (state.level.requiresUnlock) AlertJob.schedule(context)
             if (VpnService.prepare(context) != null) {
+                ProtectionNotice.showStopped(context)
                 problems += "VPN permission is off. Allow VPN access to resume blocking."
                 return problems
             }
         }
         // Android doesn't restart the filter by itself if its process dies.
-        runCatching { FilterVpnService.start(context) }.onFailure { problems += "Filter: ${it.message}" }
+        runCatching { FilterVpnService.start(context) }.onFailure {
+            ProtectionNotice.showStopped(context)
+            problems += "Filter: ${it.message}"
+        }
         if (problems.isNotEmpty()) Log.w(TAG, "Rules not applied: ${problems.joinToString()}")
         return problems
     }
@@ -153,6 +158,7 @@ object Lock {
         if (state.level.requiresUnlock) Alerts.removed(context)
         LockState.save(context, LockState())
         val problems = if (Policies.isOwner(context)) Policies.remove(context) else emptyList()
+        ProtectionNotice.clearStopped(context)
         FilterVpnService.send(context, FilterVpnService.ACTION_STOP)
         return problems
     }

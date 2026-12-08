@@ -8,9 +8,11 @@ $dotnet = (Get-Command dotnet -ErrorAction SilentlyContinue | Select-Object -Exp
 if (-not $dotnet) { $dotnet = "$env:LOCALAPPDATA\Microsoft\dotnet\dotnet.exe" }
 if (-not (Test-Path $dotnet)) { throw 'Install the .NET 10 SDK first.' }
 $out = Join-Path $PSScriptRoot 'bin\portable'
-& $dotnet publish "$PSScriptRoot\PhoneSetup.csproj" -c Release -r win-x64 --self-contained -o $out `
-    -p:PublishSingleFile=true -p:IncludeAllContentForSelfExtract=true -p:EnableCompressionInSingleFile=true `
-    "-p:Version=$Version"
+$publishArgs = @("$PSScriptRoot\PhoneSetup.csproj", '-c', 'Release', '-r', 'win-x64', '--self-contained', '-o', $out,
+    '-p:PublishSingleFile=true', '-p:IncludeAllContentForSelfExtract=true', '-p:EnableCompressionInSingleFile=true',
+    "-p:Version=$Version")
+if ($SignerThumbprint) { $publishArgs += "-p:SignerThumbprint=$SignerThumbprint" }
+& $dotnet publish @publishArgs
 if ($LASTEXITCODE) { throw 'Building Phone Setup failed.' }
 $exe = Join-Path $out 'KeepTomorrow-Phone-Setup.exe'
 if ($SignerThumbprint) {

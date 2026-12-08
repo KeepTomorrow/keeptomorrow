@@ -3,7 +3,7 @@
 param(
     [Parameter(Mandatory)][string]$Setup,
     [ValidatePattern('^[0-9a-fA-F]{40}$')][string]$SignerThumbprint,
-    [string]$Key = "$PSScriptRoot\..\..\keeptomorrow-signing\windows-ed25519.pem",
+    [string]$Key,
     [string]$Out,
     [switch]$PhoneSetup,
     [switch]$Test
@@ -53,6 +53,7 @@ try {
         $Key = Join-Path $stage 'test-key.pem'
         [IO.File]::WriteAllText($Key, "-----BEGIN PRIVATE KEY-----`n$([Convert]::ToBase64String($der))`n-----END PRIVATE KEY-----`n")
     }
+    if (-not $Key) { $Key = Join-Path $PSScriptRoot '..\..\keeptomorrow-signing\windows-ed25519.pem' }
     if (-not (Test-Path -LiteralPath $Key -PathType Leaf)) { Refuse 'the Windows update signing key is missing.' }
     $openssl = (Get-Command openssl.exe -CommandType Application -ErrorAction SilentlyContinue).Source
     if (-not $openssl) { $openssl = "$env:ProgramFiles\Git\usr\bin\openssl.exe" }

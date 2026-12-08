@@ -13,6 +13,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
+import android.os.UserManager
 import android.system.ErrnoException
 import android.system.Os
 import android.system.OsConstants
@@ -21,6 +22,7 @@ import android.util.Log
 import app.keeptomorrow.lock.BypassApps
 import app.keeptomorrow.lock.LockState
 import app.keeptomorrow.lock.Policies
+import app.keeptomorrow.lock.ReapplyJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -52,6 +54,7 @@ class FilterVpnService : VpnService() {
     private var tunnel: ParcelFileDescriptor? = null
     @Volatile private var filter: DnsFilter? = null
     @Volatile private var routedProxies = emptySet<InetAddress>() // The proxies the current tunnel takes in.
+    @Volatile private var directBootLoad = false // Reloads user updates/categories once the phone unlocks.
     private val generation = AtomicInteger() // Bumped on every stop and restart, so an older worker quits.
     private var worker: Thread? = null
     private var workerGeneration = -1
@@ -72,14 +75,14 @@ class FilterVpnService : VpnService() {
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == ACTION_STOP) {
-            if (LockState.load(this).locked) return START_STICKY // Can't be stopped while locked.
+            if (!isUserUnlocked() || LockState.load(this).locked) return START_STICKY // Can't be stopped while locked.
             stopFilter()
             stopForeground(STOP_FOREGROUND_REMOVE)
             stopSelf()
             return START_NOT_STICKY
         }
         showNotice()
-        if (intent?.action == ACTION_RELOAD) {
+        if (intent?.action == ACTION_RELOAD || (directBootLoad && isUserUnlocked())) {
             reloadWanted = true
             if (filter != null) scheduleReload()
         }
@@ -95,6 +98,7 @@ class FilterVpnService : VpnService() {
 
     override fun onRevoke() {
         stopFilter()
+        if (isLockedSafely()) ReapplyJob.soon(this)
         super.onRevoke()
     }
 
@@ -126,6 +130,7 @@ class FilterVpnService : VpnService() {
 
     /** Runs as a foreground service: Android keeps it alive, and the notice can't be swiped away. */
     private fun showNotice() {
+        ProtectionNotice.clearStopped(this)
         val notice = ProtectionNotice.build(this)
         runCatching {
             if (Build.VERSION.SDK_INT >= 34) {
@@ -149,8 +154,12 @@ class FilterVpnService : VpnService() {
         }
     }
 
-    private fun loadList(): Blocklist =
-        ListLoader.load(this).also { Log.i(TAG, "Loaded ${it.size} blocked domains") }
+    private fun loadList(): Blocklist {
+        val unlocked = isUserUnlocked()
+        directBootLoad = !unlocked
+        return ListLoader.load(this, includeUserData = unlocked)
+            .also { Log.i(TAG, "Loaded ${it.size} blocked domains") }
+    }
 
     private fun runFilter(gen: Int) {
         try {
@@ -162,7 +171,19 @@ class FilterVpnService : VpnService() {
         } catch (e: RuntimeException) {
             Log.e(TAG, "DNS filter stopped", e)
         } finally {
-            markActive(gen, false)
+            val unexpected = synchronized(tunnelLock) {
+                if (generation.get() != gen) false
+                else {
+                    tunnel?.close()
+                    tunnel = null
+                    running.value = false
+                    true
+                }
+            }
+            if (unexpected && isLockedSafely()) {
+                Log.w(TAG, "DNS filter ended while locked; scheduling reconnect")
+                ReapplyJob.soon(this)
+            }
         }
     }
 
@@ -170,15 +191,36 @@ class FilterVpnService : VpnService() {
         if (generation.get() == gen) running.value = active
     }
 
+    private fun isUserUnlocked(): Boolean =
+        getSystemService(UserManager::class.java)?.isUserUnlocked != false
+
+    private fun isLockedSafely(): Boolean =
+        isUserUnlocked() && runCatching { LockState.load(this).locked }.getOrDefault(false)
+
+    /** Retries brief boot-time races where establish() returns null even though VPN consent is granted. */
+    private fun openTunnelFor(gen: Int): ParcelFileDescriptor? {
+        for (attempt in 0..3) {
+            val opened = synchronized(tunnelLock) {
+                if (generation.get() != gen) return null // A newer tunnel or a stop came first.
+                val fd = openTunnel() ?: return@synchronized null
+                tunnel?.close() // After a restart: the new tunnel has already replaced it.
+                tunnel = fd
+                fd
+            }
+            if (opened != null) return opened
+            if (VpnService.prepare(this) != null || attempt == 3) return null
+            try {
+                Thread.sleep((attempt + 1) * 1000L)
+            } catch (_: InterruptedException) {
+                return null
+            }
+        }
+        return null
+    }
+
     private fun runTunnel(gen: Int) {
         // Tunnel first: lookups wait (unanswered) while the list loads, instead of slipping past.
-        val fd = synchronized(tunnelLock) {
-            if (generation.get() != gen) return // A newer tunnel or a stop came first.
-            val opened = openTunnel() ?: return
-            tunnel?.close() // After a restart: the new tunnel has already replaced it.
-            tunnel = opened
-            opened
-        }
+        val fd = openTunnelFor(gen) ?: return
         val current = filter ?: DnsFilter(loadList()) { proxies.hosts }
         synchronized(tunnelLock) {
             if (generation.get() != gen) return // The newer tunnel's worker, or the stop, closes this one.
@@ -246,7 +288,13 @@ class FilterVpnService : VpnService() {
         while (generation.get() == gen && (network == null || networkRevision.get() == network)) {
             val wait = tick(if (len > 0) buf else null, len)
             len = 0
-            if (Os.poll(poll, wait) == 0) continue
+            val polled = try {
+                Os.poll(poll, wait)
+            } catch (e: ErrnoException) {
+                if (e.errno == OsConstants.EINTR) continue
+                throw e
+            }
+            if (polled == 0) continue
             val size = input.read(buf)
             if (size < 0) throw IOException("Tunnel closed")
             when (val result = filter.handle(buf, size)) {

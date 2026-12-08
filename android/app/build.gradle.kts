@@ -20,8 +20,8 @@ android {
         applicationId = "app.keeptomorrow"
         minSdk = 29
         targetSdk = 36
-        versionCode = 6 // Locked phones update themselves only to a higher one (AppUpdates).
-        versionName = "1.0.0-beta.5"
+        versionCode = 7 // Locked phones update themselves only to a higher one (AppUpdates).
+        versionName = "1.0.0-beta.6"
         buildConfigField("String", "SERVER_URL", "\"https://keeptomorrow.app\"")
     }
 
@@ -75,8 +75,8 @@ dependencies {
     implementation(platform("androidx.compose:compose-bom:2026.06.01"))
     implementation("androidx.compose.material3:material3")
     implementation("androidx.activity:activity-compose:1.13.0")
-    implementation("com.flyfishxu:kadb:2.1.5") // Talks to the phone's own adb, for setup without a PC.
-    implementation("com.squareup.okio:okio:3.18.2")
+    "fullImplementation"("com.flyfishxu:kadb:2.1.5") // Talks to the phone's own adb, for setup without a PC.
+    "fullImplementation"("com.squareup.okio:okio:3.18.2")
     implementation("org.bouncycastle:bcprov-jdk18on:1.86") // Checks the signature on list updates.
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
     testImplementation("junit:junit:4.13.2")

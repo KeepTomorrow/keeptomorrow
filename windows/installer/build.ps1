@@ -43,7 +43,7 @@ $defines = @("/DAppVersion=$Version")
 if ($Configuration -eq 'Debug') { $defines += '/DDebug' }
 if ($SignerThumbprint) {
     $sign = (Resolve-Path "$PSScriptRoot\..\sign.ps1").Path
-    foreach ($name in 'KeepTomorrow.exe', 'KeepTomorrow.Service.exe') {
+    foreach ($name in 'KeepTomorrow.exe', 'KeepTomorrow.Service.exe', 'KeepTomorrow.dll', 'KeepTomorrow.Service.dll', 'KeepTomorrow.Filter.dll', 'KeepTomorrow.Lock.dll') {
         & $sign -Path (Join-Path $publish $name) -Thumbprint $SignerThumbprint
     }
     $shell = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"

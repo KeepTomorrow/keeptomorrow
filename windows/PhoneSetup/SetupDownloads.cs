@@ -8,9 +8,9 @@ internal static class SetupDownloads
     // Pin each release. Check Google's repository XML and the APK signing certificate when updating.
     private const string ToolsUrl = "https://dl.google.com/android/repository/platform-tools_r37.0.3-win.zip";
     private const string ToolsHash = "89d108360a3bf2924d3bea837239edaccc22fd6ff5befd3787c4348a9fe4f09d";
-    private const string AppUrl = "https://keeptomorrow.app/app/v1/KeepTomorrow-5.apk";
-    internal const string AppHash = "f0a30e0be756b3617a2b2cb52e32419ffe4ef03d401cfda63ae61fa7487867d0";
-    internal const string PreviousAppHash = "4bd997b4e30ff75ce4a0759f4507b6de6f173f34c2763831eb61d63df14e6d0c";
+    private const string AppUrl = "https://keeptomorrow.app/app/v1/KeepTomorrow-7.apk";
+    internal const string AppHash = "b7b028d371970114e662a1b0e556948a92267c0594da3bd07c42ed494441bced";
+    internal const string PreviousAppHash = "f0a30e0be756b3617a2b2cb52e32419ffe4ef03d401cfda63ae61fa7487867d0";
     private static readonly string Cache = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "KeepTomorrow", "PhoneSetup");
     private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromMinutes(3) };
@@ -42,7 +42,7 @@ internal static class SetupDownloads
     public static Task<string> DownloadAppAsync(IProgress<string> progress, CancellationToken ct)
     {
         progress.Report("Checking the KeepTomorrow Android download…");
-        return DownloadAsync(AppUrl, AppHash, 10_861_559, ct);
+        return DownloadAsync(AppUrl, AppHash, 10_958_183, ct);
     }
 
     private static async Task<string> DownloadAsync(string url, string digest, long size, CancellationToken ct)

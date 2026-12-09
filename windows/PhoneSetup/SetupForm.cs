@@ -118,7 +118,7 @@ internal sealed class SetupForm : Form
     {
         var page = Open(Connect, "Pair over Wi-Fi");
         DeveloperOptions(page);
-        page.Paragraph("Find Developer options in Settings. Turn on Wireless debugging and allow this network. Tap Pair device with pairing code. Keep that small window open.");
+        page.Paragraph("Find Developer options in Settings. Turn on Wireless debugging and allow this network. Tap Pair device with pairing code. Keep that small window open and turn off any VPN on your phone or PC.");
         var address = page.TextField("IP address and pairing port from the small window (e.g. 192.168.1.8:37123)");
         var code = page.PinField("Six-digit pairing code");
         code.MaxLength = 6;
@@ -178,7 +178,16 @@ internal sealed class SetupForm : Form
         ct.ThrowIfCancellationRequested();
         var page = Open(Connect, "Choose your phone");
         page.Paragraph("Match the model and device ID to your phone. Disconnect any other phone if you’re unsure.");
-        if (devices.Count == 0) page.Paragraph("?  No phones found. Check the connection and keep your phone unlocked.");
+        if (devices.Count == 0)
+        {
+            page.Paragraph("?  No phones found.");
+            page.Bullets([
+                "Keep your phone unlocked and watch for an 'Allow USB debugging?' popup on the screen.",
+                "Try a different USB port or cable (some charging cables do not carry data).",
+                "On the phone's USB notification, switch from 'Charging only' to 'File transfer'.",
+                "If connecting over Wi-Fi, go back and pair again with VPNs turned off."
+            ]);
+        }
         foreach (var device in devices)
         {
             page.Heading(ModelName(device));
@@ -261,18 +270,34 @@ internal sealed class SetupForm : Form
         var message = page.Paragraph("Please keep this window open.");
         var progress = new Progress<string>(text => { if (current == page) message.Text = text; });
         if (!installing) page.Button("Cancel", cancel.Cancel);
-        string? error = null;
+        Exception? failure = null;
         try { await work(progress, cancel.Token); }
         catch (OperationCanceledException) when (cancel.IsCancellationRequested) { }
-        catch (Exception ex) { error = ex.Message; }
+        catch (Exception ex) { failure = ex; }
         finally { operation = null; provisioning = false; }
         if (closing) { Close(); return; }
-        if (error is not null)
+        if (failure is not null)
         {
             var failed = Open(step, "Setup needs attention");
-            failed.Paragraph(error);
-            failed.Button("Try again", back, main: true);
-            if (step != Prepare) failed.Button("Change connection", ChooseConnection);
+            failed.Paragraph(failure.Message);
+            if (failure is SetupFailureException rich)
+            {
+                if (rich.Hints.Count > 0)
+                {
+                    failed.Heading("How to fix this");
+                    failed.Bullets(rich.Hints);
+                }
+                if (!string.IsNullOrWhiteSpace(rich.Detail))
+                    failed.Paragraph($"Technical detail: {rich.Detail}");
+                failed.Button("Try again", back, main: true);
+                if (rich.SuggestUsb) failed.Button("Use a USB cable instead", Usb);
+                else if (step != Prepare) failed.Button("Change connection", ChooseConnection);
+            }
+            else
+            {
+                failed.Button("Try again", back, main: true);
+                if (step != Prepare) failed.Button("Change connection", ChooseConnection);
+            }
         }
         else if (cancel.IsCancellationRequested) back();
     }

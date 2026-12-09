@@ -26,17 +26,17 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         "2620:fe::fe", "2620:fe::9",
     ]
 
-    private static let upstreamsV4: [NWEndpoint.Host] = [
-        NWEndpoint.Host("9.9.9.9"),
-        NWEndpoint.Host("149.112.112.112"),
-        NWEndpoint.Host("2620:fe::fe"),
+    private static let upstreamsV4: [Network.NWEndpoint.Host] = [
+        Network.NWEndpoint.Host("9.9.9.9"),
+        Network.NWEndpoint.Host("149.112.112.112"),
+        Network.NWEndpoint.Host("2620:fe::fe"),
     ]
-    private static let upstreamsV6: [NWEndpoint.Host] = [
-        NWEndpoint.Host("2620:fe::fe"),
-        NWEndpoint.Host("9.9.9.9"),
-        NWEndpoint.Host("149.112.112.112"),
+    private static let upstreamsV6: [Network.NWEndpoint.Host] = [
+        Network.NWEndpoint.Host("2620:fe::fe"),
+        Network.NWEndpoint.Host("9.9.9.9"),
+        Network.NWEndpoint.Host("149.112.112.112"),
     ]
-    private static let upstreamPort = NWEndpoint.Port(integerLiteral: 53)
+    private static let upstreamPort = Network.NWEndpoint.Port(integerLiteral: 53)
     private static let queryTimeoutSeconds: TimeInterval = 3.0
     private static let maxInFlightQueries = 64
 
@@ -187,7 +187,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
 
     /// Forwards an allowed DNS query with concurrency cap, per-attempt timeout, and IPv4/IPv6 failover.
     /// Must be called on `queue`.
-    private func forwardDns(_ query: Data, upstreams: [NWEndpoint.Host], completion: @escaping (Data?) -> Void) {
+    private func forwardDns(_ query: Data, upstreams: [Network.NWEndpoint.Host], completion: @escaping (Data?) -> Void) {
         guard inFlight < Self.maxInFlightQueries else {
             completion(nil)
             return
@@ -202,7 +202,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
 
     private func attemptForward(
         _ query: Data,
-        upstreams: [NWEndpoint.Host],
+        upstreams: [Network.NWEndpoint.Host],
         index: Int,
         completion: @escaping (Data?) -> Void
     ) {

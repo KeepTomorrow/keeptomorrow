@@ -7,7 +7,7 @@ using System.Text;
 
 namespace KeepTomorrow.PhoneSetup;
 
-internal sealed record AdbReply(bool Ok, string Text);
+internal sealed record AdbReply(bool Ok, string Text, string Error = "");
 
 internal sealed class AdbClient(string executable, int port)
 {
@@ -39,11 +39,10 @@ internal sealed class AdbClient(string executable, int port)
             {
                 var output = process.StandardOutput.ReadToEndAsync(token);
                 var error = process.StandardError.ReadToEndAsync(token);
-                if (input is not null) await process.StandardInput.WriteLineAsync(input.AsMemory(), token);
+                if (input is not null) await process.StandardInput.WriteAsync((input + "\n").AsMemory(), token);
                 process.StandardInput.Close();
                 await process.WaitForExitAsync(token);
-                await error;
-                return new(process.ExitCode == 0, await output);
+                return new(process.ExitCode == 0, await output, await error);
             }
             finally
             {
@@ -52,7 +51,14 @@ internal sealed class AdbClient(string executable, int port)
         }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
-            throw new InvalidOperationException("The Android connection timed out. Check the phone and try again.");
+            throw new SetupFailureException(
+                "The phone did not answer in time.",
+                [
+                    "Keep the phone unlocked and the pairing or debugging screen open.",
+                    "Turn off any VPN on both your phone and this PC.",
+                    "Make sure both devices are on the same Wi-Fi network (not Guest Wi-Fi), or connect with a USB data cable."
+                ],
+                suggestUsb: true);
         }
         catch (Exception ex) when (ex is IOException or SocketException or Win32Exception)
         {

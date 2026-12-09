@@ -9,6 +9,17 @@ internal sealed record PhoneDevice(string Serial, string Model, string State, lo
 internal sealed record PhoneCheck(string Label, bool? Passed, string Detail);
 internal sealed record PhoneChecks(bool Eligible, bool AlreadyOwner, IReadOnlyList<PhoneCheck> Items);
 
+internal sealed class SetupFailureException(
+    string message,
+    IReadOnlyList<string> hints,
+    string? detail = null,
+    bool suggestUsb = false) : InvalidOperationException(message)
+{
+    public IReadOnlyList<string> Hints { get; } = hints;
+    public string? Detail { get; } = detail;
+    public bool SuggestUsb { get; } = suggestUsb;
+}
+
 internal delegate Task<AdbReply> AdbCommand(string[] args, CancellationToken ct, int seconds = 30, string? input = null);
 
 internal sealed class PhoneBridge(AdbCommand run, string apkHash)
@@ -27,7 +38,7 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
             throw new InvalidOperationException("Enter the six-digit pairing code shown on the phone.");
         var reply = await run(["pair", address.ToString()], ct, input: code);
         if (!reply.Ok || !reply.Text.Contains("Successfully paired to ", StringComparison.Ordinal))
-            throw new InvalidOperationException("Pairing failed. Open the pairing dialog on your phone and use its new code and address.");
+            throw PairingError(reply);
         pairedPhone = address;
     }
 
@@ -40,7 +51,7 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
             throw new InvalidOperationException("Use the port on the main Wireless debugging screen. The pairing port is different.");
         var reply = await run(["connect", endpoint.ToString()], ct);
         if (!reply.Ok || !Regex.IsMatch(reply.Text, @"^(already )?connected to ", RegexOptions.Multiline))
-            throw new InvalidOperationException("Connection failed. Use the IP address and port on the main Wireless debugging screen.");
+            throw ConnectionError(reply);
     }
 
     private static IPEndPoint Endpoint(string value)
@@ -123,7 +134,7 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
             progress?.Report("Installing KeepTomorrow…");
             var install = await OnPhone(device, ["install", "-r", "--user", "0", Path.GetFullPath(apkPath)], ct, 180);
             if (!install.Ok || !Regex.IsMatch(install.Text, @"(?m)^Success\s*$"))
-                throw new InvalidOperationException("Android did not install this version of KeepTomorrow. Check the phone for a prompt or an incompatible installed version.");
+                throw InstallError(install);
         }
         var path = await OnPhone(device, ["shell", "pm path --user 0 " + Package], ct);
         var installed = Regex.Match(path.Text.Trim(), @"\Apackage:(/[A-Za-z0-9._/~+=-]+/base\.apk)\z");
@@ -143,11 +154,7 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
             {
                 var set = await OnPhone(device, ["shell", "dpm set-device-owner --user 0 " + Admin + " 2>&1"], ct, 60);
                 if (!set.Ok || !set.Text.Contains("Success:", StringComparison.Ordinal))
-                {
-                    if (set.Text.Contains("already some accounts", StringComparison.OrdinalIgnoreCase))
-                        throw new InvalidOperationException("Android says an account is preventing setup. If Settings lists no accounts, wait until the phone’s home screen responds, then choose Try again. The app is installed and the lock is off.");
-                    throw new InvalidOperationException("Android declined the device-owner request. KeepTomorrow is installed. Check the phone and retry setup.");
-                }
+                    throw DeviceOwnerError(set);
             }
         }
         progress?.Report("Verifying Android device ownership…");
@@ -160,5 +167,160 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
         var open = await OnPhone(device, ["shell", "am start -W --user 0 -n " + Package + "/.MainActivity"], ct, 45);
         if (!open.Ok || !Regex.IsMatch(open.Text, @"(?m)^Status: ok\s*$"))
             throw new InvalidOperationException("KeepTomorrow is the verified device owner. Open KeepTomorrow on the phone to finish.");
+    }
+
+    internal static SetupFailureException PairingError(AdbReply reply)
+    {
+        var combined = Combine(reply);
+        var detail = ShortDetail(combined);
+        if (ContainsAny(combined, "10061", "connection refused", "actively refused"))
+        {
+            return new(
+                "Your phone refused the pairing connection on that port.",
+                [
+                    "Tap 'Pair device with pairing code' on your phone and keep that small popup open while clicking Pair.",
+                    "Use the IP address and port shown inside the small popup, not the port on the main Wireless debugging screen.",
+                    "If the popup closed or the screen turned off, reopen it and type the new port and 6-digit code."
+                ],
+                detail,
+                suggestUsb: true);
+        }
+        if (ContainsAny(combined, "10060", "timed out", "unreachable", "no route", "cannot connect", "unable to connect", "failed to connect"))
+        {
+            return new(
+                "This PC could not reach your phone over Wi-Fi.",
+                [
+                    "Turn off any VPN on both your phone and this PC (VPNs block local Wi-Fi pairing).",
+                    "Put your phone and PC on the same Wi-Fi network (not Guest Wi-Fi or mobile data).",
+                    "In Windows Settings -> Network & internet, switch this network to Private so Windows Firewall allows local setup.",
+                    "If your router keeps Wi-Fi devices separate, connect with a USB data cable instead."
+                ],
+                detail,
+                suggestUsb: true);
+        }
+        return new(
+            "Pairing failed. The phone did not accept the pairing request.",
+            [
+                "Reopen 'Pair device with pairing code' on your phone and keep that small popup open while clicking Pair.",
+                "Enter the new IP address, pairing port, and 6-digit code from the popup (not the main screen port).",
+                "Turn off any VPN on both your phone and this PC, and make sure both are on the same Private Wi-Fi network.",
+                "If Wi-Fi pairing keeps failing, use a USB data cable instead."
+            ],
+            detail,
+            suggestUsb: true);
+    }
+
+    internal static SetupFailureException ConnectionError(AdbReply reply)
+    {
+        var combined = Combine(reply);
+        var detail = ShortDetail(combined);
+        if (ContainsAny(combined, "10061", "connection refused", "actively refused"))
+        {
+            return new(
+                "Your phone refused the connection on that port.",
+                [
+                    "Check that Wireless debugging is still switched on.",
+                    "Use the IP address and port shown on the main Wireless debugging screen (the port changes each time Wireless debugging restarts)."
+                ],
+                detail,
+                suggestUsb: true);
+        }
+        return new(
+            "Could not connect to the paired phone over Wi-Fi.",
+            [
+                "Use the IP address and port on the main Wireless debugging screen (not the pairing popup port).",
+                "Keep Wireless debugging turned on and the phone unlocked.",
+                "Turn off any VPN on your phone or PC, and check that both stay on the same Wi-Fi network."
+            ],
+            detail,
+            suggestUsb: true);
+    }
+
+    internal static SetupFailureException InstallError(AdbReply reply)
+    {
+        var combined = Combine(reply);
+        var detail = ShortDetail(combined);
+        if (ContainsAny(combined, "INSTALL_FAILED_UPDATE_INCOMPATIBLE", "INSTALL_FAILED_VERSION_DOWNGRADE"))
+        {
+            return new(
+                "An incompatible version of KeepTomorrow is already installed on this phone.",
+                [
+                    "Uninstall the existing KeepTomorrow app from your phone first (the Google Play edition and direct edition cannot overwrite each other).",
+                    "Then click Try again."
+                ],
+                detail);
+        }
+        if (ContainsAny(combined, "INSTALL_FAILED_USER_RESTRICTED", "INSTALL_CANCELED_BY_USER"))
+        {
+            return new(
+                "Android blocked installing KeepTomorrow over the debugging connection.",
+                [
+                    "Watch your phone screen and tap Allow if an install prompt appears.",
+                    "On Xiaomi / MIUI / HyperOS, turn on 'Install via USB' and 'USB debugging (Security settings)' in Developer options.",
+                    "On OPPO / Realme / OnePlus, turn on 'Disable permission monitoring' near the bottom of Developer options."
+                ],
+                detail);
+        }
+        return new(
+            "Android did not install this version of KeepTomorrow.",
+            [
+                "Unlock the phone and accept any install prompt shown on the screen.",
+                "If another version of KeepTomorrow is already installed, uninstall it first and try again.",
+                "On Xiaomi, OPPO, Realme or OnePlus phones, allow USB installation in Developer options."
+            ],
+            detail);
+    }
+
+    internal static SetupFailureException DeviceOwnerError(AdbReply reply)
+    {
+        var combined = Combine(reply);
+        var detail = ShortDetail(combined);
+        if (ContainsAny(combined, "already some accounts"))
+        {
+            return new(
+                "Android says an account is preventing setup. The app is installed and the lock is off.",
+                [
+                    "Open Settings -> Passwords & accounts (or Accounts) on the phone and remove every Google, Samsung, Xiaomi, work, or messenger account temporarily.",
+                    "If Settings already lists no accounts, wait 15 seconds on the phone's home screen and click Try again.",
+                    "You can sign back into your accounts right after Strict setup finishes."
+                ],
+                detail);
+        }
+        if (ContainsAny(combined, "multiple users", "more than one user", "several users"))
+        {
+            return new(
+                "Android found an extra user or profile on this phone.",
+                [
+                    "Remove any Guest user, secondary user, Work profile, Private Space, Dual Messenger, or Samsung Secure Folder.",
+                    "Then click Try again."
+                ],
+                detail);
+        }
+        return new(
+            "Android declined the device-owner request. KeepTomorrow is installed and the lock is off.",
+            [
+                "Make sure all accounts, work profiles, guest users, and Dual Messenger / Secure Folder profiles are removed temporarily.",
+                "On Xiaomi / OPPO / Realme phones, enable 'USB debugging (Security settings)' or 'Disable permission monitoring' in Developer options.",
+                "Check the phone screen and retry setup."
+            ],
+            detail);
+    }
+
+    private static string Combine(AdbReply reply) =>
+        string.Join("\n", new[] { reply.Text, reply.Error }.Where(s => !string.IsNullOrWhiteSpace(s)));
+
+    private static bool ContainsAny(string text, params string[] needles) =>
+        needles.Any(n => text.Contains(n, StringComparison.OrdinalIgnoreCase));
+
+    private static string? ShortDetail(string raw)
+    {
+        var lines = raw.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries)
+            .Select(l => Regex.Replace(l.Trim(), @"[\x00-\x1F\x7F]+", " "))
+            .Where(l => l.Length > 0 && !l.StartsWith("Enter pairing code:", StringComparison.OrdinalIgnoreCase))
+            .ToList();
+        if (lines.Count == 0) return null;
+        var chosen = lines.FirstOrDefault(l => ContainsAny(l, "failed", "cannot", "unable", "error", "refused", "timed out", "not allowed", "INSTALL_FAILED"))
+            ?? lines[0];
+        return chosen.Length > 140 ? chosen[..137] + "..." : chosen;
     }
 }

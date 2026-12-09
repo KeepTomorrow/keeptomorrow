@@ -126,7 +126,7 @@ public sealed class PhoneInspectionTests
             File.WriteAllBytes(apk, officialDownload ? official : "different fixture"u8.ToArray());
             var bridge = new PhoneBridge(Reply, digest);
             var phone = new PhoneDevice("fixture", "Test phone", "device", 8);
-            var error = await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            var error = await Assert.ThrowsAnyAsync<InvalidOperationException>(() =>
                 bridge.ProvisionAsync(phone, apk, allowEnrollment, null, CancellationToken.None));
             Assert.Contains(reason, error.Message);
             Assert.Equal(expectInstall, commands.Any(c => c.StartsWith("install ")));
@@ -158,5 +158,38 @@ public sealed class PhoneInspectionTests
             };
             return Task.FromResult(new AdbReply(true, text));
         }
+    }
+
+    [Theory]
+    [InlineData("Failed: Unable to start pairing client.", "cannot connect to 192.168.1.8:37123: Connection refused (10061)", "refused the pairing connection", "small popup")]
+    [InlineData("", "cannot connect to 192.168.1.8:37123: A connection attempt failed (10060)", "could not reach your phone", "VPN")]
+    [InlineData("Enter pairing code:\nFailed: wrong password", "", "did not accept the pairing request", "Reopen")]
+    public async Task ExplainsCommonWifiPairingFailuresAndSuggestsUsb(
+        string stdout, string stderr, string expectedMessage, string expectedHint)
+    {
+        var bridge = new PhoneBridge((_, _, _, _) => Task.FromResult(new AdbReply(false, stdout, stderr)), new string('0', 64));
+        var error = await Assert.ThrowsAsync<SetupFailureException>(() =>
+            bridge.PairAsync("192.168.1.8:37123", "123456", CancellationToken.None));
+        Assert.Contains(expectedMessage, error.Message);
+        Assert.Contains(error.Hints, h => h.Contains(expectedHint, StringComparison.OrdinalIgnoreCase));
+        Assert.True(error.SuggestUsb);
+        Assert.NotNull(error.Detail);
+        Assert.DoesNotContain("Enter pairing code:", error.Detail);
+    }
+
+    [Fact]
+    public void ExplainsInstallAndDeviceOwnerErrors()
+    {
+        var incompat = PhoneBridge.InstallError(new AdbReply(false, "", "Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE]"));
+        Assert.Contains("incompatible", incompat.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(incompat.Hints, h => h.Contains("Uninstall", StringComparison.OrdinalIgnoreCase));
+
+        var restricted = PhoneBridge.InstallError(new AdbReply(false, "", "Failure [INSTALL_FAILED_USER_RESTRICTED]"));
+        Assert.Contains("blocked installing", restricted.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(restricted.Hints, h => h.Contains("Xiaomi", StringComparison.OrdinalIgnoreCase));
+
+        var users = PhoneBridge.DeviceOwnerError(new AdbReply(false, "Not allowed to set the device owner because there are already several users on the device."));
+        Assert.Contains("extra user", users.Message, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains(users.Hints, h => h.Contains("Guest", StringComparison.OrdinalIgnoreCase));
     }
 }

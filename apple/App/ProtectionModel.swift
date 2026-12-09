@@ -6,7 +6,14 @@ import SwiftUI
 /// Shared app-group store, alerts sync, signed list updates and Network Extension controller for iPhone, iPad and Mac.
 @MainActor
 final class ProtectionModel: ObservableObject {
-    static let appGroup = "group.app.keeptomorrow"
+    static var appGroup: String {
+        if let value = Bundle.main.object(forInfoDictionaryKey: "KTAppGroup") as? String,
+           !value.isEmpty, !value.contains("$(") {
+            return value
+        }
+        return "group.app.keeptomorrow"
+    }
+
     private static let stateKey = "lock_state"
     private static let welcomeKey = "welcome_done"
     private static let contactKey = "trusted_contact"
@@ -26,14 +33,19 @@ final class ProtectionModel: ObservableObject {
     @Published var contact: Contact?
     @Published var trustedStatus: (Contact, TrustedStatus)?
     @Published var listVersion: Int64?
+    @Published var availableCategories: [BlockCategory] = []
     @Published var updatingLists = false
+    @Published var activating = false
     @Published var vpnActive = false
+    @Published var vpnConnecting = false
     @Published var message: String?
 
     private var choice: AlertChoice
     private var server: AlertServerState
     private let defaults: UserDefaults
     private let api = KeepTomorrowApi()
+    private var cachedProfileURL: URL?
+    private var vpnObserver: NSObjectProtocol?
 
     init() {
         let store = UserDefaults(suiteName: Self.appGroup) ?? .standard
@@ -67,7 +79,27 @@ final class ProtectionModel: ObservableObject {
         }
         trustedStatus = AlertsSync.status(choice: choice, server: server)
         listVersion = installedListVersion()
+        availableCategories = loadAvailableCategories()
+
+        vpnObserver = NotificationCenter.default.addObserver(
+            forName: .NEVPNStatusDidChange,
+            object: nil,
+            queue: .main
+        ) { [weak self] notification in
+            guard let self, let connection = notification.object as? NEVPNConnection else { return }
+            let status = connection.status
+            Task { @MainActor in
+                self.applyVpnStatus(status)
+            }
+        }
+
         Task { await onForeground() }
+    }
+
+    deinit {
+        if let vpnObserver {
+            NotificationCenter.default.removeObserver(vpnObserver)
+        }
     }
 
     func onForeground() async {
@@ -82,6 +114,10 @@ final class ProtectionModel: ObservableObject {
     }
 
     func activate(level: RestrictionLevel, mode: UnlockMode, pin: String?, contact: Contact?, categories: [BlockCategory]) async {
+        guard !activating else { return }
+        activating = true
+        defer { activating = false }
+
         let hash = (level.requiresUnlock && mode == .trustedPerson && pin != nil) ? Pin.create(pin!) : nil
         state = LockState(
             locked: true,
@@ -141,7 +177,7 @@ final class ProtectionModel: ObservableObject {
         }
         state.categories = wanted.sorted()
         save()
-        Task { await restartVpnIfActive() }
+        Task { await reloadFilterIfActive() }
         return true
     }
 
@@ -150,7 +186,7 @@ final class ProtectionModel: ObservableObject {
         Unlock.cancelRequest(state: &state)
         save()
         Task {
-            await restartVpnIfActive()
+            await reloadFilterIfActive()
             await syncAlerts()
         }
     }
@@ -185,8 +221,6 @@ final class ProtectionModel: ObservableObject {
         contact = nil
         choice.contact = nil
         choice.removals += 1
-        welcomed = false
-        defaults.set(false, forKey: Self.welcomeKey)
         save()
         await stopVpn()
         await syncAlerts()
@@ -207,11 +241,15 @@ final class ProtectionModel: ObservableObject {
         defer { updatingLists = false }
         let storage = sharedStorageDirectory()
         do {
-            let updated = try await ListUpdates.update(storageDirectory: storage)
+            let updated = try await ListUpdates.update(
+                storageDirectory: storage,
+                bundledVersion: bundledListVersion()
+            )
             defaults.set(now, forKey: Self.lastListCheckKey)
             listVersion = installedListVersion()
+            availableCategories = loadAvailableCategories()
             if updated {
-                await restartVpnIfActive()
+                await reloadFilterIfActive()
             }
         } catch {
             // Keep existing verified or bundled lists on transient network errors.
@@ -219,10 +257,14 @@ final class ProtectionModel: ObservableObject {
     }
 
     func supervisedProfileURL() -> URL? {
+        if let cached = cachedProfileURL, FileManager.default.fileExists(atPath: cached.path) {
+            return cached
+        }
         let xml = SupervisedProfile.generate()
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("KeepTomorrow-Strict.mobileconfig")
         do {
             try xml.write(to: url, atomically: true, encoding: .utf8)
+            cachedProfileURL = url
             return url
         } catch {
             return nil
@@ -232,9 +274,9 @@ final class ProtectionModel: ObservableObject {
     func refreshVpnStatus() async {
         do {
             let managers = try await NETunnelProviderManager.loadAllFromPreferences()
-            vpnActive = managers.first?.connection.status == .connected
+            applyVpnStatus(managers.first?.connection.status ?? .disconnected)
         } catch {
-            vpnActive = false
+            applyVpnStatus(.disconnected)
         }
     }
 
@@ -254,23 +296,37 @@ final class ProtectionModel: ObservableObject {
             manager.onDemandRules = [rule]
             try await manager.saveToPreferences()
             try await manager.loadFromPreferences()
-            try manager.connection.startVPNTunnel()
-            vpnActive = true
+            if manager.connection.status != .connected && manager.connection.status != .connecting {
+                try manager.connection.startVPNTunnel()
+            }
+            applyVpnStatus(manager.connection.status)
             message = nil
         } catch {
+            applyVpnStatus(.disconnected)
             message = "Allow the local VPN configuration in Settings to start blocking."
         }
     }
 
-    private func restartVpnIfActive() async {
+    /// Asks the running tunnel extension to hot-reload its memory-mapped blocklists with zero downtime.
+    private func reloadFilterIfActive() async {
         do {
             let managers = try await NETunnelProviderManager.loadAllFromPreferences()
-            if let manager = managers.first, manager.connection.status == .connected {
-                manager.connection.stopVPNTunnel()
-                try? await Task.sleep(nanoseconds: 400_000_000)
-                try manager.connection.startVPNTunnel()
-                vpnActive = true
+            guard let manager = managers.first, manager.connection.status == .connected else { return }
+            if let session = manager.connection as? NETunnelProviderSession {
+                let reloaded: Bool = await withCheckedContinuation { continuation in
+                    do {
+                        try session.sendProviderMessage(Data("reload".utf8)) { reply in
+                            continuation.resume(returning: reply != nil)
+                        }
+                    } catch {
+                        continuation.resume(returning: false)
+                    }
+                }
+                if reloaded { return }
             }
+            manager.connection.stopVPNTunnel()
+            try? await Task.sleep(nanoseconds: 400_000_000)
+            try manager.connection.startVPNTunnel()
         } catch {
             // Next connection picks up the updated state automatically.
         }
@@ -284,10 +340,15 @@ final class ProtectionModel: ObservableObject {
                 try? await manager.saveToPreferences()
                 manager.connection.stopVPNTunnel()
             }
-            vpnActive = false
+            applyVpnStatus(.disconnected)
         } catch {
-            vpnActive = false
+            applyVpnStatus(.disconnected)
         }
+    }
+
+    private func applyVpnStatus(_ status: NEVPNStatus) {
+        vpnActive = (status == .connected)
+        vpnConnecting = (status == .connecting || status == .reasserting)
     }
 
     private func updateAlertContact(_ next: Contact?) {
@@ -325,9 +386,46 @@ final class ProtectionModel: ObservableObject {
             ?? FileManager.default.temporaryDirectory
     }
 
+    private func bundledListRoot() -> URL? {
+        let fm = FileManager.default
+        if let plugIns = Bundle.main.builtInPlugInsURL {
+            let appex = plugIns.appendingPathComponent("DnsFilter.appex", isDirectory: true)
+            let candidates = [
+                appex.appendingPathComponent("BundledLists", isDirectory: true),
+                appex.appendingPathComponent("Contents/Resources/BundledLists", isDirectory: true),
+            ]
+            for url in candidates where fm.fileExists(atPath: url.path) {
+                return url
+            }
+        }
+        return nil
+    }
+
+    private func bundledListVersion() -> Int64 {
+        bundledListRoot()
+            .flatMap { try? String(contentsOf: $0.appendingPathComponent("lists.version"), encoding: .utf8) }
+            .flatMap { Int64($0.trimmingCharacters(in: .whitespacesAndNewlines)) } ?? 0
+    }
+
     private func installedListVersion() -> Int64? {
         let listsDir = sharedStorageDirectory().appendingPathComponent("lists", isDirectory: true)
-        return ListUpdates.installed(in: listsDir)?.version
+        if let downloaded = ListUpdates.installed(in: listsDir)?.version {
+            return max(downloaded, bundledListVersion())
+        }
+        let bundled = bundledListVersion()
+        return bundled > 0 ? bundled : nil
+    }
+
+    private func loadAvailableCategories() -> [BlockCategory] {
+        let listsDir = sharedStorageDirectory().appendingPathComponent("lists", isDirectory: true)
+        if ListUpdates.installed(in: listsDir) != nil {
+            let downloaded = Blocklist.availableCategories(in: listsDir)
+            if !downloaded.isEmpty { return downloaded }
+        }
+        if let bundled = bundledListRoot() {
+            return Blocklist.availableCategories(in: bundled)
+        }
+        return []
     }
 
     private func save() {

@@ -28,7 +28,7 @@ struct LevelPickerView: View {
     private let rows: [FeatureRow] = [
         FeatureRow(label: "700,000+ gambling sites blocked", light: "Yes", standard: "Yes", strict: "Yes"),
         FeatureRow(label: "Optional crypto, trading & skins", light: "Yes", standard: "Yes", strict: "Yes"),
-        FeatureRow(label: "Quick App Store install", light: "Yes", standard: "Yes", strict: "-"),
+        FeatureRow(label: "No device wipe needed", light: "Yes", standard: "Yes", strict: "-"),
         FeatureRow(label: "7-day wait or trusted-person PIN", light: "-", standard: "Yes", strict: "Yes"),
         FeatureRow(label: "Trusted-person email alerts", light: "-", standard: "Yes", strict: "Yes"),
         FeatureRow(label: "Supervised profile (blocks uninstall)", light: "-", standard: "-", strict: "Yes"),

@@ -71,6 +71,7 @@ public enum ListUpdates {
     }
 
     /// Returns the verified manifest installed in `directory`, or nil if missing, tampered or incomplete.
+    /// Streams files in 64 KB chunks so verification stays low-memory inside iOS Network Extensions.
     public static func installed(in directory: URL, publicKeyHex: String = productionPublicKeyHex) -> ListManifest? {
         let fm = FileManager.default
         let manifestURL = directory.appendingPathComponent("manifest")
@@ -83,10 +84,11 @@ public enum ListUpdates {
         }
         for entry in manifest.entries {
             let fileURL = directory.appendingPathComponent(entry.path)
-            guard fm.fileExists(atPath: fileURL.path),
-                  let fileData = try? Data(contentsOf: fileURL),
-                  Int64(fileData.count) == entry.size,
-                  sha256Hex(fileData) == entry.sha256 else {
+            guard let attrs = try? fm.attributesOfItem(atPath: fileURL.path),
+                  let size = attrs[.size] as? NSNumber,
+                  size.int64Value == entry.size,
+                  let digest = sha256Hex(fileAt: fileURL),
+                  digest == entry.sha256 else {
                 return nil
             }
         }
@@ -139,6 +141,8 @@ public enum ListUpdates {
 
         try sigData.write(to: stagingDir.appendingPathComponent("manifest.sig"), options: .atomic)
         try manifestData.write(to: stagingDir.appendingPathComponent("manifest"), options: .atomic)
+        // Pre-compile compact memory-mapped indexes in the main app so DnsFilter loads with minimal RAM.
+        try Blocklist.compileDirectory(stagingDir)
 
         try? fm.removeItem(at: liveDir)
         try fm.moveItem(at: stagingDir, to: liveDir)
@@ -160,6 +164,16 @@ public enum ListUpdates {
 
     public static func sha256Hex(_ data: Data) -> String {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+
+    public static func sha256Hex(fileAt url: URL) -> String? {
+        guard let handle = try? FileHandle(forReadingFrom: url) else { return nil }
+        defer { try? handle.close() }
+        var hasher = SHA256()
+        while let chunk = try? handle.read(upToCount: 65_536), !chunk.isEmpty {
+            hasher.update(data: chunk)
+        }
+        return hasher.finalize().map { String(format: "%02x", $0) }.joined()
     }
 
     public static func data(fromHex hex: String) -> Data? {

@@ -11,7 +11,7 @@ struct HomeView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text(model.vpnActive ? "Protected" : "Protection paused")
+                Text(statusHeading)
                     .font(.largeTitle.bold())
                     .foregroundStyle(KTTheme.ink)
                 Text("Gambling sites are blocked on this device. Restriction level: \(model.state.level.title).")
@@ -20,7 +20,7 @@ struct HomeView: View {
                     Text(msg).foregroundStyle(KTTheme.error)
                 }
 
-                if !model.vpnActive {
+                if !model.vpnActive && !model.vpnConnecting {
                     Button("Start local DNS filter") {
                         Task { await model.startVpn() }
                     }
@@ -35,22 +35,24 @@ struct HomeView: View {
                     strictEnforcementCard
                 }
 
-                Text("Also block").font(.headline).padding(.top, 6)
-                ForEach(BlockCategory.allCases, id: \.self) { category in
-                    let isOn = model.state.categories.contains(category)
-                    Toggle(isOn: Binding(
-                        get: { isOn },
-                        set: { wantOn in
-                            if !model.setCategory(category, on: wantOn) {
-                                errorNote = "Switching off a category needs an unlock first."
-                            } else {
-                                errorNote = nil
+                if !model.availableCategories.isEmpty {
+                    Text("Also block").font(.headline).padding(.top, 6)
+                    ForEach(model.availableCategories, id: \.self) { category in
+                        let isOn = model.state.categories.contains(category)
+                        Toggle(isOn: Binding(
+                            get: { isOn },
+                            set: { wantOn in
+                                if !model.setCategory(category, on: wantOn) {
+                                    errorNote = "Switching off a category needs an unlock first."
+                                } else {
+                                    errorNote = nil
+                                }
                             }
-                        }
-                    )) {
-                        VStack(alignment: .leading) {
-                            Text(category.title).fontWeight(.semibold)
-                            Text(category.description).font(.caption).foregroundStyle(KTTheme.sky)
+                        )) {
+                            VStack(alignment: .leading) {
+                                Text(category.title).fontWeight(.semibold)
+                                Text(category.description).font(.caption).foregroundStyle(KTTheme.sky)
+                            }
                         }
                     }
                 }
@@ -93,6 +95,12 @@ struct HomeView: View {
         .sheet(isPresented: $showUnlock) { UnlockView().environmentObject(model) }
         .sheet(isPresented: $showReport) { ReportView().environmentObject(model) }
         .sheet(isPresented: $showUpgrade) { UpgradeView().environmentObject(model) }
+    }
+
+    private var statusHeading: String {
+        if model.vpnActive { return "Protected" }
+        if model.vpnConnecting { return "Starting protection..." }
+        return "Protection paused"
     }
 
     @ViewBuilder
@@ -195,6 +203,20 @@ struct UpgradeView: View {
                     .pickerStyle(.segmented)
 
                     if mode == .trustedPerson {
+                        #if os(iOS)
+                        SecureField("Trusted person PIN (4+ digits)", text: $pin)
+                            .textFieldStyle(.roundedBorder)
+                            .keyboardType(.numberPad)
+                        SecureField("PIN again", text: $pinAgain)
+                            .textFieldStyle(.roundedBorder)
+                            .keyboardType(.numberPad)
+                        Text("Optional email alerts").font(.headline).padding(.top, 4)
+                        TextField("Their email address", text: $email)
+                            .textFieldStyle(.roundedBorder)
+                            .keyboardType(.emailAddress)
+                            .textInputAutocapitalization(.never)
+                            .autocorrectionDisabled()
+                        #else
                         SecureField("Trusted person PIN (4+ digits)", text: $pin)
                             .textFieldStyle(.roundedBorder)
                         SecureField("PIN again", text: $pinAgain)
@@ -202,6 +224,7 @@ struct UpgradeView: View {
                         Text("Optional email alerts").font(.headline).padding(.top, 4)
                         TextField("Their email address", text: $email)
                             .textFieldStyle(.roundedBorder)
+                        #endif
                         TextField("Your first name (optional)", text: $name)
                             .textFieldStyle(.roundedBorder)
                         if !email.trimmingCharacters(in: .whitespaces).isEmpty {
@@ -285,7 +308,13 @@ struct UnlockView: View {
                 } else {
                     Text("Unlock").font(.title2.bold())
                     if model.state.mode == .trustedPerson {
+                        #if os(iOS)
+                        SecureField("Trusted person PIN", text: $pin)
+                            .textFieldStyle(.roundedBorder)
+                            .keyboardType(.numberPad)
+                        #else
                         SecureField("Trusted person PIN", text: $pin).textFieldStyle(.roundedBorder)
+                        #endif
                         if let pinError { Text(pinError).foregroundStyle(KTTheme.error) }
                         Button("Unlock with PIN") {
                             switch model.tryPin(pin) {
@@ -322,7 +351,15 @@ struct ReportView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Report a wrongly blocked site").font(.title2.bold())
+            #if os(iOS)
+            TextField("Site, for example example.com", text: $site)
+                .textFieldStyle(.roundedBorder)
+                .keyboardType(.URL)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+            #else
             TextField("Site, for example example.com", text: $site).textFieldStyle(.roundedBorder)
+            #endif
             Text("Only the site name is sent. Our server keeps no IP addresses.").font(.caption).foregroundStyle(KTTheme.sky)
             if let feedback { Text(feedback) }
             HStack {

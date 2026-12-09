@@ -33,13 +33,10 @@ struct SetupFlowView: View {
                     }
                     .pickerStyle(.segmented)
                     if mode == .trustedPerson {
-                        SecureField("Trusted person PIN (4+ digits)", text: $pin)
-                            .textFieldStyle(.roundedBorder)
-                        SecureField("PIN again", text: $pinAgain)
-                            .textFieldStyle(.roundedBorder)
+                        pinField("Trusted person PIN (4+ digits)", text: $pin)
+                        pinField("PIN again", text: $pinAgain)
                         Text("Optional email alerts").font(.headline).padding(.top, 6)
-                        TextField("Their email address", text: $email)
-                            .textFieldStyle(.roundedBorder)
+                        emailField("Their email address", text: $email)
                         TextField("Your first name (optional)", text: $name)
                             .textFieldStyle(.roundedBorder)
                         if !email.trimmingCharacters(in: .whitespaces).isEmpty {
@@ -53,22 +50,27 @@ struct SetupFlowView: View {
                             .disabled(!modeValid)
                     }
                 } else {
-                    Text("Block more?").font(.title2.bold())
-                    Text("Gambling is always blocked. Choose any optional categories:")
-                    ForEach(BlockCategory.allCases, id: \.self) { category in
-                        Toggle(isOn: Binding(
-                            get: { categories.contains(category) },
-                            set: { on in if on { categories.insert(category) } else { categories.remove(category) } }
-                        )) {
-                            VStack(alignment: .leading) {
-                                Text(category.title).fontWeight(.semibold)
-                                Text(category.description).font(.caption).foregroundStyle(KTTheme.sky)
+                    if !model.availableCategories.isEmpty {
+                        Text("Block more?").font(.title2.bold())
+                        Text("Gambling is always blocked. Choose any optional categories:")
+                        ForEach(model.availableCategories, id: \.self) { category in
+                            Toggle(isOn: Binding(
+                                get: { categories.contains(category) },
+                                set: { on in if on { categories.insert(category) } else { categories.remove(category) } }
+                            )) {
+                                VStack(alignment: .leading) {
+                                    Text(category.title).fontWeight(.semibold)
+                                    Text(category.description).font(.caption).foregroundStyle(KTTheme.sky)
+                                }
                             }
                         }
+                    } else {
+                        Text("Ready to start").font(.title2.bold())
+                        Text("Gambling sites will be blocked locally on this device using a local DNS filter.")
                     }
                     HStack {
                         Button("Back") { step = level.requiresUnlock ? 1 : 0 }.buttonStyle(.bordered)
-                        Button(level.requiresUnlock ? "Lock now" : "Turn on Light protection") {
+                        Button(activateLabel) {
                             let contact = emailConsent ? Contact.make(email: email, name: name) : nil
                             Task {
                                 await model.activate(
@@ -81,6 +83,7 @@ struct SetupFlowView: View {
                             }
                         }
                         .buttonStyle(.borderedProminent)
+                        .disabled(model.activating)
                     }
                 }
             }
@@ -89,11 +92,42 @@ struct SetupFlowView: View {
         .background(KTTheme.morning.ignoresSafeArea())
     }
 
+    private var activateLabel: String {
+        if model.activating { return "Starting..." }
+        return level.requiresUnlock ? "Lock now" : "Turn on Light protection"
+    }
+
     private var modeValid: Bool {
         if mode == .waitingPeriod { return true }
         let pinOk = Pin.isValid(pin) && pin == pinAgain
         let emailEmpty = email.trimmingCharacters(in: .whitespaces).isEmpty
         let emailOk = emailEmpty || (emailConsent && Contact.make(email: email, name: name) != nil)
         return pinOk && emailOk
+    }
+
+    @ViewBuilder
+    private func pinField(_ placeholder: String, text: Binding<String>) -> some View {
+        #if os(iOS)
+        SecureField(placeholder, text: text)
+            .textFieldStyle(.roundedBorder)
+            .keyboardType(.numberPad)
+        #else
+        SecureField(placeholder, text: text)
+            .textFieldStyle(.roundedBorder)
+        #endif
+    }
+
+    @ViewBuilder
+    private func emailField(_ placeholder: String, text: Binding<String>) -> some View {
+        #if os(iOS)
+        TextField(placeholder, text: text)
+            .textFieldStyle(.roundedBorder)
+            .keyboardType(.emailAddress)
+            .textInputAutocapitalization(.never)
+            .autocorrectionDisabled()
+        #else
+        TextField(placeholder, text: text)
+            .textFieldStyle(.roundedBorder)
+        #endif
     }
 }

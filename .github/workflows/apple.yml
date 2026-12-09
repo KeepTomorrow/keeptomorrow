@@ -4,16 +4,39 @@ on:
   push:
     paths:
       - "apple/**"
+      - "scripts/build-apple-index.py"
       - ".github/workflows/apple.yml"
   pull_request:
     paths:
       - "apple/**"
+      - "scripts/build-apple-index.py"
 
 jobs:
   apple:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+
+      - name: Verify Apple blocklist index compiler
+        run: |
+          python3 - <<'PY'
+          import hashlib, tempfile
+          from pathlib import Path
+          import subprocess
+          with tempfile.TemporaryDirectory() as td:
+            src = Path(td) / "src"
+            dst = Path(td) / "dst"
+            (src / "blocklist").mkdir(parents=True)
+            (src / "categories").mkdir(parents=True)
+            (src / "blocklist" / "sample.txt").write_text("# comment\nexample.org\n", encoding="utf-8")
+            (src / "categories" / "crypto.hashes").write_bytes(hashlib.sha256(b"coin.example").digest())
+            (src / "lists.version").write_text("202612090000\n", encoding="utf-8")
+            subprocess.run(["python3", "-I", "scripts/build-apple-index.py", str(src), str(dst)], check=True)
+            assert (dst / "blocklist" / "core.ktidx").read_bytes()[:8] == b"KTIDX01\x00"
+            assert (dst / "categories" / "crypto.ktidx").read_bytes()[:8] == b"KTIDX01\x00"
+            assert (dst / "lists.version").read_text(encoding="utf-8").strip() == "202612090000"
+          print("build-apple-index.py OK")
+          PY
 
       - name: Run KeepTomorrowCore Swift tests
         working-directory: apple/KeepTomorrowCore

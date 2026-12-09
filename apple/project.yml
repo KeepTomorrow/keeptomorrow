@@ -29,6 +29,7 @@ targets:
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         ITSAppUsesNonExemptEncryption: false
+        KTAppGroup: "$(KT_APP_GROUP)"
         LSApplicationCategoryType: public.app-category.utilities
         UILaunchScreen: {}
         UISupportedInterfaceOrientations:
@@ -47,13 +48,12 @@ targets:
         MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: 1
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
-    entitlements:
-      path: App/KeepTomorrow.entitlements
-      properties:
-        com.apple.security.application-groups:
-          - group.app.keeptomorrow
-        com.apple.developer.networking.networkextension:
-          - packet-tunnel-provider
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": App/KeepTomorrow-iOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": App/KeepTomorrow-iOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": App/KeepTomorrow-macOS.entitlements
+        "KT_APP_GROUP[sdk=iphoneos*]": group.app.keeptomorrow
+        "KT_APP_GROUP[sdk=iphonesimulator*]": group.app.keeptomorrow
+        "KT_APP_GROUP[sdk=macosx*]": "$(TeamIdentifierPrefix)app.keeptomorrow"
 
   DnsFilter:
     type: app-extension
@@ -78,10 +78,9 @@ targets:
         CURRENT_PROJECT_VERSION: 1
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: DnsFilter/Info.plist
-    entitlements:
-      path: DnsFilter/DnsFilter.entitlements
-      properties:
-        com.apple.security.application-groups:
-          - group.app.keeptomorrow
-        com.apple.developer.networking.networkextension:
-          - packet-tunnel-provider
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphoneos*]": DnsFilter/DnsFilter-iOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=iphonesimulator*]": DnsFilter/DnsFilter-iOS.entitlements
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": DnsFilter/DnsFilter-macOS.entitlements
+        "KT_APP_GROUP[sdk=iphoneos*]": group.app.keeptomorrow
+        "KT_APP_GROUP[sdk=iphonesimulator*]": group.app.keeptomorrow
+        "KT_APP_GROUP[sdk=macosx*]": "$(TeamIdentifierPrefix)app.keeptomorrow"

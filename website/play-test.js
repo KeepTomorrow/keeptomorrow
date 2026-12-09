@@ -1,34 +1,41 @@
-// Advances the Google Play closed-testing button: Step 1 (Google Group) -> Step 2 (Web opt-in) -> Step 3 (Play Store).
+// Highlights the active Google Play closed-testing step (1 -> 2 -> 3) while keeping every step clickable.
 (() => {
-  const btn = document.getElementById('play-test-btn');
-  if (!btn) return;
-  const status = document.getElementById('play-test-status');
-  const key = 'kt_play_test_step';
-  const steps = {
-    2: { url: btn.dataset.optinUrl, label: 'Step 2: Opt in as a tester on Google Play' },
-    3: { url: btn.dataset.storeUrl, label: 'Step 3: Install from Google Play' },
-  };
+  const list = document.getElementById('play-steps');
+  if (!list) return;
+  const buttons = Array.from(list.querySelectorAll('[data-play-step]'));
+  if (!buttons.length) return;
 
-  function setStep(step) {
-    const next = steps[step];
-    if (!next || !next.url) return;
-    btn.href = next.url;
-    btn.textContent = next.label;
-    btn.dataset.step = String(step);
-    if (status) status.hidden = false;
+  const key = 'kt_play_test_step';
+  let current = 1;
+
+  function render(step) {
+    current = Math.min(3, Math.max(1, step));
+    for (const btn of buttons) {
+      const n = Number(btn.dataset.playStep);
+      btn.classList.toggle('is-done', n < current);
+      btn.classList.toggle('is-current', n === current);
+      btn.classList.toggle('is-upcoming', n > current);
+      if (n === current) {
+        btn.setAttribute('aria-current', 'step');
+      } else {
+        btn.removeAttribute('aria-current');
+      }
+    }
   }
 
   try {
     const saved = Number(localStorage.getItem(key));
-    if (saved === 2 || saved === 3) setStep(saved);
+    if (saved >= 1 && saved <= 3) render(saved);
   } catch {}
 
-  btn.addEventListener('click', () => {
-    const current = Number(btn.dataset.step) || 1;
-    if (current >= 3) return;
-    const next = current + 1;
-    try { localStorage.setItem(key, String(next)); } catch {}
-    // Swap on the next tick so this click still opens the current step's URL.
-    setTimeout(() => setStep(next), 0);
-  });
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => {
+      const clicked = Number(btn.dataset.playStep);
+      const next = Math.min(3, clicked + 1);
+      if (next <= current) return;
+      try { localStorage.setItem(key, String(next)); } catch {}
+      // Update after the click triggers navigation so the clicked link opens cleanly.
+      setTimeout(() => render(next), 0);
+    });
+  }
 })();

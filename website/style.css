@@ -356,6 +356,75 @@ nav a {
   cursor: progress;
 }
 
+/* Google Play closed-testing 3-step button stack: active step is large, others stay compact and clickable. */
+.play-steps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.play-step {
+  gap: 8px;
+  max-width: 100%;
+  min-height: 42px;
+  padding: 8px 18px;
+  border: 1.5px solid rgba(43, 106, 92, 0.45);
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  transition: min-height 0.18s ease, padding 0.18s ease, font-size 0.18s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.18s ease;
+}
+
+.play-step:hover,
+.play-step:focus-visible {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: var(--morning);
+}
+
+.play-step.is-done {
+  background: var(--paper);
+  border-color: rgba(43, 106, 92, 0.35);
+  color: var(--sky);
+}
+
+.play-step.is-done:hover,
+.play-step.is-done:focus-visible {
+  background: var(--sky);
+  border-color: var(--sky);
+  color: var(--morning);
+}
+
+.play-step.is-done .play-step-tag::before {
+  content: "\2713  ";
+}
+
+.play-step.is-current {
+  min-height: 60px;
+  padding: 14px 32px;
+  border: 2px solid var(--sky);
+  background: var(--sky);
+  color: var(--morning);
+  font-size: 1.15rem;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(20, 59, 51, 0.18);
+}
+
+.play-step.is-current:hover,
+.play-step.is-current:focus-visible {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--morning);
+}
+
+.play-step-tag {
+  white-space: nowrap;
+}
+
 .small {
   font-size: 1rem;
   line-height: 1.5;
@@ -1098,7 +1167,8 @@ summary:hover {
 
 @media (prefers-reduced-motion: reduce) {
   .expand > summary::after,
-  .level-stop {
+  .level-stop,
+  .play-step {
     transition: none;
   }
 }

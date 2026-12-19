@@ -32,9 +32,13 @@ public sealed class PhoneInspectionTests
     [InlineData(false)]
     public void PreviousOfficialApkOnlyResumesAnExistingOwner(bool alreadyOwner)
     {
-        var digest = SetupDownloads.PreviousAppHash + "  /data/app/fixture/base.apk";
         var current = new string('1', 64);
-        Assert.Equal(alreadyOwner, SetupDownloads.MatchesInstalledApp(digest, current, alreadyOwner));
+        Assert.NotEmpty(SetupDownloads.PreviousAppHashes);
+        foreach (var hash in SetupDownloads.PreviousAppHashes)
+        {
+            var digest = hash + "  /data/app/fixture/base.apk";
+            Assert.Equal(alreadyOwner, SetupDownloads.MatchesInstalledApp(digest, current, alreadyOwner));
+        }
         Assert.False(SetupDownloads.MatchesInstalledApp(new string('0', 64) + "  /base.apk", current, alreadyOwner));
     }
 

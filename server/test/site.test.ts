@@ -1,6 +1,6 @@
 import { env } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
-import { checkInsStoppedEmail, confirmEmail, lockRemovedEmail, unlockRequestedEmail } from "../src/email";
+import { checkInsStoppedEmail, confirmEmail, lockRemovedEmail, offAlertsEmail, protectionOffEmail, unlockRequestedEmail } from "../src/email";
 import { request } from "./helpers";
 
 describe("website", () => {
@@ -38,10 +38,12 @@ describe("website", () => {
     expect(lockRemovedEmail(person, "android").text).not.toContain(link);
     expect(unlockRequestedEmail(env, person, "android", 30, Date.now()).text).toContain(link);
     expect(checkInsStoppedEmail(env, person, "android").text).toContain(link);
+    expect(protectionOffEmail(env, person, "android", 400).text).toContain(link);
+    expect(offAlertsEmail(env, person, "android").text).toContain(link);
 
     for (const path of ["/privacy", "/terms"]) {
       const page = await (await request(path)).text();
-      expect(page).toContain("Emails about an unlock request or missed check-ins include a stop link.");
+      expect(page).toContain("Emails about an unlock request, missed check-ins or protection being off include a stop link.");
       expect(page).not.toMatch(/link in (any|every) email|invitation includes a stop link/i);
     }
   });
@@ -73,7 +75,22 @@ describe("website", () => {
     const sitemapXml = await sitemap.text();
     expect(sitemapXml).toContain("https://keeptomorrow.app/faq");
     expect(sitemapXml).toContain("https://keeptomorrow.app/android-setup");
+    expect(sitemapXml).toContain("https://keeptomorrow.app/windows");
+    expect(sitemapXml).toContain("https://keeptomorrow.app/compare");
+    expect(sitemapXml).toContain("https://keeptomorrow.app/block-skin-gambling");
     expect(sitemapXml).not.toContain("/impressum");
+
+    for (const [path, marker] of [
+      ["/windows", '"@type": "SoftwareApplication"'],
+      ["/compare", '"@type": "FAQPage"'],
+      ["/block-skin-gambling", '"@type": "FAQPage"'],
+    ]) {
+      const res = await request(path);
+      expect(res.status, path).toBe(200);
+      const html = await res.text();
+      expect(html).toContain(`<link rel="canonical" href="https://keeptomorrow.app${path}">`);
+      expect(html).toContain(marker);
+    }
 
     const robots = await request("/robots.txt");
     expect(robots.status).toBe(200);

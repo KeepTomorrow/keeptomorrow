@@ -1,31 +1,46 @@
 #!/usr/bin/env python3
 """Compiles raw KeepTomorrow blocklists (.txt and .hashes) into compact memory-mapped
-KTIDX01 binary index files for iOS, iPadOS and macOS.
+KTIDX02 binary index files for iOS, iPadOS and macOS.
 
 Format:
-  - Bytes 0..8:  b"KTIDX01\\0"
-  - Bytes 8..:   Sorted, deduplicated big-endian uint64 values (first 8 bytes of
-                 SHA-256(lowercase domain)).
+  - Bytes 0..8:  b"KTIDX02\\0"
+  - Bytes 8..:   Sorted, deduplicated big-endian uint64 FNV-1a hashes (same as
+                 scripts/hash_lists.py, Android Blocklist.kt and Windows Blocklist.cs).
 """
 from __future__ import annotations
 
-import hashlib
 import struct
 import sys
 from pathlib import Path
 
-MAGIC = b"KTIDX01\x00"
+MAGIC = b"KTIDX02\x00"
+HOSTS_ADDRESSES = {"0.0.0.0", "127.0.0.1", "::", "::1"}
+ALLOWED = set("abcdefghijklmnopqrstuvwxyz0123456789-_.")
+DOMAIN_CATEGORIES = {"crypto", "trading", "skins"}
 
 
-def hash64_domain(line: str) -> int | None:
-    trimmed = line.strip()
-    if not trimmed or trimmed.startswith("#"):
+def normalize(domain: str) -> str | None:
+    name = domain.strip().rstrip(".").lower()
+    if not 3 <= len(name) <= 253 or "." not in name or name[0] == "." or ".." in name:
         return None
-    host = trimmed.lower().strip(".")
-    if not host:
+    return name if set(name) <= ALLOWED else None
+
+
+def parse_line(line: str) -> str | None:
+    text = line.split("#", 1)[0].strip()
+    if not text or text[0] == "!":
         return None
-    digest = hashlib.sha256(host.encode("utf-8")).digest()
-    return struct.unpack(">Q", digest[:8])[0]
+    parts = text.split()
+    entry = parts[1] if len(parts) > 1 and parts[0] in HOSTS_ADDRESSES else parts[0]
+    entry = entry.removeprefix("||").removesuffix("^").removeprefix("*.")
+    return normalize(entry)
+
+
+def fnv1a(name: str) -> int:
+    h = 0xCBF29CE484222325
+    for c in name:
+        h = ((h ^ ord(c)) * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return h
 
 
 def collect_hashes(files: list[Path]) -> list[int]:
@@ -34,12 +49,12 @@ def collect_hashes(files: list[Path]) -> list[int]:
         if path.suffix == ".txt":
             with path.open("r", encoding="utf-8", errors="ignore") as f:
                 for line in f:
-                    h = hash64_domain(line)
-                    if h is not None:
-                        seen.add(h)
+                    name = parse_line(line)
+                    if name is not None:
+                        seen.add(fnv1a(name))
         elif path.suffix == ".hashes":
             data = path.read_bytes()
-            for offset in range(0, len(data) - 31, 32):
+            for offset in range(0, len(data) - 7, 8):
                 seen.add(struct.unpack(">Q", data[offset : offset + 8])[0])
     return sorted(seen)
 
@@ -55,6 +70,7 @@ def write_index(hashes: list[int], output: Path) -> None:
 
 
 def compile_directory(src_root: Path, dst_root: Path) -> None:
+    assert fnv1a("example.org") == 0xEE7160631269BF51
     dst_root.mkdir(parents=True, exist_ok=True)
 
     blocklist_dir = src_root / "blocklist"
@@ -72,6 +88,8 @@ def compile_directory(src_root: Path, dst_root: Path) -> None:
     categories_dir = src_root / "categories"
     if categories_dir.is_dir():
         for src in sorted(categories_dir.glob("*.hashes")):
+            if src.stem not in DOMAIN_CATEGORIES:
+                continue
             hashes = collect_hashes([src])
             out = dst_root / "categories" / f"{src.stem}.ktidx"
             write_index(hashes, out)

@@ -1,16 +1,16 @@
-import CryptoKit
 import Foundation
 
 /// Compact domain blocklist supporting memory-mapped `.ktidx` indexes, plain-text lists
-/// (HaGeZi, regulator lists) and SHA-256 `.hashes` files.
+/// (HaGeZi, regulator lists) and 8-byte big-endian FNV-1a `.hashes` files (scripts/hash_lists.py).
 /// Blocking a domain also blocks all of its subdomains.
 ///
-/// Each domain is stored as the big-endian first 8 bytes of its lowercase SHA-256 digest.
+/// Each domain is stored as its 64-bit FNV-1a hash (same as Android Blocklist.kt and Windows Blocklist.cs).
 /// For ~770,000 domains a `.ktidx` file is ~6.1 MB and maps read-only with almost zero
 /// dirty RAM, staying well below the 50 MB iOS Network Extension limit.
 public struct Blocklist: Sendable {
-    public static let indexMagic = Data("KTIDX01\0".utf8)
+    public static let indexMagic = Data("KTIDX02\0".utf8)
     public static let coreIndexFileName = "core.ktidx"
+    private static let hostsAddresses: Set<String> = ["0.0.0.0", "127.0.0.1", "::", "::1"]
 
     private enum HashTable: Sendable {
         case memory([UInt64])
@@ -72,18 +72,22 @@ public struct Blocklist: Sendable {
         "\(category.rawValue).ktidx"
     }
 
-    /// First 8 bytes of SHA-256(lowercase domain) as a big-endian UInt64.
+    /// 64-bit FNV-1a hash of a normalized lowercase domain (matches hash_lists.py, Android and Windows).
     public static func hash64(forNormalizedDomain domain: String) -> UInt64 {
-        let digest = SHA256.hash(data: Data(domain.utf8))
-        return digest.withUnsafeBytes { readBigEndianUInt64($0, at: 0) }
+        var h: UInt64 = 0xcbf29ce484222325
+        for byte in domain.utf8 {
+            h ^= UInt64(byte)
+            h &*= 0x100000001b3
+        }
+        return h
     }
 
-    /// Parses one or more plain-text domain lists (comments starting with '#' and blank lines ignored).
+    /// Parses one or more plain-text domain lists (plain domains, hosts lines, or `||domain^` rules).
     public static func parsePlain(_ texts: [String]) -> Blocklist {
         var hashes: [UInt64] = []
         for text in texts {
             text.enumerateLines { line, _ in
-                if let normalized = normalizeDomain(line) {
+                if let normalized = parseLine(line) {
                     hashes.append(hash64(forNormalizedDomain: normalized))
                 }
             }
@@ -91,10 +95,10 @@ public struct Blocklist: Sendable {
         return Blocklist(tables: [.memory(sortUnique(hashes))])
     }
 
-    /// Parses binary `.hashes` files of concatenated 32-byte SHA-256 digests of lowercase domains.
+    /// Parses binary `.hashes` files of concatenated 8-byte big-endian FNV-1a hashes.
     public static func parseHashes(_ blobs: [Data]) -> Blocklist {
         var hashes: [UInt64] = []
-        for blob in blobs where blob.count >= 32 {
+        for blob in blobs where blob.count >= 8 {
             appendHashes(from: blob, into: &hashes)
         }
         return Blocklist(tables: [.memory(sortUnique(hashes))])
@@ -228,11 +232,33 @@ public struct Blocklist: Sendable {
         return false
     }
 
-    private static func normalizeDomain(_ raw: String) -> String? {
-        let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty, !trimmed.hasPrefix("#") else { return nil }
-        let host = trimmed.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "."))
-        return host.isEmpty ? nil : host
+    /// One entry: a plain domain, a hosts-file line or a `||domain^` rule.
+    internal static func parseLine(_ raw: String) -> String? {
+        let withoutComment = raw.split(separator: "#", maxSplits: 1, omittingEmptySubsequences: false).first.map(String.init) ?? ""
+        let trimmed = withoutComment.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty, !trimmed.hasPrefix("!") else { return nil }
+        let parts = trimmed.split(whereSeparator: \.isWhitespace)
+        guard let first = parts.first else { return nil }
+        var entry = (parts.count > 1 && hostsAddresses.contains(String(first))) ? String(parts[1]) : String(first)
+        if entry.hasPrefix("||") { entry.removeFirst(2) }
+        if entry.hasSuffix("^") { entry.removeLast() }
+        if entry.hasPrefix("*.") { entry.removeFirst(2) }
+        return normalizeDomain(entry)
+    }
+
+    /// Lowercase, no trailing dot, at least two labels, ASCII domain characters only.
+    internal static func normalizeDomain(_ raw: String) -> String? {
+        var name = raw.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        while name.hasSuffix(".") { name.removeLast() }
+        guard name.count >= 3, name.count <= 253,
+              name.contains("."), !name.hasPrefix("."), !name.contains("..") else {
+            return nil
+        }
+        for byte in name.utf8 {
+            let valid = (byte >= 97 && byte <= 122) || (byte >= 48 && byte <= 57) || byte == 45 || byte == 95 || byte == 46
+            if !valid { return nil }
+        }
+        return name
     }
 
     private static func collectHashes(from file: URL, into hashes: inout [UInt64]) throws {
@@ -250,12 +276,12 @@ public struct Blocklist: Sendable {
     }
 
     private static func appendHashes(from blob: Data, into hashes: inout [UInt64]) {
-        let entries = blob.count / 32
+        let entries = blob.count / 8
         guard entries > 0 else { return }
         hashes.reserveCapacity(hashes.count + entries)
         blob.withUnsafeBytes { raw in
             for i in 0..<entries {
-                hashes.append(readBigEndianUInt64(raw, at: i * 32))
+                hashes.append(readBigEndianUInt64(raw, at: i * 8))
             }
         }
     }
@@ -279,7 +305,7 @@ public struct Blocklist: Sendable {
                     carry.removeAll(keepingCapacity: true)
                 }
                 if let s = String(data: lineData, encoding: .utf8),
-                   let normalized = normalizeDomain(s) {
+                   let normalized = parseLine(s) {
                     yield(normalized)
                 }
                 start = chunk.index(after: nl)
@@ -290,7 +316,7 @@ public struct Blocklist: Sendable {
         }
         if !carry.isEmpty,
            let s = String(data: carry, encoding: .utf8),
-           let normalized = normalizeDomain(s) {
+           let normalized = parseLine(s) {
             yield(normalized)
         }
     }

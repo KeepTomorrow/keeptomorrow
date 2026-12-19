@@ -6,7 +6,8 @@ Downloads, running costs, and setup guides live at https://keeptomorrow.app.
 
 ## How it works
 
-- **Local DNS filter:** checks over 700,000 gambling domains on the device and answers blocked names with NXDOMAIN. Nothing about your browsing is sent to our server.
+- **Local DNS filter:** checks over 700,000 gambling domains on the device and answers blocked names with NXDOMAIN. Nothing about your browsing is sent to our server. On Android, calling services and curated banking, payment and eID apps stay outside the local VPN for everyday reliability.
+- **Gambling app blocking (Android):** Strict pauses listed gambling apps via device owner; the Google Play edition offers an opt-in Accessibility app guard.
 - **Three free restriction levels:**
   - **Light:** local DNS filter you can switch off or uninstall anytime.
   - **Standard:** adds a 7-day wait or a trusted person's PIN (with optional email alerts and a 30-day fallback) while keeping quick setup and normal user rights.
@@ -29,9 +30,9 @@ Download the public blocklists first (requires bash, curl, and Python 3.10+):
 
     bash scripts/update-lists.sh
 
-- **Android** (JDK 21, Android SDK, NDK 28.2.13676358, Rust, `cargo-ndk 4.1.2`):
+- **Android** (JDK 17+, Android SDK, NDK 28.2.13676358, Rust, `cargo-ndk 4.1.2`):
   `cd android && ./gradlew :app:assembleFullDebug :app:testFullDebugUnitTest :app:testPlayDebugUnitTest`
-  Debug builds also block `example.org` so you can test filtering without visiting gambling sites.
+  Debug builds also block `example.org` (DNS) and `org.example.listedapp` (app guard/pause) so you can test blocking without visiting gambling sites or installing gambling apps.
 - **Windows** (.NET 10 SDK):
   `dotnet test windows/KeepTomorrow.slnx`
   The service modifies DNS and firewall settings; test installs in Windows Sandbox (`windows/sandbox/run.ps1`), not on your host PC.
@@ -44,7 +45,7 @@ Download the public blocklists first (requires bash, curl, and Python 3.10+):
 
 ## Blocklists
 
-Gambling domains come from [HaGeZi's DNS blocklists](https://github.com/hagezi/dns-blocklists) (GPL-3.0) and national regulator lists (Poland MF, Italy ADM, Switzerland Gespa, Romania ONJN via [mirror](https://github.com/null-p4n/onjn-adblock-list), and Greece HGC). Our curated additions and optional categories (crypto, trading, skins) ship as hashes in official releases and are omitted from public source builds.
+Gambling domains come from [HaGeZi's DNS blocklists](https://github.com/hagezi/dns-blocklists) (GPL-3.0) and national regulator lists (Poland MF, Italy ADM, Switzerland Gespa, Romania ONJN via [mirror](https://github.com/null-p4n/onjn-adblock-list), and Greece HGC). Our curated additions, gambling app package list and optional categories (crypto, trading, skins) ship as hashes in official releases and are omitted from public source builds.
 
 ## Licence
 

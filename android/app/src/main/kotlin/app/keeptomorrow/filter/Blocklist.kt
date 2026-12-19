@@ -21,6 +21,9 @@ class Blocklist private constructor(private val hashes: LongArray) {
         }
     }
 
+    /** Only the name itself, as for app package names, where a "parent" means nothing. */
+    fun hasExactly(name: String): Boolean = normalize(name)?.let { hashes.binarySearch(hash(it)) >= 0 } == true
+
     /** Collects entries from any number of lists without holding the text in memory. */
     class Builder {
         private var items = LongArray(1024)

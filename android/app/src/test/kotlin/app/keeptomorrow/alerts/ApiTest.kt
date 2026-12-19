@@ -46,7 +46,7 @@ class ApiTest {
             api.setTrusted(device, "sam@example.com", null)
             api.unlockRequested(device, 30)
             api.unlockCancelled(device)
-            api.checkIn(device)
+            api.checkIn(device, 0)
             api.remove(device)
             val path = "/api/devices/$ID"
             assertEquals(
@@ -59,7 +59,7 @@ class ApiTest {
                     """{"email":"sam@example.com","name":null}""",
                     """{"type":"unlock_requested","days":30}""",
                     """{"type":"unlock_cancelled"}""",
-                    "{}",
+                    """{"off_minutes":0}""",
                     "",
                 ),
                 server.requests.map { it.body },
@@ -87,7 +87,7 @@ class ApiTest {
     fun saysWhatTheServerRefused() {
         for (code in listOf(400, 401, 429, 502)) {
             FakeServer { code to """{"error":"no"}""" }.use { server ->
-                assertEquals(code, assertThrows(Api.Refused::class.java) { Api(server.url).checkIn(device) }.code)
+                assertEquals(code, assertThrows(Api.Refused::class.java) { Api(server.url).checkIn(device, 0) }.code)
             }
         }
     }

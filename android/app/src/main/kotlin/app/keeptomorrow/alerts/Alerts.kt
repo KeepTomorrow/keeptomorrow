@@ -48,13 +48,15 @@ class AlertState(
 )
 
 /**
- * Emails to the trusted person, if the user agreed. Our server hears when the phone checks in, when an
- * unlock is requested or cancelled and when the lock is removed, and emails them about it. Locking never
- * waits for the server: [AlertJob] sends the changes, and tries again until they get through.
+ * Emails to the trusted person, if the user agreed. Our server hears when the phone checks in (and how
+ * long protection was off), when an unlock is requested or cancelled and when the lock is removed, and
+ * emails them about it. Locking never waits for the server: [AlertJob] sends the changes, and tries
+ * again until they get through.
  */
 object Alerts {
     private const val PREFS = "alerts"
-    private const val DAY = 24 * 60 * 60 * 1000L
+    private const val MINUTE = 60 * 1000L
+    private const val DAY = 24 * 60 * MINUTE
     private val syncing = Any()
     private val version = MutableStateFlow(0)
 
@@ -96,7 +98,10 @@ object Alerts {
     /** Brings the server up to date. Call off the main thread. Throws if something must be tried again. */
     fun sync(context: Context, api: Api = Api()) = synchronized(syncing) {
         val state = load(context)
-        sync(state, LockState.load(context), api, System.currentTimeMillis()) { save(context, state) }
+        val now = System.currentTimeMillis()
+        val off = OffTime.unreported(context, now)
+        sync(state, LockState.load(context), api, now, (off / MINUTE).toInt()) { save(context, state) }
+        OffTime.reported(context, off) // Also without a trusted person, so it isn't reported to a later one.
     }
 
     /** Whether choosing [contact] must reach the server: someone new, a new name, or the same person after STOPPED. */
@@ -113,7 +118,7 @@ object Alerts {
         }
     }
 
-    internal fun sync(state: AlertState, lock: LockState, api: Api, now: Long, save: () -> Unit) {
+    internal fun sync(state: AlertState, lock: LockState, api: Api, now: Long, offMinutes: Int = 0, save: () -> Unit) {
         if (state.removalsSent != state.removals) {
             state.device?.let { device -> end { api.remove(device) } }
             state.device = null
@@ -129,16 +134,16 @@ object Alerts {
             return
         }
         try {
-            update(state, lock, api, now, save)
+            update(state, lock, api, now, offMinutes, save)
         } catch (e: Api.Refused) {
             if (e.code != 401) throw e
             state.device = null // The server forgot this phone, after 90 days without a check-in: start again.
             save()
-            update(state, lock, api, now, save)
+            update(state, lock, api, now, offMinutes, save)
         }
     }
 
-    private fun update(state: AlertState, lock: LockState, api: Api, now: Long, save: () -> Unit) {
+    private fun update(state: AlertState, lock: LockState, api: Api, now: Long, offMinutes: Int, save: () -> Unit) {
         val contact = state.contact!!
         val device = state.device ?: api.register().also {
             state.device = it
@@ -176,7 +181,7 @@ object Alerts {
             state.unlockSentFor = requested
             save()
         }
-        api.checkIn(device)
+        api.checkIn(device, offMinutes) // Past about 6 hours, the server emails a confirmed trusted person.
         if (state.confirmsSent == state.confirmsWanted) {
             state.trusted = when (api.confirmed(device)) {
                 true -> Trusted.CONFIRMED

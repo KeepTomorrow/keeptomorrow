@@ -32,8 +32,10 @@ import app.keeptomorrow.alerts.Trusted
 import app.keeptomorrow.filter.Category
 import app.keeptomorrow.filter.FilterVpnService
 import app.keeptomorrow.filter.Reports
+import app.keeptomorrow.guard.Guard
 import app.keeptomorrow.lock.Lock
 import app.keeptomorrow.lock.LockState
+import app.keeptomorrow.lock.Policies
 import app.keeptomorrow.lock.RestrictionLevel
 import kotlinx.coroutines.launch
 
@@ -54,6 +56,7 @@ fun HomeScreen(
     var reporting by remember { mutableStateOf(false) }
     val filtering by FilterVpnService.active.collectAsState()
     val proxy by FilterVpnService.proxyBlocked.collectAsState()
+    val privateDns by FilterVpnService.privateDnsHost.collectAsState()
     val needsUnlock = lock.level.requiresUnlock
     val needsVpnConsent = !lock.level.requiresDeviceOwner && VpnService.prepare(context) != null
 
@@ -109,6 +112,14 @@ fun HomeScreen(
             Bullets(problems)
         }
         if (proxy) Paragraph("A proxy is set for this network. KeepTomorrow blocks it, because it could skip the filter.")
+        if (!lock.level.requiresDeviceOwner && privateDns != null) {
+            Text(
+                "Private DNS ($privateDns) is turned on in Android Settings. That can stop sites from loading or skip the filter. Set Private DNS to Automatic or Off.",
+                color = MaterialTheme.colorScheme.error,
+            )
+        }
+        if (lock.level.requiresDeviceOwner) PausedApps()
+        if (BuildConfig.HAS_GUARD) AppGuard(lock)
         if (needsUnlock) TrustedPersonEmails()
         val categories = Category.available(context)
         if (categories.isNotEmpty()) {
@@ -179,6 +190,55 @@ fun HomeScreen(
                 }) { Text("Turn off") }
             },
             dismissButton = { TextButton({ confirmTurnOff = false }) { Text("Cancel") } },
+        )
+    }
+}
+
+/** Strict pauses installed gambling apps (Policies). */
+@Composable
+private fun PausedApps() {
+    val paused = Policies.pausedApps(LocalContext.current).size
+    if (paused > 0) Paragraph("$paused gambling ${if (paused == 1) "app is" else "apps are"} paused on this phone.")
+}
+
+/** The app guard's state, and a way to turn it on after the disclosure Google Play asks for. */
+@Composable
+private fun AppGuard(lock: LockState) {
+    val context = LocalContext.current
+    var on by remember { mutableStateOf(Guard.isOn(context)) }
+    var asking by remember { mutableStateOf(false) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { on = Guard.isOn(context) }
+    Heading("App guard")
+    Paragraph(
+        when {
+            !on -> "Off. Turn it on to close gambling apps as soon as they open."
+            Guard.guardsOffSwitches(lock) -> "On. It closes gambling apps, and the screens that would turn KeepTomorrow off."
+            else -> "On. It closes gambling apps as soon as they open."
+        },
+    )
+    if (!on) OtherButton("Turn on the app guard") { asking = true }
+    if (asking) {
+        AlertDialog(
+            onDismissRequest = { asking = false },
+            title = { Text("Turn on the app guard?") },
+            text = {
+                Text(
+                    "KeepTomorrow uses Android's Accessibility service to see which app opens. If it's a known " +
+                        "gambling app, KeepTomorrow closes it. At Standard level it also closes the screens that " +
+                        "would uninstall KeepTomorrow or turn off its VPN or the app guard, until you unlock.\n\n" +
+                        "It reads only the name of the app that opens, and the text of those few settings screens. " +
+                        "Nothing is stored or leaves your phone.\n\n" +
+                        "Some banking apps block login while an Accessibility service is on. If yours does, leave " +
+                        "the app guard off; website blocking still works without it.\n\nOn the next screen, turn on KeepTomorrow.",
+                )
+            },
+            confirmButton = {
+                TextButton({
+                    asking = false
+                    context.startActivity(Guard.settings())
+                }) { Text("Agree") }
+            },
+            dismissButton = { TextButton({ asking = false }) { Text("Not now") } },
         )
     }
 }

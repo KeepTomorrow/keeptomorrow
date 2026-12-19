@@ -1,4 +1,12 @@
-import { lockRemovedEmail, send, unlockRequestedEmail, type Platform } from "./email";
+import {
+  lockRemovedEmail,
+  offAlertsEmail,
+  protectionOffEmail,
+  send,
+  unlockRequestedEmail,
+  type Platform,
+  type Recipient,
+} from "./email";
 import type { Env } from "./env";
 import { DAY, HttpError, iso, json, ok, oneOf, randomToken, sha256, type Body } from "./http";
 import { confirmedTrusted, endTrusted } from "./trusted";
@@ -14,6 +22,7 @@ export interface Device {
 
 const MODES = ["trusted", "waiting"] as const;
 const UNLOCK_EMAILS_PER_DAY = 3;
+const OFF_ALERT_MINUTES = 6 * 60; // Shorter breaks are usually innocent: another VPN app, a battery saver.
 
 /** POST /api/devices: {"platform", "mode"}. The device gets a random id and secret; only the secret's hash is kept. */
 export async function register(env: Env, body: Body) {
@@ -72,9 +81,33 @@ export async function remove(env: Env, device: Device) {
   return ok();
 }
 
-/** POST /api/devices/:id/check-in, daily. A check-in re-arms the "check-ins stopped" email. */
-export async function checkIn(env: Env, device: Device) {
+/**
+ * POST /api/devices/:id/check-in, daily: {"off_minutes"?}, how long protection was off since the last one
+ * (Android only). A check-in re-arms the "check-ins stopped" email.
+ */
+export async function checkIn(env: Env, device: Device, body: Body) {
+  const minutes = body.off_minutes;
+  if (minutes !== undefined && (typeof minutes !== "number" || !Number.isInteger(minutes) || minutes < 0)) {
+    throw new HttpError(400, "off_minutes must be a whole number from 0");
+  }
   await env.DB.prepare("UPDATE devices SET last_check_in = ?, alerted = 0 WHERE id = ?").bind(Date.now(), device.id).run();
+  if (minutes === undefined) return ok();
+
+  const trusted = await env.DB.prepare(
+    `SELECT email, name, token, off_alerts, asked_off_alerts FROM trusted_people
+     WHERE device_id = ? AND active = 1 AND confirmed_at IS NOT NULL`,
+  )
+    .bind(device.id)
+    .first<Recipient & { off_alerts: number; asked_off_alerts: number }>();
+  if (!trusted) return ok();
+  if (trusted.off_alerts) {
+    // The device reports the same time again until this goes through.
+    if (minutes >= OFF_ALERT_MINUTES && !(await send(env, trusted.email, protectionOffEmail(env, trusted, device.platform, minutes)))) {
+      throw new HttpError(502, "email not sent");
+    }
+  } else if (!trusted.asked_off_alerts && (await send(env, trusted.email, offAlertsEmail(env, trusted, device.platform)))) {
+    await env.DB.prepare("UPDATE trusted_people SET asked_off_alerts = 1 WHERE token = ?").bind(trusted.token).run();
+  }
   return ok();
 }
 

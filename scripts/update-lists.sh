@@ -3,7 +3,7 @@
 #   - HaGeZi's gambling list and its list of encrypted DNS, VPN and proxy services that could skip
 #     the filter (too large and fast-changing to commit; their licence is committed)
 #   - government blocklists of illegal gambling sites (gov_lists.py)
-#   - our own lists from lists/private/, if it's there (it isn't public)
+#   - our own lists from lists/private/, if it's there (it isn't public), with the gambling app list
 # clean_lists.py then drops anything that would block a big platform. Our own lists are cleaned and
 # hashed (hash_lists.py) in a temp folder, so they never reach the assets in plain text and can't
 # be read out of the app.
@@ -42,6 +42,7 @@ if [ -d "$PRIVATE" ]; then
     cp "$PRIVATE/$category.txt" "$TMP/categories/$category.txt"
   done
   python3 -I scripts/clean_lists.py "$TMP"
+  cp "$PRIVATE/gambling-apps.txt" "$TMP/categories/gambling-apps.txt" # Package names, not domains: not cleaned.
   python3 -I scripts/hash_lists.py "$TMP"
   mv "$TMP"/blocklist/*.hashes "$ASSETS/blocklist/"
   mv "$TMP"/categories/*.hashes "$ASSETS/categories/"

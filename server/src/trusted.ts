@@ -16,8 +16,8 @@ const TOKEN = /^[0-9a-f]{64}$/;
 /** What the trusted person agrees to on the /confirm page, stored with their confirmation. */
 export const CONSENT =
   "I agree that KeepTomorrow keeps my email address and sends me emails about this lock: when they ask " +
-  "for an unlock without my PIN, when the lock is removed, and when their device stops checking in for " +
-  "about 48 hours. I can stop them at any time.";
+  "for an unlock without my PIN, when the lock is removed, when their device stops checking in for about " +
+  "48 hours, and when its protection was off for more than about 6 hours. I can stop them at any time.";
 
 /** The mailbox an address reaches: without a +tag, and for Gmail without dots. */
 export function mailbox(email: string) {
@@ -103,17 +103,23 @@ function linkToken(body: Body) {
 export async function confirm(env: Env, body: Body) {
   const link = linkToken(body);
   const person = await env.DB.prepare(
-    `SELECT t.email, t.name, t.token, t.confirmed_at, d.platform, d.unlock_ready_at
+    `SELECT t.email, t.name, t.token, t.confirmed_at, t.off_alerts, d.platform, d.unlock_ready_at
      FROM trusted_people t JOIN devices d ON d.id = t.device_id WHERE t.token = ? AND t.active = 1`,
   )
     .bind(link)
-    .first<Recipient & Pick<Device, "platform" | "unlock_ready_at"> & { confirmed_at: number | null }>();
+    .first<Recipient & Pick<Device, "platform" | "unlock_ready_at"> & { confirmed_at: number | null; off_alerts: number }>();
   if (!person) throw new HttpError(404, "link not valid");
-  if (person.confirmed_at !== null) return ok();
+  if (person.confirmed_at !== null) {
+    // Confirmed before "protection was off" emails existed: agreeing to the new words adds them.
+    if (!person.off_alerts) {
+      await env.DB.prepare("UPDATE trusted_people SET consent = ?, off_alerts = 1 WHERE token = ?").bind(CONSENT, link).run();
+    }
+    return ok();
+  }
 
   const now = Date.now();
   const first = await env.DB.prepare(
-    "UPDATE trusted_people SET confirmed_at = ?, consent = ? WHERE token = ? AND active = 1 AND confirmed_at IS NULL",
+    "UPDATE trusted_people SET confirmed_at = ?, consent = ?, off_alerts = 1 WHERE token = ? AND active = 1 AND confirmed_at IS NULL",
   )
     .bind(now, CONSENT, link)
     .run();
@@ -122,7 +128,9 @@ export async function confirm(env: Env, body: Body) {
   if (first.meta.changes && readyAt !== null) {
     const days = Math.max(0, Math.ceil((readyAt - now) / DAY));
     if (!(await send(env, person.email, unlockRequestedEmail(env, person, person.platform, days, readyAt)))) {
-      await env.DB.prepare("UPDATE trusted_people SET confirmed_at = NULL, consent = NULL WHERE token = ?").bind(link).run();
+      await env.DB.prepare("UPDATE trusted_people SET confirmed_at = NULL, consent = NULL, off_alerts = 0 WHERE token = ?")
+        .bind(link)
+        .run();
       throw new HttpError(502, "email not sent");
     }
   }

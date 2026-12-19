@@ -2,6 +2,7 @@ name: Apple Build and Tests
 
 on:
   push:
+    branches: [main]
     paths:
       - "apple/**"
       - "scripts/build-apple-index.py"
@@ -10,30 +11,44 @@ on:
     paths:
       - "apple/**"
       - "scripts/build-apple-index.py"
+      - ".github/workflows/apple.yml"
+
+concurrency:
+  group: apple-${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   apple:
     runs-on: macos-15
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      HOMEBREW_NO_INSTALL_CLEANUP: "1"
     steps:
       - uses: actions/checkout@v4
 
       - name: Verify Apple blocklist index compiler
         run: |
           python3 - <<'PY'
-          import hashlib, tempfile
+          import struct, subprocess, tempfile
           from pathlib import Path
-          import subprocess
           with tempfile.TemporaryDirectory() as td:
             src = Path(td) / "src"
             dst = Path(td) / "dst"
             (src / "blocklist").mkdir(parents=True)
             (src / "categories").mkdir(parents=True)
             (src / "blocklist" / "sample.txt").write_text("# comment\nexample.org\n", encoding="utf-8")
-            (src / "categories" / "crypto.hashes").write_bytes(hashlib.sha256(b"coin.example").digest())
+            (src / "blocklist" / "own-gambling.txt").write_text("slots.example\n", encoding="utf-8")
+            (src / "categories" / "crypto.txt").write_text("coin.example\n", encoding="utf-8")
+            (src / "categories" / "gambling-apps.txt").write_text("com.example.casino\n", encoding="utf-8")
             (src / "lists.version").write_text("202612090000\n", encoding="utf-8")
+            subprocess.run(["python3", "-I", "scripts/hash_lists.py", str(src)], check=True)
             subprocess.run(["python3", "-I", "scripts/build-apple-index.py", str(src), str(dst)], check=True)
-            assert (dst / "blocklist" / "core.ktidx").read_bytes()[:8] == b"KTIDX01\x00"
-            assert (dst / "categories" / "crypto.ktidx").read_bytes()[:8] == b"KTIDX01\x00"
+            core = (dst / "blocklist" / "core.ktidx").read_bytes()
+            crypto = (dst / "categories" / "crypto.ktidx").read_bytes()
+            assert core[:8] == b"KTIDX02\x00" and len(core) == 8 + 2 * 8
+            assert 0xEE7160631269BF51 in struct.unpack(">2Q", core[8:])
+            assert crypto[:8] == b"KTIDX02\x00" and len(crypto) == 8 + 8
+            assert not (dst / "categories" / "gambling-apps.ktidx").exists()
             assert (dst / "lists.version").read_text(encoding="utf-8").strip() == "202612090000"
           print("build-apple-index.py OK")
           PY

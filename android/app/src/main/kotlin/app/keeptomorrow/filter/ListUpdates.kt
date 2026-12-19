@@ -100,7 +100,9 @@ object ListUpdates {
 /** Looks for newer lists once a day (see [DailyJob]), and reloads the filter when they changed. */
 class ListUpdateJob : DailyJob(ID, NAME) {
     override fun work(context: Context) {
-        if (ListUpdates.update(context)) runCatching { FilterVpnService.send(context, FilterVpnService.ACTION_RELOAD) }
+        if (!ListUpdates.update(context)) return
+        GamblingApps.reload() // Strict pauses newly listed apps at the next reapply, within 15 minutes.
+        runCatching { FilterVpnService.send(context, FilterVpnService.ACTION_RELOAD) }
     }
 
     companion object {

@@ -5,7 +5,7 @@ One Cloudflare Worker serves the website (`../website`), the JSON API under `/ap
 ## What it keeps
 
 - The trusted person's email address, when they confirmed and what they agreed to, and an optional first name the user picks for the emails.
-- Per device: a random id, a hash of its secret, platform, lock mode, lock state and the time of the last check-in.
+- Per device: a random id, a hash of its secret, platform, lock mode, lock state and the time of the last check-in. How long protection was off is used for the email and not kept.
 - Reports: only the domain name, a count and the first and last time.
 - Download count: one running total of how often `/download` was opened, with no user data.
 
@@ -25,14 +25,14 @@ A device registers when it locks and keeps the secret where the user can't read 
 | `GET /api/devices/<id>` | | `200`, see below |
 | `PATCH /api/devices/<id>` | `{"mode"}` | `200 {"ok": true}` |
 | `DELETE /api/devices/<id>` | | `200 {"ok": true}` |
-| `POST /api/devices/<id>/check-in` | | `200 {"ok": true}` |
+| `POST /api/devices/<id>/check-in` | `{"off_minutes"}` (optional) | `200 {"ok": true}` |
 | `POST /api/devices/<id>/events` | `{"type": "unlock_requested", "days": 0 to 60}` or `{"type": "unlock_cancelled"}` | `200 {"ok": true}` |
 | `PUT /api/devices/<id>/trusted` | `{"email", "name" (optional)}` | `200 {"ok": true}` |
 
 - **Status:** `{"platform", "mode", "unlock_ready_at", "trusted": {"email", "name", "confirmed"}}`. `trusted` is `null` when there is none, and `unlock_ready_at` when nothing is requested.
 - **Mode:** sent after the user changed who can unlock. `waiting` ends the trusted person.
 - **Delete:** the lock was removed. A confirmed trusted person gets an email, then everything about the device is deleted.
-- **Check-in:** once a day while locked. After about 48 hours without one, a confirmed trusted person gets one "check-ins stopped" email; the next check-in re-arms it.
+- **Check-in:** once a day while locked. After about 48 hours without one, a confirmed trusted person gets one "check-ins stopped" email; the next check-in re-arms it. Android adds `off_minutes`, how long protection was off since its last check-in. From 360 a confirmed trusted person gets a "protection was off" email (`502` if it fails, so the device reports it again). Someone who confirmed before these emails existed is asked once instead; agreeing on the `/confirm` page adds them.
 - **Events:** `unlock_requested` stores when the unlock is ready and emails a confirmed trusted person (in trusted-person mode, that's the 30-day escape). `days` is the wait still to come, 0 if it's already over. A request stays pending until `unlock_cancelled`, even once its wait is over, so repeating it changes nothing and sends no email. Devices drop a request 2 days after it's ready, so a new request replaces one older than that, in case its cancel never arrived. Send `unlock_cancelled` when the request is cancelled or used up. At most 3 unlock emails per device a day (UTC); later requests are recorded without one.
 - **Trusted person:** only for trusted-person locks (else `409`). The address is lowercased; `name` is the user's first name for the emails (letters, spaces, hyphens and apostrophes, up to 40). Bad input gets `400 {"error": "invalid email"}` or `{"error": "invalid name"}`. It replaces the trusted person and sends the address a confirm email with a `/confirm?token=...` link. Anyone could type in an address, so that email carries no name, and nothing about the lock is emailed until they confirm; if an unlock is pending then, confirming emails them about it. A new address ends the previous person first, even if its confirm email can't go out; the same address after it was confirmed only changes the name and sends nothing. At most 5 confirm emails per device and 3 per mailbox in 24 hours (an address counts without its `+tag`, and a Gmail address without dots), and 50 a day (UTC) in all, then `429`.
 - **`502 {"error": "email not sent"}`:** Resend didn't take the email, so the call didn't go through; try again later.

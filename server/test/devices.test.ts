@@ -207,4 +207,52 @@ describe("devices", () => {
     expect((await call("DELETE", `/api/devices/${device.id}`, undefined, device.secret)).status).toBe(502);
     expect(await sql("SELECT count(*) AS n FROM devices").first("n")).toBe(1);
   });
+
+  describe("protection off", () => {
+    const checkIn = (device: { id: string; secret: string }, off_minutes?: unknown) =>
+      call("POST", `/api/devices/${device.id}/check-in`, off_minutes === undefined ? {} : { off_minutes }, device.secret);
+
+    it("emails after about 6 hours off, not before", async () => {
+      const device = await withTrusted();
+      mail.sent = [];
+      expect((await checkIn(device, 359)).status).toBe(200);
+      expect(mail.sent).toHaveLength(0);
+      expect((await checkIn(device, 400)).status).toBe(200);
+      expect(mail.sent.map((m) => m.subject)).toEqual(["Protection was off"]);
+      expect(mail.sent[0].text).toContain("Alex's phone was off for about 7 hours");
+      expect(mail.sent[0].text).toContain(`/stop?token=${device.token}`);
+    });
+
+    it("fails the check-in when the email fails, so the app reports it again", async () => {
+      const device = await withTrusted();
+      mail.failing = true;
+      expect((await checkIn(device, 400)).status).toBe(502);
+    });
+
+    it("refuses a bad number and stays quiet for apps that don't report it", async () => {
+      const device = await withTrusted();
+      mail.sent = [];
+      expect((await checkIn(device, -1)).status).toBe(400);
+      expect((await checkIn(device, 1.5)).status).toBe(400);
+      expect((await checkIn(device)).status).toBe(200);
+      expect(mail.sent).toHaveLength(0);
+    });
+
+    it("asks someone who confirmed before once, and emails them only after they agree", async () => {
+      const device = await withTrusted();
+      await sql("UPDATE trusted_people SET off_alerts = 0, consent = 'older words'").run();
+      mail.sent = [];
+      await checkIn(device, 400);
+      await checkIn(device, 400);
+      expect(mail.sent.map((m) => m.subject)).toEqual(["New: an email when protection is off"]);
+      expect(mail.sent[0].text).toContain(`/confirm?token=${device.token}`);
+
+      expect((await call("POST", "/api/trusted/confirm", { token: device.token })).status).toBe(200);
+      const row = await sql("SELECT off_alerts, consent FROM trusted_people").first<{ off_alerts: number; consent: string }>();
+      expect(row!.off_alerts).toBe(1);
+      expect(row!.consent).toContain("protection was off");
+      await checkIn(device, 400);
+      expect(mail.sent.at(-1)!.subject).toBe("Protection was off");
+    });
+  });
 });

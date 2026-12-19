@@ -24,13 +24,16 @@ class DnsFilter(@Volatile var blocklist: Blocklist, private val proxyHosts: () -
     }
 
     fun handle(buf: ByteArray, len: Int): Result {
-        val packet = Packets.parseUdp(buf, len) ?: return Result.Drop
-        if (packet.dstPort != 53) return Result.Drop
-        return when (val decision = decide(packet.payload)) {
-            is Decision.Reply -> Result.Reply(Packets.reply(packet, decision.payload))
-            Decision.Forward -> Result.Forward(packet)
-            Decision.Drop -> Result.Drop
+        val packet = Packets.parseUdp(buf, len)
+        if (packet != null) {
+            if (packet.dstPort != 53) return Result.Drop
+            return when (val decision = decide(packet.payload)) {
+                is Decision.Reply -> Result.Reply(Packets.reply(packet, decision.payload))
+                Decision.Forward -> Result.Forward(packet)
+                Decision.Drop -> Result.Drop
+            }
         }
+        return Packets.tcpReset(buf, len)?.let(Result::Reply) ?: Result.Drop
     }
 
     private companion object {

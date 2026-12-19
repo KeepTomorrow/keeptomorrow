@@ -50,6 +50,28 @@ class DnsFilterTest {
     }
 
     @Test
+    fun resetsBlockedTcpSynAndLeavesTcpDnsAlone() {
+        val dotSyn = ByteArray(40).apply {
+            this[0] = 0x45
+            put16(2, 40)
+            this[8] = 64
+            this[9] = 6
+            CLIENT_V4.copyInto(this, 12)
+            DNS_V4.copyInto(this, 16)
+            put16(20, 50000)
+            put16(22, 853)
+            this[32] = 0x50
+            this[33] = 0x02
+        }
+        val result = filter.handle(dotSyn, dotSyn.size)
+        assertTrue(result is DnsFilter.Result.Reply)
+        assertEquals(0x14, (result as DnsFilter.Result.Reply).packet[33].toInt() and 0xff)
+
+        dotSyn.put16(22, 53) // TCP DNS stays for TcpDnsEndpoint.
+        assertSame(DnsFilter.Result.Drop, filter.handle(dotSyn, dotSyn.size))
+    }
+
+    @Test
     fun bothTransportsApplyTheCurrentListCanaryAndProxyRules() {
         var hosts = setOf("proxy.test")
         val shared = DnsFilter(Blocklist.Builder().add(sequenceOf("blocked.test")).build()) { hosts }

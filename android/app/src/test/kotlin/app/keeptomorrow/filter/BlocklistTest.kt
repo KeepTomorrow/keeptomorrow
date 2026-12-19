@@ -27,6 +27,16 @@ class BlocklistTest {
     }
 
     @Test
+    fun matchesAppsByExactPackageName() {
+        val apps = Blocklist.Builder().add(sequenceOf("com.bet365Wrapper.Bet365_Application", "com.example.casino")).build()
+        assertTrue(apps.hasExactly("com.bet365Wrapper.Bet365_Application"))
+        assertTrue(apps.hasExactly("com.example.casino"))
+        assertFalse(apps.hasExactly("com.example")) // A package name's "parent" is another app.
+        assertFalse(apps.hasExactly("com.example.casino.helper"))
+        assertFalse(apps.hasExactly("com.android.chrome"))
+    }
+
+    @Test
     fun blocksListedDomainsAndSubdomains() {
         assertTrue(list.isBlocked("csgoroll.com"))
         assertTrue(list.isBlocked("www.csgoroll.com"))

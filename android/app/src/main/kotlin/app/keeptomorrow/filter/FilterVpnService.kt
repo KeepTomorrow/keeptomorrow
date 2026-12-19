@@ -19,6 +19,7 @@ import android.system.Os
 import android.system.OsConstants
 import android.system.StructPollfd
 import android.util.Log
+import app.keeptomorrow.alerts.OffTime
 import app.keeptomorrow.lock.BypassApps
 import app.keeptomorrow.lock.LockState
 import app.keeptomorrow.lock.Policies
@@ -46,7 +47,8 @@ import kotlin.concurrent.thread
  * A local VPN that only carries DNS. The phone's DNS server becomes an address inside the tunnel:
  * blocked names get "no such domain", everything else goes to the real network's DNS. Popular
  * public DNS servers are routed into the tunnel too, so plain DNS to them is filtered and
- * encrypted DNS to them goes nowhere.
+ * encrypted DNS to them goes nowhere. Calling services ([PhoneServices]) and curated banking,
+ * payment and eID apps ([BankingApps]) stay outside the tunnel.
  */
 class FilterVpnService : VpnService() {
 
@@ -54,6 +56,7 @@ class FilterVpnService : VpnService() {
     private var tunnel: ParcelFileDescriptor? = null
     @Volatile private var filter: DnsFilter? = null
     @Volatile private var routedProxies = emptySet<InetAddress>() // The proxies the current tunnel takes in.
+    @Volatile private var proxyOverride = false // Whether the current tunnel sets its own proxy.
     @Volatile private var directBootLoad = false // Reloads user updates/categories once the phone unlocks.
     private val generation = AtomicInteger() // Bumped on every stop and restart, so an older worker quits.
     private var worker: Thread? = null
@@ -62,13 +65,19 @@ class FilterVpnService : VpnService() {
     private val reloadQueued = AtomicBoolean(false)
     private var reloadWanted = false // Set by a reload request; kept while the first list loads.
     private val upstream = ThreadPoolExecutor(
-        4, 8, 30, TimeUnit.SECONDS, ArrayBlockingQueue(256), ThreadPoolExecutor.DiscardOldestPolicy(),
-    )
+        16, 32, 30, TimeUnit.SECONDS, ArrayBlockingQueue(256), ThreadPoolExecutor.DiscardOldestPolicy(),
+    ).apply { allowCoreThreadTimeOut(true) }
     private val tcpWorkers = TcpDnsUpstream.newWorkerPool()
-    private val bypassApps = BypassApps(this)
+    private val bypassApps = BypassApps(this) { pkg ->
+        if (pkg in EXCLUDED_APPS) main.post { restartTunnel(force = true) }
+    }
     private val main = Handler(Looper.getMainLooper())
     private val networkRevision = AtomicInteger()
-    private val proxies = Proxies(this, { networkRevision.incrementAndGet() }) { found ->
+    private val proxies = Proxies(
+        this,
+        networkChanged = { networkRevision.incrementAndGet() },
+        onPrivateDnsChange = { privateDns.value = it },
+    ) { found ->
         blockingProxy.value = found.isNotEmpty()
         main.post { restartTunnel() }
     }
@@ -98,12 +107,16 @@ class FilterVpnService : VpnService() {
 
     override fun onRevoke() {
         stopFilter()
-        if (isLockedSafely()) ReapplyJob.soon(this)
+        if (isLockedSafely()) {
+            OffTime.stopped(this) // Another VPN took over, or it was switched off.
+            ReapplyJob.soon(this)
+        }
         super.onRevoke()
     }
 
     override fun onDestroy() {
         stopFilter()
+        privateDns.value = null
         bypassApps.stopWatching()
         proxies.stopWatching()
         reloads.shutdownNow()
@@ -120,9 +133,10 @@ class FilterVpnService : VpnService() {
         running.value = false
     }
 
-    /** Opens a new tunnel when the proxies changed. Android swaps it in, so filtering doesn't pause. */
-    private fun restartTunnel() {
-        if (filter == null || proxies.addresses == routedProxies) return // Not running yet, or nothing changed.
+    /** Opens a new tunnel when proxies or excluded apps changed. Android swaps it in without pausing filtering. */
+    private fun restartTunnel(force: Boolean = false) {
+        val same = !force && proxies.addresses == routedProxies && proxies.hosts.isNotEmpty() == proxyOverride
+        if (filter == null || same) return // Not running yet, or nothing changed.
         val gen = generation.incrementAndGet()
         workerGeneration = gen
         worker = thread(name = "dns-filter") { runFilter(gen) }
@@ -188,7 +202,9 @@ class FilterVpnService : VpnService() {
     }
 
     private fun markActive(gen: Int, active: Boolean) = synchronized(tunnelLock) {
-        if (generation.get() == gen) running.value = active
+        if (generation.get() != gen) return@synchronized
+        running.value = active
+        if (active && isUserUnlocked()) OffTime.running(this) // Before the first unlock its file can't be read.
     }
 
     private fun isUserUnlocked(): Boolean =
@@ -317,16 +333,29 @@ class FilterVpnService : VpnService() {
             .addDnsServer(DNS_V6)
             .addRoute(DNS_V4, 32)
             .addRoute(DNS_V6, 128)
-            // Apps use the VPN's proxy instead of the Wi-Fi's, which would look names up itself. Ours
-            // excludes every host, so they connect directly (nothing listens on its port).
-            .setHttpProxy(ProxyInfo.buildDirectProxy("localhost", 1, listOf("*")))
         for (ip in PUBLIC_DNS) builder.addRoute(ip, if (':' in ip) 128 else 32)
+        // Check installed status ourselves: AOSP's VpnService.Builder.verifyApp() ignores null from
+        // IPackageManager, so passing uninstalled packages makes disallowedApplications identical
+        // across restarts and stops Vpn.java from refreshing UIDs when a listed app is installed.
+        for (app in EXCLUDED_APPS) {
+            if (runCatching { packageManager.getApplicationInfo(app, 0) }.isSuccess) {
+                runCatching { builder.addDisallowedApplication(app) }
+            }
+        }
         val proxyRoutes = proxies.addresses
         for (ip in proxyRoutes) { // A proxy that can't be routed mustn't take the filter down.
             runCatching { builder.addRoute(ip, if (ip is Inet6Address) 128 else 32) }
                 .onFailure { Log.w(TAG, "Proxy not routed", it) }
         }
-        return builder.establish()?.also { routedProxies = proxyRoutes } // Skipped ones too, or it would retry forever.
+        // While a network has a proxy, apps use the VPN's instead, as the network's would look names
+        // up itself. Ours excludes every host, so they connect directly (nothing listens on its port).
+        // Only then: some apps treat any proxy as a risk, or ignore the exclusions and can't connect.
+        val override = proxies.hosts.isNotEmpty()
+        if (override) builder.setHttpProxy(ProxyInfo.buildDirectProxy("localhost", 1, listOf("*")))
+        return builder.establish()?.also { // Skipped routes count too, or it would retry forever.
+            routedProxies = proxyRoutes
+            proxyOverride = override
+        }
     }
 
     private fun forward(output: FileOutputStream, query: UdpPacket) {
@@ -370,21 +399,31 @@ class FilterVpnService : VpnService() {
         }
     }
 
-    /** Each real network's own DNS servers (Wi-Fi first), then public fallbacks. */
+    /** Each real network's own DNS servers (validated first, Wi-Fi ahead of cellular), then public fallbacks. */
     private fun upstreamServers(): List<Pair<Network?, InetAddress>> {
         val cm = getSystemService(ConnectivityManager::class.java)
         @Suppress("DEPRECATION") // Simplest way to see the networks underneath our own VPN.
-        val networks = cm.allNetworks
-            .mapNotNull { network -> cm.getNetworkCapabilities(network)?.let { network to it } }
-            .filter { (_, caps) ->
-                caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) &&
-                    !caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
-            }
-            .sortedByDescending { (_, caps) -> !caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) }
-            .map { it.first }
-        val own = networks.flatMap { network -> cm.getLinkProperties(network)?.dnsServers.orEmpty().map { network to it } }
-        return own + FALLBACK_DNS.map { networks.firstOrNull() to it }
+        val networks = cm.allNetworks.mapNotNull { network ->
+            val caps = cm.getNetworkCapabilities(network) ?: return@mapNotNull null
+            if (!caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET) ||
+                caps.hasTransport(NetworkCapabilities.TRANSPORT_VPN)
+            ) return@mapNotNull null
+            NetworkDns(
+                network = network,
+                validated = caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED),
+                cellular = caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR),
+                dnsServers = cm.getLinkProperties(network)?.dnsServers.orEmpty(),
+            )
+        }
+        return rankUpstreamServers(networks)
     }
+
+    internal data class NetworkDns<T>(
+        val network: T,
+        val validated: Boolean,
+        val cellular: Boolean,
+        val dnsServers: List<InetAddress>,
+    )
 
     companion object {
         const val ACTION_STOP = "app.keeptomorrow.STOP_FILTER"
@@ -400,12 +439,16 @@ class FilterVpnService : VpnService() {
 
         private val running = MutableStateFlow(false)
         private val blockingProxy = MutableStateFlow(false)
+        private val privateDns = MutableStateFlow<String?>(null)
 
         /** True while the filter answers lookups. */
         val active: StateFlow<Boolean> = running.asStateFlow()
 
         /** True while a network has a proxy set, which the filter blocks. */
         val proxyBlocked: StateFlow<Boolean> = blockingProxy.asStateFlow()
+
+        /** Custom Private DNS hostname on an active network, if set (null for Off or Automatic). */
+        val privateDnsHost: StateFlow<String?> = privateDns.asStateFlow()
 
         /** Starts the filter if it isn't running, e.g. after its process died. */
         fun start(context: Context) {
@@ -417,7 +460,28 @@ class FilterVpnService : VpnService() {
             context.startService(Intent(context, FilterVpnService::class.java).setAction(action))
         }
 
-        private val FALLBACK_DNS = listOf("9.9.9.9", "1.1.1.1").map { InetAddress.getByName(it) }
+        internal val EXCLUDED_APPS: Set<String> by lazy {
+            (PhoneServices.PACKAGES + BankingApps.PACKAGES).toSet()
+        }
+
+        private val FALLBACK_DNS_V4 = listOf("9.9.9.9", "1.1.1.1").map { InetAddress.getByName(it) }
+        private val FALLBACK_DNS_V6 = listOf("2620:fe::fe", "2606:4700:4700::1111").map { InetAddress.getByName(it) }
+
+        /** Orders real networks (validated first, Wi-Fi ahead of cellular) and appends matching IPv4/IPv6 fallbacks. */
+        internal fun <T> rankUpstreamServers(
+            networks: List<NetworkDns<T>>,
+            fallbacksV4: List<InetAddress> = FALLBACK_DNS_V4,
+            fallbacksV6: List<InetAddress> = FALLBACK_DNS_V6,
+        ): List<Pair<T?, InetAddress>> {
+            val ranked = networks.sortedWith(
+                compareByDescending<NetworkDns<T>> { it.validated }.thenBy { it.cellular },
+            )
+            val own = ranked.flatMap { n -> n.dnsServers.distinct().map { n.network to it } }
+            val primary = ranked.firstOrNull()
+            val v6Only = primary != null && primary.dnsServers.isNotEmpty() && primary.dnsServers.all { it is Inet6Address }
+            val fallbacks = if (v6Only) fallbacksV6 + fallbacksV4 else fallbacksV4 + fallbacksV6
+            return own + fallbacks.map { primary?.network to it }
+        }
 
         /** Cloudflare, Google and Quad9 (IPv4 and IPv6), OpenDNS and AdGuard (IPv4). */
         private val PUBLIC_DNS = listOf(

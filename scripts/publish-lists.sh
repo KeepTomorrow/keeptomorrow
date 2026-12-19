@@ -22,7 +22,7 @@ FILES=(blocklist/*.txt blocklist/*.hashes categories/*.hashes)
 
 refuse() { echo "Not signed: $1" >&2; exit 1; }
 for path in blocklist/{hagezi-gambling,hagezi-bypass,gov-pl,gov-it,gov-ch,gov-ro,gov-gr}.txt \
-    blocklist/own-gambling.hashes categories/{crypto,trading,skins}.hashes; do
+    blocklist/own-gambling.hashes categories/{crypto,trading,skins,gambling-apps}.hashes; do
   [ -f "$path" ] || refuse "$path is missing. Run scripts/update-lists.sh with lists/private in place."
 done
 (( $(stat -c %s blocklist/hagezi-gambling.txt) > 1000000 )) || refuse "the gambling list is too small."

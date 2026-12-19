@@ -46,6 +46,13 @@ class AlertsTest {
     private fun sync(server: FakeServer, state: AlertState, lock: LockState = locked, at: Long = now) =
         Alerts.sync(state, lock, Api(server.url), at) {}
 
+    @Test
+    fun reportsHowLongProtectionWasOff() = server().use { server ->
+        val state = chosen(Api.Device(ID, SECRET))
+        Alerts.sync(state, locked, Api(server.url), now, offMinutes = 400) {}
+        assertEquals("""{"off_minutes":400}""", server.requests.single { it.path.endsWith("/check-in") }.body)
+    }
+
     private fun events(server: FakeServer) = server.requests.filter { it.path.endsWith("/events") }.map { it.body }
 
     @Test

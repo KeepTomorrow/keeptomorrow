@@ -156,7 +156,8 @@ private fun ChooseEmail(chosen: Contact?, onBack: () -> Unit, onDone: (Contact?)
     ) {
         Paragraph(
             "If you like, KeepTomorrow emails them when you ask for an unlock without their PIN, when the lock " +
-                "is removed, or when this phone stops checking in. Never about what you browse.",
+                "is removed, when this phone stops checking in, or when protection was off for more than about " +
+                "6 hours. Never about what you browse.",
         )
         OutlinedTextField(
             email,
@@ -184,9 +185,9 @@ private fun ChooseEmail(chosen: Contact?, onBack: () -> Unit, onDone: (Contact?)
         )
         Agree(
             "I agree that this phone sends my trusted person's email address, my first name if I gave one, its " +
-                "lock state and a daily check-in to KeepTomorrow's server, which emails them when an unlock is " +
-                "requested, the lock is removed or check-ins stop. This shows KeepTomorrow that I use a " +
-                "self-exclusion tool.",
+                "lock state and a daily check-in with how long protection was off to KeepTomorrow's server, which " +
+                "emails them when an unlock is requested, the lock is removed, check-ins stop or protection was " +
+                "off for hours. This shows KeepTomorrow that I use a self-exclusion tool.",
             agreed,
         ) { agreed = it }
         Paragraph("To withdraw it later, change who can unlock it or remove the lock. More at keeptomorrow.app/privacy.")

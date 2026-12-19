@@ -7,6 +7,7 @@ import android.util.Log
 import app.keeptomorrow.BuildConfig
 import app.keeptomorrow.alerts.AlertJob
 import app.keeptomorrow.alerts.Alerts
+import app.keeptomorrow.alerts.OffTime
 import app.keeptomorrow.filter.Category
 import app.keeptomorrow.filter.FilterVpnService
 import app.keeptomorrow.filter.ListUpdateJob
@@ -41,6 +42,7 @@ object Lock {
             LockState(locked = true, level = level, mode = mode, pin = pin?.let { Pin.hash(it) })
         }
         LockState.save(context, state)
+        OffTime.reset(context)
         return reapply(context).also {
             FilterVpnService.send(context, FilterVpnService.ACTION_RELOAD) // Categories may have changed.
         }
@@ -101,6 +103,7 @@ object Lock {
         } else {
             if (state.level.requiresUnlock) AlertJob.schedule(context)
             if (VpnService.prepare(context) != null) {
+                OffTime.stopped(context)
                 ProtectionNotice.showStopped(context)
                 problems += "VPN permission is off. Allow VPN access to resume blocking."
                 return problems
@@ -108,6 +111,7 @@ object Lock {
         }
         // Android doesn't restart the filter by itself if its process dies.
         runCatching { FilterVpnService.start(context) }.onFailure {
+            OffTime.stopped(context)
             ProtectionNotice.showStopped(context)
             problems += "Filter: ${it.message}"
         }
@@ -157,6 +161,7 @@ object Lock {
         AppUpdateJob.cancel(context)
         if (state.level.requiresUnlock) Alerts.removed(context)
         LockState.save(context, LockState())
+        OffTime.reset(context)
         val problems = if (Policies.isOwner(context)) Policies.remove(context) else emptyList()
         ProtectionNotice.clearStopped(context)
         FilterVpnService.send(context, FilterVpnService.ACTION_STOP)

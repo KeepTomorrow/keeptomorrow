@@ -27,8 +27,9 @@ class Api(private val server: String = BuildConfig.SERVER_URL) {
         call("PUT", device, "/trusted", """{"email":${quote(email)},"name":${name?.let(::quote) ?: "null"}}""")
     }
 
-    fun checkIn(device: Device) {
-        call("POST", device, "/check-in", "{}")
+    /** [offMinutes]: how long protection was off since the last check-in. */
+    fun checkIn(device: Device, offMinutes: Int) {
+        call("POST", device, "/check-in", """{"off_minutes":$offMinutes}""")
     }
 
     fun unlockRequested(device: Device, days: Int) {

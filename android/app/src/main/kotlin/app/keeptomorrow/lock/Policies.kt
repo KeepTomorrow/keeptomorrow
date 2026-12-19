@@ -7,6 +7,7 @@ import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import android.os.UserManager
+import app.keeptomorrow.filter.GamblingApps
 
 /**
  * The device-owner rules that make the lock hold. Android enforces them itself, so they stay
@@ -69,6 +70,7 @@ object Policies {
             dpm.setApplicationRestrictions(admin, browser, noDoh)
         }
         attempt("Bypass apps") { dpm.setPackagesSuspended(admin, BypassApps.PACKAGES, true) }
+        attempt("Gambling apps") { pauseGamblingApps(context, dpm, admin) }
         attempt("Uninstall block") { dpm.setUninstallBlocked(admin, context.packageName, true) }
         if (Build.VERSION.SDK_INT >= 30) {
             attempt("Force-stop block") { dpm.setUserControlDisabledPackages(admin, listOf(context.packageName)) }
@@ -91,6 +93,10 @@ object Policies {
             dpm.setApplicationRestrictions(admin, browser, Bundle())
         }
         attempt("Bypass apps") { dpm.setPackagesSuspended(admin, BypassApps.PACKAGES, false) }
+        attempt("Gambling apps") {
+            dpm.setPackagesSuspended(admin, pausedApps(context).toTypedArray(), false)
+            prefs(context).edit().remove(PAUSED).apply()
+        }
         attempt("Uninstall block") { dpm.setUninstallBlocked(admin, context.packageName, false) }
         if (Build.VERSION.SDK_INT >= 30) {
             attempt("Force-stop block") { dpm.setUserControlDisabledPackages(admin, emptyList()) }
@@ -100,6 +106,19 @@ object Policies {
         }
         @Suppress("DEPRECATION")
         attempt("Device owner") { dpm.clearDeviceOwnerApp(context.packageName) }
+    }
+
+    /** The gambling apps Strict paused. */
+    fun pausedApps(context: Context): Set<String> = prefs(context).getStringSet(PAUSED, null).orEmpty()
+
+    /** Pauses installed apps on the gambling app list, and lets go of any no longer on it. */
+    private fun pauseGamblingApps(context: Context, dpm: DevicePolicyManager, admin: ComponentName) {
+        val listed = context.packageManager.getInstalledApplications(0).map { it.packageName }
+            .filter { it != context.packageName && GamblingApps.isListed(context, it) }.toSet()
+        val dropped = pausedApps(context) - listed
+        if (dropped.isNotEmpty()) dpm.setPackagesSuspended(admin, dropped.toTypedArray(), false)
+        val failed = dpm.setPackagesSuspended(admin, listed.toTypedArray(), true).toSet()
+        prefs(context).edit().putStringSet(PAUSED, listed - failed).apply()
     }
 
     /** Runs each step even if earlier ones fail, and returns what went wrong. */
@@ -113,6 +132,8 @@ object Policies {
     private const val GRANTED = DevicePolicyManager.PERMISSION_GRANT_STATE_GRANTED
     private const val DEFAULT = DevicePolicyManager.PERMISSION_GRANT_STATE_DEFAULT
 
+    private const val PAUSED = "paused_apps"
+    private fun prefs(context: Context) = context.getSharedPreferences("policies", Context.MODE_PRIVATE)
     private fun dpm(context: Context) = context.getSystemService(DevicePolicyManager::class.java)
     private fun admin(context: Context) = ComponentName(context, AdminReceiver::class.java)
 }

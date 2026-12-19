@@ -37,6 +37,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         Network.NWEndpoint.Host("149.112.112.112"),
     ]
     private static let upstreamPort = Network.NWEndpoint.Port(integerLiteral: 53)
+    private static let firefoxDohCanary = "use-application-dns.net"
     private static let queryTimeoutSeconds: TimeInterval = 3.0
     private static let maxInFlightQueries = 64
 
@@ -148,7 +149,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         let dnsQuery = Data(packet[(ihl + 8)...])
         guard let name = Dns.queryName(from: dnsQuery) else { return }
 
-        if blocklist.isBlocked(name) {
+        if shouldBlock(name) {
             if let nx = Dns.nxdomain(for: dnsQuery), let response = buildIPv4UdpReply(request: packet, ihl: ihl, payload: nx) {
                 packetFlow.writePackets([response], withProtocols: [NSNumber(value: AF_INET)])
             }
@@ -171,7 +172,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         let dnsQuery = Data(packet[48...])
         guard let name = Dns.queryName(from: dnsQuery) else { return }
 
-        if blocklist.isBlocked(name) {
+        if shouldBlock(name) {
             if let nx = Dns.nxdomain(for: dnsQuery), let response = buildIPv6UdpReply(request: packet, payload: nx) {
                 packetFlow.writePackets([response], withProtocols: [NSNumber(value: AF_INET6)])
             }
@@ -183,6 +184,11 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
                   let wrapped = self.buildIPv6UdpReply(request: packet, payload: reply) else { return }
             self.packetFlow.writePackets([wrapped], withProtocols: [NSNumber(value: AF_INET6)])
         }
+    }
+
+    private func shouldBlock(_ name: String) -> Bool {
+        let normalized = name.lowercased().trimmingCharacters(in: CharacterSet(charactersIn: "."))
+        return normalized == Self.firefoxDohCanary || blocklist.isBlocked(name)
     }
 
     /// Forwards an allowed DNS query with concurrency cap, per-attempt timeout, and IPv4/IPv6 failover.

@@ -12,15 +12,20 @@ object ListLoader {
         // Before first unlock (Direct Boot), credential-encrypted files and preferences aren't readable yet,
         // so fall back to the bundled gambling lists until the phone unlocks and reloads.
         val folder = if (includeUserData) ListUpdates.folder(context) else null
-        // A file the download lacks, such as a newer category, comes from the app.
-        val open: (String) -> InputStream = { path ->
-            folder?.let { File(it, path) }?.takeIf { it.isFile }?.inputStream() ?: context.assets.open(path)
-        }
         val alwaysOn = (folder?.let { File(it, ALWAYS_ON).list() } ?: context.assets.list(ALWAYS_ON)).orEmpty()
         val categories = if (includeUserData) Category.enabled(context).map { it.asset } else emptyList()
         val files = alwaysOn.filter { it.endsWith(".txt") || it.endsWith(".hashes") }.map { "$ALWAYS_ON/$it" } + categories
         val builder = Blocklist.Builder()
-        for (file in files) runCatching { builder.addFile(file, open(file)) }
+        for (file in files) runCatching { builder.addFile(file, open(context, file, folder)) }
         builder.build()
     }
+
+    /** One list file from the newest verified set. */
+    fun open(context: Context, path: String): InputStream = synchronized(ListUpdates) {
+        open(context, path, ListUpdates.folder(context))
+    }
+
+    // A file the download lacks, such as a newer category, comes from the app.
+    private fun open(context: Context, path: String, folder: File?): InputStream =
+        folder?.let { File(it, path) }?.takeIf { it.isFile }?.inputStream() ?: context.assets.open(path)
 }

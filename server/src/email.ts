@@ -56,7 +56,7 @@ export const confirmEmail = (env: Env, token: string, platform: Platform) =>
   email(
     "Someone asked you to be their trusted person",
     `Someone is setting up KeepTomorrow, a self-exclusion tool that blocks gambling sites on their ${kind(platform)}, and asked you to be their trusted person.`,
-    `If you agree, we'll email you only about the lock: when an unlock is requested, when the lock is removed, and when their ${kind(platform)} stops checking in. Never about what they browse.`,
+    `If you agree, we'll email you only about the lock: when an unlock is requested, when the lock is removed, when their ${kind(platform)} stops checking in, and when its protection was off for hours. Never about what they browse.`,
     `To agree, open this link:\n${env.SITE_URL}/confirm?token=${token}`,
     "For their privacy, this email doesn't say who they are. Not expecting it? Just ignore it, and we'll delete your address within 7 days.",
   );
@@ -87,3 +87,23 @@ export const checkInsStoppedEmail = (env: Env, to: Recipient, platform: Platform
     stopLink(env, to),
   );
 };
+
+export const protectionOffEmail = (env: Env, to: Recipient, platform: Platform, minutes: number) => {
+  const device = theirDevice(to, platform);
+  return email(
+    "Protection was off",
+    `KeepTomorrow's protection on ${device} was off for about ${Math.round(minutes / 60)} hours since it last checked in. Gambling sites weren't blocked during that time.`,
+    "It may have been switched off, or it may have an innocent reason, like another VPN app or a battery saver. You might want to ask about it.",
+    stopLink(env, to),
+  );
+};
+
+// For trusted people who confirmed before these emails existed.
+export const offAlertsEmail = (env: Env, to: Recipient, platform: Platform) =>
+  email(
+    "New: an email when protection is off",
+    `KeepTomorrow can now also tell you when protection on ${theirDevice(to, platform)} was off for more than about 6 hours, for example because it was switched off.`,
+    `If you'd like these emails too, agree here:\n${env.SITE_URL}/confirm?token=${to.token}`,
+    "If not, there's nothing to do. You'll keep getting only the emails you agreed to before.",
+    stopLink(env, to),
+  );

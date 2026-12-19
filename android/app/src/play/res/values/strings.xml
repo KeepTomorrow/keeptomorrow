@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Closes gambling apps</string>
+    <string name="guard_description">KeepTomorrow sees which app opens. If it\'s a known gambling app, KeepTomorrow closes it. At Standard level it also closes the screens that would uninstall KeepTomorrow or turn off its VPN or this service, until you unlock. Nothing is stored or leaves your phone.</string>
+</resources>

@@ -27,6 +27,19 @@ class BundledListTest {
     }
 
     @Test
+    fun gamblingAppListLeavesEverydayAppsAlone() {
+        val file = File("src/main/assets/${GamblingApps.LIST}")
+        if (!file.exists()) return // Builds from the public repo have no private lists.
+        val apps = Blocklist.Builder().addFile(file.name, file.inputStream()).build()
+        assertTrue(apps.hasExactly("com.draftkings.sportsbook"))
+        val everyday = listOf(
+            "com.android.chrome", "com.whatsapp", "com.google.android.youtube", "com.espn.score_center",
+            "com.fivemobile.thescore", "com.sleeperbot", "com.livescore", "com.dream11.fantasy.cricket.football.kabaddi",
+        )
+        for (app in everyday) assertFalse(app, apps.hasExactly(app))
+    }
+
+    @Test
     fun leavesEverydaySitesAlone() {
         for (site in listOf(
             "google.com", "play.google.com", "youtube.com", "steampowered.com", "steamcommunity.com",

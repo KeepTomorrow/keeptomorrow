@@ -9,6 +9,7 @@ import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import app.keeptomorrow.alerts.OffTime
 import kotlin.concurrent.thread
 
 /** Device-owner entry point, set once with `adb shell dpm set-device-owner`. */
@@ -21,6 +22,7 @@ class BootReceiver : BroadcastReceiver() {
         val pending = goAsync()
         thread {
             try {
+                if (intent.action == Intent.ACTION_BOOT_COMPLETED) OffTime.booted(app)
                 Lock.reapply(app)
             } finally {
                 pending.finish()

@@ -19,6 +19,7 @@ import java.util.concurrent.Executors
 class Proxies(
     private val context: Context,
     private val networkChanged: () -> Unit,
+    private val onPrivateDnsChange: (String?) -> Unit = {},
     private val onChange: (Set<InetAddress>) -> Unit,
 ) {
     private val cm by lazy { context.getSystemService(ConnectivityManager::class.java) } // Not before the service is set up.
@@ -31,6 +32,10 @@ class Proxies(
 
     /** Their names, which the filter doesn't look up for apps: a proxy's address may change. */
     @Volatile var hosts: Set<String> = emptySet()
+        private set
+
+    /** Custom Private DNS hostname on an active non-VPN network, if set (null for Off or Automatic). */
+    @Volatile var privateDnsHost: String? = null
         private set
 
     private val callback = object : ConnectivityManager.NetworkCallback() {
@@ -61,17 +66,31 @@ class Proxies(
     private fun check() {
         runCatching { // Refused once stopped.
             worker.execute {
+                val dnsHost = findPrivateDnsHost()
+                if (dnsHost != privateDnsHost) {
+                    privateDnsHost = dnsHost
+                    onPrivateDnsChange(dnsHost)
+                }
                 val found = find()
-                hosts = found.map { it.second }.toSet() // Before the slow lookups, so apps can't get an address meanwhile.
+                val names = found.map { it.second }.toSet()
+                val renamed = names != hosts // The tunnel sets its own proxy while there are any.
+                hosts = names // Before the slow lookups, so apps can't get an address meanwhile.
                 val now = found.flatMap { (network, host) -> // Looked up outside our tunnel.
                     runCatching { network.getAllByName(host).filter { routable(it) } }.getOrDefault(emptyList())
                 }.toSet()
-                if (now != addresses) {
+                if (now != addresses || renamed) {
                     addresses = now
                     onChange(now)
                 }
             }
         }
+    }
+
+    /** Custom Private DNS hostname set in Android Settings on a non-VPN network, if any. */
+    @Suppress("DEPRECATION")
+    private fun findPrivateDnsHost(): String? = cm.allNetworks.firstNotNullOfOrNull { network ->
+        val vpn = cm.getNetworkCapabilities(network)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) != false
+        if (vpn) null else cm.getLinkProperties(network)?.privateDnsServerName?.takeIf { it.isNotBlank() }
     }
 
     /** Each network outside our tunnel that has a proxy, with the proxy's name. */

@@ -43,7 +43,7 @@
     <div class="intro">
       <h1>Privacy policy</h1>
       <p class="lead">KeepTomorrow is built to know as little about you as possible. This page lists everything we keep, why, and for how long.</p>
-      <p class="small">Last updated: 7 December 2026</p>
+      <p class="small">Last updated: 18 December 2026</p>
     </div>
 
     <div class="rows">
@@ -83,6 +83,7 @@
         <div>
           <p>KeepTomorrow checks each domain against lists stored on your device and answers blocked lookups locally. For an allowed domain, it asks your network’s DNS resolver for the address. It can fall back to Quad9 or Cloudflare. These lookups use unencrypted DNS on port 53. The resolver can see the requested domain, as can observers on the network path.</p>
           <p>KeepTomorrow’s server doesn’t receive those lookups. If you choose to report a wrongly blocked site, the app sends us the domain you report.</p>
+          <p>On Strict, KeepTomorrow pauses installed apps that are on its list of gambling apps. In the Google Play edition, the optional app guard uses Android’s Accessibility service to see which app opens and closes listed gambling apps. On Standard it also closes the screens that would turn KeepTomorrow off. It reads only the name of the app that opens and the text of those few settings screens. Nothing is stored or sent to us.</p>
           <p>The app downloads list and app updates from our server. These downloads carry no device id. Like any request to us, they pass through Cloudflare, as described above.</p>
         </div>
       </section>
@@ -95,9 +96,9 @@
           <h3>About each device with trusted-person emails</h3>
           <dl class="facts">
             <dt>What</dt>
-            <dd>A random id, a hash of a secret only the device knows, the platform (Android or Windows), the lock mode (trusted person or waiting period), the lock’s state and the time of the last check-in. Light mode, and Standard or Strict locks without trusted-person emails, create no device record on our server. Devices with email alerts enabled check in once a day.</dd>
+            <dd>A random id, a hash of a secret only the device knows, the platform (Android or Windows), the lock mode (trusted person or waiting period), the lock’s state, the time of the last check-in and, from Android, how long protection was off since the check-in before. Light mode, and Standard or Strict locks without trusted-person emails, create no device record on our server. Devices with email alerts enabled check in once a day.</dd>
             <dt>Why</dt>
-            <dd>To tell your trusted person when an unlock is requested without their PIN, when the lock is removed, or when the device stops checking in.</dd>
+            <dd>To tell your trusted person when an unlock is requested without their PIN, when the lock is removed, when the device stops checking in, or when protection was off for hours.</dd>
             <dt>Legal basis</dt>
             <dd>Providing the service you asked for (Art. 6(1)(b) GDPR). Because using a self-exclusion tool can reveal something about your health, we also ask for your explicit consent in the app (Art. 9(2)(a) GDPR).</dd>
             <dt>How long</dt>
@@ -156,8 +157,9 @@
             <li>an unlock is requested without their PIN, through the 30-day waiting period. They can’t cancel it, but they’ll know.</li>
             <li>the lock is removed. This final email tells them we’ve deleted their address.</li>
             <li>a locked device has missed its daily check-ins for about 48 hours, for example after a factory reset.</li>
+            <li>protection on a locked Android phone was off for more than about 6 hours since its last check-in. Someone who confirmed before these emails existed gets one email asking whether they want them.</li>
           </ul>
-          <p>Emails about an unlock request or missed check-ins include a stop link. The emails don’t list the sites you visit or the ones KeepTomorrow blocks.</p>
+          <p>Emails about an unlock request, missed check-ins or protection being off include a stop link. The emails don’t list the sites you visit or the ones KeepTomorrow blocks.</p>
         </div>
       </section>
 

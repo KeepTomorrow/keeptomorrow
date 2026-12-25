@@ -1,81 +1,575 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://keeptomorrow.app/</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/de/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/da/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/ru/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/"/>
   </url>
   <url>
     <loc>https://keeptomorrow.app/get-android</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/get-android"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/get-android"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/get-android"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/get-android"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/get-android"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/de/get-android</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/get-android"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/get-android"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/get-android"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/get-android"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/get-android"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/da/get-android</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/get-android"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/get-android"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/get-android"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/get-android"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/get-android"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/ru/get-android</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/get-android"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/get-android"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/get-android"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/get-android"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/get-android"/>
   </url>
   <url>
     <loc>https://keeptomorrow.app/windows</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/windows"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/windows"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/windows"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/windows"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/windows"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/de/windows</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/windows"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/windows"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/windows"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/windows"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/windows"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/da/windows</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/windows"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/windows"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/windows"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/windows"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/windows"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/ru/windows</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/windows"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/windows"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/windows"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/windows"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/windows"/>
   </url>
   <url>
     <loc>https://keeptomorrow.app/compare</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/compare"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/compare"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/compare"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/compare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/compare"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/de/compare</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/compare"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/compare"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/compare"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/compare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/compare"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/da/compare</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/compare"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/compare"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/compare"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/compare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/compare"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/ru/compare</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/compare"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/compare"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/compare"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/compare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/compare"/>
   </url>
   <url>
     <loc>https://keeptomorrow.app/block-gambling-sites</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/block-gambling-sites"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/block-gambling-sites"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/block-gambling-sites"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/block-gambling-sites"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/block-gambling-sites"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/de/block-gambling-sites</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/block-gambling-sites"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/block-gambling-sites"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/block-gambling-sites"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/block-gambling-sites"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/block-gambling-sites"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/da/block-gambling-sites</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/block-gambling-sites"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/block-gambling-sites"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/block-gambling-sites"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/block-gambling-sites"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/block-gambling-sites"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/ru/block-gambling-sites</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/block-gambling-sites"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/block-gambling-sites"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/block-gambling-sites"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/block-gambling-sites"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/block-gambling-sites"/>
   </url>
   <url>
     <loc>https://keeptomorrow.app/block-skin-gambling</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/block-skin-gambling"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/block-skin-gambling"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/block-skin-gambling"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/block-skin-gambling"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/block-skin-gambling"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/de/block-skin-gambling</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/block-skin-gambling"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/block-skin-gambling"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/block-skin-gambling"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/block-skin-gambling"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/block-skin-gambling"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/da/block-skin-gambling</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/block-skin-gambling"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/block-skin-gambling"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/block-skin-gambling"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/block-skin-gambling"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/block-skin-gambling"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/ru/block-skin-gambling</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/block-skin-gambling"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/block-skin-gambling"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/block-skin-gambling"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/block-skin-gambling"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/block-skin-gambling"/>
   </url>
   <url>
     <loc>https://keeptomorrow.app/for-therapists</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/for-therapists"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/for-therapists"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/for-therapists"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/for-therapists"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/for-therapists"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/de/for-therapists</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/for-therapists"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/for-therapists"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/for-therapists"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/for-therapists"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/for-therapists"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/da/for-therapists</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/for-therapists"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/for-therapists"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/for-therapists"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/for-therapists"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/for-therapists"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/ru/for-therapists</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/for-therapists"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/for-therapists"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/for-therapists"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/for-therapists"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/for-therapists"/>
   </url>
   <url>
     <loc>https://keeptomorrow.app/android-setup</loc>
     <lastmod>2026-12-22</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/android-setup"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/android-setup"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/android-setup"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/android-setup"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/android-setup"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/de/android-setup</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/android-setup"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/android-setup"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/android-setup"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/android-setup"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/android-setup"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/da/android-setup</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/android-setup"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/android-setup"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/android-setup"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/android-setup"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/android-setup"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/ru/android-setup</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/android-setup"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/android-setup"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/android-setup"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/android-setup"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/android-setup"/>
   </url>
   <url>
     <loc>https://keeptomorrow.app/faq</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/faq"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/faq"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/de/faq</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/faq"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/faq"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/da/faq</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/faq"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/faq"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/ru/faq</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/faq"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/faq"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/faq"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/faq"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/faq"/>
   </url>
   <url>
     <loc>https://keeptomorrow.app/support</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/support"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/de/support</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/support"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/da/support</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/support"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/ru/support</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/support"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/support"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/support"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/support"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/support"/>
   </url>
   <url>
     <loc>https://keeptomorrow.app/privacy</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/privacy"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/de/privacy</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/privacy"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/da/privacy</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/privacy"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/ru/privacy</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/privacy"/>
   </url>
   <url>
     <loc>https://keeptomorrow.app/terms</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/terms"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/de/terms</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/terms"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/da/terms</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/terms"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/ru/terms</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/terms"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/terms"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/terms"/>
   </url>
   <url>
     <loc>https://keeptomorrow.app/security</loc>
     <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/security"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/security"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/security"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/security"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/security"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/de/security</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/security"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/security"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/security"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/security"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/security"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/da/security</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/security"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/security"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/security"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/security"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/security"/>
+  </url>
+  <url>
+    <loc>https://keeptomorrow.app/ru/security</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://keeptomorrow.app/security"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/security"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/security"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/security"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/security"/>
   </url>
 </urlset>

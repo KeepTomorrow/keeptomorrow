@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Unterstützen &amp; Kosten - KeepTomorrow</title>
+<meta name="description" content="Transparente monatliche Aufschlüsselung der laufenden Kosten von KeepTomorrow (Entwicklung und KI-Tools, Test- und Build-Infrastruktur, Lizenzen und Zertifikate, Hosting, E-Mail und Domain), unsere nicht gewinnorientierte Ausrichtung und unsere Unterstützerliste.">
+<link rel="canonical" href="https://keeptomorrow.app/de/support">
+<!-- i18n:hreflang -->
+<link rel="alternate" hreflang="en" href="https://keeptomorrow.app/support">
+<link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/support">
+<link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/support">
+<link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/support">
+<link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/support">
+<!-- /i18n:hreflang -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeepTomorrow">
+<meta property="og:title" content="Unterstützen &amp; Kosten - KeepTomorrow">
+<meta property="og:description" content="Sieh dir die geschätzten monatlichen Kosten an, um KeepTomorrow kostenlos und Open Source zu halten, sowie unsere standardmäßig anonyme Unterstützerliste.">
+<meta property="og:url" content="https://keeptomorrow.app/de/support">
+<meta property="og:image" content="https://keeptomorrow.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/support.js" defer></script>
+<script src="/feedback.js" defer></script>
+</head>
+<body class="text">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/de/" aria-label="KeepTomorrow, Startseite"><span class="k">K</span>eepTomorrow</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="/de/faq">FAQ</a>
+      <a href="https://github.com/KeepTomorrow/keeptomorrow">Quellcode</a>
+      <a href="/de/privacy">Datenschutz</a>
+      <a class="nav-support" href="/de/support" aria-current="page">Unterstützen</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Sprache">DE</summary>
+        <div class="lang-menu">
+          <a href="/support" hreflang="en" lang="en">English</a>
+          <a href="/de/support" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+          <a href="/da/support" hreflang="da" lang="da">Dansk</a>
+          <a href="/ru/support" hreflang="ru" lang="ru">Русский</a>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="intro">
+      <h1>KeepTomorrow unterstützen</h1>
+      <p class="lead">Kostenlos, Open Source und ohne persönliche Gewinnabsicht betrieben. Freiwillige Beiträge decken die direkten laufenden Kosten.</p>
+      <div class="cta">
+        <a class="button" id="stripe-contribute" href="https://donate.stripe.com/3cIaEW9egd962y93DTaIM00" rel="noreferrer">Über Stripe beitragen</a>
+        <a class="button secondary" href="https://github.com/KeepTomorrow/keeptomorrow">Beim Code auf GitHub mithelfen</a>
+      </div>
+      <p class="small support-note">Freiwilliger Beitrag über Stripe. Standardmäßig anonym. Keine steuerlich absetzbare Spende an eine gemeinnützige Organisation.</p>
+    </div>
+
+    <div class="rows">
+      <section class="row" id="costs">
+        <h2>Was KeepTomorrow kostet</h2>
+        <div class="cost-card">
+          <div class="cost-head">
+            <div>
+              <p class="cost-total" id="cost-total">~285 € / Monat</p>
+              <p class="small">Geschätzter Monatsdurchschnitt für direkte laufende Kosten (meine eigene Arbeitszeit ist kostenlos und nicht eingerechnet)</p>
+            </div>
+          </div>
+
+          <div class="cost-bar-wrap">
+            <svg class="cost-bar" id="cost-bar" viewBox="0 0 1000 28" preserveAspectRatio="none" role="img" aria-label="Farbige Aufschlüsselung der geschätzten monatlichen Betriebskosten von KeepTomorrow">
+              <rect class="cost-seg-dev" data-seg="dev" x="0" y="0" width="772" height="28"></rect>
+              <rect class="cost-seg-infra" data-seg="infra" x="772" y="0" width="105" height="28"></rect>
+              <rect class="cost-seg-licenses" data-seg="licenses" x="877" y="0" width="70" height="28"></rect>
+              <rect class="cost-seg-hosting" data-seg="hosting" x="947" y="0" width="53" height="28"></rect>
+            </svg>
+          </div>
+
+          <ul class="cost-legend" id="cost-legend">
+            <li>
+              <span class="swatch cost-seg-dev" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Entwicklung &amp; KI-Tools</strong> (KI-gestützte Sperrlisten-Updates und Entwicklungswerkzeuge)</span>
+              <span class="cost-val" data-item="dev">220 € / Monat</span>
+            </li>
+            <li>
+              <span class="swatch cost-seg-infra" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Builds &amp; Tests</strong> (automatisierte Build-Runner und Testinfrastruktur)</span>
+              <span class="cost-val" data-item="infra">30 € / Monat</span>
+            </li>
+            <li>
+              <span class="swatch cost-seg-licenses" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Lizenzen &amp; Zertifikate</strong> (App-Store-Konten und Code-Signing-Zertifikate)</span>
+              <span class="cost-val" data-item="licenses">20 € / Monat</span>
+            </li>
+            <li>
+              <span class="swatch cost-seg-hosting" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Hosting, E-Mail &amp; Domain</strong> (Server, Postfach und Domain)</span>
+              <span class="cost-val" data-item="hosting">15 € / Monat</span>
+            </li>
+          </ul>
+
+          <div class="coverage-box">
+            <div class="coverage-head">
+              <span id="coverage-label">Bisher eingegangene Beiträge: €0,00 (Monatsziel: €285/Monat)</span>
+              <span class="small" id="coverage-pct">0%</span>
+            </div>
+            <div class="coverage-bar-wrap">
+              <svg class="coverage-bar" viewBox="0 0 1000 14" preserveAspectRatio="none" role="img" aria-label="Eingegangene Beiträge im Vergleich zu einem Monat laufender Kosten">
+                <rect class="coverage-fill" id="coverage-fill" x="0" y="0" width="0" height="14"></rect>
+              </svg>
+            </div>
+          </div>
+
+          <p class="small">Geschätzte Monatsdurchschnitte. Jährliche und einmalige Gebühren werden auf 12 Monate umgelegt. Diese Zahlen decken ausschließlich direkte Betriebskosten; die gesamte Entwicklungszeit fließt unentgeltlich ein.</p>
+        </div>
+      </section>
+
+      <section class="row" id="promise">
+        <h2>Wofür jeder Beitrag verwendet wird</h2>
+        <div>
+          <p>KeepTomorrow wird nicht mit persönlicher Gewinnabsicht betrieben. Freiwillige Beiträge fließen in den laufenden Betrieb des Projekts: Entwicklung und KI-gestützte Listen-Updates, Build- und Testinfrastruktur, Lizenzen und Zertifikate sowie Hosting-, E-Mail- und Domainkosten.</p>
+          <p>Sollten die Beiträge jemals die laufenden Kosten von KeepTomorrow und eine Rücklage für anstehende Verlängerungen übersteigen, planen wir, Überschüsse an unabhängige Hilfsorganisationen für Glücksspielsucht zu spenden und Belege auf dieser Seite zu veröffentlichen. Dies ist eine freiwillige Absichtserklärung, keine Treuhand und keine zweckgebundene Spende in deinem Namen.</p>
+        </div>
+      </section>
+
+      <section class="row" id="code">
+        <h2>Beim Code mithelfen</h2>
+        <div>
+          <p>Du musst kein Geld beitragen, um KeepTomorrow zu unterstützen. Den Quellcode zu prüfen, Fehler zu melden, Verbesserungen vorzuschlagen oder einen Pull Request einzureichen, hält den Blocker transparent und macht ihn für alle stärker.</p>
+          <p><a href="https://github.com/KeepTomorrow/keeptomorrow">Quellcode auf GitHub prüfen oder mitarbeiten</a>.</p>
+        </div>
+      </section>
+
+      <section class="row" id="supporters">
+        <h2>Unterstützende</h2>
+        <div>
+          <p>Alle Unterstützenden erscheinen standardmäßig als <strong>Anonym</strong>. Dein Rechnungsname und deine E-Mail-Adresse werden niemals angezeigt. Wenn du stattdessen einen Namen oder Initialen anzeigen möchtest, trag sie im optionalen Feld für den öffentlichen Namen beim Stripe-Checkout ein. Du kannst jederzeit an <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a> schreiben, um deinen Eintrag entfernen oder anonymisieren zu lassen.</p>
+          <div class="supporter-card">
+            <ul class="supporter-list" id="supporter-list">
+              <li class="supporter-empty">Unterstützerliste wird geladen...</li>
+            </ul>
+          </div>
+          <p class="small"><a href="/de/privacy#contributions">Lies in unserer Datenschutzerklärung, wie Beitragsdaten verarbeitet werden</a>.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Weitere Seiten">
+      <a href="/de/faq">FAQ</a>
+      <a href="/de/support" aria-current="page">Unterstützen</a>
+      <a href="/de/privacy">Datenschutz</a>
+      <a href="/de/terms">Nutzungsbedingungen</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/de/security">Sicherheit</a>
+    </nav>
+    <p>KeepTomorrow ist ein Selbstsperr-Tool gegen Glücksspiel. Freie Software unter der <span class="nowrap">GPL-3.0</span>-Lizenz.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Sprache">
+      <a href="/support" hreflang="en" lang="en">English</a>
+      <a href="/de/support" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+      <a href="/da/support" hreflang="da" lang="da">Dansk</a>
+      <a href="/ru/support" hreflang="ru" lang="ru">Русский</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

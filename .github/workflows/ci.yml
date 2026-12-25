@@ -25,8 +25,9 @@ jobs:
 
       - name: Check website pages and scripts
         run: |
+          python3 scripts/build-site.py --check
           python3 scripts/check-site.py
-          python3 -m py_compile scripts/clean_lists.py scripts/gov_lists.py scripts/hash_lists.py scripts/list_stats.py scripts/build-apple-index.py
+          python3 -m py_compile scripts/build-site.py scripts/clean_lists.py scripts/gov_lists.py scripts/hash_lists.py scripts/list_stats.py scripts/build-apple-index.py
 
       - uses: actions/setup-node@v4
         with:

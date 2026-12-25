@@ -3,39 +3,43 @@
   const section = document.getElementById('levels');
   if (!section) return;
 
+  const i18n = window.KT_I18N;
+  const t = (key, fallback) => (i18n ? i18n.t(key) : fallback);
+  const href = (path) => (i18n ? i18n.href(path) : path);
+
   const levels = [
     {
       id: 'light',
-      badge: 'Light',
-      heading: 'Filter only',
-      summary: 'A quick gambling filter you can turn off or uninstall anytime. No account removal or pairing, available via Google Play closed testing, direct APK and Windows.',
-      ctaText: 'Join Google Play closed testing',
-      ctaHref: '/get-android#play-testing',
-      secondaryText: 'Or download Android APK directly',
-      secondaryHref: '/get-android#on-your-phone',
-      note: 'Quick local VPN setup via Google Play closed test, Android APK and Windows 10/11. Apple coming soon.',
+      badge: t('levelLightBadge', 'Light'),
+      heading: t('levelLightHeading', 'Filter only'),
+      summary: t('levelLightSummary', 'A quick gambling filter you can turn off or uninstall anytime. No account removal or pairing, available via Google Play closed testing, direct APK and Windows.'),
+      ctaText: t('levelLightCta', 'Join Google Play closed testing'),
+      ctaHref: href('/get-android#play-testing'),
+      secondaryText: t('levelLightSecondary', 'Or download Android APK directly'),
+      secondaryHref: href('/get-android#on-your-phone'),
+      note: t('levelLightNote', 'Quick local VPN setup via Google Play closed test, Android APK and Windows 10/11. Apple coming soon.'),
     },
     {
       id: 'standard',
-      badge: 'Standard',
-      heading: 'PIN or 7-day wait',
-      summary: 'Adds a 7-day wait or trusted-person PIN and optional email alerts while keeping quick setup and your Windows admin rights.',
-      ctaText: 'Join Google Play closed testing',
-      ctaHref: '/get-android#play-testing',
-      secondaryText: 'Or download Android APK directly',
-      secondaryHref: '/get-android#on-your-phone',
-      note: 'Quick setup with 7-day wait or PIN via Google Play closed test, Android APK and Windows 10/11. Apple coming soon.',
+      badge: t('levelStandardBadge', 'Standard'),
+      heading: t('levelStandardHeading', 'PIN or 7-day wait'),
+      summary: t('levelStandardSummary', 'Adds a 7-day wait or trusted-person PIN and optional email alerts while keeping quick setup and your Windows admin rights.'),
+      ctaText: t('levelStandardCta', 'Join Google Play closed testing'),
+      ctaHref: href('/get-android#play-testing'),
+      secondaryText: t('levelStandardSecondary', 'Or download Android APK directly'),
+      secondaryHref: href('/get-android#on-your-phone'),
+      note: t('levelStandardNote', 'Quick setup with 7-day wait or PIN via Google Play closed test, Android APK and Windows 10/11. Apple coming soon.'),
     },
     {
       id: 'strict',
-      badge: 'Strict',
-      heading: 'Full device lock',
-      summary: 'Our full lock: Android device-owner mode or a Windows standard account so KeepTomorrow cannot be stopped or uninstalled on impulse.',
-      ctaText: 'Download Strict for Android',
-      ctaHref: '/get-android',
-      secondaryText: 'Read Strict setup guide',
-      secondaryHref: '/android-setup',
-      note: 'Device-owner lock on Android (APK) and Windows 10/11 installer.',
+      badge: t('levelStrictBadge', 'Strict'),
+      heading: t('levelStrictHeading', 'Full device lock'),
+      summary: t('levelStrictSummary', 'Our full lock: Android device-owner mode or a Windows standard account so KeepTomorrow cannot be stopped or uninstalled on impulse.'),
+      ctaText: t('levelStrictCta', 'Download Strict for Android'),
+      ctaHref: href('/get-android'),
+      secondaryText: t('levelStrictSecondary', 'Read Strict setup guide'),
+      secondaryHref: href('/android-setup'),
+      note: t('levelStrictNote', 'Device-owner lock on Android (APK) and Windows 10/11 installer.'),
     },
   ];
 

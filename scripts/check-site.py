@@ -1,6 +1,7 @@
-"""Serves website/ locally and checks every page: links, assets, well-formed HTML, wording and the consent text.
+"""Serves website/ locally and checks every page across all locales: links, fragments, hreflang,
+assets, well-formed HTML, forbidden medical wording per language, em dashes, and consent text.
 
-Usage: python scripts/check-site.py
+Usage: python3 scripts/check-site.py
 """
 import json
 import re
@@ -17,6 +18,7 @@ from urllib.parse import urljoin, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "website"
 SERVER = ROOT / "server" / "src" / "trusted.ts"
+LOCALES_FILE = SITE / "i18n" / "locales.json"
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -30,7 +32,18 @@ BASE = f"http://127.0.0.1:{httpd.server_port}/"
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 SVG_SELF_CLOSING_OK = {"path", "circle", "rect", "line", "polyline", "polygon", "use", "stop", "ellipse"}
 EXPECTED_MISSING = {"/download", "/download/windows", "/download/phone-setup"}  # Served by the Worker.
-FORBIDDEN = re.compile(r"\b(treatment|therapy|therapeutic|relapse prevention|cure|guarantee[sd]? (it|that))\b", re.I)
+DEFAULT_FORBIDDEN = re.compile(r"\b(treatment|therapy|therapeutic|relapse prevention|cure|guarantee[sd]? (it|that))\b", re.I)
+
+locale_cfg = json.loads(LOCALES_FILE.read_text(encoding="utf-8")) if LOCALES_FILE.exists() else None
+FORBIDDEN_BY_LANG = {"en": DEFAULT_FORBIDDEN}
+EXPECTED_HREFLANGS: set[str] = set()
+LOCALIZED_PAGE_NAMES: set[str] = set()
+if locale_cfg:
+    LOCALIZED_PAGE_NAMES = set(locale_cfg["pages"])
+    EXPECTED_HREFLANGS = {loc["code"] for loc in locale_cfg["locales"]} | {"x-default"}
+    for loc in locale_cfg["locales"]:
+        if loc.get("forbidden"):
+            FORBIDDEN_BY_LANG[loc["code"]] = re.compile(loc["forbidden"], re.I | re.U)
 
 problems = []
 
@@ -44,6 +57,7 @@ class Page(HTMLParser):
         self.inline = []
         self.ldjson = None
         self.cur_label = self.consent = None
+        self.hreflangs: set[str] = set()
 
     def handle_starttag(self, tag, attrs):
         names = [a for a, _ in attrs]
@@ -52,6 +66,8 @@ class Page(HTMLParser):
         a = dict(attrs)
         if tag == "html":
             self.lang = a.get("lang")
+        if tag == "link" and a.get("rel") == "alternate" and a.get("hreflang"):
+            self.hreflangs.add(a["hreflang"])
         if tag == "h1":
             self.h1 += 1
         if tag == "title":
@@ -124,15 +140,18 @@ def fetch(url):
 
 
 def local(path):
-    """Like Cloudflare's html_handling: /confirm serves confirm.html."""
+    """Like Cloudflare's html_handling: /confirm serves confirm.html, /de/ serves de/index.html."""
     if path.endswith("/"):
         return path + "index.html"
     if "." not in path.rsplit("/", 1)[-1]:
+        candidate_dir = SITE / path.lstrip("/") / "index.html"
+        if candidate_dir.exists():
+            return path + "/index.html"
         return path + ".html"
     return path
 
 
-pages = sorted(p.name for p in SITE.glob("*.html"))
+pages = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html"))
 parsed, fragments, assets = {}, [], set()
 for name in pages:
     raw = (SITE / name).read_bytes()
@@ -153,12 +172,22 @@ for name in pages:
         problems.append(f"{name}: unclosed {p.stack}")
     if not p.lang or not (p.title or "").strip() or p.h1 != 1:
         problems.append(f"{name}: lang={p.lang} title={p.title!r} h1={p.h1}")
+    if "/" in name:
+        expected_lang = name.split("/", 1)[0]
+        if p.lang != expected_lang:
+            problems.append(f"{name}: html lang={p.lang!r} does not match folder {expected_lang!r}")
     if len(p.ids) != len(set(p.ids)):
         problems.append(f"{name}: duplicate ids")
     if p.inline:
         problems.append(f"{name}: {p.inline}")
-    visible = re.sub(r"<[^>]+>", " ", text)
-    if forbidden := FORBIDDEN.search(visible):
+    if EXPECTED_HREFLANGS and Path(name).name in LOCALIZED_PAGE_NAMES:
+        missing_hl = EXPECTED_HREFLANGS - p.hreflangs
+        if missing_hl:
+            problems.append(f"{name}: missing hreflang alternates {sorted(missing_hl)}")
+    visible = re.sub(r"<script[^>]*>.*?</script>", " ", text, flags=re.S | re.I)
+    visible = re.sub(r"<[^>]+>", " ", visible)
+    forbidden_re = FORBIDDEN_BY_LANG.get(p.lang or "en", DEFAULT_FORBIDDEN)
+    if forbidden := forbidden_re.search(visible):
         problems.append(f"{name}: forbidden word {forbidden.group(0)!r}")
     if "\u2014" in text:
         problems.append(f"{name}: contains em dash")

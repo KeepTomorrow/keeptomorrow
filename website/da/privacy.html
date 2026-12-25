@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Privatlivspolitik - KeepTomorrow</title>
+<meta name="description" content="Alt, hvad KeepTomorrow gemmer om dig, hvorfor og hvor længe. Lokal DNS-blokering på enheden uden browserhistorik, uden reklamer og uden trackere.">
+<link rel="canonical" href="https://keeptomorrow.app/da/privacy">
+<!-- i18n:hreflang -->
+<link rel="alternate" hreflang="en" href="https://keeptomorrow.app/privacy">
+<link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/privacy">
+<link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/privacy">
+<link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/privacy">
+<link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/privacy">
+<!-- /i18n:hreflang -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeepTomorrow">
+<meta property="og:title" content="Privatlivspolitik - KeepTomorrow">
+<meta property="og:description" content="Alt, hvad KeepTomorrow gemmer om dig, hvorfor og hvor længe.">
+<meta property="og:url" content="https://keeptomorrow.app/da/privacy">
+<meta property="og:image" content="https://keeptomorrow.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/feedback.js" defer></script>
+</head>
+<body class="text">
+<a class="skip" href="#main">Spring til indhold</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/da/" aria-label="KeepTomorrow, forside"><span class="k">K</span>eepTomorrow</a>
+    <nav aria-label="Hovedmenu">
+      <a href="https://github.com/KeepTomorrow/keeptomorrow">Kildekode</a>
+      <a href="/da/privacy" aria-current="page">Privatliv</a>
+      <a class="nav-support" href="/da/support">Støt</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Sprog">DA</summary>
+        <div class="lang-menu">
+          <a href="/privacy" hreflang="en" lang="en">English</a>
+          <a href="/de/privacy" hreflang="de" lang="de">Deutsch</a>
+          <a href="/da/privacy" hreflang="da" lang="da" aria-current="page">Dansk</a>
+          <a href="/ru/privacy" hreflang="ru" lang="ru">Русский</a>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Privatlivspolitik</h1>
+      <p class="lead">KeepTomorrow er bygget til at vide så lidt om dig som muligt. Denne side viser alt, hvad vi gemmer, hvorfor og hvor længe.</p>
+      <p class="small">Senest opdateret: 18. december 2026</p>
+    </div>
+
+    <div class="rows">
+      <section class="row">
+        <h2>Vores løfte</h2>
+        <div>
+          <ul>
+            <li>KeepTomorrow tjekker hjemmesidenavne lokalt på din enhed. Appen sender os ikke en browserhistorik eller en oversigt over blokerede sider.</li>
+            <li>Ingen reklamer, ingen trackere, ingen analyseværktøjer og ingen cookies, hverken i vores apps eller på denne hjemmeside.</li>
+            <li>Vi sælger og udlejer ikke dine data. Herunder forklarer vi, hvem der håndterer DNS-opslag, hosting, e-mail og valgfrie bidrag.</li>
+            <li>Når du fjerner en lås, slettes dens enhedsregistrering fra vores aktive database.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Hvem der er ansvarlig</h2>
+        <div>
+          <p>Den dataansvarlige i henhold til databeskyttelsesforordningen (GDPR) er:</p>
+          <address>
+            Mattias Schmidt<br>
+            Merowingerstraße 37, 50677 Köln, Tyskland<br>
+            E-mail: <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a>
+          </address>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Denne hjemmeside</h2>
+        <div>
+          <p>Når du åbner denne hjemmeside, behandler vores udbyder Cloudflare din IP-adresse og grundlæggende forespørgselsdata for at levere siderne og beskytte dem mod angreb. KeepTomorrow fører ingen log over besøg. Retsgrundlaget er vores legitime interesse i at drive en sikker hjemmeside (art. 6, stk. 1, litra f, i GDPR).</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Appen på din enhed</h2>
+        <div>
+          <p>KeepTomorrow tjekker hvert domæne mod lister, der ligger lokalt på din enhed, og besvarer blokerede opslag lokalt. For et tilladt domæne spørger appen dit netværks DNS-resolver om adressen. Den kan falde tilbage på Quad9 eller Cloudflare. Disse opslag bruger ukrypteret DNS på port 53. Resolveren kan se det forespurgte domæne, ligesom andre på netværksvejen kan.</p>
+          <p>KeepTomorrows server modtager ikke disse opslag. Hvis du vælger at rapportere en fejlagtigt blokeret side, sender appen os det domæne, du rapporterer.</p>
+          <p>På Streng sætter KeepTomorrow installerede apps på pause, hvis de står på listen over gamblingapps. I Google Play-udgaven bruger den valgfrie app-beskyttelse Androids tilgængelighedstjeneste til at se, hvilken app der åbnes, og lukke listede gamblingapps. På Standard lukker den også de få indstillingsskærme, der kan slå KeepTomorrow fra. Den læser kun navnet på den app, der åbnes, og teksten på de få indstillingsskærme. Intet gemmes eller sendes til os.</p>
+          <p>Appen henter opdateringer til lister og appen fra vores server. Disse hentninger indeholder intet enheds-id. Ligesom enhver forespørgsel til os går de gennem Cloudflare som beskrevet ovenfor.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Hvad vores server gemmer</h2>
+        <div>
+          <p>Afsnittene herunder beskriver låseregistreringer, valgfrie rapporter og antallet af downloads. Opbevaringsperioderne gælder vores aktive database.</p>
+
+          <h3>Om hver enhed med e-mails til en betroet person</h3>
+          <dl class="facts">
+            <dt>Hvad</dt>
+            <dd>Et tilfældigt id, en hash af en hemmelighed, som kun enheden kender, platformen (Android eller Windows), låsetilstanden (betroet person eller ventetid), låsens status, tidspunktet for seneste tjek-ind samt fra Android, hvor længe beskyttelsen har været slået fra siden forrige tjek-ind. Let tilstand samt Standard- eller Streng-låse uden e-mails til en betroet person opretter ingen enhedsregistrering på vores server. Enheder med e-mailbeskeder slået til tjekker ind én gang om dagen.</dd>
+            <dt>Hvorfor</dt>
+            <dd>For at give din betroede person besked, når der anmodes om oplåsning uden deres PIN-kode, når låsen fjernes, når enheden holder op med at tjekke ind, eller når beskyttelsen har været slået fra i flere timer.</dd>
+            <dt>Retsgrundlag</dt>
+            <dd>Levering af den tjeneste, du har bedt om (art. 6, stk. 1, litra b, i GDPR). Fordi brugen af et værktøj til selvudelukkelse kan afsløre noget om dit helbred, beder vi også om dit udtrykkelige samtykke i appen (art. 9, stk. 2, litra a, i GDPR).</dd>
+            <dt>Hvor længe</dt>
+            <dd>Indtil låsen fjernes. Når låsen fjernes, slettes enhedsregistreringen. En enhed, der ikke har tjekket ind i 90 dage (for eksempel fordi den er nulstillet), slettes på samme måde.</dd>
+          </dl>
+
+          <h3>Dit fornavn, hvis du tilføjer et</h3>
+          <dl class="facts">
+            <dt>Hvad</dt>
+            <dd>Et fornavn, du selv vælger, som vises i e-mails til din betroede person, så vedkommende ved, hvem e-mailen handler om. Det er valgfrit.</dd>
+            <dt>Retsgrundlag</dt>
+            <dd>Dit samtykke (art. 6, stk. 1, litra a, i GDPR).</dd>
+            <dt>Hvor længe</dt>
+            <dd>Indtil du vælger en anden person eller en ventetid i stedet, låsen fjernes, eller din betroede persons adresse slettes.</dd>
+          </dl>
+
+          <h3>Din betroede person</h3>
+          <dl class="facts">
+            <dt>Hvad</dt>
+            <dd>Deres e-mailadresse, en tilfældig kode til linkene i vores e-mails, hvornår adressen blev tilføjet og bekræftet, samt det samtykke, de gav.</dd>
+            <dt>Hvorfor</dt>
+            <dd>For at sende dem de e-mails om låsen, der er beskrevet herunder.</dd>
+            <dt>Retsgrundlag</dt>
+            <dd>Deres samtykke, givet på vores bekræftelsesside efter en bekræftelsesmail (art. 6, stk. 1, litra a, i GDPR). Vi gemmer dokumentationen for samtykket for at kunne vise, at de har givet det (art. 7, stk. 1, i GDPR). Før de bekræfter, bruger vi kun deres adresse til at sende bekræftelsesmailen og til at begrænse, hvor mange der sendes, så ingen bliver oversvømmet med dem. Det bygger på vores legitime interesse i at nå den person, du har valgt, og i at forhindre misbrug (art. 6, stk. 1, litra f, i GDPR).</dd>
+            <dt>Hvor længe</dt>
+            <dd>Vi sletter en bekræftet adresse, når den betroede person stopper e-mailbeskederne, når du vælger en anden person eller en ventetid i stedet, når låsen fjernes, eller når enheden går 90 dage uden et tjek-ind. Ubekræftede adresser slettes efter syv dage.</dd>
+          </dl>
+
+          <h3>Rapporter om fejlagtigt blokerede sider</h3>
+          <dl class="facts">
+            <dt>Hvad</dt>
+            <dd>Kun domænenavnet, hvor ofte det er blevet rapporteret, samt hvornår det blev rapporteret første og seneste gang. Intet om, hvem der rapporterede det.</dd>
+            <dt>Hvorfor</dt>
+            <dd>For at rette blokeringslisterne.</dd>
+            <dt>Hvor længe</dt>
+            <dd>Så længe domænet er nyttigt til at vedligeholde listerne.</dd>
+          </dl>
+
+          <h3>Antal downloads</h3>
+          <dl class="facts">
+            <dt>Hvad</dt>
+            <dd>Ét samlet tal for, hvor ofte downloadlinket er blevet åbnet. Intet om, hvem der åbnede det, eller hvornår.</dd>
+            <dt>Hvorfor</dt>
+            <dd>For at vide, hvor mange gange appen er blevet hentet.</dd>
+            <dt>Hvor længe</dt>
+            <dd>Gemmes som en løbende optælling. Den indeholder ingen personoplysninger.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>E-mails vi sender</h2>
+        <div>
+          <p>Hvis du giver os en betroet persons adresse, sender vi en invitation med anmodning om bekræftelse. Personen kan blot ignorere invitationen. Hvis personen bekræfter og giver samtykke, sender vi beskeder, når:</p>
+          <ul>
+            <li>der anmodes om oplåsning uden deres PIN-kode via de 30 dages ventetid. De kan ikke annullere den, men de får besked.</li>
+            <li>låsen fjernes. Denne sidste e-mail fortæller dem, at vi har slettet deres adresse.</li>
+            <li>en låst enhed har manglet sine daglige tjek-ind i omkring 48 timer, for eksempel efter en fabriksnulstilling.</li>
+            <li>beskyttelsen på en låst Android-telefon har været slået fra i mere end omkring 6 timer siden seneste tjek-ind. Personer, der bekræftede, før disse e-mails fandtes, får én e-mail med spørgsmål om, hvorvidt de ønsker dem.</li>
+          </ul>
+          <p>E-mails om en oplåsningsanmodning, manglende tjek-ind eller deaktiveret beskyttelse indeholder et stoplink. Disse e-mails viser aldrig, hvilke sider du besøger, eller hvilke sider KeepTomorrow blokerer.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Hvad låseregistreringerne ikke indeholder</h2>
+        <div>
+          <p>KeepTomorrows låseregistreringer indeholder ingen IP-adresser, ingen browserhistorik, ingen oversigt over blokerede sider og ingen telefonnumre.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Hvem der håndterer dine data</h2>
+        <div>
+          <ul>
+            <li>Cloudflare hoster denne hjemmeside, vores server og dens database. Slettede poster kan forblive i databasens gendannelseshistorik. <a href="https://developers.cloudflare.com/d1/reference/time-travel/">Cloudflares D1-gendannelsesvinduer</a> er 7 dage på Free og 30 dage på Paid.</li>
+            <li>Resend leverer invitationer og beskeder om låsen. Tjenesten modtager modtagerens adresse og selve beskeden, herunder eventuelle handlingslinks. Resend <a href="https://resend.com/security/gdpr/">gemmer e-mail- og logdata i 30 dage</a> på sine Free-, Pro- og Scale-planer.</li>
+            <li>Proton hoster vores postkasse, <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a>.</li>
+            <li>Stripe hoster betalingssiden, hvis du vælger at give et bidrag.</li>
+          </ul>
+          <p>Cloudflare, Resend og Stripe kan behandle data i USA. De beskriver deres sikkerhedsgarantier ved internationale overførsler i deres offentliggjorte databeskyttelsesvilkår. Se <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Cloudflare</a>, <a href="https://resend.com/legal/dpa">Resend</a> og <a href="https://stripe.com/en-de/legal/dpa">Stripe</a>. Proton har base i Schweiz, som EU anerkender for at have et tilstrækkeligt beskyttelsesniveau (art. 45 i GDPR).</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2 id="contributions">Hvis du giver et bidrag</h2>
+        <div>
+          <p>Du indtaster dine betalingsoplysninger på Stripes betalingsside. Stripe behandler betalingsoplysninger efter vores instruks til visse formål og fungerer som selvstændig dataansvarlig til formål som forebyggelse af svindel og opfyldelse af lovkrav. Se <a href="https://stripe.com/privacy">Stripes privatlivspolitik</a>.</p>
+          <p>KeepTomorrow modtager ikke dit fulde kortnummer eller din kontrolkode. Vi gemmer den betalingsoversigt, Stripe leverer, herunder beløb, dato samt eventuelt navn eller e-mail, du oplyser, i den periode, som regnskabs- og skattelovgivningen kræver (art. 6, stk. 1, litra c, i GDPR).</p>
+          <p>På vores <a href="/da/support">støtteside</a> vises hvert bidrag som <strong>Anonym</strong> som standard, og dit betalingsnavn eller din e-mail vises aldrig. Kun hvis du selv aktivt indtaster et offentligt visningsnavn under betalingen, offentliggør vi dette navn med dit samtykke (art. 6, stk. 1, litra a, i GDPR). Skriv til <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a> når som helst for at få fjernet eller anonymiseret din registrering på listen.</p>
+          <p>Hvis du bruger hjemmesidens Feedback-knap, gemmer vi beskeden (og din valgfrie svar-e-mail, hvis du vælger at oplyse en) i vores database og videresender den til <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a>, så vi kan gennemgå og besvare din henvendelse. Vi gemmer aldrig din IP-adresse sammen med feedback.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Hvis du skriver en e-mail til os</h2>
+        <div>
+          <p>Vi bruger kun din adresse og besked til at svare dig og sletter dem, når de ikke længere er nødvendige. Retsgrundlaget er vores legitime interesse i at besvare din henvendelse (art. 6, stk. 1, litra f, i GDPR).</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Sikkerhed</h2>
+        <div>
+          <p>Appene opretter forbindelse til KeepTomorrows server over HTTPS. Vores server gemmer kun en hash af hver enheds hemmelighed.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Dine rettigheder</h2>
+        <div>
+          <p>Du har ret til at:</p>
+          <ul>
+            <li>få en kopi af dine data (art. 15 i GDPR),</li>
+            <li>få dem rettet (art. 16) eller slettet (art. 17),</li>
+            <li>begrænse, hvordan de bruges (art. 18),</li>
+            <li>modtage dem i et dataportabelt format (art. 20),</li>
+            <li>gøre indsigelse mod databehandling baseret på vores legitime interesser (art. 21),</li>
+            <li>trække dit samtykke tilbage når som helst med virkning for fremtiden (art. 7, stk. 3).</li>
+          </ul>
+          <p>Skriv til <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a>. Vi ved ikke, hvem du er, fordi enheds-id'et er tilfældigt, så vi kan bede dig foretage en handling i appen eller via et e-maillink for at vise, at dataene er dine. Når du fjerner låsen, slettes dens enhedsregistrering. Betroede personer kan slette deres bekræftede adresse med stoplinket i en besked om oplåsningsanmodning eller manglende tjek-ind.</p>
+          <p>Vi træffer ingen automatiske afgørelser om dig og opbygger ikke profiler (art. 22 i GDPR).</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Klager</h2>
+        <div>
+          <p>Du kan klage til en tilsynsmyndighed for databeskyttelse, især i det EU-land, hvor du bor eller arbejder, eller hvor du mener, overtrædelsen er sket (art. 77 i GDPR). Den ansvarlige myndighed for os er delstatens tilsynsmyndighed for databeskyttelse og informationsfrihed i Nordrhein-Westfalen (<a href="https://www.ldi.nrw.de">LDI NRW</a>), Kavalleriestraße 2–4, 40213 Düsseldorf.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Ændringer</h2>
+        <div>
+          <p>Vi opdaterer denne side, hvis det, vi gemmer, ændrer sig. Datoen øverst viser den nyeste version.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Flere sider">
+      <a href="/da/faq">FAQ</a>
+      <a href="/da/privacy" aria-current="page">Privatliv</a>
+      <a href="/da/terms">Vilkår</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/da/security">Sikkerhed</a>
+    </nav>
+    <p>KeepTomorrow er et værktøj til selvudelukkelse fra gambling. Fri software under <span class="nowrap">GPL-3.0</span>-licensen.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Sprog">
+      <a href="/privacy" hreflang="en" lang="en">English</a>
+      <a href="/de/privacy" hreflang="de" lang="de">Deutsch</a>
+      <a href="/da/privacy" hreflang="da" lang="da" aria-current="page">Dansk</a>
+      <a href="/ru/privacy" hreflang="ru" lang="ru">Русский</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

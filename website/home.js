@@ -1,23 +1,32 @@
 // The unlock timeline: today, the six days after it, and the day it opens.
+const i18n = window.KT_I18N;
+const dateLocale = i18n?.intl || 'en-GB';
+const numLocale = i18n?.numIntl || 'en-US';
+const t = (key, vars) => (i18n ? i18n.t(key, vars) : key);
+
 const day = (offset) => {
   const date = new Date();
   date.setDate(date.getDate() + offset);
   return date;
 };
-const weekday = new Intl.DateTimeFormat('en-GB', { weekday: 'short' });
-const full = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+const weekday = new Intl.DateTimeFormat(dateLocale, { weekday: 'short' });
+const full = new Intl.DateTimeFormat(dateLocale, { weekday: 'long', day: 'numeric', month: 'long' });
 
 document.querySelectorAll('.days li').forEach((li, i) => {
   li.textContent = weekday.format(day(i));
 });
-document.getElementById('when').textContent =
-  `Ask on ${full.format(day(0))} and you can unlock on ${full.format(day(7))}.`;
+const whenEl = document.getElementById('when');
+if (whenEl) {
+  whenEl.textContent = i18n
+    ? t('whenTemplate', { start: full.format(day(0)), end: full.format(day(7)) })
+    : `Ask on ${full.format(day(0))} and you can unlock on ${full.format(day(7))}.`;
+}
 
 // Top bar trackers: estimated worldwide losses today (WHO / H2 Gambling Capital ~$536B/yr)
 // plus live blocklist counts from /api/stats.
 const LOSS_PER_SEC = 536_000_000_000 / (365 * 24 * 3600);
-const intFmt = new Intl.NumberFormat('en-US');
-const shortDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const intFmt = new Intl.NumberFormat(numLocale);
+const shortDate = new Intl.DateTimeFormat(dateLocale, { day: 'numeric', month: 'short', year: 'numeric' });
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const lossesEl = document.getElementById('stat-losses');
@@ -94,18 +103,19 @@ function lossesToday(offsetSec = 0) {
 function renderLosses(offsetSec = 0) {
   const amount = lossesToday(offsetSec);
   const formatted = `$${intFmt.format(amount)}`;
-  setOdometer(lossesEl, formatted, `${formatted} estimated lost to gambling worldwide today`);
+  const aria = i18n ? t('lossesAria', { amount: formatted }) : `${formatted} estimated lost to gambling worldwide today`;
+  setOdometer(lossesEl, formatted, aria);
 }
 
 function formatUpdated(iso) {
   const then = Date.parse(iso);
   if (Number.isNaN(then)) return null;
   const hours = Math.floor((Date.now() - then) / 3_600_000);
-  if (hours < 1) return 'Just now';
-  if (hours < 24) return 'Today';
+  if (hours < 1) return i18n ? t('updatedJustNow') : 'Just now';
+  if (hours < 24) return i18n ? t('updatedToday') : 'Today';
   const days = Math.floor(hours / 24);
-  if (days === 1) return 'Yesterday';
-  if (days < 7) return `${days} days ago`;
+  if (days === 1) return i18n ? t('updatedYesterday') : 'Yesterday';
+  if (days < 7) return i18n ? i18n.plural('updatedDaysAgo', days) : `${days} days ago`;
   return shortDate.format(new Date(then));
 }
 
@@ -145,7 +155,8 @@ async function refreshStats() {
     if (addedEl) {
       if (typeof data.added === 'number' && data.added > 0) {
         addedEl.hidden = false;
-        const label = `${intFmt.format(data.added)} addresses added in the last 7 days`;
+        const count = intFmt.format(data.added);
+        const label = i18n ? t('addedLabel', { count }) : `${count} addresses added in the last 7 days`;
         if (firstLoad && !reducedMotion) {
           const start = Math.max(0, data.added - Math.min(data.added, 5));
           setOdometer(addedEl, `+${intFmt.format(start)}`, label);

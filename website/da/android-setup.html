@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Opsætningsvejledning til Android - KeepTomorrow gambling-blokering</title>
+<meta name="description" content="Sådan sætter du KeepTomorrow op på Android: hurtig VPN-opsætning til Let og Standard, eller opsætningen i fem trin med enhedsejertilstand til Streng.">
+<link rel="canonical" href="https://keeptomorrow.app/da/android-setup">
+<!-- i18n:hreflang -->
+<link rel="alternate" hreflang="en" href="https://keeptomorrow.app/android-setup">
+<link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/android-setup">
+<link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/android-setup">
+<link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/android-setup">
+<link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/android-setup">
+<!-- /i18n:hreflang -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeepTomorrow">
+<meta property="og:title" content="Opsætningsvejledning til Android - KeepTomorrow gambling-blokering">
+<meta property="og:description" content="Installer KeepTomorrow på din egen Android-telefon, par den over Wi-Fi uden computer, og vælg, hvordan den skal låses op.">
+<meta property="og:url" content="https://keeptomorrow.app/da/android-setup">
+<meta property="og:image" content="https://keeptomorrow.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/windows-downloads.js" defer></script>
+<script src="/feedback.js" defer></script>
+<script src="/why.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Sæt KeepTomorrow op på Android",
+  "description": "Installer KeepTomorrow på din egen Android-telefon (Android 11 eller nyere), par den over Wi-Fi uden computer, og vælg din lås.",
+  "url": "https://keeptomorrow.app/da/android-setup",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Gør dine konti klar",
+      "text": "Synkroniser eller tag sikkerhedskopi af alt, du vil gemme, og sørg for, at du kender dine adgangskoder og kan modtage dine loginkoder, fordi Android beder dig fjerne Google-konti og andre personlige konti midlertidigt under opsætningen."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Installer appen",
+      "text": "Hent KeepTomorrow APK-filen på din Android-telefon, giv din browser tilladelse til at installere den, hvis du bliver spurgt, installer og åbn KeepTomorrow, og tillad notifikationer."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Par KeepTomorrow med din telefon",
+      "text": "Slå Udviklerindstillinger til ved at trykke på Build-nummer syv gange, slå Trådløs fejlfinding til på dit Wi-Fi-netværk, tryk på Par enhed med parringskode, og indtast den sekscifrede kode i KeepTomorrows notifikation."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Følg vejledningen om konti",
+      "text": "Fjern midlertidigt de viste personlige konti fra telefonen, så Android kan give beskyttelse som enhedsejer, vend derefter tilbage til KeepTomorrow, og tryk på Tjek igen."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Vælg din lås",
+      "text": "Vælg syv dages ventetid eller en betroet persons PIN-kode, tilvælg eventuelle ekstra kategorier, tryk på Lås nu, og log ind på dine konti igen, så snart der står Beskyttet."
+    }
+  ]
+}
+</script>
+</head>
+<body class="text">
+<a class="skip" href="#main">Spring til indhold</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/da/" aria-label="KeepTomorrow, forside"><span class="k">K</span>eepTomorrow</a>
+    <nav aria-label="Hovedmenu">
+      <a href="https://github.com/KeepTomorrow/keeptomorrow">Kildekode</a>
+      <a href="/da/privacy">Privatliv</a>
+      <a class="nav-support" href="/da/support">Støt</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Sprog">DA</summary>
+        <div class="lang-menu">
+          <a href="/android-setup" hreflang="en" lang="en">English</a>
+          <a href="/de/android-setup" hreflang="de" lang="de">Deutsch</a>
+          <a href="/da/android-setup" hreflang="da" lang="da" aria-current="page">Dansk</a>
+          <a href="/ru/android-setup" hreflang="ru" lang="ru">Русский</a>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Sæt KeepTomorrow op på Android</h1>
+      <p class="lead">Disse fem trin gælder for <strong>Streng</strong> beskyttelse (enhedsejer) på Android 11 eller nyere. Hvis du vælger <strong>Let</strong> eller <strong>Standard</strong> i appen, kan du gå direkte til at installere og tillade den lokale VPN (uden fjernelse af konti eller parring). <a href="/da/#levels">Sammenlign niveauer</a>.</p>
+      <details>
+        <summary>Kan jeg bruge en Windows-pc til hjælp?</summary>
+        <p data-windows-download aria-live="polite"><a class="button" href="/download/phone-setup">Hent Android Phone Setup til Windows</a></p>
+        <p>Åbn <strong>KeepTomorrow Phone Setup</strong> på din Windows-pc (x64). Vælg Wi-Fi (Android 11 eller nyere) eller et USB-datakabel (Android 10 eller nyere). Følg anvisningerne for at tilslutte og vælge din telefon.</p>
+        <p>Hjælpeprogrammet tjekker konti, profiler og enhedsstyring. Følg hvert punkt, der kræver handling, og vælg derefter <strong>Tjek igen</strong>. Når telefonen er klar, gennemgår og godkender du opsætningen. Afslut ved at vælge din lås på telefonen i trin 5.</p>
+      </details>
+    </div>
+
+    <div class="rows">
+      <section class="row">
+        <h2>1. Gør dine konti klar</h2>
+        <div>
+          <div>Android beder dig midlertidigt fjerne Google-konti og andre personlige konti fra denne telefon under opsætningen. Synkroniser eller tag først sikkerhedskopi af alt, du vil gemme. Sørg for, at du kender dine adgangskoder og kan få dine loginkoder.
+            <details class="why">
+              <summary aria-label="Hvorfor kræver opsætningen en telefon uden konti?">Hvorfor?</summary>
+              <p>Android tjekker for eksisterende konti, før en app kan få rettigheder som enhedsejer. Disse rettigheder gør det muligt for KeepTomorrow at beskytte låsen. Du kan logge ind igen efter opsætningen. <a href="https://developer.android.com/work/guide">Androids krav til enhedsejer</a>.</p>
+            </details>
+          </div>
+          <p>Hvis du har en arbejdsprofil, en Sikker mappe, en anden bruger eller en eksisterende blokering, så lad det være, og <a href="mailto:hello@keeptomorrow.app">spørg os om din opsætning</a> først.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>2. Installer appen</h2>
+        <div>
+          <p>På din telefon skal du <a href="/download">hente KeepTomorrow til Android</a>. Åbn den hentede fil. Navnet ender på <strong>.apk</strong>, som er Androids app-installationsfil. Hvis Android beder om tilladelse, trykker du på <strong>Indstillinger</strong> og giver denne browser lov til at installere filen. Gå tilbage, og tryk på <strong>Installer</strong>.</p>
+          <p>Åbn KeepTomorrow, læs velkomstskærmen, og tryk på <strong>Fortsæt</strong>. Tillad notifikationer, så du kan indtaste parringskoden.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>3. Par KeepTomorrow med din telefon</h2>
+        <div>
+          <details class="why">
+            <summary aria-label="Hvorfor beder Android om en parringskode?">Hvorfor?</summary>
+            <p>Den sekscifrede kode godkender en forbindelse til opsætningen. Android viser den på din telefon, så du selv bestemmer, hvad der får adgang. KeepTomorrow slår fejlfinding fra, når du låser. <a href="https://developer.android.com/tools/adb#wireless-android11-command-line">Androids vejledning til trådløs parring</a>.</p>
+          </details>
+          <ol>
+            <li>Tryk på <strong>Åbn telefoninfo</strong> i appen. På Samsung åbner du <strong>Softwareoplysninger</strong>. Tryk på <strong>Build-nummer</strong> syv gange, og indtast din skærmlås, hvis du bliver bedt om det.</li>
+            <li>Gå tilbage til KeepTomorrow. Tryk på <strong>Åbn udviklerindstillinger</strong>, slå <strong>Trådløs fejlfinding</strong> til, og tillad dit Wi-Fi-netværk. Vend tilbage til appen.</li>
+            <li>Når appen viser <strong>Par med en kode</strong>, åbner du <strong>Trådløs fejlfinding</strong> igen og trykker på <strong>Par enhed med parringskode</strong>. Lad koden blive på skærmen. Stryg ned til dine notifikationer, tryk på <strong>Indtast parringskode</strong> i KeepTomorrows notifikation, og skriv de seks cifre der.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>4. Følg vejledningen om konti</h2>
+        <div>
+          <p>Hvis KeepTomorrow viser personlige konti, trykker du på <strong>Åbn konti</strong>. Vælg hver vist konto, og tryk på <strong>Fjern konto</strong>. Det fjerner kun den lokale kopi. Din onlinekonto er stadig din. Vend tilbage til KeepTomorrow, og tryk på <strong>Tjek igen</strong>.</p>
+          <p><a href="https://support.google.com/android/answer/7664951">Googles vejledning til at fjerne og tilføje konti</a></p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>5. Vælg din lås</h2>
+        <div>
+          <p>Vælg syv dages ventetid, når du anmoder om oplåsning, eller giv telefonen til en person, du stoler på. Personen vælger en PIN-kode, indtaster den to gange og gemmer den. Uden deres PIN-kode kan du anmode om 30 dages ventetid. E-mails er valgfrie. <a href="/da/#unlock-choices">Hvorfor disse valg?</a></p>
+          <p>Vælg eventuelle ekstra kategorier, gennemgå, hvad der bliver låst, og tryk på <strong>Lås nu</strong>. KeepTomorrow slår fejlfinding fra. Når der står <strong>Beskyttet</strong>, åbner du kontoindstillingerne på telefonen, trykker på <strong>Tilføj konto</strong> og logger ind på hver af de konti, du fjernede.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Flere sider">
+      <a href="/da/faq">FAQ</a>
+      <a href="/da/privacy">Privatliv</a>
+      <a href="/da/terms">Vilkår</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/da/security">Sikkerhed</a>
+    </nav>
+    <p>KeepTomorrow er et værktøj til selvudelukkelse fra gambling. Fri software under <span class="nowrap">GPL-3.0</span>-licensen.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Sprog">
+      <a href="/android-setup" hreflang="en" lang="en">English</a>
+      <a href="/de/android-setup" hreflang="de" lang="de">Deutsch</a>
+      <a href="/da/android-setup" hreflang="da" lang="da" aria-current="page">Dansk</a>
+      <a href="/ru/android-setup" hreflang="ru" lang="ru">Русский</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

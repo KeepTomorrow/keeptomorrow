@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Поддержка проекта и расходы - KeepTomorrow</title>
+<meta name="description" content="Прозрачная ежемесячная разбивка текущих расходов KeepTomorrow (инструменты разработки и ИИ, инфраструктура сборки и тестирования, лицензии и сертификаты, хостинг, почта и домен), наши некоммерческие принципы и список поддержавших.">
+<link rel="canonical" href="https://keeptomorrow.app/ru/support">
+<!-- i18n:hreflang -->
+<link rel="alternate" hreflang="en" href="https://keeptomorrow.app/support">
+<link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/support">
+<link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/support">
+<link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/support">
+<link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/support">
+<!-- /i18n:hreflang -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeepTomorrow">
+<meta property="og:title" content="Поддержка проекта и расходы - KeepTomorrow">
+<meta property="og:description" content="Посмотрите ориентировочные ежемесячные расходы на поддержание KeepTomorrow бесплатным и открытым, а также список поддержавших (анонимный по умолчанию).">
+<meta property="og:url" content="https://keeptomorrow.app/ru/support">
+<meta property="og:image" content="https://keeptomorrow.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/support.js" defer></script>
+<script src="/feedback.js" defer></script>
+</head>
+<body class="text">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/ru/" aria-label="KeepTomorrow, главная страница"><span class="k">K</span>eepTomorrow</a>
+    <nav aria-label="Основная навигация">
+      <a href="/ru/faq">FAQ</a>
+      <a href="https://github.com/KeepTomorrow/keeptomorrow">Исходный код</a>
+      <a href="/ru/privacy">Приватность</a>
+      <a class="nav-support" href="/ru/support" aria-current="page">Поддержать</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Язык">RU</summary>
+        <div class="lang-menu">
+          <a href="/support" hreflang="en" lang="en">English</a>
+          <a href="/de/support" hreflang="de" lang="de">Deutsch</a>
+          <a href="/da/support" hreflang="da" lang="da">Dansk</a>
+          <a href="/ru/support" hreflang="ru" lang="ru" aria-current="page">Русский</a>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Поддержать KeepTomorrow</h1>
+      <p class="lead">Бесплатный проект с открытым исходным кодом, созданный не ради личной выгоды. Добровольные взносы покрывают прямые текущие расходы.</p>
+      <div class="cta">
+        <a class="button" id="stripe-contribute" href="https://donate.stripe.com/3cIaEW9egd962y93DTaIM00" rel="noreferrer">Поддержать через Stripe</a>
+        <a class="button secondary" href="https://github.com/KeepTomorrow/keeptomorrow">Помочь с кодом на GitHub</a>
+      </div>
+      <p class="small support-note">Добровольный взнос через Stripe. Анонимно по умолчанию. Не является благотворительным пожертвованием с налоговым вычетом.</p>
+    </div>
+
+    <div class="rows">
+      <section class="row" id="costs">
+        <h2>Сколько стоит содержание KeepTomorrow</h2>
+        <div class="cost-card">
+          <div class="cost-head">
+            <div>
+              <p class="cost-total" id="cost-total">~€285 / мес.</p>
+              <p class="small">Ориентировочные средние прямые расходы в месяц (моё собственное время работы бесплатно и сюда не включено)</p>
+            </div>
+          </div>
+
+          <div class="cost-bar-wrap">
+            <svg class="cost-bar" id="cost-bar" viewBox="0 0 1000 28" preserveAspectRatio="none" role="img" aria-label="Цветовая диаграмма ориентировочных ежемесячных расходов KeepTomorrow">
+              <rect class="cost-seg-dev" data-seg="dev" x="0" y="0" width="772" height="28"></rect>
+              <rect class="cost-seg-infra" data-seg="infra" x="772" y="0" width="105" height="28"></rect>
+              <rect class="cost-seg-licenses" data-seg="licenses" x="877" y="0" width="70" height="28"></rect>
+              <rect class="cost-seg-hosting" data-seg="hosting" x="947" y="0" width="53" height="28"></rect>
+            </svg>
+          </div>
+
+          <ul class="cost-legend" id="cost-legend">
+            <li>
+              <span class="swatch cost-seg-dev" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Инструменты разработки и ИИ</strong> (обновление списков блокировки с помощью ИИ и инструменты разработки)</span>
+              <span class="cost-val" data-item="dev">€220 / мес.</span>
+            </li>
+            <li>
+              <span class="swatch cost-seg-infra" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Сборки и тестирование</strong> (автоматические серверы сборки и расходы на тестирование)</span>
+              <span class="cost-val" data-item="infra">€30 / мес.</span>
+            </li>
+            <li>
+              <span class="swatch cost-seg-licenses" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Лицензии и сертификаты</strong> (аккаунты в магазинах приложений и сертификаты подписи кода)</span>
+              <span class="cost-val" data-item="licenses">€20 / мес.</span>
+            </li>
+            <li>
+              <span class="swatch cost-seg-hosting" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Хостинг, почта и домен</strong> (серверы, почтовый ящик и домен)</span>
+              <span class="cost-val" data-item="hosting">€15 / мес.</span>
+            </li>
+          </ul>
+
+          <div class="coverage-box">
+            <div class="coverage-head">
+              <span id="coverage-label">Получено взносов: €0.00 (цель на месяц: €285/мес.)</span>
+              <span class="small" id="coverage-pct">0%</span>
+            </div>
+            <div class="coverage-bar-wrap">
+              <svg class="coverage-bar" viewBox="0 0 1000 14" preserveAspectRatio="none" role="img" aria-label="Полученные взносы в сравнении с расходами за один месяц">
+                <rect class="coverage-fill" id="coverage-fill" x="0" y="0" width="0" height="14"></rect>
+              </svg>
+            </div>
+          </div>
+
+          <p class="small">Ориентировочные среднемесячные значения. Ежегодные и разовые платежи распределены на 12 месяцев. Эти суммы отражают только прямые операционные расходы; всё время разработки вкладывается бесплатно.</p>
+        </div>
+      </section>
+
+      <section class="row" id="promise">
+        <h2>На что идёт каждый взнос</h2>
+        <div>
+          <p>KeepTomorrow не ведётся ради личной прибыли. Добровольные взносы идут на поддержание работы проекта: разработку и обновление списков с помощью ИИ, инфраструктуру сборки и тестирования, лицензии и сертификаты, хостинг, почту и домен.</p>
+          <p>Если взносы когда-либо превысят текущие расходы KeepTomorrow и резерв на предстоящие продления, мы планируем перечислять излишек независимым организациям помощи людям с игровой зависимостью и публиковать квитанции на этой странице. Это добровольное намерение, а не благотворительный фонд и не целевое пожертвование от вашего имени.</p>
+        </div>
+      </section>
+
+      <section class="row" id="code">
+        <h2>Помощь с кодом</h2>
+        <div>
+          <p>Чтобы поддержать KeepTomorrow, не обязательно переводить деньги. Проверка исходного кода, сообщения об ошибках, предложения улучшений или pull request помогают сделать блокировщик ещё прозрачнее и надёжнее для всех.</p>
+          <p><a href="https://github.com/KeepTomorrow/keeptomorrow">Изучить код или внести вклад на GitHub</a>.</p>
+        </div>
+      </section>
+
+      <section class="row" id="supporters">
+        <h2>Поддержавшие проект</h2>
+        <div>
+          <p>Все поддержавшие отображаются по умолчанию как <strong>Анонимно</strong>. Ваше платёжное имя и адрес электронной почты никогда не публикуются. Если вы хотите указать имя или инициалы, введите их в необязательном поле публичного имени при оплате через Stripe. Вы можете в любой момент написать на <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a>, чтобы удалить или обезличить запись.</p>
+          <div class="supporter-card">
+            <ul class="supporter-list" id="supporter-list">
+              <li class="supporter-empty">Загрузка списка поддержавших...</li>
+            </ul>
+          </div>
+          <p class="small"><a href="/ru/privacy#contributions">Узнайте, как обрабатываются данные о взносах, в нашей Политике конфиденциальности</a>.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Дополнительные ссылки">
+      <a href="/ru/faq">FAQ</a>
+      <a href="/ru/support" aria-current="page">Поддержать</a>
+      <a href="/ru/privacy">Приватность</a>
+      <a href="/ru/terms">Условия</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/ru/security">Безопасность</a>
+    </nav>
+    <p>KeepTomorrow является инструментом самоограничения от азартных игр. Свободное программное обеспечение под лицензией <span class="nowrap">GPL-3.0</span>.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Язык">
+      <a href="/support" hreflang="en" lang="en">English</a>
+      <a href="/de/support" hreflang="de" lang="de">Deutsch</a>
+      <a href="/da/support" hreflang="da" lang="da">Dansk</a>
+      <a href="/ru/support" hreflang="ru" lang="ru" aria-current="page">Русский</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

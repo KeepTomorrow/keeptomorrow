@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Руководство по настройке Android - Блокировщик азартных игр KeepTomorrow</title>
+<meta name="description" content="Как настроить KeepTomorrow на Android: быстрая настройка VPN для Лёгкого и Стандартного уровней или пошаговая настройка режима владельца устройства из пяти шагов для Строгого режима.">
+<link rel="canonical" href="https://keeptomorrow.app/ru/android-setup">
+<!-- i18n:hreflang -->
+<link rel="alternate" hreflang="en" href="https://keeptomorrow.app/android-setup">
+<link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/android-setup">
+<link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/android-setup">
+<link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/android-setup">
+<link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/android-setup">
+<!-- /i18n:hreflang -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeepTomorrow">
+<meta property="og:title" content="Руководство по настройке Android - Блокировщик азартных игр KeepTomorrow">
+<meta property="og:description" content="Установите KeepTomorrow на свой телефон Android, подключите его по Wi-Fi без компьютера и выберите способ разблокировки.">
+<meta property="og:url" content="https://keeptomorrow.app/ru/android-setup">
+<meta property="og:image" content="https://keeptomorrow.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/windows-downloads.js" defer></script>
+<script src="/feedback.js" defer></script>
+<script src="/why.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Настройка KeepTomorrow на Android",
+  "description": "Установите KeepTomorrow на свой телефон Android (Android 11 или новее), выполните сопряжение по Wi-Fi без компьютера и выберите тип блокировки.",
+  "url": "https://keeptomorrow.app/ru/android-setup",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Подготовьте аккаунты",
+      "text": "Синхронизируйте или сохраните в резервной копии всё важное и убедитесь, что знаете свои пароли и можете получать коды для входа, так как Android просит временно удалить аккаунт Google и другие личные аккаунты во время настройки."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Установите приложение",
+      "text": "Скачайте KeepTomorrow APK на ваш телефон Android, при запросе разрешите браузеру установку, установите и откройте KeepTomorrow и разрешите уведомления."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Свяжите KeepTomorrow с телефоном",
+      "text": "Включите параметры разработчика, нажав семь раз на «Номер сборки», активируйте «Отладку по Wi-Fi» в вашей сети Wi-Fi, нажмите «Подключить устройство с помощью кода подключения» и введите шестизначный код в уведомлении KeepTomorrow."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Следуйте подсказке об аккаунтах",
+      "text": "Временно удалите указанные личные аккаунты с телефона, чтобы Android смог выдать права владельца устройства, затем вернитесь в KeepTomorrow и нажмите «Проверить снова»."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Выберите блокировку",
+      "text": "Выберите семидневный период ожидания или PIN-код доверенного лица, отметьте нужные дополнительные категории, нажмите «Заблокировать сейчас», а когда увидите статус «Защита включена», снова войдите в свои аккаунты."
+    }
+  ]
+}
+</script>
+</head>
+<body class="text">
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/ru/" aria-label="KeepTomorrow, главная страница"><span class="k">K</span>eepTomorrow</a>
+    <nav aria-label="Основная навигация">
+      <a href="https://github.com/KeepTomorrow/keeptomorrow">Исходный код</a>
+      <a href="/ru/privacy">Приватность</a>
+      <a class="nav-support" href="/ru/support">Поддержать</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Язык">RU</summary>
+        <div class="lang-menu">
+          <a href="/android-setup" hreflang="en" lang="en">English</a>
+          <a href="/de/android-setup" hreflang="de" lang="de">Deutsch</a>
+          <a href="/da/android-setup" hreflang="da" lang="da">Dansk</a>
+          <a href="/ru/android-setup" hreflang="ru" lang="ru" aria-current="page">Русский</a>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Настройка KeepTomorrow на Android</h1>
+      <p class="lead">Эти пять шагов предназначены для <strong>Строгой</strong> защиты (в режиме владельца устройства) на Android 11 или новее. Если вы выберете в приложении <strong>Лёгкий</strong> или <strong>Стандартный</strong> уровень, просто установите приложение и разрешите локальный VPN (удаление аккаунтов и сопряжение не требуются). <a href="/ru/#levels">Сравнить уровни</a>.</p>
+      <details>
+        <summary>Можно ли использовать ПК с Windows для настройки?</summary>
+        <p data-windows-download aria-live="polite"><a class="button" href="/download/phone-setup">Скачать Android Phone Setup для Windows</a></p>
+        <p>Откройте <strong>KeepTomorrow Phone Setup</strong> на ПК с Windows (x64). Выберите Wi-Fi (Android 11 и новее) или USB-кабель для передачи данных (Android 10 и новее). Следуйте подсказкам на экране, чтобы подключить и выбрать ваш телефон.</p>
+        <p>Помощник проверит аккаунты, профили и управление устройством. Выполните каждый пункт, требующий внимания, затем нажмите <strong>Проверить снова</strong>. Когда телефон будет готов, проверьте параметры и подтвердите настройку. Завершите процесс, выбрав блокировку на телефоне на шаге 5.</p>
+      </details>
+    </div>
+
+    <div class="rows">
+      <section class="row">
+        <h2>1. Подготовьте аккаунты</h2>
+        <div>
+          <div>Во время настройки Android требует временно удалить с телефона аккаунт Google и другие личные аккаунты. Сначала синхронизируйте или сохраните в резервной копии всё, что нужно сберечь. Убедитесь, что помните пароли и сможете получить коды подтверждения для входа.
+            <details class="why">
+              <summary aria-label="Зачем при настройке нужен телефон без аккаунтов?">Почему?</summary>
+              <p>Android проверяет наличие аккаунтов на устройстве, прежде чем выдать приложению права владельца устройства. Именно эти права позволяют KeepTomorrow защищать блокировку. После настройки вы сможете сразу войти обратно. <a href="https://developer.android.com/work/guide">Требования Android к режиму владельца устройства</a>.</p>
+            </details>
+          </div>
+          <p>Если на телефоне есть рабочий профиль, Защищённая папка, другой пользователь или уже установленный блокировщик, ничего не удаляйте и сначала <a href="mailto:hello@keeptomorrow.app">напишите нам о вашей конфигурации</a>.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>2. Установите приложение</h2>
+        <div>
+          <p>На телефоне <a href="/download">скачайте KeepTomorrow для Android</a> и откройте загруженный файл. Его имя заканчивается на <strong>.apk</strong> (установщик приложений Android). Если Android запросит разрешение, нажмите <strong>Настройки</strong> и разрешите этому браузеру установку файла. Вернитесь назад и нажмите <strong>Установить</strong>.</p>
+          <p>Откройте KeepTomorrow, прочитайте экран приветствия и нажмите <strong>Продолжить</strong>. Разрешите уведомления, чтобы можно было ввести код подключения.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>3. Свяжите KeepTomorrow с телефоном</h2>
+        <div>
+          <details class="why">
+            <summary aria-label="Зачем Android запрашивает код подключения?">Почему?</summary>
+            <p>Шестизначный код подтверждает подключение для настройки. Android показывает его на вашем телефоне, чтобы вы сами решали, что подключать. Когда вы включите блокировку, KeepTomorrow отключит отладку. <a href="https://developer.android.com/tools/adb#wireless-android11-command-line">Руководство Android по беспроводному подключению</a>.</p>
+          </details>
+          <ol>
+            <li>В приложении нажмите <strong>Открыть сведения о телефоне</strong>. На устройствах Samsung откройте <strong>Сведения о ПО</strong>. Нажмите <strong>Номер сборки</strong> семь раз и при запросе введите пароль или PIN-код экрана.</li>
+            <li>Вернитесь в KeepTomorrow. Нажмите <strong>Открыть параметры разработчика</strong>, включите <strong>Отладку по Wi-Fi</strong> и разрешите подключение для вашей сети Wi-Fi. Вернитесь в приложение.</li>
+            <li>Когда в приложении появится экран <strong>Подключить по коду</strong>, снова откройте <strong>Отладку по Wi-Fi</strong> и нажмите <strong>Подключить устройство с помощью кода подключения</strong>. Не закрывайте экран с кодом. Смахните вниз шторку уведомлений, нажмите <strong>Ввести код подключения</strong> в уведомлении KeepTomorrow и введите там эти шесть цифр.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>4. Следуйте подсказке об аккаунтах</h2>
+        <div>
+          <p>Если KeepTomorrow покажет список личных аккаунтов, нажмите <strong>Открыть аккаунты</strong>. Выберите каждый указанный аккаунт и нажмите <strong>Удалить аккаунт</strong>. Это удалит только его локальную копию с телефона; ваш онлайн-аккаунт полностью сохранится. Вернитесь в KeepTomorrow и нажмите <strong>Проверить снова</strong>.</p>
+          <p><a href="https://support.google.com/android/answer/7664951">Руководство Google по удалению и добавлению аккаунтов</a></p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>5. Выберите блокировку</h2>
+        <div>
+          <p>Выберите семидневное ожидание после запроса разблокировки или передайте телефон доверенному лицу. Этот человек задаст PIN-код, введёт его дважды и сохранит у себя. Без его PIN-кода вы сможете запросить 30-дневное ожидание. Уведомления по почте подключаются по желанию. <a href="/ru/#unlock-choices">Почему именно эти варианты?</a></p>
+          <p>Отметьте нужные дополнительные категории, проверьте список ограничений и нажмите <strong>Заблокировать сейчас</strong>. KeepTomorrow выключит отладку. Когда на экране появится <strong>Защита включена</strong>, откройте настройки аккаунтов на телефоне, нажмите <strong>Добавить аккаунт</strong> и снова войдите в каждый удалённый аккаунт.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Дополнительные ссылки">
+      <a href="/ru/faq">FAQ</a>
+      <a href="/ru/privacy">Приватность</a>
+      <a href="/ru/terms">Условия</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/ru/security">Безопасность</a>
+    </nav>
+    <p>KeepTomorrow является инструментом самоограничения от азартных игр. Свободное программное обеспечение под лицензией <span class="nowrap">GPL-3.0</span>.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Язык">
+      <a href="/android-setup" hreflang="en" lang="en">English</a>
+      <a href="/de/android-setup" hreflang="de" lang="de">Deutsch</a>
+      <a href="/da/android-setup" hreflang="da" lang="da">Dansk</a>
+      <a href="/ru/android-setup" hreflang="ru" lang="ru" aria-current="page">Русский</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

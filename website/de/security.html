@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Sicherheit - KeepTomorrow</title>
+<meta name="description" content="So meldest du eine Sicherheitslücke oder eine Filterumgehung in KeepTomorrow vertraulich.">
+<link rel="canonical" href="https://keeptomorrow.app/de/security">
+<!-- i18n:hreflang -->
+<link rel="alternate" hreflang="en" href="https://keeptomorrow.app/security">
+<link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/security">
+<link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/security">
+<link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/security">
+<link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/security">
+<!-- /i18n:hreflang -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeepTomorrow">
+<meta property="og:title" content="Sicherheit - KeepTomorrow">
+<meta property="og:description" content="So meldest du eine Sicherheitslücke oder eine Filterumgehung in KeepTomorrow vertraulich.">
+<meta property="og:url" content="https://keeptomorrow.app/de/security">
+<meta property="og:image" content="https://keeptomorrow.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/feedback.js" defer></script>
+</head>
+<body class="text">
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/de/" aria-label="KeepTomorrow, Startseite"><span class="k">K</span>eepTomorrow</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="https://github.com/KeepTomorrow/keeptomorrow">Quellcode</a>
+      <a href="/de/privacy">Datenschutz</a>
+      <a class="nav-support" href="/de/support">Unterstützen</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Sprache">DE</summary>
+        <div class="lang-menu">
+          <a href="/security" hreflang="en" lang="en">English</a>
+          <a href="/de/security" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+          <a href="/da/security" hreflang="da" lang="da">Dansk</a>
+          <a href="/ru/security" hreflang="ru" lang="ru">Русский</a>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Sicherheit</h1>
+      <p class="lead">Bitte melde Sicherheitslücken vertraulich an <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a> und nicht in einem öffentlichen Issue.</p>
+    </div>
+
+    <div class="rows">
+      <section class="row">
+        <h2>Was in den Geltungsbereich fällt</h2>
+        <div>
+          <p>Die Apps für Android (Play- und Direkt-Edition), Windows und Apple über die Stufen Leicht, Standard und Strikt hinweg, einschließlich Umgehungen der Strikt-Sperre oder des DNS-Filters, der Prüfung signierter Updates sowie des Servers unter keeptomorrow.app.</p>
+          <p>Wir bemühen uns, vertrauliche Meldungen innerhalb von 7 Tagen zu bestätigen und vor einer öffentlichen Bekanntgabe gemeinsam eine Behebung abzustimmen.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Wie du testen solltest</h2>
+        <div>
+          <p>Nur auf deinen eigenen Geräten, niemals auf denen anderer Personen. Besuche zum Testen der Filterung keine echten Glücksspielseiten: Debug-Builds blockieren <code>example.org</code> (DNS) und <code>org.example.listedapp</code> (Android-App-Schutz/Pausieren).</p>
+          <p class="small">Alle Einzelheiten zur Offenlegung findest du in <a href="https://github.com/KeepTomorrow/keeptomorrow/blob/main/SECURITY.md">SECURITY.md auf GitHub</a>.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Weitere Seiten">
+      <a href="/de/faq">FAQ</a>
+      <a href="/de/privacy">Datenschutz</a>
+      <a href="/de/terms">Nutzungsbedingungen</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/de/security" aria-current="page">Sicherheit</a>
+    </nav>
+    <p>KeepTomorrow ist ein Selbstsperr-Tool gegen Glücksspiel. Freie Software unter der <span class="nowrap">GPL-3.0</span>-Lizenz.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Sprache">
+      <a href="/security" hreflang="en" lang="en">English</a>
+      <a href="/de/security" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+      <a href="/da/security" hreflang="da" lang="da">Dansk</a>
+      <a href="/ru/security" hreflang="ru" lang="ru">Русский</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

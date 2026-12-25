@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Støtte og udgifter - KeepTomorrow</title>
+<meta name="description" content="Gennemsigtig månedlig oversigt over KeepTomorrows driftsudgifter (udvikling og AI-værktøjer, test- og byggeinfrastruktur, licenser og certifikater, hosting, e-mail og domæne), vores ikke-kommercielle formål og vores støtteliste.">
+<link rel="canonical" href="https://keeptomorrow.app/da/support">
+<!-- i18n:hreflang -->
+<link rel="alternate" hreflang="en" href="https://keeptomorrow.app/support">
+<link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/support">
+<link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/support">
+<link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/support">
+<link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/support">
+<!-- /i18n:hreflang -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeepTomorrow">
+<meta property="og:title" content="Støtte og udgifter - KeepTomorrow">
+<meta property="og:description" content="Se de anslåede månedlige udgifter ved at holde KeepTomorrow gratis og open source, plus vores valgfrie støtteliste, som er anonym som standard.">
+<meta property="og:url" content="https://keeptomorrow.app/da/support">
+<meta property="og:image" content="https://keeptomorrow.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/support.js" defer></script>
+<script src="/feedback.js" defer></script>
+</head>
+<body class="text">
+<a class="skip" href="#main">Spring til indhold</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/da/" aria-label="KeepTomorrow, forside"><span class="k">K</span>eepTomorrow</a>
+    <nav aria-label="Hovedmenu">
+      <a href="/da/faq">FAQ</a>
+      <a href="https://github.com/KeepTomorrow/keeptomorrow">Kildekode</a>
+      <a href="/da/privacy">Privatliv</a>
+      <a class="nav-support" href="/da/support" aria-current="page">Støt</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Sprog">DA</summary>
+        <div class="lang-menu">
+          <a href="/support" hreflang="en" lang="en">English</a>
+          <a href="/de/support" hreflang="de" lang="de">Deutsch</a>
+          <a href="/da/support" hreflang="da" lang="da" aria-current="page">Dansk</a>
+          <a href="/ru/support" hreflang="ru" lang="ru">Русский</a>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Støt KeepTomorrow</h1>
+      <p class="lead">Gratis, open source og ikke drevet for personlig profit. Frivillige bidrag dækker de direkte driftsudgifter.</p>
+      <div class="cta">
+        <a class="button" id="stripe-contribute" href="https://donate.stripe.com/3cIaEW9egd962y93DTaIM00" rel="noreferrer">Støt via Stripe</a>
+        <a class="button secondary" href="https://github.com/KeepTomorrow/keeptomorrow">Hjælp med koden på GitHub</a>
+      </div>
+      <p class="small support-note">Frivilligt bidrag via Stripe. Anonymt som standard. Ikke en fradragsberettiget velgørenhedsdonation.</p>
+    </div>
+
+    <div class="rows">
+      <section class="row" id="costs">
+        <h2>Hvad KeepTomorrow koster</h2>
+        <div class="cost-card">
+          <div class="cost-head">
+            <div>
+              <p class="cost-total" id="cost-total">~€285 / md.</p>
+              <p class="small">Anslået månedligt gennemsnit for direkte driftsudgifter (mine egne arbejdstimer er gratis og ikke medregnet)</p>
+            </div>
+          </div>
+
+          <div class="cost-bar-wrap">
+            <svg class="cost-bar" id="cost-bar" viewBox="0 0 1000 28" preserveAspectRatio="none" role="img" aria-label="Farvekodet fordeling af KeepTomorrows anslåede månedlige driftsudgifter">
+              <rect class="cost-seg-dev" data-seg="dev" x="0" y="0" width="772" height="28"></rect>
+              <rect class="cost-seg-infra" data-seg="infra" x="772" y="0" width="105" height="28"></rect>
+              <rect class="cost-seg-licenses" data-seg="licenses" x="877" y="0" width="70" height="28"></rect>
+              <rect class="cost-seg-hosting" data-seg="hosting" x="947" y="0" width="53" height="28"></rect>
+            </svg>
+          </div>
+
+          <ul class="cost-legend" id="cost-legend">
+            <li>
+              <span class="swatch cost-seg-dev" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Udvikling og AI-værktøjer</strong> (AI-assisterede opdateringer af blokeringslister og udviklingsværktøjer)</span>
+              <span class="cost-val" data-item="dev">€220 / md.</span>
+            </li>
+            <li>
+              <span class="swatch cost-seg-infra" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Byg og test</strong> (automatiske byggeservere og testressourcer)</span>
+              <span class="cost-val" data-item="infra">€30 / md.</span>
+            </li>
+            <li>
+              <span class="swatch cost-seg-licenses" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Licenser og certifikater</strong> (app store-konti og certifikater til kodesignering)</span>
+              <span class="cost-val" data-item="licenses">€20 / md.</span>
+            </li>
+            <li>
+              <span class="swatch cost-seg-hosting" aria-hidden="true"></span>
+              <span class="cost-name"><strong>Hosting, e-mail og domæne</strong> (servere, postkasse og domæne)</span>
+              <span class="cost-val" data-item="hosting">€15 / md.</span>
+            </li>
+          </ul>
+
+          <div class="coverage-box">
+            <div class="coverage-head">
+              <span id="coverage-label">Bidrag modtaget indtil nu: €0,00 (månedligt mål: €285/md.)</span>
+              <span class="small" id="coverage-pct">0%</span>
+            </div>
+            <div class="coverage-bar-wrap">
+              <svg class="coverage-bar" viewBox="0 0 1000 14" preserveAspectRatio="none" role="img" aria-label="Modtagne bidrag sammenlignet med én måneds driftsudgifter">
+                <rect class="coverage-fill" id="coverage-fill" x="0" y="0" width="0" height="14"></rect>
+              </svg>
+            </div>
+          </div>
+
+          <p class="small">Anslåede månedlige gennemsnit. Årlige gebyrer og engangsudgifter er fordelt over 12 måneder. Tallene dækker kun direkte driftsudgifter, og al udviklingstid lægges gratis.</p>
+        </div>
+      </section>
+
+      <section class="row" id="promise">
+        <h2>Hvad hvert bidrag går til</h2>
+        <div>
+          <p>KeepTomorrow drives ikke for personlig profit. Frivillige bidrag går til at holde projektet kørende: udvikling og AI-assisterede listeopdateringer, bygge- og testinfrastruktur, licenser og certifikater samt hosting, e-mail og domæne.</p>
+          <p>Hvis bidragene nogensinde overstiger KeepTomorrows driftsudgifter og en reserve til kommende fornyelser, er det vores plan at donere overskuddet til uafhængige organisationer, der hjælper mennesker med spilleproblemer, og offentliggøre kvitteringer her på siden. Dette er en frivillig hensigt, ikke en velgørenhedsfond eller øremærket donation på dine vegne.</p>
+        </div>
+      </section>
+
+      <section class="row" id="code">
+        <h2>Hjælp med koden</h2>
+        <div>
+          <p>Du behøver ikke give penge for at støtte KeepTomorrow. At gennemgå kildekoden, rapportere fejl, foreslå forbedringer eller oprette en pull request hjælper med at holde blokeringen gennemsigtig og stærkere for alle.</p>
+          <p><a href="https://github.com/KeepTomorrow/keeptomorrow">Gennemgå eller bidrag til koden på GitHub</a>.</p>
+        </div>
+      </section>
+
+      <section class="row" id="supporters">
+        <h2>Støtter</h2>
+        <div>
+          <p>Alle støtter vises som <strong>Anonym</strong> som standard. Dit betalingsnavn og din e-mail bliver aldrig vist. Hvis du gerne vil have et navn eller initialer vist i stedet, kan du indtaste det i det valgfrie felt til offentligt navn under betaling hos Stripe. Du kan altid skrive til <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a> for at få fjernet eller anonymiseret din registrering på listen.</p>
+          <div class="supporter-card">
+            <ul class="supporter-list" id="supporter-list">
+              <li class="supporter-empty">Indlæser støtteliste...</li>
+            </ul>
+          </div>
+          <p class="small"><a href="/da/privacy#contributions">Læs, hvordan oplysninger om bidrag håndteres i vores privatlivspolitik</a>.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Flere sider">
+      <a href="/da/faq">FAQ</a>
+      <a href="/da/support" aria-current="page">Støt</a>
+      <a href="/da/privacy">Privatliv</a>
+      <a href="/da/terms">Vilkår</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/da/security">Sikkerhed</a>
+    </nav>
+    <p>KeepTomorrow er et værktøj til selvudelukkelse fra gambling. Fri software under <span class="nowrap">GPL-3.0</span>-licensen.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Sprog">
+      <a href="/support" hreflang="en" lang="en">English</a>
+      <a href="/de/support" hreflang="de" lang="de">Deutsch</a>
+      <a href="/da/support" hreflang="da" lang="da" aria-current="page">Dansk</a>
+      <a href="/ru/support" hreflang="ru" lang="ru">Русский</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

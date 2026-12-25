@@ -42,13 +42,16 @@ function formatMoney(cents, currency) {
 
 function formatDate(unixSeconds) {
   try {
-    return new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric' }).format(new Date(unixSeconds * 1000));
+    const loc = window.KT_I18N?.intl || 'en';
+    return new Intl.DateTimeFormat(loc, { month: 'short', year: 'numeric' }).format(new Date(unixSeconds * 1000));
   } catch {
     return '';
   }
 }
 
 async function loadSupporters() {
+  const i18n = window.KT_I18N;
+  const t = (key, vars, fallback) => (i18n ? i18n.t(key, vars) : fallback);
   const listEl = document.getElementById('supporter-list');
   const labelEl = document.getElementById('coverage-label');
   const pctEl = document.getElementById('coverage-pct');
@@ -62,7 +65,11 @@ async function loadSupporters() {
     const raisedEur = (data.total_cents || 0) / 100;
     const pct = Math.min(100, Math.round((raisedEur / MONTHLY_TOTAL_EUR) * 100));
     if (labelEl) {
-      labelEl.textContent = `Contributions received so far: ${formatEur(raisedEur)} (monthly target: €${MONTHLY_TOTAL_EUR}/mo)`;
+      labelEl.textContent = t(
+        'supportCoverage',
+        { raised: formatEur(raisedEur), target: MONTHLY_TOTAL_EUR },
+        `Contributions received so far: ${formatEur(raisedEur)} (monthly target: €${MONTHLY_TOTAL_EUR}/mo)`
+      );
     }
     if (pctEl) pctEl.textContent = `${pct}%`;
     if (fillEl) fillEl.setAttribute('width', String(Math.round((pct / 100) * 1000)));
@@ -73,7 +80,7 @@ async function loadSupporters() {
     if (items.length === 0) {
       const li = document.createElement('li');
       li.className = 'supporter-empty';
-      li.textContent = 'No contributions recorded yet. You can be the first supporter.';
+      li.textContent = t('supportEmpty', null, 'No contributions recorded yet. You can be the first supporter.');
       listEl.appendChild(li);
       return;
     }
@@ -82,7 +89,7 @@ async function loadSupporters() {
       const li = document.createElement('li');
       const nameSpan = document.createElement('span');
       nameSpan.className = 'supporter-name';
-      nameSpan.textContent = s.name || 'Anonymous';
+      nameSpan.textContent = s.name || t('supportAnonymous', null, 'Anonymous');
 
       const metaSpan = document.createElement('span');
       metaSpan.className = 'supporter-meta';
@@ -100,7 +107,7 @@ async function loadSupporters() {
       listEl.textContent = '';
       const li = document.createElement('li');
       li.className = 'supporter-empty';
-      li.textContent = 'Supporter list is temporarily unavailable.';
+      li.textContent = t('supportUnavailable', null, 'Supporter list is temporarily unavailable.');
       listEl.appendChild(li);
     }
   }

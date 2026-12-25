@@ -24,6 +24,7 @@ async function send(event) {
   event.preventDefault();
   button.disabled = true;
   error.hidden = true;
+  const t = (key, fallback) => (window.KT_I18N ? window.KT_I18N.t(key) : fallback);
   let response;
   try {
     response = await fetch(form.dataset.endpoint, {
@@ -32,13 +33,13 @@ async function send(event) {
       body: JSON.stringify({ token }),
     });
   } catch {
-    return fail('Couldn’t reach KeepTomorrow. Check your connection and try again.');
+    return fail(t('trustedOffline', 'Couldn’t reach KeepTomorrow. Check your connection and try again.'));
   }
   if (response.ok) return show('done');
   if (response.status === 400) return show('broken');
   if ([404, 409, 410].includes(response.status)) return show('used');
-  if (response.status === 429) return fail('Too many tries. Please wait a minute and try again.');
-  fail('Something went wrong on our side. Please try again in a few minutes.');
+  if (response.status === 429) return fail(t('trustedRateLimit', 'Too many tries. Please wait a minute and try again.'));
+  fail(t('trustedServerError', 'Something went wrong on our side. Please try again in a few minutes.'));
 }
 
 if (token) {

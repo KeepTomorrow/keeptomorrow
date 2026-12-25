@@ -49,8 +49,22 @@ Our curated private additions (`lists/private/`) are excluded from the public re
   ```
 - **Website checks** (Python 3.10+):
   ```bash
+  python3 scripts/build-site.py --check
   python3 scripts/check-site.py
   ```
+
+## Adding or improving a website translation
+
+The English pages in `website/*.html` are the source of truth, and localized static pages (`/de/`, `/da/`, `/ru/`, etc.) are built from JSON catalogs in `website/i18n/`.
+
+1. Copy `website/i18n/en.json` to `website/i18n/<lang>.json` (using a lowercase BCP 47 code such as `pl`, `es`, `fr`, or `sv`).
+2. Translate every value in `"ui"` and `"strings"`. Keep HTML tags (`<a>`, `<strong>`, `<code>`, `<span class="nowrap">`) and `{placeholder}` variables intact, and do not add language prefixes to `href="/..."` links (`build-site.py` rewrites internal links automatically).
+3. Add the language entry (including its localized forbidden medical-claim regex) to `website/i18n/locales.json`.
+4. Generate and verify all pages:
+   ```bash
+   python3 scripts/build-site.py
+   python3 scripts/check-site.py
+   ```
 
 ## Code and writing style
 

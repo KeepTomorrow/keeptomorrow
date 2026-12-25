@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Sikkerhed - KeepTomorrow</title>
+<meta name="description" content="Sådan rapporterer du fortroligt et sikkerhedsproblem eller en omgåelse af filteret i KeepTomorrow.">
+<link rel="canonical" href="https://keeptomorrow.app/da/security">
+<!-- i18n:hreflang -->
+<link rel="alternate" hreflang="en" href="https://keeptomorrow.app/security">
+<link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/security">
+<link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/security">
+<link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/security">
+<link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/security">
+<!-- /i18n:hreflang -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeepTomorrow">
+<meta property="og:title" content="Sikkerhed - KeepTomorrow">
+<meta property="og:description" content="Sådan rapporterer du fortroligt et sikkerhedsproblem eller en omgåelse af filteret i KeepTomorrow.">
+<meta property="og:url" content="https://keeptomorrow.app/da/security">
+<meta property="og:image" content="https://keeptomorrow.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/feedback.js" defer></script>
+</head>
+<body class="text">
+<a class="skip" href="#main">Spring til indhold</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/da/" aria-label="KeepTomorrow, forside"><span class="k">K</span>eepTomorrow</a>
+    <nav aria-label="Hovedmenu">
+      <a href="https://github.com/KeepTomorrow/keeptomorrow">Kildekode</a>
+      <a href="/da/privacy">Privatliv</a>
+      <a class="nav-support" href="/da/support">Støt</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Sprog">DA</summary>
+        <div class="lang-menu">
+          <a href="/security" hreflang="en" lang="en">English</a>
+          <a href="/de/security" hreflang="de" lang="de">Deutsch</a>
+          <a href="/da/security" hreflang="da" lang="da" aria-current="page">Dansk</a>
+          <a href="/ru/security" hreflang="ru" lang="ru">Русский</a>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Sikkerhed</h1>
+      <p class="lead">Rapportér venligst sårbarheder fortroligt til <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a>, ikke som en offentlig sag.</p>
+    </div>
+
+    <div class="rows">
+      <section class="row">
+        <h2>Hvad der er omfattet</h2>
+        <div>
+          <p>Appene til Android (Play-udgaven og den direkte udgave), Windows og Apple på tværs af niveauerne Let, Standard og Streng, herunder måder at omgå Streng-låsen eller DNS-filteret på, verificering af signerede opdateringer samt serveren på keeptomorrow.app.</p>
+          <p>Vi sigter mod at bekræfte modtagelsen af fortrolige rapporter inden for 7 dage og koordinere en rettelse inden offentliggørelse.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Sådan tester du</h2>
+        <div>
+          <p>Kun på dine egne enheder, aldrig på andres. Besøg ikke rigtige gamblingsider for at teste filtreringen: debug-builds blokerer <code>example.org</code> (DNS) og <code>org.example.listedapp</code> (Android app-beskyttelse/pause).</p>
+          <p class="small">Alle detaljer om fejlindberetning findes i <a href="https://github.com/KeepTomorrow/keeptomorrow/blob/main/SECURITY.md">SECURITY.md på GitHub</a>.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Flere sider">
+      <a href="/da/faq">FAQ</a>
+      <a href="/da/privacy">Privatliv</a>
+      <a href="/da/terms">Vilkår</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/da/security" aria-current="page">Sikkerhed</a>
+    </nav>
+    <p>KeepTomorrow er et værktøj til selvudelukkelse fra gambling. Fri software under <span class="nowrap">GPL-3.0</span>-licensen.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Sprog">
+      <a href="/security" hreflang="en" lang="en">English</a>
+      <a href="/de/security" hreflang="de" lang="de">Deutsch</a>
+      <a href="/da/security" hreflang="da" lang="da" aria-current="page">Dansk</a>
+      <a href="/ru/security" hreflang="ru" lang="ru">Русский</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

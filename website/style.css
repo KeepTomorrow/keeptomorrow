@@ -227,6 +227,108 @@ footer {
   text-decoration: none;
 }
 
+/* Language switcher in header and footer. */
+.lang-switch {
+  position: relative;
+}
+
+.lang-switch summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1.5px solid rgba(255, 233, 176, 0.45);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: var(--morning);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.lang-switch summary::-webkit-details-marker {
+  display: none;
+}
+
+.lang-switch summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.75px solid currentColor;
+  border-bottom: 1.75px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.lang-switch[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.lang-switch summary:hover,
+.lang-switch[open] summary {
+  background: var(--morning);
+  color: var(--ink);
+  border-color: var(--morning);
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 148px;
+  padding: 6px;
+  border: 1.5px solid rgba(20, 59, 51, 0.22);
+  border-radius: 12px;
+  background: var(--paper);
+  box-shadow: 0 10px 24px rgba(20, 59, 51, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 40;
+}
+
+.sky .lang-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sky .lang-menu a:hover {
+  background: rgba(43, 106, 92, 0.1);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.sky .lang-menu a[aria-current="page"] {
+  background: var(--sky);
+  color: var(--morning);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.footer-langs {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(20, 59, 51, 0.14);
+  gap: 4px 18px;
+  font-size: 0.95rem;
+}
+
+.footer-langs a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: none;
+}
+
 nav a {
   display: inline-flex;
   align-items: center;
@@ -1670,6 +1772,8 @@ footer p {
   .feedback-fab,
   .feedback-dialog,
   .why summary,
+  .lang-switch,
+  .footer-langs,
   .no-print {
     display: none !important;
   }

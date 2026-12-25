@@ -132,4 +132,49 @@ describe("website", () => {
     const faq = await (await request("/faq")).text();
     expect(faq).toContain('id="restriction-levels"');
   });
+
+  it("serves localized German, Danish and Russian pages with hreflang, language switcher and i18n.js", async () => {
+    const i18nJs = await request("/i18n.js");
+    expect(i18nJs.status).toBe(200);
+    const i18nBody = await i18nJs.text();
+    for (const code of ["en", "de", "da", "ru"]) {
+      expect(i18nBody).toContain(`"${code}"`);
+    }
+
+    for (const [code, subpage, marker] of [
+      ["de", "/de/for-therapists", 'lang="de"'],
+      ["da", "/da/get-android", 'lang="da"'],
+      ["ru", "/ru/windows", 'lang="ru"'],
+    ] as const) {
+      const homeRes = await request(`/${code}/`);
+      expect(homeRes.status, `/${code}/`).toBe(200);
+      expect(homeRes.headers.get("Content-Type")).toContain("text/html");
+      const homeHtml = await homeRes.text();
+      expect(homeHtml).toContain(`<html lang="${code}">`);
+      expect(homeHtml).toContain(`<link rel="canonical" href="https://keeptomorrow.app/${code}/">`);
+      expect(homeHtml).toContain('<link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/">');
+      expect(homeHtml).toContain('class="lang-switch"');
+      expect(homeHtml).toContain('<script src="/i18n.js" defer></script>');
+      expect(homeHtml).toContain(`href="/${code}/get-android"`);
+
+      const subRes = await request(subpage);
+      expect(subRes.status, subpage).toBe(200);
+      const subHtml = await subRes.text();
+      expect(subHtml).toContain(marker);
+      expect(subHtml).toContain(`<link rel="canonical" href="https://keeptomorrow.app${subpage}">`);
+    }
+
+    const sitemapXml = await (await request("/sitemap.xml")).text();
+    expect(sitemapXml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"');
+    for (const loc of [
+      "https://keeptomorrow.app/de/",
+      "https://keeptomorrow.app/da/",
+      "https://keeptomorrow.app/ru/",
+      "https://keeptomorrow.app/de/for-therapists",
+      "https://keeptomorrow.app/da/for-therapists",
+      "https://keeptomorrow.app/ru/for-therapists",
+    ]) {
+      expect(sitemapXml).toContain(loc);
+    }
+  });
 });

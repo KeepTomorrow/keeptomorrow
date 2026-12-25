@@ -20,8 +20,8 @@ android {
         applicationId = "app.keeptomorrow"
         minSdk = 29
         targetSdk = 36
-        versionCode = 11 // Locked phones update themselves only to a higher one (AppUpdates).
-        versionName = "1.0.0-beta.10"
+        versionCode = 12 // Locked phones update themselves only to a higher one (AppUpdates).
+        versionName = "1.0.0-beta.11"
         buildConfigField("String", "SERVER_URL", "\"https://keeptomorrow.app\"")
     }
 

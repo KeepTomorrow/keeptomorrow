@@ -9,10 +9,11 @@ internal static class SetupDownloads
     // Pin each release. Check Google's repository XML and the APK signing certificate when updating.
     private const string ToolsUrl = "https://dl.google.com/android/repository/platform-tools_r37.0.3-win.zip";
     private const string ToolsHash = "89d108360a3bf2924d3bea837239edaccc22fd6ff5befd3787c4348a9fe4f09d";
-    private const string AppUrl = "https://keeptomorrow.app/app/v1/KeepTomorrow-11.apk";
-    internal const string AppHash = "0af851ada9cba18bed312f6a48620ee454784139a4c3356e3335124777f6bc85";
+    private const string AppUrl = "https://keeptomorrow.app/app/v1/KeepTomorrow-12.apk";
+    internal const string AppHash = "53a461ace1182b11d3f9c55f1cdfb8cea6a7ddbd522f144eb04a955e0bd7b183";
     internal static readonly string[] PreviousAppHashes =
     [
+        "0af851ada9cba18bed312f6a48620ee454784139a4c3356e3335124777f6bc85", // 1.0.0-beta.10 (v11)
         "02f6c2be70cc29f4e7f406230501717e5bffe5a940bc4c74dec4152e9bdeda74", // 1.0.0-beta.9 (v10)
         "30592cce444034983ab871764d0d56ede5a747696c6c8f58679d9bb4f486410a", // 1.0.0-beta.8 (v9)
         "173d44ac37108c2115edac282ea1f79577719cbcb7d9b9a99612304125a7b517", // 1.0.0-beta.7 (v8)
@@ -49,7 +50,7 @@ internal static class SetupDownloads
     public static Task<string> DownloadAppAsync(IProgress<string> progress, CancellationToken ct)
     {
         progress.Report(Strings.Get("download.checking_app"));
-        return DownloadAsync(AppUrl, AppHash, 11_341_195, ct);
+        return DownloadAsync(AppUrl, AppHash, 11_659_795, ct);
     }
 
     private static async Task<string> DownloadAsync(string url, string digest, long size, CancellationToken ct)

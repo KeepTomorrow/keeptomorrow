@@ -16,6 +16,9 @@
     <string name="label_pin">ПИН-код</string>
     <string name="label_pin_again">ПИН-код ещё раз</string>
     <string name="label_version">Версия %1$s</string>
+    <string name="language_title">Язык</string>
+    <string name="language_search">Поиск языка...</string>
+    <string name="language_empty">Язык не найден</string>
 
     <!-- List formatting -->
     <string name="list_pair">%1$s и %2$s</string>

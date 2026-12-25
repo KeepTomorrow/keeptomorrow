@@ -1,6 +1,8 @@
 {
   "ui": {
     "langLabel": "Language",
+    "langSearchPlaceholder": "Search language...",
+    "langSearchEmpty": "No matching language",
     "whenTemplate": "Ask on {start} and you can unlock on {end}.",
     "lossesAria": "{amount} estimated lost to gambling worldwide today",
     "updatedJustNow": "Just now",

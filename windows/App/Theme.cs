@@ -17,23 +17,37 @@ internal static class Theme
     public static readonly Color Paper = Color.FromArgb(0xff, 0xf6, 0xde);
     public static readonly Color Error = Colored ? Color.FromArgb(0xa3, 0x36, 0x2b) : SystemColors.WindowText;
 
-    // Bundled Young Serif and Atkinson Hyperlegible Next only cover Western Latin scripts (no Cyrillic).
+    // Bundled Young Serif and Atkinson Hyperlegible Next only cover Western Latin scripts (no PL/CS/TR/Cyrillic).
     private static readonly HashSet<string> BundledFontLanguages = new(StringComparer.OrdinalIgnoreCase)
     {
         "en", "de", "da", "nl", "fr", "es", "it", "pt", "sv", "nb", "nn", "fi", "is", "iv",
     };
 
     private static readonly PrivateFontCollection Files = Load();
-    private static readonly FontFamily Serif = Family("Young Serif", "Georgia");
-    private static readonly FontFamily Sans = Family("Atkinson Hyperlegible Next", "Segoe UI");
-    public static readonly Font Body = new(Sans, 11f);
-    public static readonly Font Bold = new(Sans, 11f, FontStyle.Bold);
-    public static readonly Font Small = new(Sans, 9.5f);
-    public static readonly Font SmallBold = new(Sans, 9.5f, FontStyle.Bold);
-    public static readonly Font Title = new(Serif, 20f);
-    public static readonly Font Heading = new(Serif, 13.5f);
-    public static readonly Font Name = new(Serif, 17f);
+    public static Font Body { get; private set; } = null!;
+    public static Font Bold { get; private set; } = null!;
+    public static Font Small { get; private set; } = null!;
+    public static Font SmallBold { get; private set; } = null!;
+    public static Font Title { get; private set; } = null!;
+    public static Font Heading { get; private set; } = null!;
+    public static Font Name { get; private set; } = null!;
     public static readonly Font Code = new("Consolas", 18f);
+
+    static Theme() => RefreshFonts();
+
+    /// <summary>Updates UI fonts to match the current UI language's script coverage.</summary>
+    public static void RefreshFonts()
+    {
+        var serif = Family("Young Serif", "Georgia");
+        var sans = Family("Atkinson Hyperlegible Next", "Segoe UI");
+        Body = new Font(sans, 11f);
+        Bold = new Font(sans, 11f, FontStyle.Bold);
+        Small = new Font(sans, 9.5f);
+        SmallBold = new Font(sans, 9.5f, FontStyle.Bold);
+        Title = new Font(serif, 20f);
+        Heading = new Font(serif, 13.5f);
+        Name = new Font(serif, 17f);
+    }
 
     /// <summary>On Windows 11, a title bar in the sky's colour and without its name, which the band below shows.</summary>
     public static void StyleTitleBar(IntPtr window)

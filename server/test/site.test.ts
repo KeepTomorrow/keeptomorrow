@@ -21,8 +21,8 @@ describe("website", () => {
     }
   });
 
-  it("serves the pages the emails link to without .html across all locales", async () => {
-    for (const prefix of ["", "/de", "/da", "/ru"]) {
+  it("serves the pages the emails link to without .html across all 16 locales", async () => {
+    for (const prefix of ["", "/de", "/da", "/es", "/fr", "/it", "/pt", "/nl", "/sv", "/nb", "/fi", "/pl", "/cs", "/tr", "/ru", "/uk"]) {
       const lang = prefix ? prefix.slice(1) : "en";
       for (const page of ["/confirm", "/stop"]) {
         const path = `${prefix}${page}`;
@@ -145,17 +145,25 @@ describe("website", () => {
     expect(faq).toContain('id="restriction-levels"');
   });
 
-  it("serves localized German, Danish and Russian pages with hreflang, language switcher and i18n.js", async () => {
+  it("serves all 16 localized languages with hreflang, searchable flag switcher, flags, and i18n.js", async () => {
     const i18nJs = await request("/i18n.js");
     expect(i18nJs.status).toBe(200);
     const i18nBody = await i18nJs.text();
-    for (const code of ["en", "de", "da", "ru"]) {
+    for (const code of ["en", "de", "da", "es", "fr", "it", "pt", "nl", "sv", "nb", "fi", "pl", "cs", "tr", "ru", "uk"]) {
       expect(i18nBody).toContain(`"${code}"`);
     }
+
+    const flag = await request("/flags/pl.svg");
+    expect(flag.status).toBe(200);
+    expect(await flag.text()).toContain("<svg");
 
     for (const [code, subpage, marker] of [
       ["de", "/de/for-therapists", 'lang="de"'],
       ["da", "/da/get-android", 'lang="da"'],
+      ["es", "/es/for-therapists", 'lang="es"'],
+      ["fr", "/fr/compare", 'lang="fr"'],
+      ["pl", "/pl/windows", 'lang="pl"'],
+      ["uk", "/uk/for-therapists", 'lang="uk"'],
       ["ru", "/ru/windows", 'lang="ru"'],
     ] as const) {
       const homeRes = await request(`/${code}/`);
@@ -166,6 +174,8 @@ describe("website", () => {
       expect(homeHtml).toContain(`<link rel="canonical" href="https://keeptomorrow.app/${code}/">`);
       expect(homeHtml).toContain('<link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/">');
       expect(homeHtml).toContain('class="lang-switch"');
+      expect(homeHtml).toContain('class="lang-search"');
+      expect(homeHtml).toContain('/flags/');
       expect(homeHtml).toContain('<script src="/i18n.js" defer></script>');
       expect(homeHtml).toContain(`href="/${code}/get-android"`);
 
@@ -181,10 +191,14 @@ describe("website", () => {
     for (const loc of [
       "https://keeptomorrow.app/de/",
       "https://keeptomorrow.app/da/",
+      "https://keeptomorrow.app/es/",
+      "https://keeptomorrow.app/fr/",
+      "https://keeptomorrow.app/pl/",
+      "https://keeptomorrow.app/uk/",
       "https://keeptomorrow.app/ru/",
       "https://keeptomorrow.app/de/for-therapists",
-      "https://keeptomorrow.app/da/for-therapists",
-      "https://keeptomorrow.app/ru/for-therapists",
+      "https://keeptomorrow.app/pl/for-therapists",
+      "https://keeptomorrow.app/uk/for-therapists",
     ]) {
       expect(sitemapXml).toContain(loc);
     }

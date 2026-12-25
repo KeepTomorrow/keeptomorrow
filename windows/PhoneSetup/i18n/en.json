@@ -1,6 +1,9 @@
 {
   "window.title": "KeepTomorrow Phone Setup",
   "window.band": "KeepTomorrow  ·  Phone setup",
+  "lang.title": "Language",
+  "lang.search": "Search language...",
+  "lang.empty": "No matching language",
 
   "stage.prepare": "1 of 4   ·   Prepare",
   "stage.connect": "2 of 4   ·   Connect your phone",

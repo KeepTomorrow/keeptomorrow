@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Cierra apps de apuestas</string>
+    <string name="guard_description">KeepTomorrow ve qué app se abre. Si es una app de apuestas conocida, KeepTomorrow la cierra. En el nivel Estándar también cierra las pantallas que permitirían desinstalar KeepTomorrow o desactivar su VPN o este servicio, hasta que desbloquees. No se guarda nada ni sale de tu teléfono.</string>
+</resources>

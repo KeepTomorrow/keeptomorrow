@@ -8,6 +8,7 @@ internal sealed class SetupForm : Form
 {
     private const string LicenseUrl = "https://developer.android.com/studio/terms";
     private readonly Label stage = new() { Dock = DockStyle.Top, AutoSize = true, Font = Theme.Bold };
+    private readonly Band band;
     private Page? current;
     private PhoneBridge bridge = null!; // Created after the tools have been downloaded and checked.
     private CancellationTokenSource? operation;
@@ -30,8 +31,21 @@ internal sealed class SetupForm : Form
         }
         stage.Padding = new Padding(LogicalToDeviceUnits(24), LogicalToDeviceUnits(12), 0, 0);
         Controls.Add(stage);
-        Controls.Add(new Band { Text = Strings.Get("window.band") });
+        band = new Band(ChooseLanguage) { Text = Strings.Get("window.band") };
+        Controls.Add(band);
         Shown += (_, _) => Welcome();
+    }
+
+    private void ChooseLanguage()
+    {
+        if (provisioning || operation is not null) return;
+        if (LanguagePicker.ShowDialog(this) is not { } chosen || chosen == Strings.ResolveLanguage()) return;
+        Strings.SetLanguage(chosen);
+        Text = Strings.Get("window.title");
+        band.Text = Strings.Get("window.band");
+        band.Invalidate();
+        stage.Font = Theme.Bold;
+        Welcome();
     }
 
     protected override void OnHandleCreated(EventArgs e)

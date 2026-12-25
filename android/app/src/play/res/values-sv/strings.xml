@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Stänger spelappar</string>
+    <string name="guard_description">KeepTomorrow ser vilken app som öppnas. Om det är en känd spelapp stänger KeepTomorrow den. På nivån Standard stänger den även skärmarna där man kan avinstallera KeepTomorrow eller stänga av dess VPN eller den här tjänsten, tills du låser upp. Ingenting sparas eller lämnar din telefon.</string>
+</resources>

@@ -21,7 +21,19 @@ const FORBIDDEN: Record<Locale, RegExp> = {
   en: /\b(treatment|therapy|therapeutic|relapse prevention|cure|guarantee[sd]?)\b/i,
   de: /\b(behandlung|therapie|therapeutisch\w*|rückfallprävention|heilung|heilt|garantiert\w*)\b/i,
   da: /\b(behandling|terapi|terapeutisk\w*|tilbagefaldsforebyggelse|helbredelse|helbreder|garanterer)\b/i,
+  es: /\b(tratamiento|terapia|terapéutic\w*|prevención de recaídas|cura\b|curación|garantiza\w*)\b/i,
+  fr: /\b(traitement|thérapie|thérapeutique\w*|prévention des rechutes|guérison|guérit|garantit|garantissent)\b/i,
+  it: /\b(trattamento|terapia|terapeutic\w*|prevenzione delle ricadute|guarigione|guarisce|garantisce|garantiscono)\b/i,
+  pt: /\b(tratamento|terapia|terapêutic\w*|prevenção de recaídas|cura\b|curar|garante\w*)\b/i,
+  nl: /\b(behandeling|therapie|therapeutisch\w*|terugvalpreventie|genezing|geneest|garandeert|garanderen)\b/i,
+  sv: /\b(behandling|terapi|terapeutisk\w*|återfallsprevention|botemedel|botar|garanterar)\b/i,
+  nb: /\b(behandling|terapi|terapeutisk\w*|tilbakefallsforebygging|helbredelse|helbreder|garanterer)\b/i,
+  fi: /\b(hoito|hoitoa|hoitoon|terapia|terapiaa|terapian|terapeuttin\w*|parantaa|parannuskeino|takaa)\b/i,
+  pl: /\b(leczeni\w*|terapi\w*|terapeutyczn\w*|wylecz\w*|uzdrowi\w*|gwarantuj\w*)\b/i,
+  cs: /\b(léčb\w*|léčen\w*|terapi\w*|terapeutick\w*|vyléč\w*|zaručuj\w*|garantuj\w*)\b/i,
+  tr: /\b(tedavi\w*|terapi\w*|iyileştir\w*|garanti ed\w*)\b/i,
   ru: /(?:^|[^\w\u0400-\u04ff])(лечени[еяюй]|терапи[яиюей]|терапевтическ\w*|исцелени[ея]|вылечит\w*|гарантиру\w*)(?=$|[^\w\u0400-\u04ff])/i,
+  uk: /(?:^|[^\w\u0400-\u04ff])(лікуванн\w*|терапі\w*|терапевтич\w*|виліку\w*|зцілен\w*|гаранту\w*)(?=$|[^\w\u0400-\u04ff])/i,
 };
 
 describe("sending email", () => {
@@ -53,12 +65,16 @@ describe("sending email", () => {
     expect(normalizeLocale("da_DK")).toBe("da");
     expect(normalizeLocale("RU-ru")).toBe("ru");
     expect(normalizeLocale("en-GB")).toBe("en");
-    expect(normalizeLocale("fr")).toBe("en");
+    expect(normalizeLocale("fr-CA")).toBe("fr");
+    expect(normalizeLocale("pt-BR")).toBe("pt");
+    expect(normalizeLocale("no-NO")).toBe("nb");
+    expect(normalizeLocale("uk_UA")).toBe("uk");
+    expect(normalizeLocale("ja")).toBe("en");
     expect(normalizeLocale(null)).toBe("en");
     expect(normalizeLocale(undefined)).toBe("en");
   });
 
-  it("renders all 6 templates cleanly across en, de, da, and ru without em dashes or medical claims", () => {
+  it("renders all 6 templates cleanly across all 16 locales without em dashes or medical claims", () => {
     const token = "a".repeat(64);
     const platforms: Platform[] = ["android", "windows", "ios", "macos"];
     const readyAt = Date.UTC(2027, 0, 15);

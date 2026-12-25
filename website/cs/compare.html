@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Bezplatná alternativa k nástroji Gamban - KeepTomorrow vs Gamban vs BetBlocker</title>
+<meta name="description" content="Poctivé srovnání KeepTomorrow, Gamban a BetBlocker: cena, open-source kód, ochrana proti odinstalaci na Androidu a Windows, pokrytí hazardu se skiny a soukromí.">
+<link rel="canonical" href="https://keeptomorrow.app/cs/compare">
+<!-- i18n:hreflang -->
+<link rel="alternate" hreflang="en" href="https://keeptomorrow.app/compare">
+<link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/compare">
+<link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/compare">
+<link rel="alternate" hreflang="es" href="https://keeptomorrow.app/es/compare">
+<link rel="alternate" hreflang="fr" href="https://keeptomorrow.app/fr/compare">
+<link rel="alternate" hreflang="it" href="https://keeptomorrow.app/it/compare">
+<link rel="alternate" hreflang="pt" href="https://keeptomorrow.app/pt/compare">
+<link rel="alternate" hreflang="nl" href="https://keeptomorrow.app/nl/compare">
+<link rel="alternate" hreflang="sv" href="https://keeptomorrow.app/sv/compare">
+<link rel="alternate" hreflang="nb" href="https://keeptomorrow.app/nb/compare">
+<link rel="alternate" hreflang="fi" href="https://keeptomorrow.app/fi/compare">
+<link rel="alternate" hreflang="pl" href="https://keeptomorrow.app/pl/compare">
+<link rel="alternate" hreflang="cs" href="https://keeptomorrow.app/cs/compare">
+<link rel="alternate" hreflang="tr" href="https://keeptomorrow.app/tr/compare">
+<link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/compare">
+<link rel="alternate" hreflang="uk" href="https://keeptomorrow.app/uk/compare">
+<link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/compare">
+<!-- /i18n:hreflang -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeepTomorrow">
+<meta property="og:title" content="Bezplatná alternativa k nástroji Gamban - KeepTomorrow vs Gamban vs BetBlocker">
+<meta property="og:description" content="Porovnejte KeepTomorrow, Gamban a BetBlocker podle ceny, otevřenosti zdrojového kódu, stupňů omezení, blokování hazardu se skiny a soukromí.">
+<meta property="og:url" content="https://keeptomorrow.app/cs/compare">
+<meta property="og:image" content="https://keeptomorrow.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/feedback.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "KeepTomorrow",
+      "item": "https://keeptomorrow.app/cs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Srovnání blokátorů hazardních her",
+      "item": "https://keeptomorrow.app/cs/compare"
+    }
+  ]
+}
+</script>
+</head>
+<body class="text">
+<a class="skip" href="#main">Přejít na obsah</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/cs/" aria-label="KeepTomorrow, domovská stránka"><span class="k">K</span>eepTomorrow</a>
+    <nav aria-label="Hlavní navigace">
+      <a href="/cs/faq">FAQ</a>
+      <a href="/cs/compare" aria-current="page">Srovnání</a>
+      <a href="https://github.com/KeepTomorrow/keeptomorrow">Zdrojový kód</a>
+      <a href="/cs/privacy">Soukromí</a>
+      <a class="nav-support" href="/cs/support">Podpořit</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Jazyk"><img class="flag" src="/flags/cz.svg" alt="" width="20" height="14"><span>CS</span></summary>
+        <div class="lang-menu">
+          <input type="search" class="lang-search" placeholder="Hledat jazyk..." aria-label="Hledat jazyk..." autocomplete="off" spellcheck="false">
+          <div class="lang-list">
+            <a href="/compare" hreflang="en" lang="en" data-search="English en uk gb us"><img class="flag" src="/flags/gb.svg" alt="" width="20" height="14"><span class="lang-name">English</span><span class="lang-code">EN</span></a>
+            <a href="/de/compare" hreflang="de" lang="de" data-search="Deutsch German de"><img class="flag" src="/flags/de.svg" alt="" width="20" height="14"><span class="lang-name">Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/da/compare" hreflang="da" lang="da" data-search="Dansk Danish da dk"><img class="flag" src="/flags/dk.svg" alt="" width="20" height="14"><span class="lang-name">Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/es/compare" hreflang="es" lang="es" data-search="Español Spanish Espanol es"><img class="flag" src="/flags/es.svg" alt="" width="20" height="14"><span class="lang-name">Español</span><span class="lang-code">ES</span></a>
+            <a href="/fr/compare" hreflang="fr" lang="fr" data-search="Français French Francais fr"><img class="flag" src="/flags/fr.svg" alt="" width="20" height="14"><span class="lang-name">Français</span><span class="lang-code">FR</span></a>
+            <a href="/it/compare" hreflang="it" lang="it" data-search="Italiano Italian it"><img class="flag" src="/flags/it.svg" alt="" width="20" height="14"><span class="lang-name">Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt/compare" hreflang="pt" lang="pt" data-search="Português Portuguese Portugues pt br"><img class="flag" src="/flags/pt.svg" alt="" width="20" height="14"><span class="lang-name">Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/compare" hreflang="nl" lang="nl" data-search="Nederlands Dutch Holland nl"><img class="flag" src="/flags/nl.svg" alt="" width="20" height="14"><span class="lang-name">Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/compare" hreflang="sv" lang="sv" data-search="Svenska Swedish sv se"><img class="flag" src="/flags/se.svg" alt="" width="20" height="14"><span class="lang-name">Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/nb/compare" hreflang="nb" lang="nb" data-search="Norsk bokmål Norwegian bokmal nb no"><img class="flag" src="/flags/no.svg" alt="" width="20" height="14"><span class="lang-name">Norsk bokmål</span><span class="lang-code">NB</span></a>
+            <a href="/fi/compare" hreflang="fi" lang="fi" data-search="Suomi Finnish fi"><img class="flag" src="/flags/fi.svg" alt="" width="20" height="14"><span class="lang-name">Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/pl/compare" hreflang="pl" lang="pl" data-search="Polski Polish pl"><img class="flag" src="/flags/pl.svg" alt="" width="20" height="14"><span class="lang-name">Polski</span><span class="lang-code">PL</span></a>
+            <a href="/cs/compare" hreflang="cs" lang="cs" data-search="Čeština Czech Cestina cs cz" aria-current="page"><img class="flag" src="/flags/cz.svg" alt="" width="20" height="14"><span class="lang-name">Čeština</span><span class="lang-code">CS</span></a>
+            <a href="/tr/compare" hreflang="tr" lang="tr" data-search="Türkçe Turkish Turkce tr"><img class="flag" src="/flags/tr.svg" alt="" width="20" height="14"><span class="lang-name">Türkçe</span><span class="lang-code">TR</span></a>
+            <a href="/ru/compare" hreflang="ru" lang="ru" data-search="Русский Russian Russkiy ru"><img class="flag" src="/flags/ru.svg" alt="" width="20" height="14"><span class="lang-name">Русский</span><span class="lang-code">RU</span></a>
+            <a href="/uk/compare" hreflang="uk" lang="uk" data-search="Українська Ukrainian Ukrainska uk ua"><img class="flag" src="/flags/ua.svg" alt="" width="20" height="14"><span class="lang-name">Українська</span><span class="lang-code">UK</span></a>
+            <p class="lang-empty" hidden>Žádný odpovídající jazyk</p>
+          </div>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="intro">
+      <h1>KeepTomorrow vs Gamban vs BetBlocker</h1>
+      <p class="lead">Všechny tři nástroje existují proto, aby vložily překážku mezi nutkání a sázku. Tady je věcný přehled toho, v čem se KeepTomorrow liší, abyste si mohli vybrat řešení, které nejlépe sedí vaší situaci.</p>
+    </div>
+
+    <div class="levels-card">
+      <div class="plan-scroll">
+        <table class="plan-table">
+          <thead>
+            <tr>
+              <th scope="col">Funkce</th>
+              <th scope="col" class="is-active">KeepTomorrow</th>
+              <th scope="col">Gamban</th>
+              <th scope="col">BetBlocker</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Cena</th>
+              <td class="plan-yes is-active">Navždy zdarma</td>
+              <td>Placené předplatné (nebo hrazeno přes partnerské programy)</td>
+              <td class="plan-yes">Zdarma</td>
+            </tr>
+            <tr>
+              <th scope="row">Otevřený zdrojový kód</th>
+              <td class="plan-yes is-active">Ano (GPL-3.0, GitHub)</td>
+              <td class="plan-no">Ne</td>
+              <td class="plan-no">Ne</td>
+            </tr>
+            <tr>
+              <th scope="row">Nutnost účtu</th>
+              <td class="plan-yes is-active">Ne</td>
+              <td>Ano</td>
+              <td class="plan-yes">Ne</td>
+            </tr>
+            <tr>
+              <th scope="row">Stupně omezení</th>
+              <td class="is-active">Lehký, Standardní nebo Přísný</td>
+              <td>Pevný zámek</td>
+              <td>Omezení / Kalendář / Rodičovský režim</td>
+            </tr>
+            <tr>
+              <th scope="row">Ochrana proti odinstalaci na Androidu</th>
+              <td class="plan-yes is-active">Režim vlastníka zařízení (Přísný APK)</td>
+              <td>Ochrana přes Přístupnost / VPN</td>
+              <td>Možnosti VPN / správce zařízení</td>
+            </tr>
+            <tr>
+              <th scope="row">Ochrana proti odinstalaci ve Windows</th>
+              <td class="plan-yes is-active">Standardní uživatel + zamknutá služba (Přísný)</td>
+              <td>Blokátor na úrovni systému</td>
+              <td>Aplikace pro Windows</td>
+            </tr>
+            <tr>
+              <th scope="row">PIN a upozornění pro důvěryhodnou osobu</th>
+              <td class="plan-yes is-active">Ano (volitelné)</td>
+              <td class="plan-no">Ne</td>
+              <td>Režim rodičovského hesla</td>
+            </tr>
+            <tr>
+              <th scope="row">Skiny CS2 / Rust a Whatnot</th>
+              <td class="plan-yes is-active">Součást seznamu přes 700 000 webů</td>
+              <td>Vybrané weby</td>
+              <td>Vybrané weby</td>
+            </tr>
+            <tr>
+              <th scope="row">Pouze lokální kontroly DNS</th>
+              <td class="plan-yes is-active">Ano (žádné záznamy prohlížení)</td>
+              <td>Filtrování na úrovni aplikace</td>
+              <td>Filtrování přes VPN / DNS</td>
+            </tr>
+            <tr>
+              <th scope="row">Platformy</th>
+              <td class="is-active">Android a Windows (Apple se připravuje)</td>
+              <td>Android, iOS, Windows, macOS</td>
+              <td>Android, iOS, Windows, macOS, Linux</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="levels-foot">Funkce ostatních nástrojů se mohou v čase měnit. Aktuální podrobnosti k podporovaným platformám si ověřte přímo u Gamban a BetBlocker, zvlášť pokud právě teď potřebujete verzi pro iOS nebo macOS.</p>
+    </div>
+
+    <div class="rows">
+      <section class="row" id="when-keeptomorrow">
+        <h2>Kdy je KeepTomorrow dobrá volba</h2>
+        <div>
+          <ul>
+            <li><strong>Chcete bezplatnou alternativu k nástroji Gamban bez předplatného</strong> a chcete mít možnost si zdrojový kód sami prohlédnout nebo ověřit.</li>
+            <li><strong>Chcete začít zlehka, nebo zařízení zamknout naplno:</strong> vyzkoušejte nejprve Lehký nebo Standardní režim bez odebírání účtů, nebo přepněte na Přísný režim, když potřebujete zámek vlastníka zařízení na Androidu či standardní účet ve Windows.</li>
+            <li><strong>Potýkáte se s hazardem se skiny nebo živým rozbalováním karet:</strong> náš seznam zahrnuje weby na otevírání beden pro CS2, Rust a Roblox, skin kasina i platformy jako Whatnot, plus volitelné kategorie pro krypto a trading.</li>
+            <li><strong>Chcete zapojit důvěryhodnou osobu:</strong> svěřte jí kód PIN pro odemknutí a volitelně jí nechte posílat upozornění, když někdo požádá o odemknutí nebo když se ochrana přestane hlásit.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="row" id="when-other-tools">
+        <h2>Kdy může dnes lépe posloužit jiný blokátor</h2>
+        <div>
+          <p>Pokud potřebujete <strong>blokátor pro iPhone, iPad nebo Mac hned teď</strong>, Gamban i BetBlocker už na zařízeních Apple fungují, zatímco verze KeepTomorrow pro Apple se stále dokončuje. Můžete také <a href="/cs/block-gambling-sites">přidat bankovní blokaci a národní sebevyloučení</a> (například GAMSTOP, OASIS nebo ROFUS).</p>
+        </div>
+      </section>
+
+      <section class="row" id="get-started">
+        <h2>Získejte KeepTomorrow zdarma</h2>
+        <div>
+          <p><a class="button" href="/cs/get-android">Stáhnout pro Android</a> <a class="button secondary" href="/cs/windows">Stáhnout pro Windows</a></p>
+          <p class="small">Máte dotaz ohledně obcházení, bank nebo odemykání? <a href="/cs/faq">Přečtěte si FAQ</a> nebo si prohlédněte kód na platformě <a href="https://github.com/KeepTomorrow/keeptomorrow">GitHub</a>.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Další odkazy">
+      <a href="/cs/get-android">Android</a>
+      <a href="/cs/windows">Windows</a>
+      <a href="/cs/compare" aria-current="page">Srovnání</a>
+      <a href="/cs/block-gambling-sites">Průvodce blokováním</a>
+      <a href="/cs/block-skin-gambling">Hazard se skiny</a>
+      <a href="/cs/for-therapists">Pro terapeuty</a>
+      <a href="/cs/faq">FAQ</a>
+      <a href="/cs/support">Podpořit</a>
+      <a href="/cs/privacy">Soukromí</a>
+      <a href="/cs/terms">Podmínky</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/cs/security">Bezpečnost</a>
+    </nav>
+    <p>KeepTomorrow je nástroj pro sebevyloučení z hazardních her. Svobodný software pod licencí <span class="nowrap">GPL-3.0</span>.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Jazyk">
+      <a href="/compare" hreflang="en" lang="en"><img class="flag" src="/flags/gb.svg" alt="" width="20" height="14">English</a>
+      <a href="/de/compare" hreflang="de" lang="de"><img class="flag" src="/flags/de.svg" alt="" width="20" height="14">Deutsch</a>
+      <a href="/da/compare" hreflang="da" lang="da"><img class="flag" src="/flags/dk.svg" alt="" width="20" height="14">Dansk</a>
+      <a href="/es/compare" hreflang="es" lang="es"><img class="flag" src="/flags/es.svg" alt="" width="20" height="14">Español</a>
+      <a href="/fr/compare" hreflang="fr" lang="fr"><img class="flag" src="/flags/fr.svg" alt="" width="20" height="14">Français</a>
+      <a href="/it/compare" hreflang="it" lang="it"><img class="flag" src="/flags/it.svg" alt="" width="20" height="14">Italiano</a>
+      <a href="/pt/compare" hreflang="pt" lang="pt"><img class="flag" src="/flags/pt.svg" alt="" width="20" height="14">Português</a>
+      <a href="/nl/compare" hreflang="nl" lang="nl"><img class="flag" src="/flags/nl.svg" alt="" width="20" height="14">Nederlands</a>
+      <a href="/sv/compare" hreflang="sv" lang="sv"><img class="flag" src="/flags/se.svg" alt="" width="20" height="14">Svenska</a>
+      <a href="/nb/compare" hreflang="nb" lang="nb"><img class="flag" src="/flags/no.svg" alt="" width="20" height="14">Norsk bokmål</a>
+      <a href="/fi/compare" hreflang="fi" lang="fi"><img class="flag" src="/flags/fi.svg" alt="" width="20" height="14">Suomi</a>
+      <a href="/pl/compare" hreflang="pl" lang="pl"><img class="flag" src="/flags/pl.svg" alt="" width="20" height="14">Polski</a>
+      <a href="/cs/compare" hreflang="cs" lang="cs" aria-current="page"><img class="flag" src="/flags/cz.svg" alt="" width="20" height="14">Čeština</a>
+      <a href="/tr/compare" hreflang="tr" lang="tr"><img class="flag" src="/flags/tr.svg" alt="" width="20" height="14">Türkçe</a>
+      <a href="/ru/compare" hreflang="ru" lang="ru"><img class="flag" src="/flags/ru.svg" alt="" width="20" height="14">Русский</a>
+      <a href="/uk/compare" hreflang="uk" lang="uk"><img class="flag" src="/flags/ua.svg" alt="" width="20" height="14">Українська</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

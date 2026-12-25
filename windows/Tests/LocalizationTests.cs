@@ -3,6 +3,7 @@ extern alias AppAssembly;
 using System.Globalization;
 using System.Text.RegularExpressions;
 using KeepTomorrow.PhoneSetup;
+using AppLanguagePicker = AppAssembly::KeepTomorrow.App.LanguagePicker;
 using AppStrings = AppAssembly::KeepTomorrow.App.Strings;
 using AppTexts = AppAssembly::KeepTomorrow.App.Texts;
 using AppTheme = AppAssembly::KeepTomorrow.App.Theme;
@@ -13,25 +14,26 @@ namespace KeepTomorrow.Tests;
 public sealed class LocalizationTests
 {
     private static readonly Regex PlaceholderPattern = new(@"\{(\d+)\}", RegexOptions.CultureInvariant);
+    private static readonly HashSet<string> FourFormPlurals = new(StringComparer.Ordinal) { "ru", "uk", "pl", "cs" };
 
     private static readonly Dictionary<string, Regex[]> ForbiddenByLocale = new(StringComparer.Ordinal)
     {
-        ["en"] =
-        [
-            new(@"\b(?:treatment|therap(?:y|eutic)|cure|cures|relapse\s+prevention|medical\s+device)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant),
-        ],
-        ["de"] =
-        [
-            new(@"\b(?:therapie(?:n|ren)?|therapeutisch\w*|behandlung(?:en)?|heilung|heilt|rückfallprävention|medizinprodukt\w*)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant),
-        ],
-        ["da"] =
-        [
-            new(@"\b(?:terapi\w*|behandling(?:er|en)?|helbred\w*|tilbagefaldsforebyggelse|medicinsk\s+udstyr)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant),
-        ],
-        ["ru"] =
-        [
-            new(@"(?<!\p{L})(?:лечени\p{L}*|терапи\p{L}*|терапевтич\p{L}*|излечени\p{L}*|исцелени\p{L}*|медицинск\p{L}*\s+издели\p{L}*|профилактик\p{L}*\s+рецидив\p{L}*)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant),
-        ],
+        ["en"] = [new(@"\b(?:treatment|therap(?:y|eutic)|cure|cures|relapse\s+prevention|medical\s+device)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)],
+        ["de"] = [new(@"\b(?:therapie(?:n|ren)?|therapeutisch\w*|behandlung(?:en)?|heilung|heilt|rückfallprävention|medizinprodukt\w*)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)],
+        ["da"] = [new(@"\b(?:terapi\w*|behandling(?:er|en)?|helbred\w*|tilbagefaldsforebyggelse|medicinsk\s+udstyr)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)],
+        ["es"] = [new(@"\b(?:tratamiento|terapia|terapéutic\w*|prevención\s+de\s+recaídas|cura\b|curación|garantiza\w*|dispositivo\s+médico)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)],
+        ["fr"] = [new(@"\b(?:traitement|thérapie|thérapeutique\w*|prévention\s+des\s+rechutes|guérison|guérit|garantit|garantissent|dispositif\s+médical)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)],
+        ["it"] = [new(@"\b(?:trattamento|terapia|terapeutic\w*|prevenzione\s+delle\s+ricadute|guarigione|guarisce|garantisce|garantiscono|dispositivo\s+medico)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)],
+        ["pt"] = [new(@"\b(?:tratamento|terapia|terapêutic\w*|prevenção\s+de\s+recaídas|cura\b|curar|garante\w*|dispositivo\s+médico)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)],
+        ["nl"] = [new(@"\b(?:behandeling|therapie|therapeutisch\w*|terugvalpreventie|genezing|geneest|garandeert|garanderen|medisch\s+hulpmiddel)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)],
+        ["sv"] = [new(@"\b(?:behandling|terapi|terapeutisk\w*|återfallsprevention|botemedel|botar|garanterar|medicinteknisk)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)],
+        ["nb"] = [new(@"\b(?:behandling|terapi|terapeutisk\w*|tilbakefallsforebygging|helbredelse|helbreder|garanterer|medisinsk\s+utstyr)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)],
+        ["fi"] = [new(@"\b(?:hoito|hoitoa|hoitoon|terapia|terapiaa|terapian|terapeuttin\w*|parantaa|parannuskeino|takaa|lääkinnällinen\s+laite)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)],
+        ["pl"] = [new(@"\b(?:leczeni\w*|terapi\w*|terapeutyczn\w*|wylecz\w*|uzdrowi\w*|gwarantuj\w*|wyrób\s+medyczny)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)],
+        ["cs"] = [new(@"\b(?:léčb\w*|léčen\w*|terapi\w*|terapeutick\w*|vyléč\w*|zaručuj\w*|garantuj\w*|zdravotnický\s+prostředek)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)],
+        ["tr"] = [new(@"\b(?:tedavi\w*|terapi\w*|iyileştir\w*|garanti\s+ed\w*|tıbbi\s+cihaz)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)],
+        ["ru"] = [new(@"(?<!\p{L})(?:лечени\p{L}*|терапи\p{L}*|терапевтич\p{L}*|излечени\p{L}*|исцелени\p{L}*|медицинск\p{L}*\s+издели\p{L}*|профилактик\p{L}*\s+рецидив\p{L}*)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)],
+        ["uk"] = [new(@"(?<!\p{L})(?:лікуванн\p{L}*|терапі\p{L}*|терапевтич\p{L}*|виліку\p{L}*|зцілен\p{L}*|гаранту\p{L}*|медичн\p{L}*\s+вироб\p{L}*)", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)],
     };
 
     public static IEnumerable<object[]> Catalogs()
@@ -56,7 +58,7 @@ public sealed class LocalizationTests
             Assert.True(enPlain.SetEquals(plain), $"{name} ({lang}) non-plural key mismatch: missing=[{string.Join(", ", enPlain.Except(plain))}], extra=[{string.Join(", ", plain.Except(enPlain))}]");
             Assert.True(enPlurals.SetEquals(plurals), $"{name} ({lang}) plural stem mismatch: missing=[{string.Join(", ", enPlurals.Except(plurals))}], extra=[{string.Join(", ", plurals.Except(enPlurals))}]");
 
-            string[] requiredCategories = lang == "ru" ? ["one", "few", "many", "other"] : ["one", "other"];
+            string[] requiredCategories = FourFormPlurals.Contains(lang) ? ["one", "few", "many", "other"] : ["one", "other"];
             foreach (var stem in enPlurals)
             {
                 foreach (var category in requiredCategories)
@@ -100,7 +102,28 @@ public sealed class LocalizationTests
         Assert.Equal("de", AppStrings.ResolveLanguage(CultureInfo.GetCultureInfo("de-AT")));
         Assert.Equal("da", AppStrings.ResolveLanguage(CultureInfo.GetCultureInfo("da-DK")));
         Assert.Equal("ru", AppStrings.ResolveLanguage(CultureInfo.GetCultureInfo("ru-RU")));
+        Assert.Equal("nb", AppStrings.ResolveLanguage(CultureInfo.GetCultureInfo("no")));
+        Assert.Equal("pl", AppStrings.ResolveLanguage(CultureInfo.GetCultureInfo("pl-PL")));
+        Assert.Equal("uk", AppStrings.ResolveLanguage(CultureInfo.GetCultureInfo("uk-UA")));
         Assert.Equal("en", AppStrings.ResolveLanguage(CultureInfo.GetCultureInfo("ja-JP")));
+        Assert.Contains(AppLanguagePicker.Filter("pol"), l => l.Code == "pl");
+        Assert.Contains(AppLanguagePicker.Filter("cestina"), l => l.Code == "cs");
+        Assert.Contains(AppLanguagePicker.Filter("norsk"), l => l.Code == "nb");
+        Assert.Equal(AppStrings.Locales.Length, AppLanguagePicker.All.Length);
+    }
+
+    [Fact]
+    public void RendersAllFlagsWithoutErrors()
+    {
+        foreach (var lang in AppLanguagePicker.All)
+        {
+            using var bmp = new System.Drawing.Bitmap(24, 16);
+            using var g = System.Drawing.Graphics.FromImage(bmp);
+            g.Clear(System.Drawing.Color.Transparent);
+            AppLanguagePicker.DrawFlag(g, lang.Code, new System.Drawing.Rectangle(0, 0, 24, 16));
+            var center = bmp.GetPixel(12, 8);
+            Assert.True(center.A > 0, $"Flag for {lang.Code} painted transparent center pixel");
+        }
     }
 
     [Fact]

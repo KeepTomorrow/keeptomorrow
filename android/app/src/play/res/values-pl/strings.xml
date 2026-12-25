@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Zamyka aplikacje hazardowe</string>
+    <string name="guard_description">KeepTomorrow sprawdza, która aplikacja się otwiera. Jeśli jest to znana aplikacja hazardowa, KeepTomorrow ją zamyka. Na poziomie Standard zamyka również ekrany umożliwiające odinstalowanie KeepTomorrow lub wyłączenie jego VPN albo tej usługi, dopóki nie odblokujesz ochrony. Nic nie jest zapisywane ani nie opuszcza twojego telefonu.</string>
+</resources>

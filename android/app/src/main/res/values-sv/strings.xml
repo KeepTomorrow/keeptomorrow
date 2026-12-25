@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common actions and labels -->
+    <string name="action_continue">Fortsätt</string>
+    <string name="action_cancel">Avbryt</string>
+    <string name="action_agree">Godkänn</string>
+    <string name="action_not_now">Inte nu</string>
+    <string name="action_check_again">Kontrollera igen</string>
+    <string name="action_try_again">Försök igen</string>
+    <string name="action_block">Blockera</string>
+    <string name="action_turn_off">Stäng av</string>
+    <string name="action_remove">Ta bort</string>
+    <string name="action_unlock">Lås upp</string>
+    <string name="label_yes">Ja</string>
+    <string name="label_dash">-</string>
+    <string name="label_pin">PIN</string>
+    <string name="label_pin_again">PIN igen</string>
+    <string name="label_version">Version %1$s</string>
+    <string name="language_title">Språk</string>
+    <string name="language_search">Sök språk...</string>
+    <string name="language_empty">Inget matchande språk</string>
+
+    <!-- List formatting -->
+    <string name="list_pair">%1$s och %2$s</string>
+    <string name="list_last">%1$s och %2$s</string>
+    <string name="duration_join">%1$s, %2$s</string>
+
+    <!-- Durations (plurals) -->
+    <plurals name="duration_days">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dagar</item>
+    </plurals>
+    <plurals name="duration_hours">
+        <item quantity="one">%1$d timme</item>
+        <item quantity="other">%1$d timmar</item>
+    </plurals>
+    <plurals name="duration_minutes">
+        <item quantity="one">%1$d minut</item>
+        <item quantity="other">%1$d minuter</item>
+    </plurals>
+    <plurals name="duration_seconds">
+        <item quantity="one">%1$d sekund</item>
+        <item quantity="other">%1$d sekunder</item>
+    </plurals>
+
+    <!-- Optional categories -->
+    <string name="category_crypto_title">Kryptohandel</string>
+    <string name="category_crypto_phrase">kryptohandel</string>
+    <string name="category_crypto_desc">Börser, handelsappar och memecoin-sajter.</string>
+    <string name="category_trading_title">Aktie-, CFD- och valutahandel</string>
+    <string name="category_trading_phrase">aktie- och valutahandel</string>
+    <string name="category_trading_desc">Mäklare, CFD- och valutaplattformar samt prop-trading-utmaningar.</string>
+    <string name="category_skins_title">Marknadsplatser för skins</string>
+    <string name="category_skins_phrase">skin-marknader</string>
+    <string name="category_skins_desc">Marknadsplatser för spel-skins. Själva Steam förblir tillåtet.</string>
+
+    <!-- Restriction levels -->
+    <string name="level_light">Lätt</string>
+    <string name="level_standard">Standard</string>
+    <string name="level_strict">Strikt</string>
+    <string name="level_light_summary">Enkelt lokalt VPN-filter. Ingen borttagning av konton eller parkoppling, och du kan stänga av eller avinstallera när som helst.</string>
+    <string name="level_standard_summary">Lokalt VPN-filter med 7 dagars väntetid eller PIN från betrodd person och valfria e-postaviseringar, utan konfiguration som enhetsägare.</string>
+    <string name="level_strict_summary">Fullt lås som enhetsägare. Blockerar avinstallation, Felsäkert läge, fabriksåterställning, ändringar av Privat DNS och kringgående appar.</string>
+    <string name="level_col_protection">Skydd</string>
+    <string name="level_sub_direct">Direkt</string>
+    <string name="level_sub_free">Gratis</string>
+    <string name="level_sub_locked">Låst</string>
+    <string name="level_row_sites">700 000+ spelsajter blockeras</string>
+    <string name="level_row_categories">Extra kategorier (krypto, handel, skins)</string>
+    <string name="level_row_no_accounts">Ingen borttagning av konton eller parkoppling</string>
+    <string name="level_row_unlock">7 dagars väntetid eller PIN från betrodd person</string>
+    <string name="level_row_alerts">E-postaviseringar till betrodd person</string>
+    <string name="level_row_strict">Blockerar avinstallation, Felsäkert läge &amp; Privat DNS</string>
+    <string name="level_row_bypass">Pausar kringgående appar (Tor, Opera m.fl.)</string>
+    <string name="level_play_strict_note">Strikt läge använder Androids behörighet som enhetsägare, som inte finns i versionen på Google Play. Läs mer på keeptomorrow.app.</string>
+
+    <!-- Welcome screen -->
+    <string name="welcome_intro">Ett gratis verktyg för självavstängning från spel om pengar. Det blockerar spelsajter på den här telefonen, i varje webbläsare och app.</string>
+    <string name="welcome_blocks_heading">Vad som blockeras</string>
+    <string name="welcome_blocks_gambling">Kasinon, betting, lotterier samt sajter för case-opening och skin-spel.</string>
+    <string name="welcome_blocks_extras">%1$s Om du vill även %2$s.</string>
+    <string name="welcome_levels_heading">Välj din begränsningsnivå</string>
+    <string name="welcome_levels_body">Välj Lätt för ett enkelt filter, Standard för PIN eller 7 dagars väntetid utan att ta bort konton, eller Strikt för ett fullt lås som enhetsägare.</string>
+    <string name="welcome_levels_free">Alla nivåer är gratis. Du kan uppgradera till en striktare nivå när som helst; att nedgradera kräver upplåsning.</string>
+    <string name="welcome_private_heading">Privat</string>
+    <string name="welcome_private_body">Filtret körs lokalt på den här telefonen. Det du besöker skickas aldrig till oss.</string>
+    <string name="welcome_agree">Det här är min egen telefon och jag förstår hur KeepTomorrow fungerar.</string>
+
+    <!-- Level chooser and upgrades -->
+    <string name="choose_level_title">Välj begränsningsnivå</string>
+    <string name="upgrade_level_title">Uppgradera begränsningsnivå</string>
+    <string name="choose_level_continue">Fortsätt med %1$s</string>
+    <string name="choose_level_intro">Svep eller tryck på en kolumn för att jämföra nivåer. Alla nivåer är gratis. Du kan alltid uppgradera senare; att nedgradera kräver upplåsning.</string>
+    <string name="upgrade_level_intro">Du kan alltid byta till en striktare nivå direkt. Att nedgradera senare kräver upplåsning.</string>
+    <string name="toast_upgraded_strict">Uppgraderad till Strikt.</string>
+
+    <!-- Lock setup -->
+    <string name="setup_mode_title">Vem kan låsa upp?</string>
+    <string name="setup_mode_trusted_title">En betrodd person</string>
+    <string name="setup_mode_trusted_desc">Någon du litar på väljer en PIN-kod, och bara den personen kan låsa upp. Om du inte får tag på personen kan du ändå be om upplåsning, som öppnas efter %1$d dagar.</string>
+    <string name="setup_mode_waiting_title">En väntetid</string>
+    <string name="setup_mode_waiting_desc">Ingen annan är inblandad. Du kan be om upplåsning när som helst, och den öppnas efter %1$d dagar.</string>
+
+    <string name="setup_pin_title">Lämna över telefonen till din betrodda person</string>
+    <string name="setup_pin_save">Spara PIN</string>
+    <string name="setup_pin_desc">Välj en PIN-kod på minst %1$d siffror och skriv in den två gånger. Håll den för dig själv.</string>
+    <string name="setup_pin_too_short">Minst %1$d siffror.</string>
+    <string name="setup_pin_mismatch">PIN-koderna stämmer inte överens.</string>
+
+    <string name="setup_email_title">Skicka e-post till din betrodda person?</string>
+    <string name="setup_email_skip">Skicka ingen e-post</string>
+    <string name="setup_email_intro">Om du vill skickar KeepTomorrow e-post till personen när du ber om upplåsning utan personens PIN, när låset tas bort, när telefonen slutar checka in eller när skyddet varit av i mer än cirka 6 timmar. Aldrig om vad du surfar på.</string>
+    <string name="setup_email_label">Personens e-postadress</string>
+    <string name="setup_email_invalid">Det där är inte en giltig e-postadress.</string>
+    <string name="setup_name_label">Ditt förnamn (valfritt)</string>
+    <string name="setup_name_hint">Visas i e-postmeddelanden så att mottagaren vet vem det gäller.</string>
+    <string name="setup_name_invalid">Endast bokstäver, mellanslag, bindestreck och apostrofer, högst 40 tecken.</string>
+    <string name="setup_email_consent">Jag godkänner att den här telefonen skickar min betrodda persons e-postadress, mitt förnamn om jag angav det, låsstatus och en daglig incheckning med hur länge skyddet varit av till KeepTomorrows server, som skickar e-post till personen när upplåsning begärs, låset tas bort, incheckningarna slutar eller skyddet varit av i flera timmar. Det visar KeepTomorrow att jag använder ett verktyg för självavstängning.</string>
+    <string name="setup_email_withdraw">För att återkalla samtycket senare, ändra vem som kan låsa upp eller ta bort låset. Mer information på keeptomorrow.app/privacy.</string>
+
+    <string name="setup_categories_title">Blockera mer?</string>
+    <string name="setup_categories_intro">Spel om pengar är alltid blockerat. De här kategorierna är valfria. Du kan slå på dem senare när som helst.</string>
+    <string name="setup_categories_locked_note">För att stänga av en kategori när låset är på krävs %1$s.</string>
+    <string name="setup_categories_light_note">På nivån Lätt kan du slå på eller stänga av dessa när som helst.</string>
+
+    <string name="setup_confirm_title_lock">Redo att låsa</string>
+    <string name="setup_confirm_title_light">Redo att skydda</string>
+    <string name="setup_confirm_action_light">Slå på Lätt skydd</string>
+    <string name="setup_confirm_action_upgrade">Uppgradera till %1$s</string>
+    <string name="setup_confirm_action_lock">Lås nu</string>
+    <string name="setup_confirm_done_locked">Låst.</string>
+    <string name="setup_confirm_done_light">Lätt skydd är på.</string>
+    <string name="setup_confirm_vpn_needed">Tillåt VPN-behörighet så att KeepTomorrow kan blockera spelsajter.</string>
+    <string name="setup_confirm_bullet_level">Begränsningsnivå: %1$s (Gratis).</string>
+    <string name="setup_confirm_bullet_gambling">Spelsajter blockeras på den här telefonen.</string>
+    <string name="setup_confirm_bullet_extras">Även blockerat: %1$s.</string>
+    <string name="setup_confirm_bullet_light">Ingen konfiguration som enhetsägare. Du kan stänga av skyddet eller avinstallera när som helst.</string>
+    <string name="setup_confirm_bullet_standard">Ingen konfiguration som enhetsägare. Ändringar i appen kräver upplåsning, och du kan uppgradera till Strikt när som helst.</string>
+    <string name="setup_confirm_bullet_strict">KeepTomorrow kan inte avinstalleras eller stoppas. Felsäkert läge, fabriksåterställning, andra VPN-tjänster och Privat DNS blockeras.</string>
+    <string name="setup_confirm_bullet_unlock">För att låsa upp, nedgradera eller ta bort låset krävs %1$s.</string>
+    <string name="setup_confirm_bullet_emails_on">%1$s får e-post om låset när mottagaren har bekräftat.</string>
+    <string name="setup_confirm_bullet_emails_off">Ingen får e-post om låset.</string>
+
+    <string name="approval_trusted">din betrodda persons PIN-kod, eller %1$d dagars väntetid om du inte får tag på personen</string>
+    <string name="approval_waiting">%1$d dagars väntetid efter att du bett om upplåsning</string>
+
+    <!-- Home screen -->
+    <string name="home_title_problems">Inte helt skyddad</string>
+    <string name="home_title_starting">Startar skyddet…</string>
+    <string name="home_title_protected">Skyddad</string>
+    <string name="home_allow_vpn">Tillåt VPN-åtkomst</string>
+    <string name="home_upgrade_level">Uppgradera begränsningsnivå</string>
+    <string name="home_turn_off">Stäng av skyddet</string>
+    <string name="home_upgrade_strict">Uppgradera till Strikt</string>
+    <string name="home_unlock_options">Upplåsningsalternativ</string>
+    <string name="home_report_site">Rapportera en felaktigt blockerad webbplats</string>
+    <string name="home_status_filtering">Spelsajter blockeras på den här telefonen. Begränsningsnivå: %1$s.</string>
+    <string name="home_status_starting">Begränsningsnivå: %1$s. Om skyddet inte startar inom en minut, starta om telefonen.</string>
+    <string name="home_play_strict_note">Strikt läge (enhetsägare) finns inte i versionen på Google Play. Läs mer på keeptomorrow.app.</string>
+    <string name="home_problems_heading">Vissa delar av skyddet saknas:</string>
+    <string name="home_proxy_warning">En proxy är inställd för det här nätverket. KeepTomorrow blockerar den eftersom den skulle kunna kringgå filtret.</string>
+    <string name="home_private_dns_warning">Privat DNS (%1$s) är aktiverat i Android-inställningarna. Det kan hindra webbplatser från att laddas eller kringgå filtret. Ställ in Privat DNS på Automatisk eller Av.</string>
+    <string name="home_also_block">Blockera även</string>
+    <string name="home_category_locked_toast">För att stänga av den krävs upplåsning först.</string>
+    <string name="home_categories_locked_note">För att låsa upp, nedgradera eller stänga av en kategori krävs %1$s.</string>
+    <string name="home_categories_light_note">På nivån Lätt kan du stänga av kategorier, stänga av skyddet eller uppgradera när som helst.</string>
+    <string name="home_locked_note">För att låsa upp eller nedgradera krävs %1$s.</string>
+    <string name="home_light_note">På nivån Lätt kan du stänga av skyddet eller uppgradera till en striktare nivå när som helst.</string>
+    <string name="home_confirm_category_title">Blockera %1$s?</string>
+    <string name="home_confirm_category_text">För att stänga av kategorin senare krävs %1$s.</string>
+    <string name="home_turn_off_title">Stänga av skyddet?</string>
+    <string name="home_turn_off_text">Spelsajter blockeras inte längre, och du kan avinstallera KeepTomorrow.</string>
+    <string name="home_turn_off_done">Skyddet är av.</string>
+
+    <plurals name="paused_gambling_apps">
+        <item quantity="one">%1$d spelapp är pausad på den här telefonen.</item>
+        <item quantity="other">%1$d spelappar är pausade på den här telefonen.</item>
+    </plurals>
+
+    <!-- App guard (Play edition) -->
+    <string name="guard_heading">Appskydd</string>
+    <string name="guard_state_off">Av. Slå på det för att stänga spelappar så fort de öppnas.</string>
+    <string name="guard_state_on_switches">På. Det stänger spelappar samt de skärmar som kan stänga av KeepTomorrow.</string>
+    <string name="guard_state_on_apps">På. Det stänger spelappar så fort de öppnas.</string>
+    <string name="guard_turn_on">Slå på appskyddet</string>
+    <string name="guard_dialog_title">Slå på appskyddet?</string>
+    <string name="guard_dialog_text">KeepTomorrow använder Androids tillgänglighetstjänst för att se vilken app som öppnas. Om det är en känd spelapp stänger KeepTomorrow den. På nivån Standard stänger den även skärmarna där man kan avinstallera KeepTomorrow eller stänga av dess VPN eller appskyddet, tills du låser upp.\n\nDen läser bara namnet på appen som öppnas och texten på dessa få inställningsskärmar. Ingenting sparas eller lämnar din telefon.\n\nVissa bankappar blockerar inloggning medan en tillgänglighetstjänst är på. Om din gör det kan du låta appskyddet vara av; blockering av webbplatser fungerar ändå.\n\nAktivera KeepTomorrow på nästa skärm.</string>
+
+    <!-- Trusted person email status -->
+    <string name="trusted_heading">Betrodd person</string>
+    <string name="trusted_sending">Skickar e-post till %1$s för bekräftelse…</string>
+    <string name="trusted_waiting">Vi har skickat e-post till %1$s. Väntar på bekräftelse.</string>
+    <string name="trusted_confirmed">%1$s får e-post om låset.</string>
+    <string name="trusted_stopped">%1$s får ingen e-post om låset: mottagaren stoppade utskicken eller bekräftade inte inom 7 dagar.</string>
+    <string name="trusted_limited">För många bekräftelsemejl har skickats idag. Vi försöker igen imorgon.</string>
+    <string name="trusted_not_sent">E-postmeddelandet till %1$s kunde inte skickas. Vi fortsätter försöka.</string>
+    <string name="trusted_resend">Skicka bekräftelsemejlet igen</string>
+
+    <!-- Report wrongly blocked site -->
+    <string name="report_title">Rapportera en felaktigt blockerad webbplats</string>
+    <string name="report_send">Skicka rapport</string>
+    <string name="report_sent">Tack. Vi kontrollerar den.</string>
+    <string name="report_failed">Det gick inte att skicka rapporten. Försök igen senare.</string>
+    <string name="report_intro">Berätta vilken webbplats som har blockerats av misstag så rättar vi listan för alla.</string>
+    <string name="report_field_label">Webbplats, till exempel example.com</string>
+    <string name="report_privacy">Endast webbplatsens namn skickas, och vår server sparar inga IP-adresser.</string>
+
+    <!-- Unlock screen -->
+    <string name="unlock_title">Lås upp</string>
+    <string name="unlock_lapsed">Din upplåsning användes inte inom %1$d dagar och har därför löpt ut.</string>
+    <string name="unlock_cant_reach">Får du inte tag på din betrodda person?</string>
+    <string name="unlock_wrong_pin">Fel PIN.</string>
+    <string name="unlock_try_later">För många felaktiga försök. Försök igen om %1$s.</string>
+    <string name="unlock_wait_intro">Be om upplåsning. Den öppnas om %1$d dagar och är sedan öppen i %2$d dagar.</string>
+    <string name="unlock_request">Be om upplåsning</string>
+    <string name="unlock_pending">Du har bett om upplåsning. Den öppnas om %1$s, %2$s.</string>
+    <string name="unlock_cancel_request">Avbryt begäran</string>
+
+    <string name="unlocked_title">Upplåst</string>
+    <string name="unlocked_intro">Välj en sak att göra. Efter det låser KeepTomorrow igen.</string>
+    <string name="unlocked_maintenance">Tillåt utvecklaralternativ i 1 timme</string>
+    <string name="unlocked_maintenance_done">Utvecklaralternativ är tillåtna i 1 timme.</string>
+    <string name="unlocked_clear_categories">Stäng av de extra kategorierna</string>
+    <string name="unlocked_clear_categories_done">Extra kategorier är av.</string>
+    <string name="unlocked_change_level">Ändra begränsningsnivå</string>
+    <string name="unlocked_change_mode">Ändra vem som kan låsa upp</string>
+    <string name="unlocked_remove">Ta bort låset</string>
+    <string name="unlocked_downgrade_action">Byt till %1$s</string>
+    <string name="unlocked_downgrade_done">Bytte till %1$s.</string>
+    <string name="unlocked_downgrade_intro">Välj en lättare nivå. Efter den här ändringen låser KeepTomorrow igen (eller byter till filterläget Lätt).</string>
+    <string name="unlocked_remove_title">Ta bort låset?</string>
+    <string name="unlocked_remove_text">Spelsajter blockeras inte längre och KeepTomorrow kan avinstalleras.</string>
+    <string name="unlocked_remove_done">Låset är borttaget. Du kan avinstallera KeepTomorrow nu.</string>
+    <string name="unlocked_remove_keep_online">Behåll KeepTomorrow installerat tills telefonen är online igen, så att din betrodda person meddelas.</string>
+
+    <!-- Strict phone setup -->
+    <string name="phone_setup_needs_pc_title">Den här telefonen behöver en dator</string>
+    <string name="phone_setup_needs_pc_body">Installation utan dator kräver Android 11 eller senare. Den här telefonen har en äldre version.</string>
+    <string name="phone_setup_wifi_title">Anslut till Wi-Fi</string>
+    <string name="phone_setup_wifi_action">Öppna Wi-Fi-inställningar</string>
+    <string name="phone_setup_wifi_body">Installationen använder en Android-funktion som bara fungerar över Wi-Fi. Vilket nätverk som helst duger, även ett utan internet.</string>
+    <string name="phone_setup_dev_title">Slå på utvecklaralternativ</string>
+    <string name="phone_setup_dev_action">Öppna telefoninfo</string>
+    <string name="phone_setup_dev_body">KeepTomorrow behöver en dold Android-inställning för att kunna skydda sig själv.</string>
+    <string name="phone_setup_dev_step1">Tryck på \"Öppna telefoninfo\".</string>
+    <string name="phone_setup_dev_step2">Tryck på \"Versionsnummer\" 7 gånger. På Samsung trycker du först på \"Programvaruinformation\".</string>
+    <string name="phone_setup_dev_step3">Ange ditt skärmlås om du blir tillfrågad och kom sedan tillbaka hit.</string>
+    <string name="phone_setup_wireless_title">Slå på Trådlös felsökning</string>
+    <string name="phone_setup_wireless_action">Öppna utvecklaralternativ</string>
+    <string name="phone_setup_wireless_step1">Tryck på \"Öppna utvecklaralternativ\".</string>
+    <string name="phone_setup_wireless_step2">Leta upp \"Trådlös felsökning\" och slå på den.</string>
+    <string name="phone_setup_wireless_step3">Tryck på \"Tillåt\" för det här nätverket och kom sedan tillbaka hit.</string>
+    <string name="phone_setup_wireless_body">KeepTomorrow använder den en gång för att ge sig själv de rättigheter som behövs. När låset är på stängs den av.</string>
+    <string name="phone_setup_pair_title">Parkoppla med en kod</string>
+    <string name="phone_setup_pair_step1">Öppna \"Trådlös felsökning\" och tryck på \"Parkoppla enhet med parkopplingskod\".</string>
+    <string name="phone_setup_pair_step2">Dra ner aviseringarna. Tryck på \"Ange parkopplingskod\" på aviseringen från KeepTomorrow.</string>
+    <string name="phone_setup_pair_step3">Skriv in den 6-siffriga koden. Ha koden kvar på skärmen tills KeepTomorrow visar \"Parkopplad\".</string>
+    <string name="phone_setup_accounts_title">Ta bort konton tillfälligt</string>
+    <string name="phone_setup_accounts_action">Öppna konton</string>
+    <string name="phone_setup_accounts_body">Android tillåter bara den här installationen när telefonen inte har några konton eller extra användare. Ta bort följande:</string>
+    <string name="phone_setup_accounts_reassure">Dina data finns kvar i respektive konto. Du kan logga in igen direkt efter installationen.</string>
+    <string name="phone_setup_failed_title">Det fungerade inte</string>
+    <string name="phone_setup_working_title">Konfigurerar</string>
+    <string name="phone_setup_working_default">Ett ögonblick…</string>
+    <string name="phone_setup_working_pairing">Parkopplar…</string>
+    <string name="phone_setup_working_connecting">Ansluter…</string>
+    <string name="phone_setup_working_setting_up">Konfigurerar…</string>
+    <string name="phone_setup_err_code_format">Parkopplingskoden har 6 siffror. Skriv in den igen.</string>
+    <string name="phone_setup_err_no_pairing_screen">Hittade inte parkopplingsskärmen. Öppna den igen och ange den nya koden.</string>
+    <string name="phone_setup_err_pairing_failed">Parkopplingen fungerade inte. Kontrollera koden och försök igen.</string>
+    <string name="phone_setup_err_wireless_unresponsive">Trådlös felsökning svarar inte. Stäng av den och slå på den igen.</string>
+    <string name="phone_setup_err_refused">Android nekade installationen.</string>
+
+    <string name="notifications_title">Tillåt aviseringar</string>
+    <string name="notifications_body1">Under installationen skriver du in en kod i en avisering från KeepTomorrow.</string>
+    <string name="notifications_body2">Senare visar en avisering att telefonen är skyddad.</string>
+
+    <!-- Notifications and protection warnings -->
+    <string name="channel_protection">Skydd</string>
+    <string name="channel_protection_alerts">Skyddsvarningar</string>
+    <string name="channel_setup">Installation</string>
+    <string name="notice_on_title">KeepTomorrow är på</string>
+    <string name="notice_on_text">Spelsajter blockeras på den här telefonen.</string>
+    <string name="notice_off_title">KeepTomorrow-skyddet är av</string>
+    <string name="notice_off_text">Tryck för att återuppta blockeringen av spel.</string>
+    <string name="notice_pair_action">Ange parkopplingskod</string>
+    <string name="notice_pair_input_label">6-siffrig kod</string>
+    <string name="notice_pair_title">Ange parkopplingskoden</string>
+    <string name="notice_pair_text">I Trådlös felsökning trycker du på \"Parkoppla enhet med parkopplingskod\" och skriver in koden här.</string>
+    <string name="notice_paired_title">Parkopplad</string>
+    <string name="notice_paired_text">Tryck för att fortsätta i KeepTomorrow.</string>
+
+    <string name="problem_device_owner_inactive">Skyddet som enhetsägare är inte aktivt.</string>
+    <string name="problem_vpn_permission_off">VPN-behörigheten är avstängd. Tillåt VPN-åtkomst för att återuppta blockeringen.</string>
+    <string name="problem_filter_error">Filter: %1$s</string>
+</resources>

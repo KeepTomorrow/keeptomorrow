@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common actions and labels -->
+    <string name="action_continue">Doorgaan</string>
+    <string name="action_cancel">Annuleren</string>
+    <string name="action_agree">Akkoord</string>
+    <string name="action_not_now">Niet nu</string>
+    <string name="action_check_again">Opnieuw controleren</string>
+    <string name="action_try_again">Opnieuw proberen</string>
+    <string name="action_block">Blokkeren</string>
+    <string name="action_turn_off">Uitschakelen</string>
+    <string name="action_remove">Verwijderen</string>
+    <string name="action_unlock">Ontgrendelen</string>
+    <string name="label_yes">Ja</string>
+    <string name="label_dash">-</string>
+    <string name="label_pin">PIN</string>
+    <string name="label_pin_again">PIN herhalen</string>
+    <string name="label_version">Versie %1$s</string>
+    <string name="language_title">Taal</string>
+    <string name="language_search">Taal zoeken...</string>
+    <string name="language_empty">Geen overeenkomende taal</string>
+
+    <!-- List formatting -->
+    <string name="list_pair">%1$s en %2$s</string>
+    <string name="list_last">%1$s en %2$s</string>
+    <string name="duration_join">%1$s, %2$s</string>
+
+    <!-- Durations (plurals) -->
+    <plurals name="duration_days">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dagen</item>
+    </plurals>
+    <plurals name="duration_hours">
+        <item quantity="one">%1$d uur</item>
+        <item quantity="other">%1$d uur</item>
+    </plurals>
+    <plurals name="duration_minutes">
+        <item quantity="one">%1$d minuut</item>
+        <item quantity="other">%1$d minuten</item>
+    </plurals>
+    <plurals name="duration_seconds">
+        <item quantity="one">%1$d seconde</item>
+        <item quantity="other">%1$d seconden</item>
+    </plurals>
+
+    <!-- Optional categories -->
+    <string name="category_crypto_title">Cryptohandel</string>
+    <string name="category_crypto_phrase">cryptohandel</string>
+    <string name="category_crypto_desc">Beurzen, handelsapps en memecoinsites.</string>
+    <string name="category_trading_title">Aandelen-, CFD- en forexhandel</string>
+    <string name="category_trading_phrase">aandelen- en forexhandel</string>
+    <string name="category_trading_desc">Brokers, CFD- en forexplatformen, prop-trading-challenges.</string>
+    <string name="category_skins_title">Skinhandelsmarkten</string>
+    <string name="category_skins_phrase">skinmarkten</string>
+    <string name="category_skins_desc">Marktplaatsen voor gameskins. Steam zelf blijft toegestaan.</string>
+
+    <!-- Restriction levels -->
+    <string name="level_light">Licht</string>
+    <string name="level_standard">Standaard</string>
+    <string name="level_strict">Strikt</string>
+    <string name="level_light_summary">Eenvoudig lokaal VPN-filter. Geen accounts verwijderen of koppelen, en je kunt het op elk moment uitschakelen of verwijderen.</string>
+    <string name="level_standard_summary">Lokaal VPN-filter met 7 dagen wachttijd of PIN van een vertrouwenspersoon en optionele e-mailmeldingen, zonder instelling als apparaateigenaar.</string>
+    <string name="level_strict_summary">Volledige vergrendeling als apparaateigenaar. Blokkeert verwijderen, Veilige modus, fabrieksinstellingen herstellen, wijzigingen aan Privé-DNS en omzeilingsapps.</string>
+    <string name="level_col_protection">Bescherming</string>
+    <string name="level_sub_direct">Direct</string>
+    <string name="level_sub_free">Gratis</string>
+    <string name="level_sub_locked">Vergrendeld</string>
+    <string name="level_row_sites">700.000+ goksites geblokkeerd</string>
+    <string name="level_row_categories">Extra categorieën (crypto, handel, skins)</string>
+    <string name="level_row_no_accounts">Geen accounts verwijderen of koppelen</string>
+    <string name="level_row_unlock">7 dagen wachttijd of PIN van vertrouwenspersoon</string>
+    <string name="level_row_alerts">E-mailmeldingen voor vertrouwenspersoon</string>
+    <string name="level_row_strict">Blokkeert verwijderen, Veilige modus &amp; Privé-DNS</string>
+    <string name="level_row_bypass">Pauzeert omzeilingsapps (Tor, Opera enz.)</string>
+    <string name="level_play_strict_note">De modus Strikt gebruikt Android-rechten als apparaateigenaar, die niet beschikbaar zijn in de Google Play-versie. Meer informatie op keeptomorrow.app.</string>
+
+    <!-- Welcome screen -->
+    <string name="welcome_intro">Een gratis zelfuitsluitingstool voor gokken. Deze blokkeert goksites op deze telefoon, in elke browser en app.</string>
+    <string name="welcome_blocks_heading">Wat wordt geblokkeerd</string>
+    <string name="welcome_blocks_gambling">Casino\'s, weddenschappen, loterijen en sites voor case-opening en skingokken.</string>
+    <string name="welcome_blocks_extras">%1$s Als je wilt, ook %2$s.</string>
+    <string name="welcome_levels_heading">Kies je beperkingsniveau</string>
+    <string name="welcome_levels_body">Kies Licht voor een eenvoudig filter, Standaard voor een PIN of 7 dagen wachttijd zonder accounts te verwijderen, of Strikt voor een volledige vergrendeling als apparaateigenaar.</string>
+    <string name="welcome_levels_free">Elk niveau is gratis. Je kunt op elk moment verhogen naar een strikter niveau; verlagen vereist je ontgrendeling.</string>
+    <string name="welcome_private_heading">Privé</string>
+    <string name="welcome_private_body">Het filter draait op deze telefoon. Wat je opzoekt wordt nooit naar ons gestuurd.</string>
+    <string name="welcome_agree">Dit is mijn eigen telefoon en ik begrijp hoe KeepTomorrow werkt.</string>
+
+    <!-- Level chooser and upgrades -->
+    <string name="choose_level_title">Kies je beperkingsniveau</string>
+    <string name="upgrade_level_title">Beperkingsniveau verhogen</string>
+    <string name="choose_level_continue">Doorgaan met %1$s</string>
+    <string name="choose_level_intro">Veeg of tik op een kolom om niveaus te vergelijken. Elk niveau is gratis. Je kunt later altijd verhogen; verlagen vereist een ontgrendeling.</string>
+    <string name="upgrade_level_intro">Je kunt altijd direct naar een strikter niveau gaan. Later verlagen vereist een ontgrendeling.</string>
+    <string name="toast_upgraded_strict">Verhoogd naar Strikt.</string>
+
+    <!-- Lock setup -->
+    <string name="setup_mode_title">Wie kan het ontgrendelen?</string>
+    <string name="setup_mode_trusted_title">Een vertrouwenspersoon</string>
+    <string name="setup_mode_trusted_desc">Iemand die je vertrouwt kiest een PIN en alleen die persoon kan het ontgrendelen. Als je diegene niet kunt bereiken, kun je toch een ontgrendeling aanvragen; die gaat na %1$d dagen open.</string>
+    <string name="setup_mode_waiting_title">Een wachttijd</string>
+    <string name="setup_mode_waiting_desc">Niemand anders is betrokken. Je kunt op elk moment een ontgrendeling aanvragen; die gaat na %1$d dagen open.</string>
+
+    <string name="setup_pin_title">Geef de telefoon aan je vertrouwenspersoon</string>
+    <string name="setup_pin_save">PIN opslaan</string>
+    <string name="setup_pin_desc">Kies een PIN van minimaal %1$d cijfers en typ deze twee keer in. Houd de PIN voor jezelf.</string>
+    <string name="setup_pin_too_short">Minimaal %1$d cijfers.</string>
+    <string name="setup_pin_mismatch">De PIN\'s komen niet overeen.</string>
+
+    <string name="setup_email_title">Je vertrouwenspersoon e-mailen?</string>
+    <string name="setup_email_skip">Niemand e-mailen</string>
+    <string name="setup_email_intro">Als je wilt, stuurt KeepTomorrow diegene een e-mail wanneer je zonder hun PIN een ontgrendeling aanvraagt, wanneer de vergrendeling wordt verwijderd, wanneer deze telefoon niet meer incheckt of wanneer de bescherming langer dan ongeveer 6 uur uit stond. Nooit over wat je bekijkt.</string>
+    <string name="setup_email_label">Hun e-mailadres</string>
+    <string name="setup_email_invalid">Dat is geen geldig e-mailadres.</string>
+    <string name="setup_name_label">Je voornaam (optioneel)</string>
+    <string name="setup_name_hint">Wordt in e-mails getoond zodat ze weten over wie het gaat.</string>
+    <string name="setup_name_invalid">Alleen letters, spaties, koppeltekens en apostrofs, maximaal 40 tekens.</string>
+    <string name="setup_email_consent">Ik ga ermee akkoord dat deze telefoon het e-mailadres van mijn vertrouwenspersoon, mijn voornaam als ik die heb opgegeven, de vergrendelingsstatus en een dagelijkse check-in met hoe lang de bescherming uit stond naar de server van KeepTomorrow stuurt. Die mailt hen wanneer een ontgrendeling wordt aangevraagd, de vergrendeling wordt verwijderd, check-ins stoppen of de bescherming urenlang uit stond. Hierdoor ziet KeepTomorrow dat ik een zelfuitsluitingstool gebruik.</string>
+    <string name="setup_email_withdraw">Om dit later in te trekken, wijzig je wie kan ontgrendelen of verwijder je de vergrendeling. Meer op keeptomorrow.app/privacy.</string>
+
+    <string name="setup_categories_title">Meer blokkeren?</string>
+    <string name="setup_categories_intro">Gokken wordt altijd geblokkeerd. Deze categorieën zijn optioneel. Je kunt ze later op elk moment inschakelen.</string>
+    <string name="setup_categories_locked_note">Zodra de vergrendeling actief is, vereist uitschakelen %1$s.</string>
+    <string name="setup_categories_light_note">Op niveau Licht kun je deze op elk moment in- of uitschakelen.</string>
+
+    <string name="setup_confirm_title_lock">Klaar om te vergrendelen</string>
+    <string name="setup_confirm_title_light">Klaar om te beschermen</string>
+    <string name="setup_confirm_action_light">Bescherming Licht inschakelen</string>
+    <string name="setup_confirm_action_upgrade">Verhogen naar %1$s</string>
+    <string name="setup_confirm_action_lock">Nu vergrendelen</string>
+    <string name="setup_confirm_done_locked">Vergrendeld.</string>
+    <string name="setup_confirm_done_light">Bescherming Licht is ingeschakeld.</string>
+    <string name="setup_confirm_vpn_needed">Sta VPN-toestemming toe zodat KeepTomorrow goksites kan blokkeren.</string>
+    <string name="setup_confirm_bullet_level">Beperkingsniveau: %1$s (Gratis).</string>
+    <string name="setup_confirm_bullet_gambling">Goksites worden op deze telefoon geblokkeerd.</string>
+    <string name="setup_confirm_bullet_extras">Ook geblokkeerd: %1$s.</string>
+    <string name="setup_confirm_bullet_light">Geen instelling als apparaateigenaar. Je kunt de bescherming op elk moment uitschakelen of de app verwijderen.</string>
+    <string name="setup_confirm_bullet_standard">Geen instelling als apparaateigenaar. Wijzigingen in de app vereisen je ontgrendeling en je kunt op elk moment verhogen naar Strikt.</string>
+    <string name="setup_confirm_bullet_strict">KeepTomorrow kan niet worden verwijderd of gestopt. Veilige modus, fabrieksinstellingen herstellen, andere VPN\'s en Privé-DNS worden geblokkeerd.</string>
+    <string name="setup_confirm_bullet_unlock">Ontgrendelen, het niveau verlagen of de vergrendeling verwijderen vereist %1$s.</string>
+    <string name="setup_confirm_bullet_emails_on">%1$s ontvangt e-mails over de vergrendeling na bevestiging.</string>
+    <string name="setup_confirm_bullet_emails_off">Niemand ontvangt e-mails over de vergrendeling.</string>
+
+    <string name="approval_trusted">de PIN van je vertrouwenspersoon, of een wachttijd van %1$d dagen als je diegene niet kunt bereiken</string>
+    <string name="approval_waiting">een wachttijd van %1$d dagen nadat je dit aanvraagt</string>
+
+    <!-- Home screen -->
+    <string name="home_title_problems">Niet volledig beschermd</string>
+    <string name="home_title_starting">Bescherming starten…</string>
+    <string name="home_title_protected">Beschermd</string>
+    <string name="home_allow_vpn">VPN-toegang toestaan</string>
+    <string name="home_upgrade_level">Beperkingsniveau verhogen</string>
+    <string name="home_turn_off">Bescherming uitschakelen</string>
+    <string name="home_upgrade_strict">Verhogen naar Strikt</string>
+    <string name="home_unlock_options">Ontgrendelopties</string>
+    <string name="home_report_site">Ten onrechte geblokkeerde site melden</string>
+    <string name="home_status_filtering">Goksites worden op deze telefoon geblokkeerd. Beperkingsniveau: %1$s.</string>
+    <string name="home_status_starting">Beperkingsniveau: %1$s. Als de bescherming niet binnen een minuut start, herstart dan je telefoon.</string>
+    <string name="home_play_strict_note">De modus Strikt (apparaateigenaar) is niet beschikbaar in de Google Play-versie. Meer informatie op keeptomorrow.app.</string>
+    <string name="home_problems_heading">Een deel van de bescherming ontbreekt:</string>
+    <string name="home_proxy_warning">Voor dit netwerk is een proxy ingesteld. KeepTomorrow blokkeert deze, omdat die het filter zou kunnen omzeilen.</string>
+    <string name="home_private_dns_warning">Privé-DNS (%1$s) staat aan in de Android-instellingen. Hierdoor kunnen sites niet laden of het filter omzeilen. Zet Privé-DNS op Automatisch of Uit.</string>
+    <string name="home_also_block">Ook blokkeren</string>
+    <string name="home_category_locked_toast">Voor uitschakelen is eerst een ontgrendeling nodig.</string>
+    <string name="home_categories_locked_note">Ontgrendelen, het niveau verlagen of een categorie uitschakelen vereist %1$s.</string>
+    <string name="home_categories_light_note">Op niveau Licht kun je op elk moment categorieën uitschakelen, bescherming uitzetten of het niveau verhogen.</string>
+    <string name="home_locked_note">Ontgrendelen of het niveau verlagen vereist %1$s.</string>
+    <string name="home_light_note">Op niveau Licht kun je op elk moment bescherming uitschakelen of verhogen naar een strikter niveau.</string>
+    <string name="home_confirm_category_title">Wil je %1$s blokkeren?</string>
+    <string name="home_confirm_category_text">Later uitschakelen vereist %1$s.</string>
+    <string name="home_turn_off_title">Bescherming uitschakelen?</string>
+    <string name="home_turn_off_text">Goksites worden dan niet meer geblokkeerd en je kunt KeepTomorrow verwijderen.</string>
+    <string name="home_turn_off_done">Bescherming is uitgeschakeld.</string>
+
+    <plurals name="paused_gambling_apps">
+        <item quantity="one">%1$d gokapp is gepauzeerd op deze telefoon.</item>
+        <item quantity="other">%1$d gokapps zijn gepauzeerd op deze telefoon.</item>
+    </plurals>
+
+    <!-- App guard (Play edition) -->
+    <string name="guard_heading">App-bewaker</string>
+    <string name="guard_state_off">Uit. Schakel in om gokapps te sluiten zodra ze worden geopend.</string>
+    <string name="guard_state_on_switches">Aan. Sluit gokapps en de schermen waarmee KeepTomorrow uitgeschakeld kan worden.</string>
+    <string name="guard_state_on_apps">Aan. Sluit gokapps zodra ze worden geopend.</string>
+    <string name="guard_turn_on">App-bewaker inschakelen</string>
+    <string name="guard_dialog_title">App-bewaker inschakelen?</string>
+    <string name="guard_dialog_text">KeepTomorrow gebruikt de Toegankelijkheidsservice van Android om te zien welke app wordt geopend. Als het een bekende gokapp is, sluit KeepTomorrow deze. Op niveau Standaard sluit de app ook de schermen waarmee je KeepTomorrow kunt verwijderen of de VPN of app-bewaker kunt uitschakelen, totdat je ontgrendelt.\n\nAlleen de naam van de geopende app en de tekst van die paar instellingenschermen worden gelezen. Er wordt niets opgeslagen en niets verlaat je telefoon.\n\nSommige bankapps blokkeren het inloggen zolang een toegankelijkheidsservice actief is. Als dat bij jouw bank zo is, laat de app-bewaker dan uit; het blokkeren van websites werkt ook zonder.\n\nSchakel op het volgende scherm KeepTomorrow in.</string>
+
+    <!-- Trusted person email status -->
+    <string name="trusted_heading">Vertrouwenspersoon</string>
+    <string name="trusted_sending">Bevestigingsmail sturen naar %1$s…</string>
+    <string name="trusted_waiting">We hebben %1$s gemaild. Wachten op bevestiging.</string>
+    <string name="trusted_confirmed">%1$s ontvangt e-mails over de vergrendeling.</string>
+    <string name="trusted_stopped">%1$s ontvangt geen e-mails over de vergrendeling: ze zijn stopgezet of niet binnen 7 dagen bevestigd.</string>
+    <string name="trusted_limited">Er zijn vandaag te veel bevestigingsmails verstuurd. We proberen het morgen opnieuw.</string>
+    <string name="trusted_not_sent">De e-mail naar %1$s kon niet worden verzonden. We blijven het proberen.</string>
+    <string name="trusted_resend">Bevestigingsmail opnieuw sturen</string>
+
+    <!-- Report wrongly blocked site -->
+    <string name="report_title">Ten onrechte geblokkeerde site melden</string>
+    <string name="report_send">Melding versturen</string>
+    <string name="report_sent">Bedankt. We kijken ernaar.</string>
+    <string name="report_failed">De melding kon niet worden verzonden. Probeer het later opnieuw.</string>
+    <string name="report_intro">Laat ons weten welke site per ongeluk is geblokkeerd, dan passen we de lijst voor iedereen aan.</string>
+    <string name="report_field_label">Site, bijvoorbeeld example.com</string>
+    <string name="report_privacy">Alleen de naam van de site wordt verzonden en onze server bewaart geen IP-adressen.</string>
+
+    <!-- Unlock screen -->
+    <string name="unlock_title">Ontgrendelen</string>
+    <string name="unlock_lapsed">Je ontgrendeling is niet binnen %1$d dagen gebruikt en is daarom verlopen.</string>
+    <string name="unlock_cant_reach">Kun je je vertrouwenspersoon niet bereiken?</string>
+    <string name="unlock_wrong_pin">Onjuiste PIN.</string>
+    <string name="unlock_try_later">Te veel onjuiste pogingen. Probeer het over %1$s opnieuw.</string>
+    <string name="unlock_wait_intro">Vraag een ontgrendeling aan. Deze gaat over %1$d dagen open en blijft daarna %2$d dagen open.</string>
+    <string name="unlock_request">Ontgrendeling aanvragen</string>
+    <string name="unlock_pending">Je hebt een ontgrendeling aangevraagd. Deze gaat open over %1$s, op %2$s.</string>
+    <string name="unlock_cancel_request">Aanvraag annuleren</string>
+
+    <string name="unlocked_title">Ontgrendeld</string>
+    <string name="unlocked_intro">Kies één actie. Daarna vergrendelt KeepTomorrow opnieuw.</string>
+    <string name="unlocked_maintenance">Opties voor ontwikkelaars 1 uur toestaan</string>
+    <string name="unlocked_maintenance_done">Opties voor ontwikkelaars zijn 1 uur toegestaan.</string>
+    <string name="unlocked_clear_categories">Extra categorieën uitschakelen</string>
+    <string name="unlocked_clear_categories_done">Extra categorieën zijn uitgeschakeld.</string>
+    <string name="unlocked_change_level">Beperkingsniveau wijzigen</string>
+    <string name="unlocked_change_mode">Wijzigen wie kan ontgrendelen</string>
+    <string name="unlocked_remove">Vergrendeling verwijderen</string>
+    <string name="unlocked_downgrade_action">Overstappen naar %1$s</string>
+    <string name="unlocked_downgrade_done">Overgestapt naar %1$s.</string>
+    <string name="unlocked_downgrade_intro">Kies een lichter niveau. Na deze wijziging vergrendelt KeepTomorrow opnieuw (of schakelt het over naar de filtermodus Licht).</string>
+    <string name="unlocked_remove_title">Vergrendeling verwijderen?</string>
+    <string name="unlocked_remove_text">Goksites worden dan niet meer geblokkeerd en KeepTomorrow kan worden verwijderd.</string>
+    <string name="unlocked_remove_done">De vergrendeling is verwijderd. Je kunt KeepTomorrow nu verwijderen.</string>
+    <string name="unlocked_remove_keep_online">Laat KeepTomorrow geïnstalleerd totdat de app online is geweest, zodat je vertrouwenspersoon bericht krijgt.</string>
+
+    <!-- Strict phone setup -->
+    <string name="phone_setup_needs_pc_title">Deze telefoon heeft een computer nodig</string>
+    <string name="phone_setup_needs_pc_body">Instellen zonder computer vereist Android 11 of nieuwer. Deze telefoon heeft een oudere versie.</string>
+    <string name="phone_setup_wifi_title">Verbind met Wi-Fi</string>
+    <string name="phone_setup_wifi_action">Wi-Fi-instellingen openen</string>
+    <string name="phone_setup_wifi_body">De installatie gebruikt een Android-functie die alleen via Wi-Fi werkt. Elk netwerk werkt, ook zonder internet.</string>
+    <string name="phone_setup_dev_title">Opties voor ontwikkelaars inschakelen</string>
+    <string name="phone_setup_dev_action">Telefooninfo openen</string>
+    <string name="phone_setup_dev_body">KeepTomorrow heeft een verborgen Android-instelling nodig om zichzelf te beschermen.</string>
+    <string name="phone_setup_dev_step1">Tik op \"Telefooninfo openen\".</string>
+    <string name="phone_setup_dev_step2">Tik 7 keer op \"Build-nummer\". Tik op Samsung eerst op \"Softwaregegevens\".</string>
+    <string name="phone_setup_dev_step3">Voer je schermvergrendeling in als daarom wordt gevraagd en kom daarna hier terug.</string>
+    <string name="phone_setup_wireless_title">Draadloze foutopsporing inschakelen</string>
+    <string name="phone_setup_wireless_action">Opties voor ontwikkelaars openen</string>
+    <string name="phone_setup_wireless_step1">Tik op \"Opties voor ontwikkelaars openen\".</string>
+    <string name="phone_setup_wireless_step2">Zoek \"Draadloze foutopsporing\" en zet dit aan.</string>
+    <string name="phone_setup_wireless_step3">Tik op \"Toestaan\" voor dit netwerk en kom daarna hier terug.</string>
+    <string name="phone_setup_wireless_body">KeepTomorrow gebruikt dit eenmalig om zichzelf de nodige rechten te geven. Zodra de vergrendeling aan staat, wordt het weer uitgeschakeld.</string>
+    <string name="phone_setup_pair_title">Koppelen met een code</string>
+    <string name="phone_setup_pair_step1">Open \"Draadloze foutopsporing\" en tik op \"Apparaat koppelen met koppelingscode\".</string>
+    <string name="phone_setup_pair_step2">Veeg de meldingen omlaag. Tik bij KeepTomorrow op \"Koppelingscode invoeren\".</string>
+    <string name="phone_setup_pair_step3">Typ de 6-cijferige code in. Laat de code op het scherm staan tot KeepTomorrow \"Gekoppeld\" meldt.</string>
+    <string name="phone_setup_accounts_title">Accounts tijdelijk verwijderen</string>
+    <string name="phone_setup_accounts_action">Accounts openen</string>
+    <string name="phone_setup_accounts_body">Android staat deze installatie alleen toe als er geen accounts of extra gebruikers op de telefoon staan. Verwijder deze:</string>
+    <string name="phone_setup_accounts_reassure">Je gegevens blijven bewaard in elk account. Direct na de installatie kun je weer inloggen.</string>
+    <string name="phone_setup_failed_title">Dat is niet gelukt</string>
+    <string name="phone_setup_working_title">Instellen</string>
+    <string name="phone_setup_working_default">Een moment…</string>
+    <string name="phone_setup_working_pairing">Koppelen…</string>
+    <string name="phone_setup_working_connecting">Verbinden…</string>
+    <string name="phone_setup_working_setting_up">Instellen…</string>
+    <string name="phone_setup_err_code_format">De koppelingscode bestaat uit 6 cijfers. Typ de code opnieuw in.</string>
+    <string name="phone_setup_err_no_pairing_screen">Het koppelingsscherm kon niet worden gevonden. Open het opnieuw en voer de nieuwe code in.</string>
+    <string name="phone_setup_err_pairing_failed">Koppelen is niet gelukt. Controleer de code en probeer het opnieuw.</string>
+    <string name="phone_setup_err_wireless_unresponsive">Draadloze foutopsporing reageert niet. Schakel het uit en weer in.</string>
+    <string name="phone_setup_err_refused">Android heeft de installatie geweigerd.</string>
+
+    <string name="notifications_title">Meldingen toestaan</string>
+    <string name="notifications_body1">Tijdens de installatie typ je een code in een melding van KeepTomorrow.</string>
+    <string name="notifications_body2">Later laat een melding zien dat de telefoon beschermd is.</string>
+
+    <!-- Notifications and protection warnings -->
+    <string name="channel_protection">Bescherming</string>
+    <string name="channel_protection_alerts">Beschermingsmeldingen</string>
+    <string name="channel_setup">Installatie</string>
+    <string name="notice_on_title">KeepTomorrow staat aan</string>
+    <string name="notice_on_text">Goksites worden op deze telefoon geblokkeerd.</string>
+    <string name="notice_off_title">KeepTomorrow-bescherming staat uit</string>
+    <string name="notice_off_text">Tik om het blokkeren van goksites te hervatten.</string>
+    <string name="notice_pair_action">Koppelingscode invoeren</string>
+    <string name="notice_pair_input_label">6-cijferige code</string>
+    <string name="notice_pair_title">Voer de koppelingscode in</string>
+    <string name="notice_pair_text">Tik bij Draadloze foutopsporing op \"Apparaat koppelen met koppelingscode\" en typ de code hier in.</string>
+    <string name="notice_paired_title">Gekoppeld</string>
+    <string name="notice_paired_text">Tik om door te gaan in KeepTomorrow.</string>
+
+    <string name="problem_device_owner_inactive">Bescherming als apparaateigenaar is niet actief.</string>
+    <string name="problem_vpn_permission_off">VPN-toestemming staat uit. Sta VPN-toegang toe om weer te blokkeren.</string>
+    <string name="problem_filter_error">Filter: %1$s</string>
+</resources>

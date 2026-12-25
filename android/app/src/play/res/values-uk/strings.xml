@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Закриває гральні застосунки</string>
+    <string name="guard_description">KeepTomorrow бачить, який застосунок відкривається. Якщо це відомий гральний застосунок, KeepTomorrow закриває його. На рівні «Стандарт» він також закриває екрани видалення KeepTomorrow чи вимкнення його VPN або цієї служби, доки ви не розблокуєте доступ. Нічого не зберігається і не покидає ваш телефон.</string>
+</resources>

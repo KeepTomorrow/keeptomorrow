@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Sluit gokapps</string>
+    <string name="guard_description">KeepTomorrow ziet welke app wordt geopend. Als het een bekende gokapp is, sluit KeepTomorrow deze. Op niveau Standaard sluit de app ook de schermen waarmee je KeepTomorrow kunt verwijderen of de VPN of deze service kunt uitschakelen, totdat je ontgrendelt. Er wordt niets opgeslagen en niets verlaat je telefoon.</string>
+</resources>

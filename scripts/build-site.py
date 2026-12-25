@@ -43,6 +43,8 @@ FOOTER_LANGS_RE = re.compile(r"\n?[ \t]*<!-- i18n:footer-langs -->.*?<!-- /i18n:
 
 DEFAULT_UI = {
     "langLabel": "Language",
+    "langSearchPlaceholder": "Search language...",
+    "langSearchEmpty": "No matching language",
     "whenTemplate": "Ask on {start} and you can unlock on {end}.",
     "lossesAria": "{amount} estimated lost to gambling worldwide today",
     "updatedJustNow": "Just now",
@@ -451,33 +453,57 @@ def build_hreflang_block(cfg: dict, filename: str) -> str:
     return "\n".join(lines)
 
 
-def build_lang_switcher(cfg: dict, current: dict, filename: str, lang_label: str) -> str:
+def build_lang_switcher(cfg: dict, current: dict, filename: str, ui: dict) -> str:
     route = page_route(filename)
+    lang_label = ui.get("langLabel", "Language")
+    search_ph = ui.get("langSearchPlaceholder", "Search language...")
+    search_empty = ui.get("langSearchEmpty", "No matching language")
     items = []
     for loc in cfg["locales"]:
         href = (loc["prefix"] + ("/" if route == "/" else route)) if loc["prefix"] else route
         cur = ' aria-current="page"' if loc["code"] == current["code"] else ""
-        items.append(f'          <a href="{href}" hreflang="{loc["code"]}" lang="{loc["code"]}"{cur}>{loc["name"]}</a>')
+        flag = loc.get("flag", loc["code"])
+        search_terms = html.escape(loc.get("search", f'{loc["name"]} {loc["code"]}'), quote=True)
+        items.append(
+            f'            <a href="{href}" hreflang="{loc["code"]}" lang="{loc["code"]}" data-search="{search_terms}"{cur}>'
+            f'<img class="flag" src="/flags/{flag}.svg" alt="" width="20" height="14">'
+            f'<span class="lang-name">{html.escape(loc["name"])}</span>'
+            f'<span class="lang-code">{loc["label"]}</span></a>'
+        )
     menu = "\n".join(items)
+    cur_flag = current.get("flag", current["code"])
     return (
         "      <!-- i18n:lang-switch -->\n"
         f'      <details class="lang-switch">\n'
-        f'        <summary aria-label="{html.escape(lang_label, quote=True)}">{current["label"]}</summary>\n'
+        f'        <summary aria-label="{html.escape(lang_label, quote=True)}">'
+        f'<img class="flag" src="/flags/{cur_flag}.svg" alt="" width="20" height="14">'
+        f'<span>{current["label"]}</span></summary>\n'
         f'        <div class="lang-menu">\n'
+        f'          <input type="search" class="lang-search" placeholder="{html.escape(search_ph, quote=True)}" '
+        f'aria-label="{html.escape(search_ph, quote=True)}" autocomplete="off" spellcheck="false">\n'
+        f'          <div class="lang-list">\n'
         f"{menu}\n"
+        f'            <p class="lang-empty" hidden>{html.escape(search_empty)}</p>\n'
+        f"          </div>\n"
         f"        </div>\n"
         f"      </details>\n"
         "      <!-- /i18n:lang-switch -->"
     )
 
 
-def build_footer_langs(cfg: dict, current: dict, filename: str, lang_label: str) -> str:
+def build_footer_langs(cfg: dict, current: dict, filename: str, ui: dict) -> str:
     route = page_route(filename)
+    lang_label = ui.get("langLabel", "Language")
     links = []
     for loc in cfg["locales"]:
         href = (loc["prefix"] + ("/" if route == "/" else route)) if loc["prefix"] else route
         cur = ' aria-current="page"' if loc["code"] == current["code"] else ""
-        links.append(f'      <a href="{href}" hreflang="{loc["code"]}" lang="{loc["code"]}"{cur}>{loc["name"]}</a>')
+        flag = loc.get("flag", loc["code"])
+        links.append(
+            f'      <a href="{href}" hreflang="{loc["code"]}" lang="{loc["code"]}"{cur}>'
+            f'<img class="flag" src="/flags/{flag}.svg" alt="" width="20" height="14">'
+            f'{html.escape(loc["name"])}</a>'
+        )
     return (
         "    <!-- i18n:footer-langs -->\n"
         f'    <nav class="footer-langs" aria-label="{html.escape(lang_label, quote=True)}">\n'
@@ -487,7 +513,7 @@ def build_footer_langs(cfg: dict, current: dict, filename: str, lang_label: str)
     )
 
 
-def inject_chrome(text: str, cfg: dict, loc: dict, filename: str, lang_label: str, include_hreflang: bool = True) -> str:
+def inject_chrome(text: str, cfg: dict, loc: dict, filename: str, ui: dict, include_hreflang: bool = True) -> str:
     # 1. Inject hreflang links right after canonical link (skipped for noindex action pages).
     if include_hreflang:
         hreflang = build_hreflang_block(cfg, filename)
@@ -508,7 +534,7 @@ def inject_chrome(text: str, cfg: dict, loc: dict, filename: str, lang_label: st
         text = text.replace("</head>", script_tag + "\n</head>", 1)
 
     # 3. Inject header language switcher at end of Main nav (or inside .wrap.bar on action pages without a nav).
-    switcher = build_lang_switcher(cfg, loc, filename, lang_label)
+    switcher = build_lang_switcher(cfg, loc, filename, ui)
     text, count = re.subn(
         r'(<nav aria-label="[^"]+">.*?)(\n[ \t]*</nav>\n[ \t]*</div>\n[ \t]*</header>)',
         lambda m: m.group(1) + "\n" + switcher + m.group(2),
@@ -538,7 +564,7 @@ def inject_chrome(text: str, cfg: dict, loc: dict, filename: str, lang_label: st
         raise RuntimeError(f"{filename}: could not place header language switcher")
 
     # 4. Inject footer language strip before closing </div></footer>.
-    footer_langs = build_footer_langs(cfg, loc, filename, lang_label)
+    footer_langs = build_footer_langs(cfg, loc, filename, ui)
     text, count = re.subn(
         r'(<footer>\s*<div class="wrap">.*?)(\n[ \t]*</div>\n</footer>)',
         lambda m: m.group(1) + "\n" + footer_langs + m.group(2),
@@ -565,10 +591,10 @@ def render_locale_page(
     prefix = loc["prefix"]
     site_url = cfg["siteUrl"]
     strings_map: dict[str, str] = catalog["strings"]
-    lang_label = catalog["ui"].get("langLabel", "Language")
+    ui = catalog["ui"]
 
     if code == cfg["default"]:
-        return inject_chrome(raw, cfg, loc, filename, lang_label, include_hreflang=include_hreflang)
+        return inject_chrome(raw, cfg, loc, filename, ui, include_hreflang=include_hreflang)
 
     def tr(src: str) -> str:
         val = strings_map.get(src)
@@ -603,7 +629,7 @@ def render_locale_page(
     out = re.sub(r'<link rel="canonical" href="[^"]+">', f'<link rel="canonical" href="{canon}">', out, count=1)
     out = re.sub(r'<meta property="og:url" content="[^"]+">', f'<meta property="og:url" content="{canon}">', out, count=1)
     out = rewrite_hrefs(out, prefix, localized_routes)
-    out = inject_chrome(out, cfg, loc, filename, lang_label, include_hreflang=include_hreflang)
+    out = inject_chrome(out, cfg, loc, filename, ui, include_hreflang=include_hreflang)
     return out
 
 
@@ -658,7 +684,53 @@ def build_i18n_js(cfg: dict, catalogs: dict[str, dict]) -> str:
         "    },\n"
         "  };\n"
         "\n"
-        "  // Close header language dropdown on outside click or Escape.\n"
+        "  // Searchable header language dropdown: filter, keyboard support, outside click.\n"
+        "  function fold(s) {\n"
+        "    return (s || '').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g, '');\n"
+        "  }\n"
+        "  for (const sw of document.querySelectorAll('details.lang-switch')) {\n"
+        "    const input = sw.querySelector('.lang-search');\n"
+        "    const links = Array.from(sw.querySelectorAll('.lang-list a'));\n"
+        "    const empty = sw.querySelector('.lang-empty');\n"
+        "    const applyFilter = () => {\n"
+        "      if (!input) return;\n"
+        "      const q = fold(input.value.trim());\n"
+        "      let shown = 0;\n"
+        "      for (const link of links) {\n"
+        "        const hay = fold(`${link.dataset.search || ''} ${link.textContent || ''}`);\n"
+        "        const hit = !q || hay.includes(q);\n"
+        "        link.hidden = !hit;\n"
+        "        if (hit) shown++;\n"
+        "      }\n"
+        "      if (empty) empty.hidden = shown > 0;\n"
+        "    };\n"
+        "    sw.addEventListener('toggle', () => {\n"
+        "      if (sw.open) {\n"
+        "        sw.classList.toggle('lang-align-left', sw.getBoundingClientRect().right < 284);\n"
+        "        if (input) {\n"
+        "          input.value = '';\n"
+        "          applyFilter();\n"
+        "          requestAnimationFrame(() => input.focus());\n"
+        "        }\n"
+        "      }\n"
+        "    });\n"
+        "    if (input) {\n"
+        "      input.addEventListener('input', applyFilter);\n"
+        "      input.addEventListener('keydown', (event) => {\n"
+        "        if (event.key === 'Enter') {\n"
+        "          const first = links.find((a) => !a.hidden);\n"
+        "          if (first) {\n"
+        "            event.preventDefault();\n"
+        "            location.href = first.href;\n"
+        "          }\n"
+        "        } else if (event.key === 'Escape' && input.value) {\n"
+        "          event.stopPropagation();\n"
+        "          input.value = '';\n"
+        "          applyFilter();\n"
+        "        }\n"
+        "      });\n"
+        "    }\n"
+        "  }\n"
         "  document.addEventListener('click', (event) => {\n"
         "    for (const el of document.querySelectorAll('details.lang-switch[open]')) {\n"
         "      if (!el.contains(event.target)) el.open = false;\n"

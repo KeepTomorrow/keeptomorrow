@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Sulkee rahapelisovellukset</string>
+    <string name="guard_description">KeepTomorrow näkee, mikä sovellus avautuu. Jos se on tunnettu rahapelisovellus, KeepTomorrow sulkee sen. Vakio-tasolla se sulkee myös näkymät, joista KeepTomorrow voitaisiin poistaa tai joista sen VPN tai tämä palvelu voitaisiin kytkeä pois päältä, kunnes avaat lukituksen. Mitään ei tallenneta eikä mikään poistu puhelimestasi.</string>
+</resources>

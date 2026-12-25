@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common actions and labels -->
+    <string name="action_continue">Jatka</string>
+    <string name="action_cancel">Peruuta</string>
+    <string name="action_agree">Hyväksy</string>
+    <string name="action_not_now">Ei nyt</string>
+    <string name="action_check_again">Tarkista uudelleen</string>
+    <string name="action_try_again">Yritä uudelleen</string>
+    <string name="action_block">Estä</string>
+    <string name="action_turn_off">Poista käytöstä</string>
+    <string name="action_remove">Poista</string>
+    <string name="action_unlock">Avaa lukitus</string>
+    <string name="label_yes">Kyllä</string>
+    <string name="label_dash">-</string>
+    <string name="label_pin">PIN-koodi</string>
+    <string name="label_pin_again">PIN-koodi uudelleen</string>
+    <string name="label_version">Versio %1$s</string>
+    <string name="language_title">Kieli</string>
+    <string name="language_search">Hae kieltä...</string>
+    <string name="language_empty">Vastaavaa kieltä ei löytynyt</string>
+
+    <!-- List formatting -->
+    <string name="list_pair">%1$s ja %2$s</string>
+    <string name="list_last">%1$s ja %2$s</string>
+    <string name="duration_join">%1$s, %2$s</string>
+
+    <!-- Durations (plurals) -->
+    <plurals name="duration_days">
+        <item quantity="one">%1$d päivä</item>
+        <item quantity="other">%1$d päivää</item>
+    </plurals>
+    <plurals name="duration_hours">
+        <item quantity="one">%1$d tunti</item>
+        <item quantity="other">%1$d tuntia</item>
+    </plurals>
+    <plurals name="duration_minutes">
+        <item quantity="one">%1$d minuutti</item>
+        <item quantity="other">%1$d minuuttia</item>
+    </plurals>
+    <plurals name="duration_seconds">
+        <item quantity="one">%1$d sekunti</item>
+        <item quantity="other">%1$d sekuntia</item>
+    </plurals>
+
+    <!-- Optional categories -->
+    <string name="category_crypto_title">Kryptokaupankäynti</string>
+    <string name="category_crypto_phrase">kryptokaupankäynti</string>
+    <string name="category_crypto_desc">Kryptopörssit, kaupankäyntisovellukset ja meemikolikkosivustot.</string>
+    <string name="category_trading_title">Osake-, CFD- ja valuuttakauppa</string>
+    <string name="category_trading_phrase">osake- ja valuuttakauppa</string>
+    <string name="category_trading_desc">Välittäjät, CFD- ja forex-alustat sekä prop-trading-haasteet.</string>
+    <string name="category_skins_title">Skinikauppapaikat</string>
+    <string name="category_skins_phrase">skinimarkkinat</string>
+    <string name="category_skins_desc">Peliskinien kauppapaikat. Itse Steam pysyy sallittuna.</string>
+
+    <!-- Restriction levels -->
+    <string name="level_light">Kevyt</string>
+    <string name="level_standard">Vakio</string>
+    <string name="level_strict">Tiukka</string>
+    <string name="level_light_summary">Yksinkertainen paikallinen VPN-suodatin. Ei tilien poistoa tai pariliitosta, ja voit kytkeä sen pois tai poistaa sovelluksen milloin tahansa.</string>
+    <string name="level_standard_summary">Paikallinen VPN-suodatin 7 päivän odotusajalla tai luottohenkilön PIN-koodilla sekä valinnaisilla sähköposti-ilmoituksilla, ilman laitteen omistajan käyttöönottoa.</string>
+    <string name="level_strict_summary">Täysi laitteen omistajan lukitus. Estää sovelluksen poiston, vikasietotilan, tehdasasetusten palautuksen, Yksityisen DNS:n muuttamisen ja kiertosovellukset.</string>
+    <string name="level_col_protection">Suojaus</string>
+    <string name="level_sub_direct">Suora</string>
+    <string name="level_sub_free">Maksuton</string>
+    <string name="level_sub_locked">Lukittu</string>
+    <string name="level_row_sites">Yli 700 000 rahapelisivustoa estetty</string>
+    <string name="level_row_categories">Lisäluokat (krypto, kaupankäynti, skinit)</string>
+    <string name="level_row_no_accounts">Ei tilien poistoa tai pariliitosta</string>
+    <string name="level_row_unlock">7 päivän odotusaika tai luottohenkilön PIN</string>
+    <string name="level_row_alerts">Sähköposti-ilmoitukset luottohenkilölle</string>
+    <string name="level_row_strict">Estää poiston, vikasietotilan ja Yksityisen DNS:n</string>
+    <string name="level_row_bypass">Keskeyttää kiertosovellukset (Tor, Opera ym.)</string>
+    <string name="level_play_strict_note">Tiukka taso käyttää Androidin laitteen omistajan oikeuksia, jotka eivät ole saatavilla Google Play -versiossa. Lue lisää osoitteessa keeptomorrow.app.</string>
+
+    <!-- Welcome screen -->
+    <string name="welcome_intro">Maksuton peliestotyökalu rahapeleihin. Se estää rahapelisivustot tässä puhelimessa kaikissa selaimissa ja sovelluksissa.</string>
+    <string name="welcome_blocks_heading">Mitä se estää</string>
+    <string name="welcome_blocks_gambling">Kasinot, vedonlyönti, lotot sekä laatikonavaus- ja skinirahapelisivustot.</string>
+    <string name="welcome_blocks_extras">%1$s Halutessasi myös %2$s.</string>
+    <string name="welcome_levels_heading">Valitse rajoitustaso</string>
+    <string name="welcome_levels_body">Valitse Kevyt yksinkertaiseen suodatukseen, Vakio PIN-koodia tai 7 päivän odotusaikaa varten ilman tilien poistoa tai Tiukka täyteen laitteen omistajan lukitukseen.</string>
+    <string name="welcome_levels_free">Kaikki tasot ovat maksuttomia. Voit siirtyä tiukemmalle tasolle milloin tahansa; tason alentaminen vaatii lukituksen avaamisen.</string>
+    <string name="welcome_private_heading">Yksityinen</string>
+    <string name="welcome_private_body">Suodatin toimii tässä puhelimessa. Selaamiasi osoitteita ei koskaan lähetetä meille.</string>
+    <string name="welcome_agree">Tämä on oma puhelimeni, ja ymmärrän, miten KeepTomorrow toimii.</string>
+
+    <!-- Level chooser and upgrades -->
+    <string name="choose_level_title">Valitse rajoitustaso</string>
+    <string name="upgrade_level_title">Nosta rajoitustasoa</string>
+    <string name="choose_level_continue">Jatka tasolla %1$s</string>
+    <string name="choose_level_intro">Vertaa tasoja pyyhkäisemällä tai napauttamalla saraketta. Kaikki tasot ovat maksuttomia. Voit aina nostaa tasoa myöhemmin; tason alentaminen vaatii lukituksen avaamisen.</string>
+    <string name="upgrade_level_intro">Voit aina siirtyä tiukemmalle tasolle heti. Tason alentaminen myöhemmin vaatii lukituksen avaamisen.</string>
+    <string name="toast_upgraded_strict">Siirrytty tasolle Tiukka.</string>
+
+    <!-- Lock setup -->
+    <string name="setup_mode_title">Kuka voi avata lukituksen?</string>
+    <string name="setup_mode_trusted_title">Luottohenkilö</string>
+    <string name="setup_mode_trusted_desc">Luottamasi henkilö valitsee PIN-koodin, ja vain hän voi avata lukituksen. Jos et tavoita häntä, voit silti pyytää lukituksen avaamista, ja se avautuu %1$d päivän kuluttua.</string>
+    <string name="setup_mode_waiting_title">Odotusaika</string>
+    <string name="setup_mode_waiting_desc">Kukaan muu ei ole mukana. Voit pyytää lukituksen avaamista milloin tahansa, ja se avautuu %1$d päivän kuluttua.</string>
+
+    <string name="setup_pin_title">Anna puhelin luottohenkilöllesi</string>
+    <string name="setup_pin_save">Tallenna PIN</string>
+    <string name="setup_pin_desc">Valitse vähintään %1$d-numeroinen PIN-koodi ja kirjoita se kahdesti. Pidä se omana tietonasi.</string>
+    <string name="setup_pin_too_short">Vähintään %1$d numeroa.</string>
+    <string name="setup_pin_mismatch">PIN-koodit eivät täsmää.</string>
+
+    <string name="setup_email_title">Lähetetäänkö luottohenkilöllesi sähköpostia?</string>
+    <string name="setup_email_skip">Älä lähetä sähköpostia kenellekään</string>
+    <string name="setup_email_intro">Halutessasi KeepTomorrow lähettää hänelle sähköpostia, kun pyydät lukituksen avaamista ilman hänen PIN-koodiaan, kun lukitus poistetaan, kun tämä puhelin lakkaa ottamasta yhteyttä tai kun suojaus on ollut pois päältä yli noin 6 tuntia. Ei koskaan siitä, mitä selaat.</string>
+    <string name="setup_email_label">Hänen sähköpostiosoitteensa</string>
+    <string name="setup_email_invalid">Tämä ei ole kelvollinen sähköpostiosoite.</string>
+    <string name="setup_name_label">Etunimesi (valinnainen)</string>
+    <string name="setup_name_hint">Näkyy sähköposteissa, jotta hän tietää, kenestä on kyse.</string>
+    <string name="setup_name_invalid">Vain kirjaimia, välilyöntejä, yhdysmerkkejä ja heittomerkkejä, enintään 40 merkkiä.</string>
+    <string name="setup_email_consent">Hyväksyn, että tämä puhelin lähettää luottohenkilöni sähköpostiosoitteen, antamani etunimen, lukituksen tilan ja päivittäisen tarkistuksen sekä tiedon siitä, kuinka kauan suojaus oli pois päältä, KeepTomorrow-palvelimelle, joka lähettää hänelle sähköpostia, kun lukituksen avaamista pyydetään, lukitus poistetaan, tarkistukset loppuvat tai suojaus on ollut pois päältä tuntien ajan. Tämä osoittaa KeepTomorrow-palvelulle, että käytän peliestotyökalua.</string>
+    <string name="setup_email_withdraw">Voit perua suostumuksen myöhemmin vaihtamalla lukituksen avaajan tai poistamalla lukituksen. Lisätietoja osoitteessa keeptomorrow.app/privacy.</string>
+
+    <string name="setup_categories_title">Estetäänkö muutakin?</string>
+    <string name="setup_categories_intro">Rahapelit ovat aina estettyjä. Nämä ovat valinnaisia. Voit ottaa ne käyttöön myöhemmin milloin tahansa.</string>
+    <string name="setup_categories_locked_note">Lukituksen jälkeen luokan poistaminen käytöstä vaatii %1$s.</string>
+    <string name="setup_categories_light_note">Kevyt-tasolla voit ottaa nämä käyttöön tai poistaa ne käytöstä milloin tahansa.</string>
+
+    <string name="setup_confirm_title_lock">Valmis lukittavaksi</string>
+    <string name="setup_confirm_title_light">Valmis suojaamaan</string>
+    <string name="setup_confirm_action_light">Ota Kevyt-suojaus käyttöön</string>
+    <string name="setup_confirm_action_upgrade">Siirry tasolle %1$s</string>
+    <string name="setup_confirm_action_lock">Lukitse nyt</string>
+    <string name="setup_confirm_done_locked">Lukittu.</string>
+    <string name="setup_confirm_done_light">Kevyt-suojaus on käytössä.</string>
+    <string name="setup_confirm_vpn_needed">Salli VPN-lupa, jotta KeepTomorrow voi estää rahapelisivustot.</string>
+    <string name="setup_confirm_bullet_level">Rajoitustaso: %1$s (maksuton).</string>
+    <string name="setup_confirm_bullet_gambling">Rahapelisivustot on estetty tässä puhelimessa.</string>
+    <string name="setup_confirm_bullet_extras">Myös estetty: %1$s.</string>
+    <string name="setup_confirm_bullet_light">Ei laitteen omistajan käyttöönottoa. Voit poistaa suojauksen käytöstä tai poistaa sovelluksen milloin tahansa.</string>
+    <string name="setup_confirm_bullet_standard">Ei laitteen omistajan käyttöönottoa. Muutokset sovelluksessa vaativat lukituksen avaamisen, ja voit siirtyä tasolle Tiukka milloin tahansa.</string>
+    <string name="setup_confirm_bullet_strict">KeepTomorrow-sovellusta ei voi poistaa tai pysäyttää. Vikasietotila, tehdasasetusten palautus, muut VPN:t ja Yksityinen DNS on estetty.</string>
+    <string name="setup_confirm_bullet_unlock">Lukituksen avaaminen, tason alentaminen tai lukituksen poistaminen vaatii %1$s.</string>
+    <string name="setup_confirm_bullet_emails_on">Osoitteeseen %1$s lähetetään lukitusilmoitukset vahvistuksen jälkeen.</string>
+    <string name="setup_confirm_bullet_emails_off">Kenellekään ei lähetetä lukitusilmoituksia.</string>
+
+    <string name="approval_trusted">luottohenkilösi PIN-koodin tai %1$d päivän odotusajan, jos et tavoita häntä</string>
+    <string name="approval_waiting">%1$d päivän odotusajan pyynnön jälkeen</string>
+
+    <!-- Home screen -->
+    <string name="home_title_problems">Suojaus ei ole täysin käytössä</string>
+    <string name="home_title_starting">Käynnistetään suojausta…</string>
+    <string name="home_title_protected">Suojattu</string>
+    <string name="home_allow_vpn">Salli VPN-yhteys</string>
+    <string name="home_upgrade_level">Nosta rajoitustasoa</string>
+    <string name="home_turn_off">Poista suojaus käytöstä</string>
+    <string name="home_upgrade_strict">Siirry tasolle Tiukka</string>
+    <string name="home_unlock_options">Lukituksen avaaminen</string>
+    <string name="home_report_site">Ilmoita virheellisesti estetystä sivustosta</string>
+    <string name="home_status_filtering">Rahapelisivustot on estetty tässä puhelimessa. Rajoitustaso: %1$s.</string>
+    <string name="home_status_starting">Rajoitustaso: %1$s. Jos suojaus ei käynnisty minuutissa, käynnistä puhelin uudelleen.</string>
+    <string name="home_play_strict_note">Tiukka taso (laitteen omistaja) ei ole saatavilla Google Play -versiossa. Lue lisää osoitteessa keeptomorrow.app.</string>
+    <string name="home_problems_heading">Osa suojauksesta puuttuu:</string>
+    <string name="home_proxy_warning">Tälle verkolle on asetettu välityspalvelin. KeepTomorrow estää sen, koska se voisi ohittaa suodattimen.</string>
+    <string name="home_private_dns_warning">Yksityinen DNS (%1$s) on käytössä Androidin asetuksissa. Se voi estää sivustojen latautumisen tai ohittaa suodattimen. Aseta Yksityinen DNS tilaan Automaattinen tai Pois.</string>
+    <string name="home_also_block">Estä myös</string>
+    <string name="home_category_locked_toast">Poistaminen käytöstä vaatii ensin lukituksen avaamisen.</string>
+    <string name="home_categories_locked_note">Lukituksen avaaminen, tason alentaminen tai luokan poistaminen käytöstä vaatii %1$s.</string>
+    <string name="home_categories_light_note">Kevyt-tasolla voit poistaa luokkia käytöstä, sammuttaa suojauksen tai nostaa tasoa milloin tahansa.</string>
+    <string name="home_locked_note">Lukituksen avaaminen tai tason alentaminen vaatii %1$s.</string>
+    <string name="home_light_note">Kevyt-tasolla voit poistaa suojauksen käytöstä tai siirtyä tiukemmalle tasolle milloin tahansa.</string>
+    <string name="home_confirm_category_title">Estetäänkö %1$s?</string>
+    <string name="home_confirm_category_text">Sen poistaminen käytöstä myöhemmin vaatii %1$s.</string>
+    <string name="home_turn_off_title">Poistetaanko suojaus käytöstä?</string>
+    <string name="home_turn_off_text">Rahapelisivustoja ei enää estetä, ja voit poistaa KeepTomorrow-sovelluksen.</string>
+    <string name="home_turn_off_done">Suojaus on pois päältä.</string>
+
+    <plurals name="paused_gambling_apps">
+        <item quantity="one">%1$d rahapelisovellus on keskeytetty tässä puhelimessa.</item>
+        <item quantity="other">%1$d rahapelisovellusta on keskeytetty tässä puhelimessa.</item>
+    </plurals>
+
+    <!-- App guard (Play edition) -->
+    <string name="guard_heading">Sovellusvahti</string>
+    <string name="guard_state_off">Pois päältä. Ota se käyttöön sulkeaksesi rahapelisovellukset heti, kun ne avataan.</string>
+    <string name="guard_state_on_switches">Päällä. Se sulkee rahapelisovellukset sekä näkymät, joista KeepTomorrow voitaisiin poistaa käytöstä.</string>
+    <string name="guard_state_on_apps">Päällä. Se sulkee rahapelisovellukset heti, kun ne avataan.</string>
+    <string name="guard_turn_on">Ota sovellusvahti käyttöön</string>
+    <string name="guard_dialog_title">Otetaanko sovellusvahti käyttöön?</string>
+    <string name="guard_dialog_text">KeepTomorrow käyttää Androidin esteettömyyspalvelua nähdäkseen, mikä sovellus avautuu. Jos se on tunnettu rahapelisovellus, KeepTomorrow sulkee sen. Vakio-tasolla se sulkee myös näkymät, joista KeepTomorrow voitaisiin poistaa tai joista sen VPN tai sovellusvahti voitaisiin kytkeä pois päältä, kunnes avaat lukituksen.\n\nSe lukee vain avautuvan sovelluksen nimen sekä noiden muutamien asetusnäkymien tekstin. Mitään ei tallenneta eikä mikään poistu puhelimestasi.\n\nJotkin pankkisovellukset estävät kirjautumisen, kun esteettömyyspalvelu on päällä. Jos oma pankkisovelluksesi tekee niin, jätä sovellusvahti pois päältä; verkkosivustojen esto toimii silti ilman sitä.\n\nOta KeepTomorrow käyttöön seuraavassa näkymässä.</string>
+
+    <!-- Trusted person email status -->
+    <string name="trusted_heading">Luottohenkilö</string>
+    <string name="trusted_sending">Lähetetään vahvistuspyyntöä osoitteeseen %1$s…</string>
+    <string name="trusted_waiting">Lähetimme sähköpostin osoitteeseen %1$s. Odotetaan vahvistusta.</string>
+    <string name="trusted_confirmed">Osoitteeseen %1$s lähetetään lukitusilmoitukset.</string>
+    <string name="trusted_stopped">Osoitteeseen %1$s ei lähetetä lukitusilmoituksia: ne on peruttu tai vahvistusta ei tehty 7 päivän kuluessa.</string>
+    <string name="trusted_limited">Vahvistussähköposteja on lähetetty tänään liian monta. Yritämme huomenna uudelleen.</string>
+    <string name="trusted_not_sent">Sähköpostia osoitteeseen %1$s ei voitu lähettää. Yritämme uudelleen.</string>
+    <string name="trusted_resend">Lähetä vahvistussähköposti uudelleen</string>
+
+    <!-- Report wrongly blocked site -->
+    <string name="report_title">Ilmoita virheellisesti estetystä sivustosta</string>
+    <string name="report_send">Lähetä ilmoitus</string>
+    <string name="report_sent">Kiitos. Tarkistamme asian.</string>
+    <string name="report_failed">Ilmoitusta ei voitu lähettää. Yritä myöhemmin uudelleen.</string>
+    <string name="report_intro">Kerro meille, mikä sivusto on estetty vahingossa, niin korjaamme listan kaikille.</string>
+    <string name="report_field_label">Sivusto, esimerkiksi example.com</string>
+    <string name="report_privacy">Vain sivuston nimi lähetetään, eikä palvelimemme tallenna IP-osoitteita.</string>
+
+    <!-- Unlock screen -->
+    <string name="unlock_title">Avaa lukitus</string>
+    <string name="unlock_lapsed">Lukituksen avausta ei käytetty %1$d päivän kuluessa, joten se vanheni.</string>
+    <string name="unlock_cant_reach">Etkö tavoita luottohenkilöäsi?</string>
+    <string name="unlock_wrong_pin">Väärä PIN-koodi.</string>
+    <string name="unlock_try_later">Liian monta väärää yritystä. Odota %1$s ja yritä uudelleen.</string>
+    <string name="unlock_wait_intro">Pyydä lukituksen avaamista. Se avautuu %1$d päivän kuluttua ja pysyy sitten auki %2$d päivän ajan.</string>
+    <string name="unlock_request">Pyydä lukituksen avaamista</string>
+    <string name="unlock_pending">Pyysit lukituksen avaamista. Aikaa jäljellä: %1$s. Avautuu: %2$s.</string>
+    <string name="unlock_cancel_request">Peruuta pyyntö</string>
+
+    <string name="unlocked_title">Lukitus avattu</string>
+    <string name="unlocked_intro">Valitse yksi toimenpide. Sen jälkeen KeepTomorrow lukittuu uudelleen.</string>
+    <string name="unlocked_maintenance">Salli kehittäjäasetukset 1 tunniksi</string>
+    <string name="unlocked_maintenance_done">Kehittäjäasetukset on sallittu 1 tunniksi.</string>
+    <string name="unlocked_clear_categories">Poista lisäluokat käytöstä</string>
+    <string name="unlocked_clear_categories_done">Lisäluokat ovat pois päältä.</string>
+    <string name="unlocked_change_level">Vaihda rajoitustasoa</string>
+    <string name="unlocked_change_mode">Vaihda lukituksen avaajaa</string>
+    <string name="unlocked_remove">Poista lukitus</string>
+    <string name="unlocked_downgrade_action">Vaihda tasolle %1$s</string>
+    <string name="unlocked_downgrade_done">Vaihdettu tasolle %1$s.</string>
+    <string name="unlocked_downgrade_intro">Valitse kevyempi taso. Tämän muutoksen jälkeen KeepTomorrow lukittuu uudelleen (tai vaihtaa Kevyt-suodatustilaan).</string>
+    <string name="unlocked_remove_title">Poistetaanko lukitus?</string>
+    <string name="unlocked_remove_text">Rahapelisivustoja ei enää estetä, ja KeepTomorrow voidaan poistaa.</string>
+    <string name="unlocked_remove_done">Lukitus on poistettu. Voit nyt poistaa KeepTomorrow-sovelluksen.</string>
+    <string name="unlocked_remove_keep_online">Pidä KeepTomorrow asennettuna, kunnes puhelin on verkossa, jotta luottohenkilösi saa tiedon.</string>
+
+    <!-- Strict phone setup -->
+    <string name="phone_setup_needs_pc_title">Tämä puhelin tarvitsee tietokoneen</string>
+    <string name="phone_setup_needs_pc_body">Käyttöönotto ilman tietokonetta vaatii Android 11:n tai uudemman. Tässä puhelimessa on vanhempi versio.</string>
+    <string name="phone_setup_wifi_title">Yhdistä Wi-Fi-verkkoon</string>
+    <string name="phone_setup_wifi_action">Avaa Wi-Fi-asetukset</string>
+    <string name="phone_setup_wifi_body">Käyttöönotto käyttää Androidin ominaisuutta, joka toimii vain Wi-Fi-yhteydellä. Mikä tahansa verkko käy, jopa ilman internetyhteyttä.</string>
+    <string name="phone_setup_dev_title">Ota kehittäjäasetukset käyttöön</string>
+    <string name="phone_setup_dev_action">Avaa puhelimen tiedot</string>
+    <string name="phone_setup_dev_body">KeepTomorrow tarvitsee piilotetun Android-asetuksen voidakseen suojata itsensä.</string>
+    <string name="phone_setup_dev_step1">Napauta \"Avaa puhelimen tiedot\".</string>
+    <string name="phone_setup_dev_step2">Napauta \"Koontiversio\" 7 kertaa. Samsung-puhelimessa napauta ensin \"Ohjelmiston tiedot\".</string>
+    <string name="phone_setup_dev_step3">Syötä näytön lukitus pyydettäessä ja palaa sitten tänne.</string>
+    <string name="phone_setup_wireless_title">Ota Langaton virheenkorjaus käyttöön</string>
+    <string name="phone_setup_wireless_action">Avaa kehittäjäasetukset</string>
+    <string name="phone_setup_wireless_step1">Napauta \"Avaa kehittäjäasetukset\".</string>
+    <string name="phone_setup_wireless_step2">Etsi \"Langaton virheenkorjaus\" ja kytke se päälle.</string>
+    <string name="phone_setup_wireless_step3">Napauta \"Salli\" tälle verkolle ja palaa sitten tänne.</string>
+    <string name="phone_setup_wireless_body">KeepTomorrow käyttää sitä kerran antaakseen itselleen tarvittavat oikeudet. Kun lukitus on päällä, se kytketään pois.</string>
+    <string name="phone_setup_pair_title">Yhdistä koodilla</string>
+    <string name="phone_setup_pair_step1">Avaa \"Langaton virheenkorjaus\" ja napauta \"Yhdistä laite pariliitoskoodilla\".</string>
+    <string name="phone_setup_pair_step2">Vedä ilmoitukset alas. Napauta KeepTomorrow-ilmoituksessa \"Syötä pariliitoskoodi\".</string>
+    <string name="phone_setup_pair_step3">Kirjoita 6-numeroinen koodi. Pidä koodi näytöllä, kunnes KeepTomorrow ilmoittaa \"Yhdistetty\".</string>
+    <string name="phone_setup_accounts_title">Poista tilit tilapäisesti</string>
+    <string name="phone_setup_accounts_action">Avaa tilit</string>
+    <string name="phone_setup_accounts_body">Android sallii tämän käyttöönoton vain, kun puhelimessa ei ole tilejä eikä ylimääräisiä käyttäjiä. Poista nämä:</string>
+    <string name="phone_setup_accounts_reassure">Tietosi pysyvät tallessa kullakin tilillä. Voit kirjautua uudelleen sisään heti käyttöönoton jälkeen.</string>
+    <string name="phone_setup_failed_title">Tämä ei onnistunut</string>
+    <string name="phone_setup_working_title">Otetaan käyttöön</string>
+    <string name="phone_setup_working_default">Hetkinen…</string>
+    <string name="phone_setup_working_pairing">Yhdistetään pariliitoksella…</string>
+    <string name="phone_setup_working_connecting">Yhdistetään…</string>
+    <string name="phone_setup_working_setting_up">Otetaan käyttöön…</string>
+    <string name="phone_setup_err_code_format">Pariliitoskoodissa on 6 numeroa. Kirjoita se uudelleen.</string>
+    <string name="phone_setup_err_no_pairing_screen">Pariliitosnäkymää ei löytynyt. Avaa se uudelleen ja syötä uusi koodi.</string>
+    <string name="phone_setup_err_pairing_failed">Pariliitos ei onnistunut. Tarkista koodi ja yritä uudelleen.</string>
+    <string name="phone_setup_err_wireless_unresponsive">Langaton virheenkorjaus ei vastaa. Kytke se pois päältä ja takaisin päälle.</string>
+    <string name="phone_setup_err_refused">Android hylkäsi käyttöönoton.</string>
+
+    <string name="notifications_title">Salli ilmoitukset</string>
+    <string name="notifications_body1">Käyttöönoton aikana kirjoitat koodin KeepTomorrow-ilmoitukseen.</string>
+    <string name="notifications_body2">Myöhemmin ilmoitus näyttää, että puhelin on suojattu.</string>
+
+    <!-- Notifications and protection warnings -->
+    <string name="channel_protection">Suojaus</string>
+    <string name="channel_protection_alerts">Suojausilmoitukset</string>
+    <string name="channel_setup">Käyttöönotto</string>
+    <string name="notice_on_title">KeepTomorrow on käytössä</string>
+    <string name="notice_on_text">Rahapelisivustot on estetty tässä puhelimessa.</string>
+    <string name="notice_off_title">KeepTomorrow-suojaus on pois päältä</string>
+    <string name="notice_off_text">Napauta jatkaaksesi rahapelien estoa.</string>
+    <string name="notice_pair_action">Syötä pariliitoskoodi</string>
+    <string name="notice_pair_input_label">6-numeroinen koodi</string>
+    <string name="notice_pair_title">Syötä pariliitoskoodi</string>
+    <string name="notice_pair_text">Napauta Langaton virheenkorjaus -näkymässä \"Yhdistä laite pariliitoskoodilla\" ja kirjoita koodi tähän.</string>
+    <string name="notice_paired_title">Yhdistetty</string>
+    <string name="notice_paired_text">Napauta jatkaaksesi KeepTomorrow-sovelluksessa.</string>
+
+    <string name="problem_device_owner_inactive">Laitteen omistajan suojaus ei ole käytössä.</string>
+    <string name="problem_vpn_permission_off">VPN-lupa on pois päältä. Salli VPN-yhteys jatkaaksesi estoa.</string>
+    <string name="problem_filter_error">Suodatin: %1$s</string>
+</resources>

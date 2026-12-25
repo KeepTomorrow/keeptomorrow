@@ -14,14 +14,27 @@ import javax.xml.parsers.DocumentBuilderFactory
  */
 class StringsResourceTest {
 
-    private val locales = listOf("de", "da", "ru")
+    private val locales = listOf("de", "da", "es", "fr", "it", "pt", "nl", "sv", "nb", "fi", "pl", "cs", "tr", "ru", "uk")
+    private val fourFormPlurals = setOf("ru", "uk", "pl", "cs")
     private val placeholderRegex = Regex("""%\d+\$[sd]""")
 
     private val forbiddenByLocale = mapOf(
         "en" to Regex("""\b(treatment|therapy|therapeutic|relapse prevention|cure|guarantee[sd]? (it|that))\b""", RegexOption.IGNORE_CASE),
         "de" to Regex("""\b(behandlung|therapie|therapeutisch\w*|rückfallprävention|heilung|heilt|garantiert\w*)\b""", RegexOption.IGNORE_CASE),
         "da" to Regex("""\b(behandling|terapi|terapeutisk\w*|tilbagefaldsforebyggelse|helbredelse|helbreder|garanterer)\b""", RegexOption.IGNORE_CASE),
+        "es" to Regex("""\b(tratamiento|terapia|terapéutic\w*|prevención de recaídas|cura\b|curación|garantiza\w*)\b""", RegexOption.IGNORE_CASE),
+        "fr" to Regex("""\b(traitement|thérapie|thérapeutique\w*|prévention des rechutes|guérison|guérit|garantit|garantissent)\b""", RegexOption.IGNORE_CASE),
+        "it" to Regex("""\b(trattamento|terapia|terapeutic\w*|prevenzione delle ricadute|guarigione|guarisce|garantisce|garantiscono)\b""", RegexOption.IGNORE_CASE),
+        "pt" to Regex("""\b(tratamento|terapia|terapêutic\w*|prevenção de recaídas|cura\b|curar|garante\w*)\b""", RegexOption.IGNORE_CASE),
+        "nl" to Regex("""\b(behandeling|therapie|therapeutisch\w*|terugvalpreventie|genezing|geneest|garandeert|garanderen)\b""", RegexOption.IGNORE_CASE),
+        "sv" to Regex("""\b(behandling|terapi|terapeutisk\w*|återfallsprevention|botemedel|botar|garanterar)\b""", RegexOption.IGNORE_CASE),
+        "nb" to Regex("""\b(behandling|terapi|terapeutisk\w*|tilbakefallsforebygging|helbredelse|helbreder|garanterer)\b""", RegexOption.IGNORE_CASE),
+        "fi" to Regex("""\b(hoito|hoitoa|hoitoon|terapia|terapiaa|terapian|terapeuttin\w*|parantaa|parannuskeino|takaa)\b""", RegexOption.IGNORE_CASE),
+        "pl" to Regex("""\b(leczeni\w*|terapi\w*|terapeutyczn\w*|wylecz\w*|uzdrowi\w*|gwarantuj\w*)\b""", RegexOption.IGNORE_CASE),
+        "cs" to Regex("""\b(léčb\w*|léčen\w*|terapi\w*|terapeutick\w*|vyléč\w*|zaručuj\w*|garantuj\w*)\b""", RegexOption.IGNORE_CASE),
+        "tr" to Regex("""\b(tedavi\w*|terapi\w*|iyileştir\w*|garanti ed\w*)\b""", RegexOption.IGNORE_CASE),
         "ru" to Regex("""(?:^|[^\w\u0400-\u04ff])(лечени[еяюй]|терапи[яиюей]|терапевтическ\w*|исцелени[ея]|вылечит\w*|гарантиру\w*)(?=$|[^\w\u0400-\u04ff])""", RegexOption.IGNORE_CASE),
+        "uk" to Regex("""(?:^|[^\w\u0400-\u04ff])(лікуванн\w*|терапі\w*|терапевтич\w*|виліку\w*|зцілен\w*|гаранту\w*)(?=$|[^\w\u0400-\u04ff])""", RegexOption.IGNORE_CASE),
     )
 
     private data class Catalog(
@@ -76,7 +89,7 @@ class StringsResourceTest {
                 assertTrue("[$code] blank string $key", trVal.isNotBlank())
                 assertEquals("[$code] placeholders mismatch for $key", placeholders(enVal), placeholders(trVal))
             }
-            val expectedQuantities = if (code == "ru") setOf("one", "few", "many", "other") else setOf("one", "other")
+            val expectedQuantities = if (code in fourFormPlurals) setOf("one", "few", "many", "other") else setOf("one", "other")
             for ((key, enItems) in base.plurals) {
                 val trItems = loc.plurals.getValue(key)
                 assertEquals("[$code] plural quantities for $key", expectedQuantities, trItems.keys)
@@ -117,6 +130,11 @@ class StringsResourceTest {
         val config = File("src/main/res/xml/locales_config.xml").readText()
         for (code in listOf("en") + locales) {
             assertTrue("locales_config.xml missing $code", "android:name=\"$code\"" in config)
+            assertTrue("AppLocale.ALL missing $code", AppLocale.ALL.any { it.code == code })
         }
+        assertTrue(AppLocale.filter("pol").any { it.code == "pl" })
+        assertTrue(AppLocale.filter("norsk").any { it.code == "nb" })
+        assertTrue(AppLocale.filter("cestina").any { it.code == "cs" })
+        assertEquals("nb", AppLocale.normalize("no-NO"))
     }
 }

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Segurança - KeepTomorrow</title>
+<meta name="description" content="Como relatar em sigilo um problema de segurança ou uma forma de contornar o filtro no KeepTomorrow.">
+<link rel="canonical" href="https://keeptomorrow.app/pt/security">
+<!-- i18n:hreflang -->
+<link rel="alternate" hreflang="en" href="https://keeptomorrow.app/security">
+<link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/security">
+<link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/security">
+<link rel="alternate" hreflang="es" href="https://keeptomorrow.app/es/security">
+<link rel="alternate" hreflang="fr" href="https://keeptomorrow.app/fr/security">
+<link rel="alternate" hreflang="it" href="https://keeptomorrow.app/it/security">
+<link rel="alternate" hreflang="pt" href="https://keeptomorrow.app/pt/security">
+<link rel="alternate" hreflang="nl" href="https://keeptomorrow.app/nl/security">
+<link rel="alternate" hreflang="sv" href="https://keeptomorrow.app/sv/security">
+<link rel="alternate" hreflang="nb" href="https://keeptomorrow.app/nb/security">
+<link rel="alternate" hreflang="fi" href="https://keeptomorrow.app/fi/security">
+<link rel="alternate" hreflang="pl" href="https://keeptomorrow.app/pl/security">
+<link rel="alternate" hreflang="cs" href="https://keeptomorrow.app/cs/security">
+<link rel="alternate" hreflang="tr" href="https://keeptomorrow.app/tr/security">
+<link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/security">
+<link rel="alternate" hreflang="uk" href="https://keeptomorrow.app/uk/security">
+<link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/security">
+<!-- /i18n:hreflang -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeepTomorrow">
+<meta property="og:title" content="Segurança - KeepTomorrow">
+<meta property="og:description" content="Como relatar em sigilo um problema de segurança ou uma forma de contornar o filtro no KeepTomorrow.">
+<meta property="og:url" content="https://keeptomorrow.app/pt/security">
+<meta property="og:image" content="https://keeptomorrow.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/feedback.js" defer></script>
+</head>
+<body class="text">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/pt/" aria-label="KeepTomorrow, página inicial"><span class="k">K</span>eepTomorrow</a>
+    <nav aria-label="Principal">
+      <a href="https://github.com/KeepTomorrow/keeptomorrow">Código-fonte</a>
+      <a href="/pt/privacy">Privacidade</a>
+      <a class="nav-support" href="/pt/support">Apoiar</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Idioma"><img class="flag" src="/flags/pt.svg" alt="" width="20" height="14"><span>PT</span></summary>
+        <div class="lang-menu">
+          <input type="search" class="lang-search" placeholder="Pesquisar idioma..." aria-label="Pesquisar idioma..." autocomplete="off" spellcheck="false">
+          <div class="lang-list">
+            <a href="/security" hreflang="en" lang="en" data-search="English en uk gb us"><img class="flag" src="/flags/gb.svg" alt="" width="20" height="14"><span class="lang-name">English</span><span class="lang-code">EN</span></a>
+            <a href="/de/security" hreflang="de" lang="de" data-search="Deutsch German de"><img class="flag" src="/flags/de.svg" alt="" width="20" height="14"><span class="lang-name">Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/da/security" hreflang="da" lang="da" data-search="Dansk Danish da dk"><img class="flag" src="/flags/dk.svg" alt="" width="20" height="14"><span class="lang-name">Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/es/security" hreflang="es" lang="es" data-search="Español Spanish Espanol es"><img class="flag" src="/flags/es.svg" alt="" width="20" height="14"><span class="lang-name">Español</span><span class="lang-code">ES</span></a>
+            <a href="/fr/security" hreflang="fr" lang="fr" data-search="Français French Francais fr"><img class="flag" src="/flags/fr.svg" alt="" width="20" height="14"><span class="lang-name">Français</span><span class="lang-code">FR</span></a>
+            <a href="/it/security" hreflang="it" lang="it" data-search="Italiano Italian it"><img class="flag" src="/flags/it.svg" alt="" width="20" height="14"><span class="lang-name">Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt/security" hreflang="pt" lang="pt" data-search="Português Portuguese Portugues pt br" aria-current="page"><img class="flag" src="/flags/pt.svg" alt="" width="20" height="14"><span class="lang-name">Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/security" hreflang="nl" lang="nl" data-search="Nederlands Dutch Holland nl"><img class="flag" src="/flags/nl.svg" alt="" width="20" height="14"><span class="lang-name">Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/security" hreflang="sv" lang="sv" data-search="Svenska Swedish sv se"><img class="flag" src="/flags/se.svg" alt="" width="20" height="14"><span class="lang-name">Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/nb/security" hreflang="nb" lang="nb" data-search="Norsk bokmål Norwegian bokmal nb no"><img class="flag" src="/flags/no.svg" alt="" width="20" height="14"><span class="lang-name">Norsk bokmål</span><span class="lang-code">NB</span></a>
+            <a href="/fi/security" hreflang="fi" lang="fi" data-search="Suomi Finnish fi"><img class="flag" src="/flags/fi.svg" alt="" width="20" height="14"><span class="lang-name">Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/pl/security" hreflang="pl" lang="pl" data-search="Polski Polish pl"><img class="flag" src="/flags/pl.svg" alt="" width="20" height="14"><span class="lang-name">Polski</span><span class="lang-code">PL</span></a>
+            <a href="/cs/security" hreflang="cs" lang="cs" data-search="Čeština Czech Cestina cs cz"><img class="flag" src="/flags/cz.svg" alt="" width="20" height="14"><span class="lang-name">Čeština</span><span class="lang-code">CS</span></a>
+            <a href="/tr/security" hreflang="tr" lang="tr" data-search="Türkçe Turkish Turkce tr"><img class="flag" src="/flags/tr.svg" alt="" width="20" height="14"><span class="lang-name">Türkçe</span><span class="lang-code">TR</span></a>
+            <a href="/ru/security" hreflang="ru" lang="ru" data-search="Русский Russian Russkiy ru"><img class="flag" src="/flags/ru.svg" alt="" width="20" height="14"><span class="lang-name">Русский</span><span class="lang-code">RU</span></a>
+            <a href="/uk/security" hreflang="uk" lang="uk" data-search="Українська Ukrainian Ukrainska uk ua"><img class="flag" src="/flags/ua.svg" alt="" width="20" height="14"><span class="lang-name">Українська</span><span class="lang-code">UK</span></a>
+            <p class="lang-empty" hidden>Nenhum idioma encontrado</p>
+          </div>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Segurança</h1>
+      <p class="lead">Por favor, relate vulnerabilidades em sigilo para <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a>, e não em uma issue pública.</p>
+    </div>
+
+    <div class="rows">
+      <section class="row">
+        <h2>O que está no escopo</h2>
+        <div>
+          <p>Os apps para Android (edições Play e direta), Windows e Apple nos níveis Leve, Padrão e Rigoroso, incluindo maneiras de contornar o bloqueio Rigoroso ou o filtro DNS, verificação de atualizações assinadas e o servidor em keeptomorrow.app.</p>
+          <p>Nosso objetivo é confirmar o recebimento de relatos privados em até 7 dias e coordenar uma correção antes de qualquer divulgação pública.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Como testar</h2>
+        <div>
+          <p>Apenas nos seus próprios dispositivos, nunca nos de outra pessoa. Não visite sites reais de jogos de azar para testar a filtragem: compilações de depuração bloqueiam <code>example.org</code> (DNS) e <code>org.example.listedapp</code> (proteção/pausa de apps no Android).</p>
+          <p class="small">Todos os detalhes sobre divulgação responsável estão em <a href="https://github.com/KeepTomorrow/keeptomorrow/blob/main/SECURITY.md">SECURITY.md no GitHub</a>.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Mais">
+      <a href="/pt/faq">Perguntas frequentes</a>
+      <a href="/pt/privacy">Privacidade</a>
+      <a href="/pt/terms">Termos</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/pt/security" aria-current="page">Segurança</a>
+    </nav>
+    <p>O KeepTomorrow é uma ferramenta de autoexclusão para jogos de azar. Software livre sob a licença <span class="nowrap">GPL-3.0</span>.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Idioma">
+      <a href="/security" hreflang="en" lang="en"><img class="flag" src="/flags/gb.svg" alt="" width="20" height="14">English</a>
+      <a href="/de/security" hreflang="de" lang="de"><img class="flag" src="/flags/de.svg" alt="" width="20" height="14">Deutsch</a>
+      <a href="/da/security" hreflang="da" lang="da"><img class="flag" src="/flags/dk.svg" alt="" width="20" height="14">Dansk</a>
+      <a href="/es/security" hreflang="es" lang="es"><img class="flag" src="/flags/es.svg" alt="" width="20" height="14">Español</a>
+      <a href="/fr/security" hreflang="fr" lang="fr"><img class="flag" src="/flags/fr.svg" alt="" width="20" height="14">Français</a>
+      <a href="/it/security" hreflang="it" lang="it"><img class="flag" src="/flags/it.svg" alt="" width="20" height="14">Italiano</a>
+      <a href="/pt/security" hreflang="pt" lang="pt" aria-current="page"><img class="flag" src="/flags/pt.svg" alt="" width="20" height="14">Português</a>
+      <a href="/nl/security" hreflang="nl" lang="nl"><img class="flag" src="/flags/nl.svg" alt="" width="20" height="14">Nederlands</a>
+      <a href="/sv/security" hreflang="sv" lang="sv"><img class="flag" src="/flags/se.svg" alt="" width="20" height="14">Svenska</a>
+      <a href="/nb/security" hreflang="nb" lang="nb"><img class="flag" src="/flags/no.svg" alt="" width="20" height="14">Norsk bokmål</a>
+      <a href="/fi/security" hreflang="fi" lang="fi"><img class="flag" src="/flags/fi.svg" alt="" width="20" height="14">Suomi</a>
+      <a href="/pl/security" hreflang="pl" lang="pl"><img class="flag" src="/flags/pl.svg" alt="" width="20" height="14">Polski</a>
+      <a href="/cs/security" hreflang="cs" lang="cs"><img class="flag" src="/flags/cz.svg" alt="" width="20" height="14">Čeština</a>
+      <a href="/tr/security" hreflang="tr" lang="tr"><img class="flag" src="/flags/tr.svg" alt="" width="20" height="14">Türkçe</a>
+      <a href="/ru/security" hreflang="ru" lang="ru"><img class="flag" src="/flags/ru.svg" alt="" width="20" height="14">Русский</a>
+      <a href="/uk/security" hreflang="uk" lang="uk"><img class="flag" src="/flags/ua.svg" alt="" width="20" height="14">Українська</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

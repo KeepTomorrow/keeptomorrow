@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Ferme les applications de jeux d’argent</string>
+    <string name="guard_description">KeepTomorrow voit quelle application s’ouvre. S’il s’agit d’une application de jeux d’argent connue, KeepTomorrow la ferme. Au niveau Standard, elle ferme aussi les écrans permettant de désinstaller KeepTomorrow ou de désactiver son VPN ou ce service, jusqu’au déverrouillage. Rien n’est enregistré ni envoyé hors de votre téléphone.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Chiude le app di gioco d\'azzardo</string>
+    <string name="guard_description">KeepTomorrow vede quale app si apre. Se è un\'app di gioco d\'azzardo nota, KeepTomorrow la chiude. Al livello Standard chiude anche le schermate che servirebbero a disinstallare KeepTomorrow o disattivare la sua VPN o questo servizio, finché non sblocchi. Nulla viene salvato o lascia il tuo telefono.</string>
+</resources>

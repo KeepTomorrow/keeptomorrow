@@ -14,6 +14,7 @@ import app.keeptomorrow.lock.RestrictionLevel
 import app.keeptomorrow.setup.PairingNotification
 import app.keeptomorrow.setup.PhoneSetup
 import app.keeptomorrow.ui.App
+import app.keeptomorrow.ui.AppLocale
 import app.keeptomorrow.ui.KeepTomorrowTheme
 import app.keeptomorrow.ui.Welcome
 
@@ -21,6 +22,10 @@ class MainActivity : ComponentActivity() {
 
     private val tick = mutableIntStateOf(0) // Bumped whenever the phone's state may have changed.
     private val approved = mutableStateOf(false) // The trusted person's PIN was right, for this visit only.
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(AppLocale.wrap(newBase))
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

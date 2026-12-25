@@ -49,6 +49,23 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Bundled Young Serif / Atkinson Hyperlegible Next cover Western Latin only; use uniform system fonts for PL/CS/TR/RU/UK. */
+:lang(pl),
+:lang(cs),
+:lang(tr),
+:lang(ru),
+:lang(uk) {
+  --serif: Georgia, "Times New Roman", serif;
+}
+
+html:lang(pl) body,
+html:lang(cs) body,
+html:lang(tr) body,
+html:lang(ru) body,
+html:lang(uk) body {
+  font-family: "Segoe UI", Roboto, system-ui, -apple-system, sans-serif;
+}
+
 h1,
 h2 {
   margin: 0;
@@ -180,6 +197,7 @@ footer {
 }
 
 .bar {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -232,12 +250,21 @@ footer {
   position: relative;
 }
 
+.flag {
+  width: 20px;
+  height: 14px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(20, 59, 51, 0.22);
+}
+
 .lang-switch summary {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
   min-height: 36px;
-  padding: 6px 12px;
+  padding: 6px 11px;
   border: 1.5px solid rgba(255, 233, 176, 0.45);
   border-radius: 999px;
   font-size: 0.9rem;
@@ -249,6 +276,10 @@ footer {
   list-style: none;
   user-select: none;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.lang-switch summary .flag {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
 
 .lang-switch summary::-webkit-details-marker {
@@ -279,28 +310,98 @@ footer {
   position: absolute;
   top: calc(100% + 8px);
   right: 0;
-  min-width: 148px;
-  padding: 6px;
+  width: min(264px, calc(100vw - 32px));
+  padding: 8px;
   border: 1.5px solid rgba(20, 59, 51, 0.22);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--paper);
-  box-shadow: 0 10px 24px rgba(20, 59, 51, 0.18);
+  box-shadow: 0 12px 28px rgba(20, 59, 51, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 40;
+}
+
+.lang-switch.lang-align-left .lang-menu {
+  left: 0;
+  right: auto;
+}
+
+@media (max-width: 640px) {
+  .lang-switch {
+    position: static;
+  }
+
+  .lang-menu,
+  .lang-switch.lang-align-left .lang-menu {
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    width: auto;
+    max-width: 320px;
+  }
+}
+
+.lang-search {
+  width: 100%;
+  min-height: 38px;
+  padding: 7px 11px;
+  border: 1.5px solid rgba(20, 59, 51, 0.28);
+  border-radius: 9px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.92rem;
+}
+
+.lang-search:focus {
+  outline: 2px solid var(--sky);
+  outline-offset: 1px;
+  border-color: var(--sky);
+}
+
+.lang-list {
+  max-height: 310px;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 2px;
-  z-index: 40;
+  padding-right: 2px;
+}
+
+.lang-empty {
+  padding: 10px 8px;
+  color: rgba(20, 59, 51, 0.72);
+  font-size: 0.9rem;
+  text-align: center;
 }
 
 .sky .lang-menu a {
   display: flex;
   align-items: center;
+  gap: 10px;
   min-height: 38px;
-  padding: 6px 12px;
+  padding: 6px 10px;
   border-radius: 8px;
   color: var(--ink);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 500;
   text-decoration: none;
+}
+
+.sky .lang-menu a .lang-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sky .lang-menu a .lang-code {
+  font-size: 0.76rem;
+  font-weight: 700;
+  opacity: 0.65;
+  letter-spacing: 0.04em;
 }
 
 .sky .lang-menu a:hover {
@@ -316,12 +417,23 @@ footer {
   text-decoration: none;
 }
 
+.sky .lang-menu a[aria-current="page"] .lang-code {
+  opacity: 0.9;
+}
+
 .footer-langs {
   margin-top: 14px;
   padding-top: 14px;
   border-top: 1px solid rgba(20, 59, 51, 0.14);
-  gap: 4px 18px;
-  font-size: 0.95rem;
+  gap: 6px 16px;
+  font-size: 0.92rem;
+}
+
+.footer-langs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
 }
 
 .footer-langs a[aria-current="page"] {

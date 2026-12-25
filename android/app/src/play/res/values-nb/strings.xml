@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Lukker pengespillapper</string>
+    <string name="guard_description">KeepTomorrow ser hvilken app som åpnes. Hvis det er en kjent pengespillapp, lukker KeepTomorrow den. På Standard-nivå lukker den også skjermene som ville avinstallert KeepTomorrow eller slått av VPN eller denne tjenesten, til du låser opp. Ingenting lagres eller forlater telefonen din.</string>
+</resources>

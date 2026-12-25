@@ -1,6 +1,9 @@
 {
   "window.title": "KeepTomorrow: Настройка телефона",
   "window.band": "KeepTomorrow  ·  Настройка телефона",
+  "lang.title": "Язык",
+  "lang.search": "Поиск языка...",
+  "lang.empty": "Язык не найден",
 
   "stage.prepare": "1 из 4   ·   Подготовка",
   "stage.connect": "2 из 4   ·   Подключение телефона",

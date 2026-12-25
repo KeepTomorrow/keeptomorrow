@@ -32,7 +32,19 @@ targets:
           - en
           - de
           - da
+          - es
+          - fr
+          - it
+          - pt
+          - nl
+          - sv
+          - nb
+          - fi
+          - pl
+          - cs
+          - tr
           - ru
+          - uk
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         ITSAppUsesNonExemptEncryption: false

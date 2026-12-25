@@ -1,6 +1,9 @@
 {
   "window.title": "KeepTomorrow Telefonopsætning",
   "window.band": "KeepTomorrow  ·  Telefonopsætning",
+  "lang.title": "Sprog",
+  "lang.search": "Søg sprog...",
+  "lang.empty": "Ingen matchende sprog",
 
   "stage.prepare": "1 af 4   ·   Forbered",
   "stage.connect": "2 af 4   ·   Tilslut din telefon",

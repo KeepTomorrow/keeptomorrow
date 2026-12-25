@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Zásady ochrany osobních údajů - KeepTomorrow</title>
+<meta name="description" content="Vše, co o vás KeepTomorrow uchovává, proč a na jak dlouho. Blokování DNS přímo v zařízení bez historie prohlížení, reklam a sledování.">
+<link rel="canonical" href="https://keeptomorrow.app/cs/privacy">
+<!-- i18n:hreflang -->
+<link rel="alternate" hreflang="en" href="https://keeptomorrow.app/privacy">
+<link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/privacy">
+<link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/privacy">
+<link rel="alternate" hreflang="es" href="https://keeptomorrow.app/es/privacy">
+<link rel="alternate" hreflang="fr" href="https://keeptomorrow.app/fr/privacy">
+<link rel="alternate" hreflang="it" href="https://keeptomorrow.app/it/privacy">
+<link rel="alternate" hreflang="pt" href="https://keeptomorrow.app/pt/privacy">
+<link rel="alternate" hreflang="nl" href="https://keeptomorrow.app/nl/privacy">
+<link rel="alternate" hreflang="sv" href="https://keeptomorrow.app/sv/privacy">
+<link rel="alternate" hreflang="nb" href="https://keeptomorrow.app/nb/privacy">
+<link rel="alternate" hreflang="fi" href="https://keeptomorrow.app/fi/privacy">
+<link rel="alternate" hreflang="pl" href="https://keeptomorrow.app/pl/privacy">
+<link rel="alternate" hreflang="cs" href="https://keeptomorrow.app/cs/privacy">
+<link rel="alternate" hreflang="tr" href="https://keeptomorrow.app/tr/privacy">
+<link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/privacy">
+<link rel="alternate" hreflang="uk" href="https://keeptomorrow.app/uk/privacy">
+<link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/privacy">
+<!-- /i18n:hreflang -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeepTomorrow">
+<meta property="og:title" content="Zásady ochrany osobních údajů - KeepTomorrow">
+<meta property="og:description" content="Vše, co o vás KeepTomorrow uchovává, proč a na jak dlouho.">
+<meta property="og:url" content="https://keeptomorrow.app/cs/privacy">
+<meta property="og:image" content="https://keeptomorrow.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/feedback.js" defer></script>
+</head>
+<body class="text">
+<a class="skip" href="#main">Přejít na obsah</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/cs/" aria-label="KeepTomorrow, domovská stránka"><span class="k">K</span>eepTomorrow</a>
+    <nav aria-label="Hlavní navigace">
+      <a href="https://github.com/KeepTomorrow/keeptomorrow">Zdrojový kód</a>
+      <a href="/cs/privacy" aria-current="page">Soukromí</a>
+      <a class="nav-support" href="/cs/support">Podpořit</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Jazyk"><img class="flag" src="/flags/cz.svg" alt="" width="20" height="14"><span>CS</span></summary>
+        <div class="lang-menu">
+          <input type="search" class="lang-search" placeholder="Hledat jazyk..." aria-label="Hledat jazyk..." autocomplete="off" spellcheck="false">
+          <div class="lang-list">
+            <a href="/privacy" hreflang="en" lang="en" data-search="English en uk gb us"><img class="flag" src="/flags/gb.svg" alt="" width="20" height="14"><span class="lang-name">English</span><span class="lang-code">EN</span></a>
+            <a href="/de/privacy" hreflang="de" lang="de" data-search="Deutsch German de"><img class="flag" src="/flags/de.svg" alt="" width="20" height="14"><span class="lang-name">Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/da/privacy" hreflang="da" lang="da" data-search="Dansk Danish da dk"><img class="flag" src="/flags/dk.svg" alt="" width="20" height="14"><span class="lang-name">Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/es/privacy" hreflang="es" lang="es" data-search="Español Spanish Espanol es"><img class="flag" src="/flags/es.svg" alt="" width="20" height="14"><span class="lang-name">Español</span><span class="lang-code">ES</span></a>
+            <a href="/fr/privacy" hreflang="fr" lang="fr" data-search="Français French Francais fr"><img class="flag" src="/flags/fr.svg" alt="" width="20" height="14"><span class="lang-name">Français</span><span class="lang-code">FR</span></a>
+            <a href="/it/privacy" hreflang="it" lang="it" data-search="Italiano Italian it"><img class="flag" src="/flags/it.svg" alt="" width="20" height="14"><span class="lang-name">Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt/privacy" hreflang="pt" lang="pt" data-search="Português Portuguese Portugues pt br"><img class="flag" src="/flags/pt.svg" alt="" width="20" height="14"><span class="lang-name">Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/privacy" hreflang="nl" lang="nl" data-search="Nederlands Dutch Holland nl"><img class="flag" src="/flags/nl.svg" alt="" width="20" height="14"><span class="lang-name">Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/privacy" hreflang="sv" lang="sv" data-search="Svenska Swedish sv se"><img class="flag" src="/flags/se.svg" alt="" width="20" height="14"><span class="lang-name">Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/nb/privacy" hreflang="nb" lang="nb" data-search="Norsk bokmål Norwegian bokmal nb no"><img class="flag" src="/flags/no.svg" alt="" width="20" height="14"><span class="lang-name">Norsk bokmål</span><span class="lang-code">NB</span></a>
+            <a href="/fi/privacy" hreflang="fi" lang="fi" data-search="Suomi Finnish fi"><img class="flag" src="/flags/fi.svg" alt="" width="20" height="14"><span class="lang-name">Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/pl/privacy" hreflang="pl" lang="pl" data-search="Polski Polish pl"><img class="flag" src="/flags/pl.svg" alt="" width="20" height="14"><span class="lang-name">Polski</span><span class="lang-code">PL</span></a>
+            <a href="/cs/privacy" hreflang="cs" lang="cs" data-search="Čeština Czech Cestina cs cz" aria-current="page"><img class="flag" src="/flags/cz.svg" alt="" width="20" height="14"><span class="lang-name">Čeština</span><span class="lang-code">CS</span></a>
+            <a href="/tr/privacy" hreflang="tr" lang="tr" data-search="Türkçe Turkish Turkce tr"><img class="flag" src="/flags/tr.svg" alt="" width="20" height="14"><span class="lang-name">Türkçe</span><span class="lang-code">TR</span></a>
+            <a href="/ru/privacy" hreflang="ru" lang="ru" data-search="Русский Russian Russkiy ru"><img class="flag" src="/flags/ru.svg" alt="" width="20" height="14"><span class="lang-name">Русский</span><span class="lang-code">RU</span></a>
+            <a href="/uk/privacy" hreflang="uk" lang="uk" data-search="Українська Ukrainian Ukrainska uk ua"><img class="flag" src="/flags/ua.svg" alt="" width="20" height="14"><span class="lang-name">Українська</span><span class="lang-code">UK</span></a>
+            <p class="lang-empty" hidden>Žádný odpovídající jazyk</p>
+          </div>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Zásady ochrany osobních údajů</h1>
+      <p class="lead">KeepTomorrow je navržen tak, aby o vás věděl co nejméně. Tato stránka uvádí vše, co uchováváme, proč a jak dlouho.</p>
+      <p class="small">Poslední aktualizace: 18. prosince 2026</p>
+    </div>
+
+    <div class="rows">
+      <section class="row">
+        <h2>Náš slib</h2>
+        <div>
+          <ul>
+            <li>KeepTomorrow kontroluje názvy webů přímo na vašem zařízení. Aplikace nám neposílá historii prohlížení ani záznam zablokovaných webů.</li>
+            <li>Žádné reklamy, žádné sledovací nástroje, žádná analytika a žádné soubory cookie v aplikacích ani na tomto webu.</li>
+            <li>Vaše údaje neprodáváme ani nepronajímáme. Níže vysvětlujeme, kdo zpracovává DNS dotazy, hosting, e-maily a dobrovolné příspěvky.</li>
+            <li>Odstraněním zámku se vymaže záznam o zařízení z naší provozní databáze.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Kdo je odpovědný</h2>
+        <div>
+          <p>Správcem údajů podle obecného nařízení o ochraně osobních údajů (GDPR) je:</p>
+          <address>
+            Mattias Schmidt<br>
+            Merowingerstraße 37, 50677 Köln, Německo<br>
+            E-mail: <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a>
+          </address>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Tento web</h2>
+        <div>
+          <p>Když otevřete tento web, náš poskytovatel hostingu Cloudflare zpracovává vaši IP adresu a základní údaje požadavku, aby stránky doručil a ochránil je před útoky. KeepTomorrow si nevede záznamy o návštěvách. Právním základem je náš oprávněný zájem na bezpečném provozu webu (čl. 6 odst. 1 písm. f) GDPR).</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Aplikace ve vašem zařízení</h2>
+        <div>
+          <p>KeepTomorrow kontroluje každou doménu podle seznamů uložených ve vašem zařízení a na zablokované dotazy odpovídá lokálně. U povolené domény požádá o adresu DNS resolver vaší sítě. Jako zálohu může použít Quad9 nebo Cloudflare. Tyto dotazy používají nešifrované DNS na portu 53. Resolver i pozorovatelé na síťové trase tedy mohou vidět dotazovanou doménu.</p>
+          <p>Server KeepTomorrow tyto dotazy nedostává. Pokud se rozhodnete nahlásit omylem zablokovaný web, aplikace nám pošle pouze doménu, kterou hlásíte.</p>
+          <p>V Přísném režimu KeepTomorrow pozastaví nainstalované aplikace, které jsou na jeho seznamu hazardních aplikací. Ve verzi z Google Play využívá volitelný hlídač aplikací službu Přístupnost systému Android, aby poznal, která aplikace se otevírá, a zavřel hazardní aplikace ze seznamu. Ve Standardním režimu navíc zavírá obrazovky nastavení, přes které by šlo KeepTomorrow vypnout. Čte pouze název otevírané aplikace a text těchto několika obrazovek nastavení. Nic se neukládá ani neposílá k nám.</p>
+          <p>Aplikace stahuje aktualizace seznamů a samotné aplikace z našeho serveru. Tyto požadavky neobsahují žádné ID zařízení. Stejně jako každý požadavek směrem k nám procházejí přes Cloudflare, jak je popsáno výše.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Co uchovává náš server</h2>
+        <div>
+          <p>Níže jsou popsány záznamy o zámcích, volitelná hlášení a počítadlo stažení. Uvedené doby uchovávání se vztahují k naší provozní databázi.</p>
+
+          <h3>Údaje o zařízení s e-maily pro důvěryhodnou osobu</h3>
+          <dl class="facts">
+            <dt>Co</dt>
+            <dd>Náhodné ID, hash tajného klíče známého jen zařízení, platforma (Android nebo Windows), režim zámku (důvěryhodná osoba nebo čekací doba), stav zámku, čas posledního ohlášení a u Androidu doba, po kterou byla ochrana vypnutá od předchozího ohlášení. Lehký režim ani Standardní či Přísný zámek bez e-mailů důvěryhodné osobě žádný záznam o zařízení na našem serveru nevytvářejí. Zařízení se zapnutými e-mailovými upozorněními se hlásí jednou denně.</dd>
+            <dt>Proč</dt>
+            <dd>Abychom vaší důvěryhodné osobě dali vědět, když někdo požádá o odemknutí bez jejího kódu PIN, když je zámek odstraněn, když se zařízení přestane hlásit nebo když byla ochrana několik hodin vypnutá.</dd>
+            <dt>Právní základ</dt>
+            <dd>Poskytování služby, o kterou jste požádali (čl. 6 odst. 1 písm. b) GDPR). Protože používání nástroje pro sebevyloučení může vypovídat o vašem zdraví, žádáme v aplikaci také o váš výslovný souhlas (čl. 9 odst. 2 písm. a) GDPR).</dd>
+            <dt>Jak dlouho</dt>
+            <dd>Do odstranění zámku. Odstranění zámku smaže záznam o zařízení. Zařízení, které se neohlásilo 90 dní (například po továrním nastavení), se smaže stejným způsobem.</dd>
+          </dl>
+
+          <h3>Vaše křestní jméno, pokud jej uvedete</h3>
+          <dl class="facts">
+            <dt>Co</dt>
+            <dd>Křestní jméno, které si zvolíte a které se zobrazí v e-mailech důvěryhodné osobě, aby věděla, koho se e-mail týká. Je volitelné.</dd>
+            <dt>Právní základ</dt>
+            <dd>Váš souhlas (čl. 6 odst. 1 písm. a) GDPR).</dd>
+            <dt>Jak dlouho</dt>
+            <dd>Dokud nezvolíte někoho jiného nebo místo toho čekací dobu, dokud není zámek odstraněn nebo dokud není smazána adresa vaší důvěryhodné osoby.</dd>
+          </dl>
+
+          <h3>Vaše důvěryhodná osoba</h3>
+          <dl class="facts">
+            <dt>Co</dt>
+            <dd>Její e-mailová adresa, náhodný kód pro odkazy v našich e-mailech, kdy byla adresa přidána a kdy byla potvrzena, a souhlas, který udělila.</dd>
+            <dt>Proč</dt>
+            <dd>K zasílání níže uvedených e-mailů týkajících se zámku.</dd>
+            <dt>Právní základ</dt>
+            <dd>Její souhlas udělený na naší potvrzovací stránce po doručení potvrzovacího e-mailu (čl. 6 odst. 1 písm. a) GDPR). Záznam o souhlasu uchováváme, abychom mohli doložit, že souhlasila (čl. 7 odst. 1 GDPR). Před potvrzením používáme adresu pouze k odeslání potvrzovacího e-mailu a k omezení počtu takových e-mailů, aby nikoho nezaplavily. To se opírá o oprávněný zájem oslovit osobu, kterou jste vybrali, a zabránit zneužití (čl. 6 odst. 1 písm. f) GDPR).</dd>
+            <dt>Jak dlouho</dt>
+            <dd>Potvrzenou adresu smažeme, když důvěryhodná osoba e-maily zastaví, když vyberete někoho jiného nebo místo toho čekací dobu, když odstraníte zámek nebo když se zařízení 90 dní neohlásí. Nepotvrzené adresy mažeme po sedmi dnech.</dd>
+          </dl>
+
+          <h3>Hlášení omylem zablokovaných webů</h3>
+          <dl class="facts">
+            <dt>Co</dt>
+            <dd>Pouze název domény, kolikrát byla nahlášena a kdy byla nahlášena poprvé a naposledy. Nic o tom, kdo ji nahlásil.</dd>
+            <dt>Proč</dt>
+            <dd>K opravě seznamů blokovaných webů.</dd>
+            <dt>Jak dlouho</dt>
+            <dd>Po dobu, po kterou je tato doména užitečná pro údržbu seznamů.</dd>
+          </dl>
+
+          <h3>Počet stažení</h3>
+          <dl class="facts">
+            <dt>Co</dt>
+            <dd>Jeden souhrnný počet, kolikrát byl otevřen odkaz ke stažení. Nic o tom, kdo a kdy jej otevřel.</dd>
+            <dt>Proč</dt>
+            <dd>Abychom věděli, kolikrát byla aplikace stažena.</dd>
+            <dt>Jak dlouho</dt>
+            <dd>Uchováváno jako průběžný součet. Neobsahuje žádné osobní údaje.</dd>
+          </dl>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>E-maily, které posíláme</h2>
+        <div>
+          <p>Pokud nám dáte adresu důvěryhodné osoby, pošleme jí pozvánku s žádostí o potvrzení. Pozvánku může ignorovat. Pokud adresu potvrdí a souhlasí, posíláme upozornění, když:</p>
+          <ul>
+            <li>je požádáno o odemknutí bez jejího kódu PIN prostřednictvím 30denní čekací doby. Nemůže jej zrušit, ale bude o něm vědět.</li>
+            <li>je zámek odstraněn. Tento poslední e-mail jí sdělí, že jsme její adresu smazali.</li>
+            <li>zamknuté zařízení vynechalo svá denní hlášení přibližně 48 hodin, například po obnovení továrního nastavení.</li>
+            <li>ochrana na zamknutém telefonu Android byla od posledního ohlášení vypnutá déle než přibližně 6 hodin. Kdo adresu potvrdil ještě před zavedením těchto e-mailů, dostane jeden e-mail s dotazem, zda o ně má zájem.</li>
+          </ul>
+          <p>E-maily o žádosti o odemknutí, zmeškaných hlášeních nebo vypnuté ochraně obsahují odkaz pro zastavení zasílání. E-maily neuvádějí weby, které navštěvujete, ani weby, které KeepTomorrow blokuje.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Co záznamy o zámcích neobsahují</h2>
+        <div>
+          <p>Záznamy o zámcích v KeepTomorrow neobsahují žádné IP adresy, historii prohlížení, historii zablokovaných webů ani telefonní čísla.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Kdo zpracovává vaše údaje</h2>
+        <div>
+          <ul>
+            <li>Cloudflare hostuje tento web, náš server i jeho databázi. Smazané záznamy mohou dočasně zůstat v historii obnovy databáze. <a href="https://developers.cloudflare.com/d1/reference/time-travel/">Lhůty pro obnovu Cloudflare D1</a> jsou 7 dní v bezplatném tarifu a 30 dní v placeném tarifu.</li>
+            <li>Resend doručuje pozvánky a upozornění k zámkům. Dostává adresu příjemce a text zprávy včetně případných akčních odkazů. Resend <a href="https://resend.com/security/gdpr/">uchovává e-mailová data a protokoly po dobu 30 dní</a> ve svých tarifech Free, Pro i Scale.</li>
+            <li>Proton provozuje naši e-mailovou schránku <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a>.</li>
+            <li>Stripe zajišťuje platební bránu, pokud se rozhodnete přispět.</li>
+          </ul>
+          <p>Cloudflare, Resend a Stripe mohou zpracovávat údaje v USA. Záruky pro mezinárodní předávání údajů popisují ve svých zveřejněných podmínkách ochrany údajů. Viz <a href="https://www.cloudflare.com/cloudflare-customer-dpa/">Cloudflare</a>, <a href="https://resend.com/legal/dpa">Resend</a> a <a href="https://stripe.com/en-de/legal/dpa">Stripe</a>. Proton sídlí ve Švýcarsku, které EU uznává jako zemi s odpovídající úrovní ochrany údajů (čl. 45 GDPR).</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2 id="contributions">Pokud přispějete</h2>
+        <div>
+          <p>Platební údaje zadáváte na platební stránce Stripe. Stripe pro některé účely zpracovává platební údaje podle našich pokynů a pro jiné účely, například prevenci podvodů a plnění zákonných povinností, vystupuje jako samostatný správce. Viz <a href="https://stripe.com/privacy">zásady ochrany osobních údajů Stripe</a>.</p>
+          <p>KeepTomorrow nezískává celé číslo vaší karty ani bezpečnostní kód. Uchováváme platební záznam poskytnutý službou Stripe, včetně částky, data a případného jména nebo e-mailu, které uvedete, po dobu vyžadovanou účetními a daňovými předpisy (čl. 6 odst. 1 písm. c) GDPR).</p>
+          <p>Na naší <a href="/cs/support">stránce Podpořit</a> je každý příspěvek ve výchozím nastavení uveden jako <strong>Anonymní</strong> a vaše fakturační jméno ani e-mail se nikdy nezobrazují. Pouze pokud při platbě výslovně zadáte veřejně zobrazované jméno, zveřejníme jej s vaším souhlasem (čl. 6 odst. 1 písm. a) GDPR). Kdykoli můžete napsat na <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a> a požádat o odstranění nebo anonymizaci záznamu.</p>
+          <p>Pokud na webu použijete tlačítko Zpětná vazba, uložíme zprávu (a váš volitelný e-mail pro odpověď, pokud jej uvedete) do naší databáze a přepošleme ji na <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a>, abychom ji mohli projít a odpovědět vám. U zpětné vazby nikdy neukládáme vaši IP adresu.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Pokud nám napíšete e-mail</h2>
+        <div>
+          <p>Vaši adresu a zprávu použijeme pouze k tomu, abychom vám odpověděli, a vymažeme je, jakmile už nebudou potřeba. Právním základem je náš oprávněný zájem na zodpovězení vašeho dotazu (čl. 6 odst. 1 písm. f) GDPR).</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Bezpečnost</h2>
+        <div>
+          <p>Aplikace se k serveru KeepTomorrow připojují přes HTTPS. Náš server ukládá pouze hash tajného klíče každého zařízení.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Vaše práva</h2>
+        <div>
+          <p>Máte právo:</p>
+          <ul>
+            <li>získat kopii svých údajů (čl. 15 GDPR),</li>
+            <li>požádat o jejich opravu (čl. 16) nebo výmaz (čl. 17),</li>
+            <li>omezit jejich zpracování (čl. 18),</li>
+            <li>získat je v přenositelném formátu (čl. 20),</li>
+            <li>vznést námitku proti zpracování založenému na našich oprávněných zájmech (čl. 21),</li>
+            <li>kdykoli odvolat svůj souhlas s účinky do budoucna (čl. 7 odst. 3).</li>
+          </ul>
+          <p>Napište na <a href="mailto:hello@keeptomorrow.app">hello@keeptomorrow.app</a>. Protože je ID zařízení náhodné, nevíme, kdo jste, a proto vás můžeme požádat o provedení kroku přes aplikaci nebo odkaz v e-mailu, abyste prokázali, že jde o vaše údaje. Odstranění zámku smaže záznam o zařízení. Důvěryhodné osoby mohou svou potvrzenou adresu smazat přes odkaz pro zastavení v upozornění o žádosti o odemknutí nebo zmeškaných hlášeních.</p>
+          <p>Neprovádíme žádné automatizované rozhodování ani profilování (čl. 22 GDPR).</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Stížnosti</h2>
+        <div>
+          <p>Můžete podat stížnost u dozorového úřadu pro ochranu osobních údajů, zejména v členském státě EU, kde žijete nebo pracujete, nebo kde podle vás došlo k porušení předpisů (čl. 77 GDPR). Příslušným úřadem je pro nás Zemský pověřenec pro ochranu osobních údajů a svobodu informací Severního Porýní-Vestfálska (<a href="https://www.ldi.nrw.de">LDI NRW</a>), Kavalleriestraße 2–4, 40213 Düsseldorf.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>Změny</h2>
+        <div>
+          <p>Pokud se změní rozsah údajů, které uchováváme, tuto stránku aktualizujeme. Datum nahoře označuje nejnovější verzi.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Další odkazy">
+      <a href="/cs/faq">FAQ</a>
+      <a href="/cs/privacy" aria-current="page">Soukromí</a>
+      <a href="/cs/terms">Podmínky</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/cs/security">Bezpečnost</a>
+    </nav>
+    <p>KeepTomorrow je nástroj pro sebevyloučení z hazardních her. Svobodný software pod licencí <span class="nowrap">GPL-3.0</span>.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Jazyk">
+      <a href="/privacy" hreflang="en" lang="en"><img class="flag" src="/flags/gb.svg" alt="" width="20" height="14">English</a>
+      <a href="/de/privacy" hreflang="de" lang="de"><img class="flag" src="/flags/de.svg" alt="" width="20" height="14">Deutsch</a>
+      <a href="/da/privacy" hreflang="da" lang="da"><img class="flag" src="/flags/dk.svg" alt="" width="20" height="14">Dansk</a>
+      <a href="/es/privacy" hreflang="es" lang="es"><img class="flag" src="/flags/es.svg" alt="" width="20" height="14">Español</a>
+      <a href="/fr/privacy" hreflang="fr" lang="fr"><img class="flag" src="/flags/fr.svg" alt="" width="20" height="14">Français</a>
+      <a href="/it/privacy" hreflang="it" lang="it"><img class="flag" src="/flags/it.svg" alt="" width="20" height="14">Italiano</a>
+      <a href="/pt/privacy" hreflang="pt" lang="pt"><img class="flag" src="/flags/pt.svg" alt="" width="20" height="14">Português</a>
+      <a href="/nl/privacy" hreflang="nl" lang="nl"><img class="flag" src="/flags/nl.svg" alt="" width="20" height="14">Nederlands</a>
+      <a href="/sv/privacy" hreflang="sv" lang="sv"><img class="flag" src="/flags/se.svg" alt="" width="20" height="14">Svenska</a>
+      <a href="/nb/privacy" hreflang="nb" lang="nb"><img class="flag" src="/flags/no.svg" alt="" width="20" height="14">Norsk bokmål</a>
+      <a href="/fi/privacy" hreflang="fi" lang="fi"><img class="flag" src="/flags/fi.svg" alt="" width="20" height="14">Suomi</a>
+      <a href="/pl/privacy" hreflang="pl" lang="pl"><img class="flag" src="/flags/pl.svg" alt="" width="20" height="14">Polski</a>
+      <a href="/cs/privacy" hreflang="cs" lang="cs" aria-current="page"><img class="flag" src="/flags/cz.svg" alt="" width="20" height="14">Čeština</a>
+      <a href="/tr/privacy" hreflang="tr" lang="tr"><img class="flag" src="/flags/tr.svg" alt="" width="20" height="14">Türkçe</a>
+      <a href="/ru/privacy" hreflang="ru" lang="ru"><img class="flag" src="/flags/ru.svg" alt="" width="20" height="14">Русский</a>
+      <a href="/uk/privacy" hreflang="uk" lang="uk"><img class="flag" src="/flags/ua.svg" alt="" width="20" height="14">Українська</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

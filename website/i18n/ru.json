@@ -1,6 +1,8 @@
 {
   "ui": {
     "langLabel": "Язык",
+    "langSearchPlaceholder": "Поиск языка...",
+    "langSearchEmpty": "Язык не найден",
     "whenTemplate": "Если подать запрос ({start}), разблокировка откроется через 7 дней ({end}).",
     "lossesAria": "Оценочные потери от азартных игр в мире сегодня: {amount}",
     "updatedJustNow": "Только что",

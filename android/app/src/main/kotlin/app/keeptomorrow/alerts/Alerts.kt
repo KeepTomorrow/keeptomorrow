@@ -4,6 +4,7 @@ import android.content.Context
 import app.keeptomorrow.lock.LockState
 import app.keeptomorrow.lock.Unlock
 import app.keeptomorrow.lock.UnlockMode
+import app.keeptomorrow.ui.AppLocale
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -100,7 +101,7 @@ object Alerts {
         val state = load(context)
         val now = System.currentTimeMillis()
         val off = OffTime.unreported(context, now)
-        val locale = context.resources.configuration.locales[0]?.language
+        val locale = AppLocale.currentCode(context)
         sync(state, LockState.load(context), api, now, (off / MINUTE).toInt(), locale) { save(context, state) }
         OffTime.reported(context, off) // Also without a trusted person, so it isn't reported to a later one.
     }

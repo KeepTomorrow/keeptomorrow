@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common actions and labels -->
+    <string name="action_continue">Devam</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_agree">Kabul et</string>
+    <string name="action_not_now">Şimdi değil</string>
+    <string name="action_check_again">Tekrar kontrol et</string>
+    <string name="action_try_again">Tekrar dene</string>
+    <string name="action_block">Engelle</string>
+    <string name="action_turn_off">Kapat</string>
+    <string name="action_remove">Kaldır</string>
+    <string name="action_unlock">Kilidi aç</string>
+    <string name="label_yes">Evet</string>
+    <string name="label_dash">-</string>
+    <string name="label_pin">PIN</string>
+    <string name="label_pin_again">PIN tekrar</string>
+    <string name="label_version">Sürüm %1$s</string>
+    <string name="language_title">Dil</string>
+    <string name="language_search">Dil ara...</string>
+    <string name="language_empty">Eşleşen dil yok</string>
+
+    <!-- List formatting -->
+    <string name="list_pair">%1$s ve %2$s</string>
+    <string name="list_last">%1$s ve %2$s</string>
+    <string name="duration_join">%1$s, %2$s</string>
+
+    <!-- Durations (plurals) -->
+    <plurals name="duration_days">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
+    <plurals name="duration_hours">
+        <item quantity="one">%1$d saat</item>
+        <item quantity="other">%1$d saat</item>
+    </plurals>
+    <plurals name="duration_minutes">
+        <item quantity="one">%1$d dakika</item>
+        <item quantity="other">%1$d dakika</item>
+    </plurals>
+    <plurals name="duration_seconds">
+        <item quantity="one">%1$d saniye</item>
+        <item quantity="other">%1$d saniye</item>
+    </plurals>
+
+    <!-- Optional categories -->
+    <string name="category_crypto_title">Kripto alım satımı</string>
+    <string name="category_crypto_phrase">kripto alım satımı</string>
+    <string name="category_crypto_desc">Borsalar, işlem uygulamaları ve memecoin siteleri.</string>
+    <string name="category_trading_title">Hisse senedi, CFD ve forex işlemleri</string>
+    <string name="category_trading_phrase">hisse senedi ve forex işlemleri</string>
+    <string name="category_trading_desc">Aracı kurumlar, CFD ve forex platformları ve prop-trading değerlendirmeleri.</string>
+    <string name="category_skins_title">Skin alım satım pazarları</string>
+    <string name="category_skins_phrase">skin pazarları</string>
+    <string name="category_skins_desc">Oyun skin pazarları. Steam\'in kendisi açık kalır.</string>
+
+    <!-- Restriction levels -->
+    <string name="level_light">Hafif</string>
+    <string name="level_standard">Standart</string>
+    <string name="level_strict">Sıkı</string>
+    <string name="level_light_summary">Basit yerel VPN filtresi. Hesap kaldırma veya eşleştirme gerekmez; istediğiniz zaman kapatabilir veya uygulamayı kaldırabilirsiniz.</string>
+    <string name="level_standard_summary">Cihaz sahibi kurulumu olmadan 7 günlük bekleme süresi veya güvenilen kişi PIN\'i ve isteğe bağlı e-posta uyarıları sunan yerel VPN filtresi.</string>
+    <string name="level_strict_summary">Tam cihaz sahibi kilidi. Uygulamayı kaldırmayı, Güvenli Modu, fabrika ayarlarına sıfırlamayı, Özel DNS değişikliklerini ve atlatma uygulamalarını engeller.</string>
+    <string name="level_col_protection">Koruma</string>
+    <string name="level_sub_direct">Doğrudan</string>
+    <string name="level_sub_free">Ücretsiz</string>
+    <string name="level_sub_locked">Kilitli</string>
+    <string name="level_row_sites">700.000+ kumar sitesi engellenir</string>
+    <string name="level_row_categories">Ek kategoriler (kripto, borsa/forex, skin)</string>
+    <string name="level_row_no_accounts">Hesap kaldırma veya eşleştirme yok</string>
+    <string name="level_row_unlock">7 günlük bekleme veya güvenilen kişi PIN\'i</string>
+    <string name="level_row_alerts">Güvenilen kişi e-posta uyarıları</string>
+    <string name="level_row_strict">Kaldırmayı, Güvenli Modu ve Özel DNS\'i engeller</string>
+    <string name="level_row_bypass">Atlatma uygulamalarını durdurur (Tor, Opera vb.)</string>
+    <string name="level_play_strict_note">Sıkı mod, Google Play sürümünde bulunmayan Android cihaz sahibi izinlerini kullanır. Daha fazla bilgi için keeptomorrow.app adresini ziyaret edin.</string>
+
+    <!-- Welcome screen -->
+    <string name="welcome_intro">Kumar için ücretsiz bir kendi kendini kısıtlama aracı. Bu telefondaki tüm tarayıcı ve uygulamalarda kumar sitelerini engeller.</string>
+    <string name="welcome_blocks_heading">Neleri engeller</string>
+    <string name="welcome_blocks_gambling">Kumarhaneler, bahis, piyango, kasa açma ve skin kumarı siteleri.</string>
+    <string name="welcome_blocks_extras">%1$s İsterseniz şunları da engelleyebilirsiniz: %2$s.</string>
+    <string name="welcome_levels_heading">Kısıtlama düzeyinizi seçin</string>
+    <string name="welcome_levels_body">Basit bir filtre için Hafif düzeyini, hesaplarınızı kaldırmadan PIN veya 7 günlük bekleme için Standart düzeyini ya da tam cihaz sahibi kilidi için Sıkı düzeyini seçin.</string>
+    <string name="welcome_levels_free">Her düzey ücretsizdir. İstediğiniz zaman daha sıkı bir düzeye yükseltebilirsiniz; düzeyi düşürmek için kilidi açmanız gerekir.</string>
+    <string name="welcome_private_heading">Gizli</string>
+    <string name="welcome_private_body">Filtre bu telefonda çalışır. Ziyaret ettiğiniz adresler bize asla gönderilmez.</string>
+    <string name="welcome_agree">Bu benim kendi telefonum ve KeepTomorrow\'un nasıl çalıştığını anlıyorum.</string>
+
+    <!-- Level chooser and upgrades -->
+    <string name="choose_level_title">Kısıtlama düzeyinizi seçin</string>
+    <string name="upgrade_level_title">Kısıtlama düzeyini yükselt</string>
+    <string name="choose_level_continue">%1$s ile devam et</string>
+    <string name="choose_level_intro">Düzeyleri karşılaştırmak için kaydırın veya bir sütuna dokunun. Her düzey ücretsizdir. Daha sonra her zaman yükseltebilirsiniz; düzeyi düşürmek için kilidi açmanız gerekir.</string>
+    <string name="upgrade_level_intro">İstediğiniz zaman hemen daha sıkı bir düzeye geçebilirsiniz. Daha sonra düzeyi düşürmek için kilidi açmanız gerekir.</string>
+    <string name="toast_upgraded_strict">Sıkı düzeyine yükseltildi.</string>
+
+    <!-- Lock setup -->
+    <string name="setup_mode_title">Kilidi kim açabilir?</string>
+    <string name="setup_mode_trusted_title">Güvendiğiniz bir kişi</string>
+    <string name="setup_mode_trusted_desc">Güvendiğiniz bir kişi bir PIN belirler ve kilidi yalnızca o açabilir. Ona ulaşamazsanız yine de kilit açma talebinde bulunabilirsiniz; kilit %1$d gün sonra açılır.</string>
+    <string name="setup_mode_waiting_title">Bekleme süresi</string>
+    <string name="setup_mode_waiting_desc">Başka kimse dahil olmaz. İstediğiniz zaman kilit açma talebinde bulunabilirsiniz; kilit %1$d gün sonra açılır.</string>
+
+    <string name="setup_pin_title">Telefonu güvendiğiniz kişiye verin</string>
+    <string name="setup_pin_save">PIN\'i kaydet</string>
+    <string name="setup_pin_desc">Lütfen en az %1$d haneli bir PIN belirleyin ve iki kez girin. Kimseyle paylaşmayın.</string>
+    <string name="setup_pin_too_short">En az %1$d hane olmalı.</string>
+    <string name="setup_pin_mismatch">PIN\'ler eşleşmiyor.</string>
+
+    <string name="setup_email_title">Güvendiğiniz kişiye e-posta gönderilsin mi?</string>
+    <string name="setup_email_skip">Kimseye e-posta gönderme</string>
+    <string name="setup_email_intro">İsterseniz KeepTomorrow; PIN\'i olmadan kilit açma talebinde bulunduğunuzda, kilit kaldırıldığında, bu telefon durum bildirmeyi bıraktığında veya koruma yaklaşık 6 saatten uzun süre kapalı kaldığında ona e-posta gönderir. Gezindiğiniz siteler hakkında asla bilgi gönderilmez.</string>
+    <string name="setup_email_label">E-posta adresi</string>
+    <string name="setup_email_invalid">Geçerli bir e-posta adresi değil.</string>
+    <string name="setup_name_label">Adınız (isteğe bağlı)</string>
+    <string name="setup_name_hint">Kiminle ilgili olduğunu bilmesi için e-postalarda gösterilir.</string>
+    <string name="setup_name_invalid">Yalnızca harf, boşluk, tire ve kesme işareti kullanılabilir (en fazla 40 karakter).</string>
+    <string name="setup_email_consent">Bu telefonun; güvendiğim kişinin e-posta adresini, verdiysem adımı, kilit durumunu ve korumanın ne kadar süre kapalı kaldığını içeren günlük durum bildirimini KeepTomorrow\'un sunucusuna göndermesini kabul ediyorum. Sunucu; kilit açma talep edildiğinde, kilit kaldırıldığında, durum bildirimleri durduğunda veya koruma saatlerce kapalı kaldığında bu kişiye e-posta gönderir. Bu işlem, KeepTomorrow\'a bir kendi kendini kısıtlama aracı kullandığımı gösterir.</string>
+    <string name="setup_email_withdraw">Bu izni daha sonra geri çekmek için kilidi kimin açabileceğini değiştirin veya kilidi kaldırın. Ayrıntılar: keeptomorrow.app/privacy.</string>
+
+    <string name="setup_categories_title">Daha fazlası engellensin mi?</string>
+    <string name="setup_categories_intro">Kumar her zaman engellenir. Bunlar isteğe bağlıdır. Daha sonra istediğiniz zaman açabilirsiniz.</string>
+    <string name="setup_categories_locked_note">Kilitlendikten sonra birini kapatmak için %1$s gerekir.</string>
+    <string name="setup_categories_light_note">Hafif düzeyde bunları istediğiniz zaman açıp kapatabilirsiniz.</string>
+
+    <string name="setup_confirm_title_lock">Kilitlemeye hazır</string>
+    <string name="setup_confirm_title_light">Korumaya hazır</string>
+    <string name="setup_confirm_action_light">Hafif korumayı aç</string>
+    <string name="setup_confirm_action_upgrade">%1$s düzeyine yükselt</string>
+    <string name="setup_confirm_action_lock">Şimdi kilitle</string>
+    <string name="setup_confirm_done_locked">Kilitlendi.</string>
+    <string name="setup_confirm_done_light">Hafif koruma açık.</string>
+    <string name="setup_confirm_vpn_needed">KeepTomorrow\'un kumar sitelerini engelleyebilmesi için VPN izni verin.</string>
+    <string name="setup_confirm_bullet_level">Kısıtlama düzeyi: %1$s (Ücretsiz).</string>
+    <string name="setup_confirm_bullet_gambling">Bu telefonda kumar siteleri engellenir.</string>
+    <string name="setup_confirm_bullet_extras">Ayrıca engellenenler: %1$s.</string>
+    <string name="setup_confirm_bullet_light">Cihaz sahibi kurulumu yok. Korumayı istediğiniz zaman kapatabilir veya uygulamayı kaldırabilirsiniz.</string>
+    <string name="setup_confirm_bullet_standard">Cihaz sahibi kurulumu yok. Uygulama içi değişiklikler için kilidi açmanız gerekir; istediğiniz zaman Sıkı düzeyine yükseltebilirsiniz.</string>
+    <string name="setup_confirm_bullet_strict">KeepTomorrow kaldırılamaz veya durdurulamaz. Güvenli Mod, fabrika ayarlarına sıfırlama, diğer VPN\'ler ve Özel DNS engellenir.</string>
+    <string name="setup_confirm_bullet_unlock">Kilidi açmak, düzeyi düşürmek veya kilidi kaldırmak için %1$s gerekir.</string>
+    <string name="setup_confirm_bullet_emails_on">Onayladıktan sonra %1$s adresine kilit e-postaları gönderilir.</string>
+    <string name="setup_confirm_bullet_emails_off">Kimseye kilit e-postası gönderilmez.</string>
+
+    <string name="approval_trusted">güvendiğiniz kişinin PIN\'i veya ona ulaşamıyorsanız %1$d günlük bekleme süresi</string>
+    <string name="approval_waiting">talep sonrası %1$d günlük bekleme süresi</string>
+
+    <!-- Home screen -->
+    <string name="home_title_problems">Tam olarak korunmuyor</string>
+    <string name="home_title_starting">Koruma başlatılıyor…</string>
+    <string name="home_title_protected">Korunuyor</string>
+    <string name="home_allow_vpn">VPN erişimine izin ver</string>
+    <string name="home_upgrade_level">Kısıtlama düzeyini yükselt</string>
+    <string name="home_turn_off">Korumayı kapat</string>
+    <string name="home_upgrade_strict">Sıkı düzeyine yükselt</string>
+    <string name="home_unlock_options">Kilit açma seçenekleri</string>
+    <string name="home_report_site">Yanlışlıkla engellenen bir siteyi bildir</string>
+    <string name="home_status_filtering">Bu telefonda kumar siteleri engelleniyor. Kısıtlama düzeyi: %1$s.</string>
+    <string name="home_status_starting">Kısıtlama düzeyi: %1$s. Koruma bir dakika içinde başlamazsa telefonunuzu yeniden başlatın.</string>
+    <string name="home_play_strict_note">Sıkı (cihaz sahibi) modu Google Play sürümünde bulunmaz. Daha fazla bilgi için keeptomorrow.app adresini ziyaret edin.</string>
+    <string name="home_problems_heading">Bazı korumalar eksik:</string>
+    <string name="home_proxy_warning">Bu ağ için bir proxy ayarlı. Filtreyi atlatabileceği için KeepTomorrow bu proxy\'yi engelliyor.</string>
+    <string name="home_private_dns_warning">Android Ayarları\'nda Özel DNS (%1$s) açık. Bu durum sitelerin yüklenmesini engelleyebilir veya filtreyi atlatabilir. Özel DNS ayarını Otomatik veya Kapalı yapın.</string>
+    <string name="home_also_block">Şunları da engelle</string>
+    <string name="home_category_locked_toast">Kapatmak için önce kilidi açmanız gerekir.</string>
+    <string name="home_categories_locked_note">Kilidi açmak, düzeyi düşürmek veya bir kategoriyi kapatmak için %1$s gerekir.</string>
+    <string name="home_categories_light_note">Hafif düzeyde kategorileri kapatabilir, korumayı durdurabilir veya istediğiniz zaman yükseltebilirsiniz.</string>
+    <string name="home_locked_note">Kilidi açmak veya düzeyi düşürmek için %1$s gerekir.</string>
+    <string name="home_light_note">Hafif düzeyde korumayı istediğiniz zaman kapatabilir veya daha sıkı bir düzeye yükseltebilirsiniz.</string>
+    <string name="home_confirm_category_title">%1$s engellensin mi?</string>
+    <string name="home_confirm_category_text">Daha sonra kapatmak için %1$s gerekir.</string>
+    <string name="home_turn_off_title">Koruma kapatılsın mı?</string>
+    <string name="home_turn_off_text">Kumar siteleri artık engellenmeyecek ve KeepTomorrow\'u kaldırabileceksiniz.</string>
+    <string name="home_turn_off_done">Koruma kapalı.</string>
+
+    <plurals name="paused_gambling_apps">
+        <item quantity="one">Bu telefonda %1$d kumar uygulaması duraklatıldı.</item>
+        <item quantity="other">Bu telefonda %1$d kumar uygulaması duraklatıldı.</item>
+    </plurals>
+
+    <!-- App guard (Play edition) -->
+    <string name="guard_heading">Uygulama koruması</string>
+    <string name="guard_state_off">Kapalı. Kumar uygulamalarını açılır açılmaz kapatmak için açın.</string>
+    <string name="guard_state_on_switches">Açık. Kumar uygulamalarını ve KeepTomorrow\'u kapatacak ayar ekranlarını kapatır.</string>
+    <string name="guard_state_on_apps">Açık. Kumar uygulamalarını açılır açılmaz kapatır.</string>
+    <string name="guard_turn_on">Uygulama korumasını aç</string>
+    <string name="guard_dialog_title">Uygulama koruması açılsın mı?</string>
+    <string name="guard_dialog_text">KeepTomorrow, hangi uygulamanın açıldığını görmek için Android\'in Erişilebilirlik hizmetini kullanır. Açılan uygulama bilinen bir kumar uygulamasıysa KeepTomorrow onu kapatır. Standart düzeyde, siz kilidi açana kadar KeepTomorrow\'u kaldıracak ya da VPN\'ini veya uygulama korumasını kapatacak ekranları da kapatır.\n\nYalnızca açılan uygulamanın adını ve bu birkaç ayar ekranındaki metni okur. Hiçbir veri saklanmaz veya telefonunuzdan dışarı gönderilmez.\n\nBazı bankacılık uygulamaları, bir Erişilebilirlik hizmeti açıkken giriş yapılmasını engelleyebilir. Sizin uygulamanızda böyle bir durum varsa uygulama korumasını kapalı bırakın; web sitesi engelleme bu özellik olmadan da çalışır.\n\nBir sonraki ekranda KeepTomorrow\'u açın.</string>
+
+    <!-- Trusted person email status -->
+    <string name="trusted_heading">Güvenilen kişi</string>
+    <string name="trusted_sending">%1$s adresine onay istemek için e-posta gönderiliyor…</string>
+    <string name="trusted_waiting">%1$s adresine e-posta gönderdik. Onaylaması bekleniyor.</string>
+    <string name="trusted_confirmed">%1$s adresine kilit e-postaları gönderiliyor.</string>
+    <string name="trusted_stopped">%1$s adresine kilit e-postaları gönderilmiyor: e-postaları durdurdu veya 7 gün içinde onaylamadı.</string>
+    <string name="trusted_limited">Bugün çok fazla onay e-postası gönderildi. Yarın tekrar deneyeceğiz.</string>
+    <string name="trusted_not_sent">%1$s adresine e-posta gönderilemedi. Denemeye devam edeceğiz.</string>
+    <string name="trusted_resend">Onay e-postasını tekrar gönder</string>
+
+    <!-- Report wrongly blocked site -->
+    <string name="report_title">Yanlışlıkla engellenen bir siteyi bildir</string>
+    <string name="report_send">Raporu gönder</string>
+    <string name="report_sent">Teşekkürler. Kontrol edeceğiz.</string>
+    <string name="report_failed">Rapor gönderilemedi. Lütfen daha sonra tekrar deneyin.</string>
+    <string name="report_intro">Hangi sitenin yanlışlıkla engellendiğini bize bildirin, listeyi herkes için düzeltelim.</string>
+    <string name="report_field_label">Site, örneğin example.com</string>
+    <string name="report_privacy">Yalnızca sitenin adı gönderilir ve sunucumuz IP adreslerini saklamaz.</string>
+
+    <!-- Unlock screen -->
+    <string name="unlock_title">Kilidi aç</string>
+    <string name="unlock_lapsed">Kilit açma hakkınız %1$d gün içinde kullanılmadığı için süresi doldu.</string>
+    <string name="unlock_cant_reach">Güvendiğiniz kişiye ulaşamıyor musunuz?</string>
+    <string name="unlock_wrong_pin">Yanlış PIN.</string>
+    <string name="unlock_try_later">Çok fazla yanlış deneme. %1$s sonra tekrar deneyin.</string>
+    <string name="unlock_wait_intro">Kilit açma talebinde bulunun. Kilit %1$d gün sonra açılır ve %2$d gün boyunca açık kalır.</string>
+    <string name="unlock_request">Kilit açma talebinde bulun</string>
+    <string name="unlock_pending">Kilit açma talebinde bulundunuz. Kilit %1$s sonra açılır (%2$s).</string>
+    <string name="unlock_cancel_request">Talebi iptal et</string>
+
+    <string name="unlocked_title">Kilit açıldı</string>
+    <string name="unlocked_intro">Yapmak istediğiniz tek bir işlemi seçin. Ardından KeepTomorrow yeniden kilitlenir.</string>
+    <string name="unlocked_maintenance">Geliştirici seçeneklerine 1 saat izin ver</string>
+    <string name="unlocked_maintenance_done">Geliştirici seçeneklerine 1 saat boyunca izin verildi.</string>
+    <string name="unlocked_clear_categories">Ek kategorileri kapat</string>
+    <string name="unlocked_clear_categories_done">Ek kategoriler kapalı.</string>
+    <string name="unlocked_change_level">Kısıtlama düzeyini değiştir</string>
+    <string name="unlocked_change_mode">Kilidi kimin açabileceğini değiştir</string>
+    <string name="unlocked_remove">Kilidi kaldır</string>
+    <string name="unlocked_downgrade_action">%1$s düzeyine geç</string>
+    <string name="unlocked_downgrade_done">%1$s düzeyine geçildi.</string>
+    <string name="unlocked_downgrade_intro">Daha hafif bir düzey seçin. Bu değişiklikten sonra KeepTomorrow yeniden kilitlenir (veya Hafif filtre moduna geçer).</string>
+    <string name="unlocked_remove_title">Kilit kaldırılsın mı?</string>
+    <string name="unlocked_remove_text">Kumar siteleri artık engellenmeyecek ve KeepTomorrow kaldırılabilecek.</string>
+    <string name="unlocked_remove_done">Kilit kaldırıldı. Artık KeepTomorrow\'u kaldırabilirsiniz.</string>
+    <string name="unlocked_remove_keep_online">Güvendiğiniz kişiye bildirim gidebilmesi için telefon çevrimiçi olana kadar KeepTomorrow\'u kaldırmayın.</string>
+
+    <!-- Strict phone setup -->
+    <string name="phone_setup_needs_pc_title">Bu telefon için bilgisayar gerekiyor</string>
+    <string name="phone_setup_needs_pc_body">Bilgisayarsız kurulum için Android 11 veya daha yeni bir sürüm gerekir. Bu telefonda daha eski bir sürüm var.</string>
+    <string name="phone_setup_wifi_title">Wi-Fi ağına bağlanın</string>
+    <string name="phone_setup_wifi_action">Wi-Fi ayarlarını aç</string>
+    <string name="phone_setup_wifi_body">Kurulum, yalnızca Wi-Fi üzerinden çalışan bir Android özelliğini kullanır. İnterneti olmayan bir ağ bile yeterlidir.</string>
+    <string name="phone_setup_dev_title">Geliştirici seçeneklerini açın</string>
+    <string name="phone_setup_dev_action">Telefon bilgilerini aç</string>
+    <string name="phone_setup_dev_body">KeepTomorrow\'un kendini koruyabilmesi için gizli bir Android ayarına ihtiyacı vardır.</string>
+    <string name="phone_setup_dev_step1">\"Telefon bilgilerini aç\" düğmesine dokunun.</string>
+    <string name="phone_setup_dev_step2">\"Derleme numarası\" öğesine 7 kez dokunun. Samsung cihazlarda önce \"Yazılım bilgileri\" bölümüne dokunun.</string>
+    <string name="phone_setup_dev_step3">İstenirse ekran kilidinizi girin, ardından buraya geri dönün.</string>
+    <string name="phone_setup_wireless_title">Kablosuz hata ayıklamayı açın</string>
+    <string name="phone_setup_wireless_action">Geliştirici seçeneklerini aç</string>
+    <string name="phone_setup_wireless_step1">\"Geliştirici seçeneklerini aç\" düğmesine dokunun.</string>
+    <string name="phone_setup_wireless_step2">\"Kablosuz hata ayıklama\" seçeneğini bulun ve açın.</string>
+    <string name="phone_setup_wireless_step3">Bu ağ için \"İzin ver\" düğmesine dokunun, ardından buraya geri dönün.</string>
+    <string name="phone_setup_wireless_body">KeepTomorrow bunu yalnızca bir kez, gerekli izinleri kendine vermek için kullanır. Kilit açıldığında otomatik olarak kapatılır.</string>
+    <string name="phone_setup_pair_title">Kod ile eşleştirin</string>
+    <string name="phone_setup_pair_step1">\"Kablosuz hata ayıklama\" ekranını açın ve \"Cihazı eşleme koduyla eşle\" seçeneğine dokunun.</string>
+    <string name="phone_setup_pair_step2">Bildirim panelini aşağı çekin. KeepTomorrow bildiriminde \"Eşleştirme kodunu gir\" düğmesine dokunun.</string>
+    <string name="phone_setup_pair_step3">6 haneli kodu yazın. KeepTomorrow \"Eşleştirildi\" diyene kadar kodu ekranda açık tutun.</string>
+    <string name="phone_setup_accounts_title">Hesapları şimdilik kaldırın</string>
+    <string name="phone_setup_accounts_action">Hesapları aç</string>
+    <string name="phone_setup_accounts_body">Android, bu kuruluma yalnızca telefonda hiçbir hesap veya ek kullanıcı yokken izin verir. Lütfen şunları kaldırın:</string>
+    <string name="phone_setup_accounts_reassure">Verileriniz her hesapta güvende kalır. Kurulumdan hemen sonra yeniden oturum açabilirsiniz.</string>
+    <string name="phone_setup_failed_title">İşlem başarısız oldu</string>
+    <string name="phone_setup_working_title">Kuruluyor</string>
+    <string name="phone_setup_working_default">Bir saniye…</string>
+    <string name="phone_setup_working_pairing">Eşleştiriliyor…</string>
+    <string name="phone_setup_working_connecting">Bağlanıyor…</string>
+    <string name="phone_setup_working_setting_up">Kuruluyor…</string>
+    <string name="phone_setup_err_code_format">Eşleştirme kodu 6 hanelidir. Lütfen tekrar yazın.</string>
+    <string name="phone_setup_err_no_pairing_screen">Eşleştirme ekranı bulunamadı. Tekrar açın ve yeni kodu girin.</string>
+    <string name="phone_setup_err_pairing_failed">Eşleştirme başarısız oldu. Kodu kontrol edip tekrar deneyin.</string>
+    <string name="phone_setup_err_wireless_unresponsive">Kablosuz hata ayıklama yanıt vermiyor. Kapatıp yeniden açın.</string>
+    <string name="phone_setup_err_refused">Android kurulumu reddetti.</string>
+
+    <string name="notifications_title">Bildirimlere izin verin</string>
+    <string name="notifications_body1">Kurulum sırasında KeepTomorrow\'dan gelen bir bildirime kod yazacaksınız.</string>
+    <string name="notifications_body2">Daha sonra bir bildirim, telefonun korunduğunu gösterir.</string>
+
+    <!-- Notifications and protection warnings -->
+    <string name="channel_protection">Koruma</string>
+    <string name="channel_protection_alerts">Koruma uyarıları</string>
+    <string name="channel_setup">Kurulum</string>
+    <string name="notice_on_title">KeepTomorrow açık</string>
+    <string name="notice_on_text">Bu telefonda kumar siteleri engelleniyor.</string>
+    <string name="notice_off_title">KeepTomorrow koruması kapalı</string>
+    <string name="notice_off_text">Kumar engellemesini sürdürmek için dokunun.</string>
+    <string name="notice_pair_action">Eşleştirme kodunu gir</string>
+    <string name="notice_pair_input_label">6 haneli kod</string>
+    <string name="notice_pair_title">Eşleştirme kodunu girin</string>
+    <string name="notice_pair_text">Kablosuz hata ayıklama ekranında \"Cihazı eşleme koduyla eşle\" seçeneğine dokunun ve kodu buraya yazın.</string>
+    <string name="notice_paired_title">Eşleştirildi</string>
+    <string name="notice_paired_text">KeepTomorrow\'da devam etmek için dokunun.</string>
+
+    <string name="problem_device_owner_inactive">Cihaz sahibi koruması etkin değil.</string>
+    <string name="problem_vpn_permission_off">VPN izni kapalı. Engellemeyi sürdürmek için VPN erişimine izin verin.</string>
+    <string name="problem_filter_error">Filtre: %1$s</string>
+</resources>

@@ -1,12 +1,56 @@
 import type { Env } from "./env";
+import {
+  extraCheckInsStoppedEmail,
+  extraConfirmEmail,
+  extraLockRemovedEmail,
+  extraOffAlertsEmail,
+  extraProtectionOffEmail,
+  extraUnlockRequestedEmail,
+  type ExtraEmailContext,
+  type ExtraLocale,
+} from "./email-locales";
 
-export type Locale = "en" | "de" | "da" | "ru";
-export const LOCALES: readonly Locale[] = ["en", "de", "da", "ru"];
+export type Locale =
+  | "en"
+  | "de"
+  | "da"
+  | "es"
+  | "fr"
+  | "it"
+  | "pt"
+  | "nl"
+  | "sv"
+  | "nb"
+  | "fi"
+  | "pl"
+  | "cs"
+  | "tr"
+  | "ru"
+  | "uk";
+export const LOCALES: readonly Locale[] = [
+  "en",
+  "de",
+  "da",
+  "es",
+  "fr",
+  "it",
+  "pt",
+  "nl",
+  "sv",
+  "nb",
+  "fi",
+  "pl",
+  "cs",
+  "tr",
+  "ru",
+  "uk",
+];
 
-/** Normalizes an optional BCP 47 tag (e.g. "de-AT", "ru_RU") to a supported server locale. */
+/** Normalizes an optional BCP 47 tag (e.g. "de-AT", "no-NO", "ru_RU") to a supported server locale. */
 export function normalizeLocale(input: unknown): Locale {
   if (typeof input !== "string") return "en";
-  const base = input.trim().toLowerCase().split(/[-_]/)[0];
+  const raw = input.trim().toLowerCase().split(/[-_]/)[0];
+  const base = raw === "no" ? "nb" : raw;
   return (LOCALES as readonly string[]).includes(base) ? (base as Locale) : "en";
 }
 
@@ -29,15 +73,36 @@ const INTL_LOCALE: Record<Locale, string> = {
   en: "en-GB",
   de: "de-DE",
   da: "da-DK",
+  es: "es-ES",
+  fr: "fr-FR",
+  it: "it-IT",
+  pt: "pt-PT",
+  nl: "nl-NL",
+  sv: "sv-SE",
+  nb: "nb-NO",
+  fi: "fi-FI",
+  pl: "pl-PL",
+  cs: "cs-CZ",
+  tr: "tr-TR",
   ru: "ru-RU",
+  uk: "uk-UA",
 };
 
-const GREETING: Record<Locale, string> = {
+const GREETING: Record<"en" | "de" | "da" | "ru", string> = {
   en: "Hi,",
   de: "Hallo,",
   da: "Hej,",
   ru: "Здравствуйте,",
 };
+
+const isExtra = (locale: Locale): locale is ExtraLocale =>
+  locale !== "en" && locale !== "de" && locale !== "da" && locale !== "ru";
+
+const extraCtx = (env: Env, locale: Locale, token: string): ExtraEmailContext => ({
+  confirmUrl: `${siteUrl(env, locale, "/confirm")}?token=${token}`,
+  stopUrl: `${siteUrl(env, locale, "/stop")}?token=${token}`,
+  date: (ms: number) => date(ms, locale),
+});
 
 /** Sends a plain-text email through Resend's HTTP API. Returns false if it wasn't accepted. */
 export async function send(env: Env, to: string, email: Email): Promise<boolean> {
@@ -59,7 +124,7 @@ export async function send(env: Env, to: string, email: Email): Promise<boolean>
   return false;
 }
 
-const email = (locale: Locale, subject: string, ...paragraphs: string[]): Email => ({
+const email = (locale: "en" | "de" | "da" | "ru", subject: string, ...paragraphs: string[]): Email => ({
   subject,
   text: [GREETING[locale], ...paragraphs, "KeepTomorrow"].join("\n\n"),
 });
@@ -157,6 +222,7 @@ const stopLink = (env: Env, to: Recipient, locale: Locale) => {
 
 // Anyone can type in an address, so this one carries no name or other text from the app.
 export const confirmEmail = (env: Env, token: string, platform: Platform, locale: Locale = "en"): Email => {
+  if (isExtra(locale)) return extraConfirmEmail(locale, platform, extraCtx(env, locale, token));
   const confirmUrl = `${siteUrl(env, locale, "/confirm")}?token=${token}`;
   switch (locale) {
     case "de": {
@@ -206,6 +272,7 @@ export const confirmEmail = (env: Env, token: string, platform: Platform, locale
 
 export const unlockRequestedEmail = (env: Env, to: Recipient, platform: Platform, days: number, readyAt: number): Email => {
   const locale = normalizeLocale(to.locale);
+  if (isExtra(locale)) return extraUnlockRequestedEmail(locale, to, platform, days, readyAt, extraCtx(env, locale, to.token));
   switch (locale) {
     case "de": {
       const k = deKind(platform);
@@ -262,6 +329,7 @@ export const unlockRequestedEmail = (env: Env, to: Recipient, platform: Platform
 
 export const lockRemovedEmail = (to: Recipient, platform: Platform): Email => {
   const locale = normalizeLocale(to.locale);
+  if (isExtra(locale)) return extraLockRemovedEmail(locale, to, platform);
   switch (locale) {
     case "de":
       return email(
@@ -292,6 +360,7 @@ export const lockRemovedEmail = (to: Recipient, platform: Platform): Email => {
 
 export const checkInsStoppedEmail = (env: Env, to: Recipient, platform: Platform): Email => {
   const locale = normalizeLocale(to.locale);
+  if (isExtra(locale)) return extraCheckInsStoppedEmail(locale, to, platform, extraCtx(env, locale, to.token));
   switch (locale) {
     case "de":
       return email(
@@ -333,6 +402,7 @@ export const checkInsStoppedEmail = (env: Env, to: Recipient, platform: Platform
 export const protectionOffEmail = (env: Env, to: Recipient, platform: Platform, minutes: number): Email => {
   const locale = normalizeLocale(to.locale);
   const hours = Math.round(minutes / 60);
+  if (isExtra(locale)) return extraProtectionOffEmail(locale, to, platform, hours, extraCtx(env, locale, to.token));
   switch (locale) {
     case "de":
       return email(
@@ -374,6 +444,7 @@ export const protectionOffEmail = (env: Env, to: Recipient, platform: Platform, 
 // For trusted people who confirmed before these emails existed.
 export const offAlertsEmail = (env: Env, to: Recipient, platform: Platform): Email => {
   const locale = normalizeLocale(to.locale);
+  if (isExtra(locale)) return extraOffAlertsEmail(locale, to, platform, extraCtx(env, locale, to.token));
   const confirmUrl = `${siteUrl(env, locale, "/confirm")}?token=${to.token}`;
   switch (locale) {
     case "de":

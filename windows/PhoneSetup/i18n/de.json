@@ -1,6 +1,9 @@
 {
   "window.title": "KeepTomorrow Handy-Einrichtung",
   "window.band": "KeepTomorrow  ·  Handy-Einrichtung",
+  "lang.title": "Sprache",
+  "lang.search": "Sprache suchen...",
+  "lang.empty": "Keine passende Sprache",
 
   "stage.prepare": "1 von 4   ·   Vorbereiten",
   "stage.connect": "2 von 4   ·   Handy verbinden",

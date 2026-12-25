@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Zavírá hazardní aplikace</string>
+    <string name="guard_description">KeepTomorrow rozpozná, která aplikace se otevírá. Pokud jde o známou hazardní aplikaci, zavře ji. Na stupni Standard také až do odemknutí zavírá obrazovky, na kterých by šlo KeepTomorrow odinstalovat nebo vypnout jeho VPN či tuto službu. Nic se neukládá ani neopouští váš telefon.</string>
+</resources>

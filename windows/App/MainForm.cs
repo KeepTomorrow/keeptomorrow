@@ -20,6 +20,7 @@ internal sealed class MainForm : Form
     private const int WmActivateApp = 0x001C;
 
     private readonly ServiceClient service;
+    private readonly Band band;
     private LockStatus status = new(false);
     private Page current = new(Strings.Get("app.name")); // Until the service answers.
     private string? unlockPin; // The trusted person's PIN, only while an unlocked page is open.
@@ -39,7 +40,8 @@ internal sealed class MainForm : Form
         ClientSize = LogicalToDeviceUnits(new Size(680, 680)); // Wide enough for the level comparison table and three buttons.
         MinimumSize = LogicalToDeviceUnits(new Size(500, 500));
         Controls.Add(current);
-        Controls.Add(new Band()); // After the page, so it docks first and the page fills the rest.
+        band = new Band(ChooseLanguage);
+        Controls.Add(band); // After the page, so it docks first and the page fills the rest.
         var clock = new System.Windows.Forms.Timer { Interval = 30_000, Enabled = true };
         clock.Tick += (_, _) => current.Tick?.Invoke();
         Resize += (_, _) =>
@@ -84,6 +86,15 @@ internal sealed class MainForm : Form
     {
         var response = await Send(new Request(Command.Status));
         Open(response.Status is null ? NotRunning(Texts.ServiceError(response.Error)!) : status.Locked ? Home(note) : Welcome(note));
+    }
+
+    private async void ChooseLanguage()
+    {
+        if (LanguagePicker.ShowDialog(this) is not { } chosen || chosen == Strings.ResolveLanguage()) return;
+        Strings.SetLanguage(chosen);
+        Text = Strings.Get("app.name");
+        band.Invalidate();
+        await ShowState();
     }
 
     private Page NotRunning(string error)

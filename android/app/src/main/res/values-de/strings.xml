@@ -16,6 +16,9 @@
     <string name="label_pin">PIN</string>
     <string name="label_pin_again">PIN wiederholen</string>
     <string name="label_version">Version %1$s</string>
+    <string name="language_title">Sprache</string>
+    <string name="language_search">Sprache suchen...</string>
+    <string name="language_empty">Keine passende Sprache</string>
 
     <!-- List formatting -->
     <string name="list_pair">%1$s und %2$s</string>

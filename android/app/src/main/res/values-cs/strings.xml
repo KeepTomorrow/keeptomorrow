@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common actions and labels -->
+    <string name="action_continue">Pokračovat</string>
+    <string name="action_cancel">Zrušit</string>
+    <string name="action_agree">Souhlasit</string>
+    <string name="action_not_now">Teď ne</string>
+    <string name="action_check_again">Zkontrolovat znovu</string>
+    <string name="action_try_again">Zkusit znovu</string>
+    <string name="action_block">Zablokovat</string>
+    <string name="action_turn_off">Vypnout</string>
+    <string name="action_remove">Odstranit</string>
+    <string name="action_unlock">Odemknout</string>
+    <string name="label_yes">Ano</string>
+    <string name="label_dash">-</string>
+    <string name="label_pin">PIN</string>
+    <string name="label_pin_again">PIN znovu</string>
+    <string name="label_version">Verze %1$s</string>
+    <string name="language_title">Jazyk</string>
+    <string name="language_search">Hledat jazyk...</string>
+    <string name="language_empty">Žádný odpovídající jazyk</string>
+
+    <!-- List formatting -->
+    <string name="list_pair">%1$s a %2$s</string>
+    <string name="list_last">%1$s a %2$s</string>
+    <string name="duration_join">%1$s, %2$s</string>
+
+    <!-- Durations (plurals, accusative for "za ...") -->
+    <plurals name="duration_days">
+        <item quantity="one">%1$d den</item>
+        <item quantity="few">%1$d dny</item>
+        <item quantity="many">%1$d dne</item>
+        <item quantity="other">%1$d dní</item>
+    </plurals>
+    <plurals name="duration_hours">
+        <item quantity="one">%1$d hodinu</item>
+        <item quantity="few">%1$d hodiny</item>
+        <item quantity="many">%1$d hodiny</item>
+        <item quantity="other">%1$d hodin</item>
+    </plurals>
+    <plurals name="duration_minutes">
+        <item quantity="one">%1$d minutu</item>
+        <item quantity="few">%1$d minuty</item>
+        <item quantity="many">%1$d minuty</item>
+        <item quantity="other">%1$d minut</item>
+    </plurals>
+    <plurals name="duration_seconds">
+        <item quantity="one">%1$d sekundu</item>
+        <item quantity="few">%1$d sekundy</item>
+        <item quantity="many">%1$d sekundy</item>
+        <item quantity="other">%1$d sekund</item>
+    </plurals>
+
+    <!-- Optional categories -->
+    <string name="category_crypto_title">Obchodování s kryptoměnami</string>
+    <string name="category_crypto_phrase">obchodování s kryptoměnami</string>
+    <string name="category_crypto_desc">Burzy, obchodní aplikace a weby s memecoiny.</string>
+    <string name="category_trading_title">Obchodování s akciemi, CFD a forexem</string>
+    <string name="category_trading_phrase">obchodování s akciemi a forexem</string>
+    <string name="category_trading_desc">Brokeři, platformy pro CFD a forex, prop-tradingové výzvy.</string>
+    <string name="category_skins_title">Tržiště se skiny</string>
+    <string name="category_skins_phrase">tržiště se skiny</string>
+    <string name="category_skins_desc">Tržiště s herními skiny. Samotný Steam zůstává povolený.</string>
+
+    <!-- Restriction levels -->
+    <string name="level_light">Lehký</string>
+    <string name="level_standard">Standard</string>
+    <string name="level_strict">Přísný</string>
+    <string name="level_light_summary">Jednoduchý lokální VPN filtr. Bez odebírání účtů a párování; kdykoli jej můžete vypnout nebo odinstalovat.</string>
+    <string name="level_standard_summary">Lokální VPN filtr se 7denním čekáním nebo PIN důvěryhodné osoby a volitelnými e-mailovými upozorněními, bez nastavení vlastníka zařízení.</string>
+    <string name="level_strict_summary">Úplný zámek vlastníka zařízení. Blokuje odinstalaci, Nouzový režim, obnovení továrního nastavení, změny Soukromého DNS a aplikace pro obcházení.</string>
+    <string name="level_col_protection">Ochrana</string>
+    <string name="level_sub_direct">Přímo</string>
+    <string name="level_sub_free">Zdarma</string>
+    <string name="level_sub_locked">Zamknuto</string>
+    <string name="level_row_sites">Přes 700 000 blokovaných hazardních webů</string>
+    <string name="level_row_categories">Další kategorie (krypto, trading, skiny)</string>
+    <string name="level_row_no_accounts">Bez odebírání účtů a párování</string>
+    <string name="level_row_unlock">7denní čekání nebo PIN důvěryhodné osoby</string>
+    <string name="level_row_alerts">E-mailová upozornění důvěryhodné osobě</string>
+    <string name="level_row_strict">Blokuje odinstalaci, Nouzový režim a Soukromý DNS</string>
+    <string name="level_row_bypass">Pozastavuje aplikace pro obcházení (Tor, Opera aj.)</string>
+    <string name="level_play_strict_note">Přísný režim využívá oprávnění vlastníka zařízení Android, která nejsou ve verzi z Google Play dostupná. Více na keeptomorrow.app.</string>
+
+    <!-- Welcome screen -->
+    <string name="welcome_intro">Bezplatný nástroj pro sebevyloučení z hazardních her. Blokuje hazardní weby na tomto telefonu v každém prohlížeči i aplikaci.</string>
+    <string name="welcome_blocks_heading">Co blokuje</string>
+    <string name="welcome_blocks_gambling">Kasina, sázkové kanceláře, loterie a weby s otevíráním beden a hazardem se skiny.</string>
+    <string name="welcome_blocks_extras">%1$s Pokud chcete, také %2$s.</string>
+    <string name="welcome_levels_heading">Vyberte si stupeň omezení</string>
+    <string name="welcome_levels_body">Zvolte Lehký pro jednoduchý filtr, Standard pro PIN nebo 7denní čekání bez odebírání účtů, nebo Přísný pro úplný zámek vlastníka zařízení.</string>
+    <string name="welcome_levels_free">Každý stupeň je zdarma. Kdykoli můžete přejít na přísnější stupeň; snížení vyžaduje odemknutí.</string>
+    <string name="welcome_private_heading">Soukromí</string>
+    <string name="welcome_private_body">Filtr běží přímo na tomto telefonu. To, co vyhledáváte, se nám nikdy neodesílá.</string>
+    <string name="welcome_agree">Toto je můj vlastní telefon a rozumím tomu, jak KeepTomorrow funguje.</string>
+
+    <!-- Level chooser and upgrades -->
+    <string name="choose_level_title">Vyberte si stupeň omezení</string>
+    <string name="upgrade_level_title">Zvýšit stupeň omezení</string>
+    <string name="choose_level_continue">Pokračovat: %1$s</string>
+    <string name="choose_level_intro">Posunutím nebo klepnutím na sloupec porovnejte stupně. Každý stupeň je zdarma. Později můžete kdykoli přejít na vyšší; snížení vyžaduje odemknutí.</string>
+    <string name="upgrade_level_intro">Na přísnější stupeň můžete přejít kdykoli a okamžitě. Pozdější snížení vyžaduje odemknutí.</string>
+    <string name="toast_upgraded_strict">Zvýšeno na stupeň Přísný.</string>
+
+    <!-- Lock setup -->
+    <string name="setup_mode_title">Kdo může zámek odemknout?</string>
+    <string name="setup_mode_trusted_title">Důvěryhodná osoba</string>
+    <string name="setup_mode_trusted_desc">Někdo, komu důvěřujete, zvolí PIN a jen on může zámek odemknout. Pokud se s ním nemůžete spojit, můžete stále požádat o odemknutí, které se otevře za %1$d dní.</string>
+    <string name="setup_mode_waiting_title">Čekací doba</string>
+    <string name="setup_mode_waiting_desc">Nikdo další není zapojen. O odemknutí můžete požádat kdykoli a otevře se za %1$d dní.</string>
+
+    <string name="setup_pin_title">Podejte telefon důvěryhodné osobě</string>
+    <string name="setup_pin_save">Uložit PIN</string>
+    <string name="setup_pin_desc">Zvolte prosím PIN s alespoň %1$d číslicemi a zadejte jej dvakrát. Nechte si jej pro sebe.</string>
+    <string name="setup_pin_too_short">Minimální počet číslic: %1$d.</string>
+    <string name="setup_pin_mismatch">Kódy PIN se neshodují.</string>
+
+    <string name="setup_email_title">Posílat e-maily důvěryhodné osobě?</string>
+    <string name="setup_email_skip">Nikomu e-maily neposílat</string>
+    <string name="setup_email_intro">Pokud chcete, KeepTomorrow jí pošle e-mail, když požádáte o odemknutí bez jejího PIN, když odstraníte zámek, když se tento telefon přestane hlásit nebo když je ochrana vypnutá déle než zhruba 6 hodin. Nikdy ne o tom, co prohlížíte.</string>
+    <string name="setup_email_label">Její e-mailová adresa</string>
+    <string name="setup_email_invalid">Toto není platná e-mailová adresa.</string>
+    <string name="setup_name_label">Vaše křestní jméno (volitelné)</string>
+    <string name="setup_name_hint">Zobrazuje se v e-mailech, aby příjemce věděl, koho se týkají.</string>
+    <string name="setup_name_invalid">Pouze písmena, mezery, pomlčky a apostrofy, nejvýše 40 znaků.</string>
+    <string name="setup_email_consent">Souhlasím s tím, aby tento telefon odesílal na server KeepTomorrow e-mailovou adresu mé důvěryhodné osoby, moje křestní jméno (pokud je uvedeno), stav zámku a denní hlášení s údajem, jak dlouho byla ochrana vypnutá. Server jí pošle e-mail při žádosti o odemknutí, odstranění zámku, přerušení hlášení nebo při vypnutí ochrany na několik hodin. KeepTomorrow se tak dozví, že používám nástroj pro sebevyloučení.</string>
+    <string name="setup_email_withdraw">Souhlas můžete později odvolat změnou způsobu odemknutí nebo odstraněním zámku. Více na keeptomorrow.app/cs/privacy.</string>
+
+    <string name="setup_categories_title">Blokovat ještě něco?</string>
+    <string name="setup_categories_intro">Hazardní hry jsou blokovány vždy. Tyto kategorie jsou volitelné a můžete je kdykoli zapnout později.</string>
+    <string name="setup_categories_locked_note">Po zamknutí vyžaduje vypnutí kategorie %1$s.</string>
+    <string name="setup_categories_light_note">Na stupni Lehký je můžete kdykoli zapnout nebo vypnout.</string>
+
+    <string name="setup_confirm_title_lock">Připraveno k zamknutí</string>
+    <string name="setup_confirm_title_light">Připraveno k ochraně</string>
+    <string name="setup_confirm_action_light">Zapnout Lehkou ochranu</string>
+    <string name="setup_confirm_action_upgrade">Přejít na stupeň %1$s</string>
+    <string name="setup_confirm_action_lock">Zamknout nyní</string>
+    <string name="setup_confirm_done_locked">Zamknuto.</string>
+    <string name="setup_confirm_done_light">Lehká ochrana je zapnutá.</string>
+    <string name="setup_confirm_vpn_needed">Povolte oprávnění VPN, aby mohl KeepTomorrow blokovat hazardní weby.</string>
+    <string name="setup_confirm_bullet_level">Stupeň omezení: %1$s (zdarma).</string>
+    <string name="setup_confirm_bullet_gambling">Hazardní weby jsou na tomto telefonu zablokované.</string>
+    <string name="setup_confirm_bullet_extras">Také blokováno: %1$s.</string>
+    <string name="setup_confirm_bullet_light">Bez nastavení vlastníka zařízení. Ochranu můžete kdykoli vypnout nebo aplikaci odinstalovat.</string>
+    <string name="setup_confirm_bullet_standard">Bez nastavení vlastníka zařízení. Změny v aplikaci vyžadují odemknutí a kdykoli můžete přejít na Přísný stupeň.</string>
+    <string name="setup_confirm_bullet_strict">KeepTomorrow nelze odinstalovat ani zastavit. Nouzový režim, obnovení továrního nastavení, jiné VPN a Soukromý DNS jsou zablokované.</string>
+    <string name="setup_confirm_bullet_unlock">Pro odemknutí, snížení stupně nebo odstranění zámku potřebujete %1$s.</string>
+    <string name="setup_confirm_bullet_emails_on">%1$s bude po potvrzení dostávat e-maily o zámku.</string>
+    <string name="setup_confirm_bullet_emails_off">E-maily o zámku nikdo nedostává.</string>
+
+    <string name="approval_trusted">PIN důvěryhodné osoby nebo %1$ddenní čekání, pokud se s ní nemůžete spojit</string>
+    <string name="approval_waiting">%1$ddenní čekání od podání žádosti</string>
+
+    <!-- Home screen -->
+    <string name="home_title_problems">Není plně chráněno</string>
+    <string name="home_title_starting">Spouštění ochrany…</string>
+    <string name="home_title_protected">Chráněno</string>
+    <string name="home_allow_vpn">Povolit přístup VPN</string>
+    <string name="home_upgrade_level">Zvýšit stupeň omezení</string>
+    <string name="home_turn_off">Vypnout ochranu</string>
+    <string name="home_upgrade_strict">Přejít na Přísný</string>
+    <string name="home_unlock_options">Možnosti odemknutí</string>
+    <string name="home_report_site">Nahlásit omylem zablokovaný web</string>
+    <string name="home_status_filtering">Hazardní weby jsou na tomto telefonu zablokované. Stupeň omezení: %1$s.</string>
+    <string name="home_status_starting">Stupeň omezení: %1$s. Pokud se ochrana do minuty nespustí, restartujte telefon.</string>
+    <string name="home_play_strict_note">Přísný režim (vlastník zařízení) není ve verzi z Google Play dostupný. Více na keeptomorrow.app.</string>
+    <string name="home_problems_heading">Část ochrany chybí:</string>
+    <string name="home_proxy_warning">Pro tuto síť je nastavena proxy. KeepTomorrow ji blokuje, protože by mohla filtr obejít.</string>
+    <string name="home_private_dns_warning">V Nastavení Androidu je zapnutý Soukromý DNS (%1$s). To může bránit načítání webů nebo obejít filtr. Nastavte Soukromý DNS na Automaticky nebo Vypnuto.</string>
+    <string name="home_also_block">Také blokovat</string>
+    <string name="home_category_locked_toast">Pro vypnutí je nejdříve potřeba odemknutí.</string>
+    <string name="home_categories_locked_note">Odemknutí, snížení stupně nebo vypnutí kategorie vyžaduje %1$s.</string>
+    <string name="home_categories_light_note">Na stupni Lehký můžete kdykoli vypínat kategorie, vypnout ochranu nebo přejít na vyšší stupeň.</string>
+    <string name="home_locked_note">Odemknutí nebo snížení stupně vyžaduje %1$s.</string>
+    <string name="home_light_note">Na stupni Lehký můžete kdykoli vypnout ochranu nebo přejít na přísnější stupeň.</string>
+    <string name="home_confirm_category_title">Zablokovat „%1$s“?</string>
+    <string name="home_confirm_category_text">Pozdější vypnutí vyžaduje %1$s.</string>
+    <string name="home_turn_off_title">Vypnout ochranu?</string>
+    <string name="home_turn_off_text">Hazardní weby už nebudou blokovány a KeepTomorrow budete moci odinstalovat.</string>
+    <string name="home_turn_off_done">Ochrana je vypnutá.</string>
+
+    <plurals name="paused_gambling_apps">
+        <item quantity="one">Na tomto telefonu je pozastavena %1$d hazardní aplikace.</item>
+        <item quantity="few">Na tomto telefonu jsou pozastaveny %1$d hazardní aplikace.</item>
+        <item quantity="many">Na tomto telefonu je pozastaveno %1$d hazardní aplikace.</item>
+        <item quantity="other">Na tomto telefonu je pozastaveno %1$d hazardních aplikací.</item>
+    </plurals>
+
+    <!-- App guard (Play edition) -->
+    <string name="guard_heading">Hlídač aplikací</string>
+    <string name="guard_state_off">Vypnuto. Zapněte jej, aby se hazardní aplikace zavíraly hned po otevření.</string>
+    <string name="guard_state_on_switches">Zapnuto. Zavírá hazardní aplikace i obrazovky, na kterých by šlo KeepTomorrow vypnout.</string>
+    <string name="guard_state_on_apps">Zapnuto. Zavírá hazardní aplikace hned po otevření.</string>
+    <string name="guard_turn_on">Zapnout hlídač aplikací</string>
+    <string name="guard_dialog_title">Zapnout hlídač aplikací?</string>
+    <string name="guard_dialog_text">KeepTomorrow používá službu Přístupnost systému Android, aby poznal, která aplikace se otevírá. Pokud jde o známou hazardní aplikaci, KeepTomorrow ji zavře. Na stupni Standard také až do odemknutí zavírá obrazovky, na kterých by šlo KeepTomorrow odinstalovat nebo vypnout jeho VPN či hlídač aplikací.\n\nČte pouze název otevírané aplikace a text těchto několika obrazovek v nastavení. Nic se neukládá ani neopouští váš telefon.\n\nNěkteré bankovní aplikace blokují přihlášení, když je zapnutá služba Přístupnost. Pokud to dělá i ta vaše, nechte hlídač aplikací vypnutý; blokování webů funguje i bez něj.\n\nNa další obrazovce zapněte KeepTomorrow.</string>
+
+    <!-- Trusted person email status -->
+    <string name="trusted_heading">Důvěryhodná osoba</string>
+    <string name="trusted_sending">Odesíláme e-mail na %1$s s žádostí o potvrzení…</string>
+    <string name="trusted_waiting">Na adresu %1$s jsme poslali e-mail. Čekáme na potvrzení.</string>
+    <string name="trusted_confirmed">%1$s dostává e-maily o zámku.</string>
+    <string name="trusted_stopped">%1$s nedostává e-maily o zámku: zasílání bylo zastaveno nebo adresa nebyla do 7 dní potvrzena.</string>
+    <string name="trusted_limited">Dnes bylo odesláno příliš mnoho potvrzovacích e-mailů. Zkusíme to znovu zítra.</string>
+    <string name="trusted_not_sent">E-mail na adresu %1$s se nepodařilo odeslat. Budeme to zkoušet dál.</string>
+    <string name="trusted_resend">Poslat potvrzovací e-mail znovu</string>
+
+    <!-- Report wrongly blocked site -->
+    <string name="report_title">Nahlásit omylem zablokovaný web</string>
+    <string name="report_send">Odeslat hlášení</string>
+    <string name="report_sent">Děkujeme. Prověříme to.</string>
+    <string name="report_failed">Hlášení se nepodařilo odeslat. Zkuste to prosím později.</string>
+    <string name="report_intro">Napište nám, který web je zablokovaný omylem, a opravíme seznam pro všechny.</string>
+    <string name="report_field_label">Web, například example.com</string>
+    <string name="report_privacy">Odesílá se pouze název webu a náš server neuchovává IP adresy.</string>
+
+    <!-- Unlock screen -->
+    <string name="unlock_title">Odemknout</string>
+    <string name="unlock_lapsed">Odemknutí nebylo využito do %1$d dní, takže vypršelo.</string>
+    <string name="unlock_cant_reach">Nemůžete se spojit s důvěryhodnou osobou?</string>
+    <string name="unlock_wrong_pin">Nesprávný PIN.</string>
+    <string name="unlock_try_later">Příliš mnoho chybných pokusů. Zkuste to znovu za %1$s.</string>
+    <string name="unlock_wait_intro">Požádejte o odemknutí. Otevře se za %1$d dní a poté zůstane otevřené po dobu %2$d dní.</string>
+    <string name="unlock_request">Požádat o odemknutí</string>
+    <string name="unlock_pending">Požádali jste o odemknutí. Otevře se za %1$s (%2$s).</string>
+    <string name="unlock_cancel_request">Zrušit žádost</string>
+
+    <string name="unlocked_title">Odemknuto</string>
+    <string name="unlocked_intro">Vyberte jednu akci. Poté se KeepTomorrow znovu zamkne.</string>
+    <string name="unlocked_maintenance">Povolit možnosti pro vývojáře na 1 hodinu</string>
+    <string name="unlocked_maintenance_done">Možnosti pro vývojáře jsou povoleny na 1 hodinu.</string>
+    <string name="unlocked_clear_categories">Vypnout doplňkové kategorie</string>
+    <string name="unlocked_clear_categories_done">Doplňkové kategorie jsou vypnuté.</string>
+    <string name="unlocked_change_level">Změnit stupeň omezení</string>
+    <string name="unlocked_change_mode">Změnit, kdo může zámek odemknout</string>
+    <string name="unlocked_remove">Odstranit zámek</string>
+    <string name="unlocked_downgrade_action">Přepnout na stupeň %1$s</string>
+    <string name="unlocked_downgrade_done">Přepnuto na stupeň %1$s.</string>
+    <string name="unlocked_downgrade_intro">Vyberte mírnější stupeň. Po této změně se KeepTomorrow znovu zamkne (nebo přepne do režimu Lehkého filtru).</string>
+    <string name="unlocked_remove_title">Odstranit zámek?</string>
+    <string name="unlocked_remove_text">Hazardní weby už nebudou blokovány a KeepTomorrow bude možné odinstalovat.</string>
+    <string name="unlocked_remove_done">Zámek je odstraněn. KeepTomorrow nyní můžete odinstalovat.</string>
+    <string name="unlocked_remove_keep_online">Nechte KeepTomorrow nainstalovaný, dokud nebude online, aby byla informována vaše důvěryhodná osoba.</string>
+
+    <!-- Strict phone setup -->
+    <string name="phone_setup_needs_pc_title">Tento telefon vyžaduje počítač</string>
+    <string name="phone_setup_needs_pc_body">Nastavení bez počítače vyžaduje Android 11 nebo novější. Tento telefon má starší verzi.</string>
+    <string name="phone_setup_wifi_title">Připojte se k Wi-Fi</string>
+    <string name="phone_setup_wifi_action">Otevřít nastavení Wi-Fi</string>
+    <string name="phone_setup_wifi_body">Nastavení využívá funkci Androidu, která funguje pouze přes Wi-Fi. Stačí jakákoli síť, i bez internetu.</string>
+    <string name="phone_setup_dev_title">Zapněte možnosti pro vývojáře</string>
+    <string name="phone_setup_dev_action">Otevřít informace o telefonu</string>
+    <string name="phone_setup_dev_body">KeepTomorrow potřebuje skryté nastavení Androidu, aby se mohl chránit.</string>
+    <string name="phone_setup_dev_step1">Klepněte na „Otevřít informace o telefonu“.</string>
+    <string name="phone_setup_dev_step2">7krát klepněte na „Číslo sestavení“. Na telefonech Samsung nejprve klepněte na „Informace o softwaru“.</string>
+    <string name="phone_setup_dev_step3">Na vyzvání zadejte zámek obrazovky a poté se vraťte sem.</string>
+    <string name="phone_setup_wireless_title">Zapněte Bezdrátové ladění</string>
+    <string name="phone_setup_wireless_action">Otevřít možnosti pro vývojáře</string>
+    <string name="phone_setup_wireless_step1">Klepněte na „Otevřít možnosti pro vývojáře“.</string>
+    <string name="phone_setup_wireless_step2">Najděte „Bezdrátové ladění“ a zapněte jej.</string>
+    <string name="phone_setup_wireless_step3">Klepněte na „Povolit“ pro tuto síť a poté se vraťte sem.</string>
+    <string name="phone_setup_wireless_body">KeepTomorrow jej použije jen jednou, aby si udělil potřebná oprávnění. Jakmile je zámek zapnutý, opět se vypne.</string>
+    <string name="phone_setup_pair_title">Spárovat pomocí kódu</string>
+    <string name="phone_setup_pair_step1">Otevřete „Bezdrátové ladění“ a klepněte na „Spárovat zařízení pomocí párovacího kódu“.</string>
+    <string name="phone_setup_pair_step2">Stáhněte lištu oznámení. Na oznámení od KeepTomorrow klepněte na „Zadat párovací kód“.</string>
+    <string name="phone_setup_pair_step3">Zadejte 6místný kód. Nechte jej na obrazovce, dokud KeepTomorrow nezobrazí „Spárováno“.</string>
+    <string name="phone_setup_accounts_title">Dočasně odeberte účty</string>
+    <string name="phone_setup_accounts_action">Otevřít účty</string>
+    <string name="phone_setup_accounts_body">Android toto nastavení povolí jen tehdy, když v telefonu nejsou žádné účty ani další uživatelé. Odeberte prosím tyto:</string>
+    <string name="phone_setup_accounts_reassure">Vaše data v každém účtu zůstanou zachována. Hned po nastavení se můžete znovu přihlásit.</string>
+    <string name="phone_setup_failed_title">To se nepodařilo</string>
+    <string name="phone_setup_working_title">Nastavování</string>
+    <string name="phone_setup_working_default">Okamžik…</string>
+    <string name="phone_setup_working_pairing">Párování…</string>
+    <string name="phone_setup_working_connecting">Připojování…</string>
+    <string name="phone_setup_working_setting_up">Nastavování…</string>
+    <string name="phone_setup_err_code_format">Párovací kód má 6 číslic. Zadejte jej prosím znovu.</string>
+    <string name="phone_setup_err_no_pairing_screen">Nepodařilo se najít obrazovku párování. Otevřete ji znovu a zadejte nový kód.</string>
+    <string name="phone_setup_err_pairing_failed">Párování se nezdařilo. Zkontrolujte kód a zkuste to znovu.</string>
+    <string name="phone_setup_err_wireless_unresponsive">Bezdrátové ladění neodpovídá. Vypněte jej a znovu zapněte.</string>
+    <string name="phone_setup_err_refused">Android nastavení odmítl.</string>
+
+    <string name="notifications_title">Povolit oznámení</string>
+    <string name="notifications_body1">Během nastavení zadáte kód do oznámení od KeepTomorrow.</string>
+    <string name="notifications_body2">Později oznámení ukazuje, že je telefon chráněný.</string>
+
+    <!-- Notifications and protection warnings -->
+    <string name="channel_protection">Ochrana</string>
+    <string name="channel_protection_alerts">Upozornění ochrany</string>
+    <string name="channel_setup">Nastavení</string>
+    <string name="notice_on_title">KeepTomorrow je zapnutý</string>
+    <string name="notice_on_text">Hazardní weby jsou na tomto telefonu zablokované.</string>
+    <string name="notice_off_title">Ochrana KeepTomorrow je vypnutá</string>
+    <string name="notice_off_text">Klepnutím obnovíte blokování hazardních webů.</string>
+    <string name="notice_pair_action">Zadat párovací kód</string>
+    <string name="notice_pair_input_label">6místný kód</string>
+    <string name="notice_pair_title">Zadejte párovací kód</string>
+    <string name="notice_pair_text">V Bezdrátovém ladění klepněte na „Spárovat zařízení pomocí párovacího kódu“ a zadejte kód sem.</string>
+    <string name="notice_paired_title">Spárováno</string>
+    <string name="notice_paired_text">Klepnutím pokračujte v aplikaci KeepTomorrow.</string>
+
+    <string name="problem_device_owner_inactive">Ochrana vlastníka zařízení není aktivní.</string>
+    <string name="problem_vpn_permission_off">Oprávnění VPN je vypnuté. Povolte přístup VPN, aby mohlo blokování pokračovat.</string>
+    <string name="problem_filter_error">Filtr: %1$s</string>
+</resources>

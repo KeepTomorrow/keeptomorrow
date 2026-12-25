@@ -48,7 +48,7 @@ The emails link to the website's `/confirm?token=...` and `/stop?token=...` page
 
 A token that isn't 64 hex characters gets `400 {"error": "invalid token"}`. Confirm answers `404 {"error": "link not valid"}` for a token that's unknown, replaced, stopped or whose lock was removed, and stop when the address is already deleted. Confirming twice is fine. If the email about a pending unlock fails, confirm answers `502` and can be tried again.
 
-Confirming stores the consent the confirm page shows, which must match `CONSENT_BY_LOCALE[locale]` in `src/trusted.ts` word for word (checked by tests and `scripts/check-site.py`). Supported locales are `en`, `de`, `da` and `ru` (unknown or omitted locales fall back to `en`).
+Confirming stores the consent the confirm page shows, which must match `CONSENT_BY_LOCALE[locale]` in `src/trusted.ts` word for word (checked by tests and `scripts/check-site.py`). Supported locales are `en`, `de`, `da`, `es`, `fr`, `it`, `pt`, `nl`, `sv`, `nb`, `fi`, `pl`, `cs`, `tr`, `ru` and `uk` (`no` normalizes to `nb`; unknown or omitted locales fall back to `en`).
 
 Emails are plain text in the trusted person's language and about the lock only: the confirm link (`/<lang>/confirm?token=...` or `/confirm?token=...` for English), an unlock was requested, the lock was removed, protection was off and check-ins stopped. The alerts carry a stop link; "the lock was removed" is the last one, sent as the address is deleted.
 

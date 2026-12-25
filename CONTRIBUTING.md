@@ -57,9 +57,9 @@ Our curated private additions (`lists/private/`) are excluded from the public re
 
 The English pages in `website/*.html` are the source of truth, and localized static pages (`/de/`, `/da/`, `/ru/`, etc.) are built from JSON catalogs in `website/i18n/`.
 
-1. Copy `website/i18n/en.json` to `website/i18n/<lang>.json` (using a lowercase BCP 47 code such as `pl`, `es`, `fr`, or `sv`).
+1. Copy `website/i18n/en.json` to `website/i18n/<lang>.json` (using a lowercase BCP 47 code such as `ro`, `hu`, `el`, or `ja`).
 2. Translate every value in `"ui"` and `"strings"`. Keep HTML tags (`<a>`, `<strong>`, `<code>`, `<span class="nowrap">`) and `{placeholder}` variables intact, and do not add language prefixes to `href="/..."` links (`build-site.py` rewrites internal links automatically).
-3. Add the language entry (including its localized forbidden medical-claim regex) to `website/i18n/locales.json`.
+3. Add a lightweight 24x16 SVG flag in `website/flags/` and add the language entry (including its flag, search terms, and localized forbidden medical-claim regex) to `website/i18n/locales.json`.
 4. Generate and verify all pages:
    ```bash
    python3 scripts/build-site.py
@@ -69,7 +69,7 @@ The English pages in `website/*.html` are the source of truth, and localized sta
 ## Adding or improving an Android translation
 
 1. Copy `android/app/src/main/res/values/strings.xml` to `android/app/src/main/res/values-<lang>/strings.xml` and `android/app/src/play/res/values/strings.xml` to `android/app/src/play/res/values-<lang>/strings.xml`.
-2. Add `<locale android:name="<lang>" />` to `android/app/src/main/res/xml/locales_config.xml`.
+2. Add `<locale android:name="<lang>" />` to `android/app/src/main/res/xml/locales_config.xml` and add the language + flag to `android/app/src/main/kotlin/app/keeptomorrow/ui/LanguagePicker.kt`.
 3. Add `<lang>` to `StringsResourceTest.kt` and run `./gradlew :app:testFullDebugUnitTest :app:testPlayDebugUnitTest` to verify matching keys, placeholders, plural forms, and wording rules.
 
 ## Adding or improving a Windows translation
@@ -78,7 +78,7 @@ Both Windows apps embed UTF-8 JSON catalogs (`windows/App/i18n/` and `windows/Ph
 
 1. Copy `windows/App/i18n/en.json` to `windows/App/i18n/<lang>.json` and `windows/PhoneSetup/i18n/en.json` to `windows/PhoneSetup/i18n/<lang>.json`.
 2. Translate every value, keeping `{0}`, `{1}` placeholders intact and adding the CLDR plural suffixes required for your language (`_one`/`_other`, or `_one`/`_few`/`_many`/`_other` for Slavic languages).
-3. Add `"<lang>"` to `Strings.Locales` in `windows/App/Strings.cs` (and plural rules in `Strings.PluralCategory` if your language uses forms beyond `one`/`other`) and to `ForbiddenByLocale` in `windows/Tests/LocalizationTests.cs`. If the language uses characters outside Western Latin, `Theme.cs` falls back to Georgia and Segoe UI automatically.
+3. Add `"<lang>"` to `Strings.Locales` in `windows/App/Strings.cs` (and plural rules in `Strings.PluralCategory` if your language uses forms beyond `one`/`other`), add the language + flag in `windows/App/LanguagePicker.cs`, and add `<lang>` to `ForbiddenByLocale` in `windows/Tests/LocalizationTests.cs`. If the language uses characters outside Western Latin, `Theme.cs` falls back to Georgia and Segoe UI automatically.
 4. Run `dotnet test windows/KeepTomorrow.slnx`.
 
 ## Adding or improving an Apple translation
@@ -89,7 +89,7 @@ Both Windows apps embed UTF-8 JSON catalogs (`windows/App/i18n/` and `windows/Ph
 
 ## Adding or improving a server email translation
 
-1. Add the new language code to `LOCALES` and all 6 email templates in `server/src/email.ts`.
+1. Add the new language code to `LOCALES` in `server/src/email.ts` and all 6 email templates in `server/src/email-locales.ts`.
 2. Add the matching GDPR consent wording to `CONSENT_BY_LOCALE` in `server/src/trusted.ts` (it must match the translated checkbox text on `website/<lang>/confirm.html` word for word).
 3. Run `python3 scripts/build-site.py`, `python3 scripts/check-site.py`, and `cd server && npm run check && npm test`.
 

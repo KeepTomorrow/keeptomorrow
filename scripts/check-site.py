@@ -152,12 +152,13 @@ def local(path):
 
 
 pages = sorted(p.relative_to(SITE).as_posix() for p in SITE.rglob("*.html"))
-parsed, fragments, assets = {}, [], set()
+parsed, fragments, assets, checked_paths = {}, [], set(), {}
 for name in pages:
     raw = (SITE / name).read_bytes()
     if b"\r\n" in raw:
         problems.append(f"{name}: CRLF line endings")
     status, body = fetch(urljoin(BASE, name))
+    checked_paths["/" + name] = status
     if status != 200:
         problems.append(f"{name}: HTTP {status}")
         continue
@@ -206,7 +207,10 @@ for name in pages:
             fragments.append((name, path.lstrip("/"), u.fragment))
         if u.path in EXPECTED_MISSING:
             continue
-        st, _ = fetch(urljoin(BASE, path))
+        st = checked_paths.get(path)
+        if st is None:
+            st, _ = fetch(urljoin(BASE, path))
+            checked_paths[path] = st
         if st != 200:
             problems.append(f"{name}: {link} -> HTTP {st}")
 

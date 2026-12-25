@@ -22,14 +22,27 @@ APPLE_APP = ROOT / "apple" / "App"
 CATALOG_PATH = APPLE_APP / "Localizable.xcstrings"
 PROJECT_YML = ROOT / "apple" / "project.yml"
 
-LOCALES = ("en", "de", "da", "ru")
+LOCALES = ("en", "de", "da", "es", "fr", "it", "pt", "nl", "sv", "nb", "fi", "pl", "cs", "tr", "ru", "uk")
+FOUR_FORM_PLURALS = {"ru", "uk", "pl", "cs"}
 SPECIFIER_RE = re.compile(r"%(?:lld|@)")
 
 FORBIDDEN_BY_LOCALE = {
     "en": [re.compile(r"\b(?:treatment|therap(?:y|eutic)|cure|cures|relapse\s+prevention|medical\s+device)\b", re.I)],
     "de": [re.compile(r"\b(?:therapie(?:n|ren)?|therapeutisch\w*|behandlung(?:en)?|heilung|heilt|rückfallprävention|medizinprodukt\w*)\b", re.I)],
     "da": [re.compile(r"\b(?:terapi\w*|behandling(?:er|en)?|helbred\w*|tilbagefaldsforebyggelse|medicinsk\s+udstyr)\b", re.I)],
+    "es": [re.compile(r"\b(?:tratamiento|terapia|terapéutic\w*|prevención\s+de\s+recaídas|cura\b|curación|garantiza\w*|dispositivo\s+médico)\b", re.I)],
+    "fr": [re.compile(r"\b(?:traitement|thérapie|thérapeutique\w*|prévention\s+des\s+rechutes|guérison|guérit|garantit|garantissent|dispositif\s+médical)\b", re.I)],
+    "it": [re.compile(r"\b(?:trattamento|terapia|terapeutic\w*|prevenzione\s+delle\s+ricadute|guarigione|guarisce|garantisce|garantiscono|dispositivo\s+medico)\b", re.I)],
+    "pt": [re.compile(r"\b(?:tratamento|terapia|terapêutic\w*|prevenção\s+de\s+recaídas|cura\b|curar|garante\w*|dispositivo\s+médico)\b", re.I)],
+    "nl": [re.compile(r"\b(?:behandeling|therapie|therapeutisch\w*|terugvalpreventie|genezing|geneest|garandeert|garanderen|medisch\s+hulpmiddel)\b", re.I)],
+    "sv": [re.compile(r"\b(?:behandling|terapi|terapeutisk\w*|återfallsprevention|botemedel|botar|garanterar|medicinteknisk)\b", re.I)],
+    "nb": [re.compile(r"\b(?:behandling|terapi|terapeutisk\w*|tilbakefallsforebygging|helbredelse|helbreder|garanterer|medisinsk\s+utstyr)\b", re.I)],
+    "fi": [re.compile(r"\b(?:hoito|hoitoa|hoitoon|terapia|terapiaa|terapian|terapeuttin\w*|parantaa|parannuskeino|takaa|lääkinnällinen\s+laite)\b", re.I)],
+    "pl": [re.compile(r"\b(?:leczeni\w*|terapi\w*|terapeutyczn\w*|wylecz\w*|uzdrowi\w*|gwarantuj\w*|wyrób\s+medyczny)\b", re.I)],
+    "cs": [re.compile(r"\b(?:léčb\w*|léčen\w*|terapi\w*|terapeutick\w*|vyléč\w*|zaručuj\w*|garantuj\w*|zdravotnický\s+prostředek)\b", re.I)],
+    "tr": [re.compile(r"\b(?:tedavi\w*|terapi\w*|iyileştir\w*|garanti\s+ed\w*|tıbbi\s+cihaz)\b", re.I)],
     "ru": [re.compile(r"(?<!\w)(?:лечени\w*|терапи\w*|терапевтич\w*|излечени\w*|исцелени\w*|медицинск\w*\s+издели\w*|профилактик\w*\s+рецидив\w*)", re.I)],
+    "uk": [re.compile(r"(?<!\w)(?:лікуванн\w*|терапі\w*|терапевтич\w*|виліку\w*|зцілен\w*|гаранту\w*|медичн\w*\s+вироб\w*)", re.I)],
 }
 
 SWIFT_PATTERNS = [
@@ -112,7 +125,7 @@ def main() -> int:
             loc = locs[lang]
             if is_plural:
                 plural = loc.get("variations", {}).get("plural", {})
-                required = ("one", "few", "many", "other") if lang == "ru" else ("one", "other")
+                required = ("one", "few", "many", "other") if lang in FOUR_FORM_PLURALS else ("one", "other")
                 for cat in required:
                     if cat not in plural:
                         errors.append(f"[{lang}] missing plural form {cat!r} for {key!r}")

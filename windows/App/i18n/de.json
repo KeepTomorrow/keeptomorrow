@@ -1,5 +1,8 @@
 {
   "app.name": "KeepTomorrow",
+  "lang.title": "Sprache",
+  "lang.search": "Sprache suchen...",
+  "lang.empty": "Keine passende Sprache",
 
   "common.continue": "Weiter",
   "common.back": "Zurück",

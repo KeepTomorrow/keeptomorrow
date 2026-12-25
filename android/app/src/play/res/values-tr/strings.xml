@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Kumar uygulamalarını kapatır</string>
+    <string name="guard_description">KeepTomorrow, hangi uygulamanın açıldığını görür. Açılan uygulama bilinen bir kumar uygulamasıysa KeepTomorrow onu kapatır. Standart düzeyde, siz kilidi açana kadar KeepTomorrow\'u kaldıracak ya da VPN\'ini veya bu hizmeti kapatacak ekranları da kapatır. Hiçbir veri saklanmaz veya telefonunuzdan dışarı gönderilmez.</string>
+</resources>

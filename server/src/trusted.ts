@@ -27,10 +27,65 @@ export const CONSENT_BY_LOCALE: Record<Locale, string> = {
     "Jeg giver samtykke til, at KeepTomorrow gemmer min e-mailadresse og sender mig e-mails om denne lås: " +
     "når der anmodes om oplåsning uden min PIN-kode, når låsen fjernes, når enheden holder op med at tjekke ind " +
     "i omkring 48 timer, og når beskyttelsen har været slået fra i mere end omkring 6 timer. Jeg kan stoppe dem når som helst.",
+  es:
+    "Acepto que KeepTomorrow guarde mi dirección de correo electrónico y me envíe correos sobre este bloqueo: " +
+    "cuando se solicite un desbloqueo sin mi PIN, cuando se retire el bloqueo, cuando su dispositivo deje de " +
+    "reportarse durante unas 48 horas y cuando su protección haya estado desactivada durante más de unas 6 horas. " +
+    "Puedo detener estos correos en cualquier momento.",
+  fr:
+    "J’accepte que KeepTomorrow conserve mon adresse e-mail et m’envoie des e-mails au sujet de ce verrou : " +
+    "lorsque cette personne demande un déverrouillage sans mon code PIN, lorsque le verrou est retiré, lorsque son " +
+    "appareil cesse de se signaler pendant environ 48 heures et lorsque sa protection a été désactivée pendant plus " +
+    "d’environ 6 heures. Je peux les arrêter à tout moment.",
+  it:
+    "Accetto che KeepTomorrow conservi il mio indirizzo email e mi invii email relative a questo blocco: quando " +
+    "viene richiesto uno sblocco senza il mio PIN, quando il blocco viene rimosso, quando il suo dispositivo smette " +
+    "di inviare verifiche per circa 48 ore e quando la sua protezione è rimasta disattivata per più di circa 6 ore. " +
+    "Posso interromperle in qualsiasi momento.",
+  pt:
+    "Concordo que o KeepTomorrow guarde meu endereço de e-mail e me envie e-mails sobre este bloqueio: quando " +
+    "solicitarem o desbloqueio sem o meu PIN, quando o bloqueio for removido, quando o dispositivo ficar cerca de " +
+    "48 horas sem enviar sinal de atividade e quando a proteção ficar desativada por mais de cerca de 6 horas. " +
+    "Posso interromper esses e-mails a qualquer momento.",
+  nl:
+    "Ik ga ermee akkoord dat KeepTomorrow mijn e-mailadres bewaart en mij e-mails stuurt over deze vergrendeling: " +
+    "wanneer zonder mijn PIN om ontgrendeling wordt gevraagd, wanneer de vergrendeling wordt verwijderd, wanneer " +
+    "het apparaat ongeveer 48 uur lang geen check-in stuurt en wanneer de bescherming langer dan ongeveer 6 uur " +
+    "uit stond. Ik kan deze e-mails op elk moment stopzetten.",
+  sv:
+    "Jag samtycker till att KeepTomorrow sparar min e-postadress och skickar mejl till mig om det här låset: " +
+    "när upplåsning begärs utan min PIN-kod, när låset tas bort, när enheten slutar checka in i ungefär 48 timmar " +
+    "och när skyddet har varit avstängt i mer än ungefär 6 timmar. Jag kan stoppa dem när som helst.",
+  nb:
+    "Jeg samtykker til at KeepTomorrow lagrer e-postadressen min og sender meg e-poster om denne låsen: når " +
+    "personen ber om opplåsing uten min PIN-kode, når låsen fjernes, når enheten ikke har sjekket inn på omtrent " +
+    "48 timer, og når beskyttelsen har vært slått av i mer enn omtrent 6 timer. Jeg kan stoppe e-postene når som helst.",
+  fi:
+    "Hyväksyn, että KeepTomorrow säilyttää sähköpostiosoitteeni ja lähettää minulle sähköposteja tästä lukituksesta: " +
+    "kun hän pyytää lukituksen poistoa ilman PIN-koodiani, kun lukitus poistetaan, kun hänen laitteensa ei ole ottanut " +
+    "yhteyttä noin 48 tuntiin ja kun sen suojaus on ollut pois päältä yli noin 6 tuntia. Voin lopettaa viestit milloin tahansa.",
+  pl:
+    "Wyrażam zgodę na przechowywanie mojego adresu e-mail przez KeepTomorrow oraz wysyłanie mi wiadomości dotyczących " +
+    "tej blokady: gdy zostanie zgłoszona prośba o odblokowanie bez mojego kodu PIN, gdy blokada zostanie usunięta, " +
+    "gdy urządzenie nie wysyła zgłoszeń statusu przez około 48 godzin oraz gdy jego ochrona była wyłączona przez ponad " +
+    "około 6 godzin. Mogę zrezygnować z tych wiadomości w dowolnym momencie.",
+  cs:
+    "Souhlasím s tím, aby KeepTomorrow uchovával mou e-mailovou adresu a posílal mi e-maily k tomuto zámku: když " +
+    "dotyčná osoba požádá o odemknutí bez mého kódu PIN, když bude zámek odstraněn, když se její zařízení přibližně " +
+    "48 hodin neohlásí a když bude jeho ochrana vypnutá déle než přibližně 6 hodin. E-maily mohu kdykoli zastavit.",
+  tr:
+    "KeepTomorrow'un e-posta adresimi saklamasını ve bu kilitle ilgili olarak şu durumlarda bana e-posta göndermesini " +
+    "kabul ediyorum: PIN'im olmadan kilit açma talebinde bulunulduğunda, kilit kaldırıldığında, cihazı yaklaşık 48 saat " +
+    "boyunca durum bildirimi göndermediğinde ve koruması yaklaşık 6 saatten uzun süre kapalı kaldığında. Bu e-postaları " +
+    "istediğim zaman durdurabilirim.",
   ru:
     "Я соглашаюсь с тем, что KeepTomorrow хранит мой адрес электронной почты и отправляет мне письма об этой блокировке: " +
     "при запросе разблокировки без моего ПИН-кода, при снятии блокировки, если устройство не выходит на связь около 48 часов " +
     "и если защита была отключена более 6 часов. Я могу отказаться от них в любой момент.",
+  uk:
+    "Я погоджуюся з тим, що KeepTomorrow зберігає мою електронну адресу та надсилає мені листи про це блокування: " +
+    "коли запитують розблокування без мого PIN-коду, коли блокування знімають, коли пристрій не виходить на зв’язок " +
+    "близько 48 годин і коли захист на ньому був вимкнений довше ніж приблизно 6 годин. Я можу зупинити ці листи в будь-який момент.",
 };
 
 export const CONSENT = CONSENT_BY_LOCALE.en;

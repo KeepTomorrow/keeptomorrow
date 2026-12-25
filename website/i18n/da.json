@@ -1,6 +1,8 @@
 {
   "ui": {
     "langLabel": "Sprog",
+    "langSearchPlaceholder": "Søg sprog...",
+    "langSearchEmpty": "Ingen matchende sprog",
     "whenTemplate": "Anmoder du {start}, kan du låse op {end}.",
     "lossesAria": "{amount} anslået tabt på gambling på verdensplan i dag",
     "updatedJustNow": "Lige nu",

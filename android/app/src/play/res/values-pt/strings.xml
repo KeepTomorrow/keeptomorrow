@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Fecha apps de jogos de azar</string>
+    <string name="guard_description">O KeepTomorrow verifica qual app está sendo aberto. Se for um app conhecido de jogos de azar, o KeepTomorrow o fecha. No nível Padrão, ele também fecha as telas usadas para desinstalar o KeepTomorrow ou desativar a VPN ou este serviço, até você desbloquear. Nada é armazenado nem sai do seu telefone.</string>
+</resources>

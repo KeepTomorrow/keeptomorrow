@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Guia de configuração para Android - KeepTomorrow Bloqueador de jogos de azar</title>
+<meta name="description" content="Como configurar o KeepTomorrow no Android: configuração rápida por VPN para os níveis Leve e Padrão, ou os cinco passos do modo de proprietário do dispositivo para o nível Rigoroso.">
+<link rel="canonical" href="https://keeptomorrow.app/pt/android-setup">
+<!-- i18n:hreflang -->
+<link rel="alternate" hreflang="en" href="https://keeptomorrow.app/android-setup">
+<link rel="alternate" hreflang="de" href="https://keeptomorrow.app/de/android-setup">
+<link rel="alternate" hreflang="da" href="https://keeptomorrow.app/da/android-setup">
+<link rel="alternate" hreflang="es" href="https://keeptomorrow.app/es/android-setup">
+<link rel="alternate" hreflang="fr" href="https://keeptomorrow.app/fr/android-setup">
+<link rel="alternate" hreflang="it" href="https://keeptomorrow.app/it/android-setup">
+<link rel="alternate" hreflang="pt" href="https://keeptomorrow.app/pt/android-setup">
+<link rel="alternate" hreflang="nl" href="https://keeptomorrow.app/nl/android-setup">
+<link rel="alternate" hreflang="sv" href="https://keeptomorrow.app/sv/android-setup">
+<link rel="alternate" hreflang="nb" href="https://keeptomorrow.app/nb/android-setup">
+<link rel="alternate" hreflang="fi" href="https://keeptomorrow.app/fi/android-setup">
+<link rel="alternate" hreflang="pl" href="https://keeptomorrow.app/pl/android-setup">
+<link rel="alternate" hreflang="cs" href="https://keeptomorrow.app/cs/android-setup">
+<link rel="alternate" hreflang="tr" href="https://keeptomorrow.app/tr/android-setup">
+<link rel="alternate" hreflang="ru" href="https://keeptomorrow.app/ru/android-setup">
+<link rel="alternate" hreflang="uk" href="https://keeptomorrow.app/uk/android-setup">
+<link rel="alternate" hreflang="x-default" href="https://keeptomorrow.app/android-setup">
+<!-- /i18n:hreflang -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="KeepTomorrow">
+<meta property="og:title" content="Guia de configuração para Android - KeepTomorrow Bloqueador de jogos de azar">
+<meta property="og:description" content="Instale o KeepTomorrow no seu próprio telefone Android, faça o emparelhamento por Wi-Fi sem computador e escolha como desbloqueá-lo.">
+<meta property="og:url" content="https://keeptomorrow.app/pt/android-setup">
+<meta property="og:image" content="https://keeptomorrow.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/windows-downloads.js" defer></script>
+<script src="/feedback.js" defer></script>
+<script src="/why.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "Configurar o KeepTomorrow no Android",
+  "description": "Instale o KeepTomorrow no seu próprio telefone Android (Android 11 ou superior), faça o emparelhamento por Wi-Fi sem computador e escolha o seu bloqueio.",
+  "url": "https://keeptomorrow.app/pt/android-setup",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "position": 1,
+      "name": "Prepare suas contas",
+      "text": "Sincronize ou faça backup de tudo o que deseja manter e certifique-se de saber suas senhas e poder receber seus códigos de login, pois o Android pede que você remova temporariamente as contas do Google e outras contas pessoais durante a configuração."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 2,
+      "name": "Instale o app",
+      "text": "Baixe o APK do KeepTomorrow no seu telefone Android, permita que o navegador instale o arquivo se solicitado, instale e abra o KeepTomorrow e permita as notificações."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 3,
+      "name": "Emparelhe o KeepTomorrow com seu telefone",
+      "text": "Ative as Opções do desenvolvedor tocando sete vezes em Número da versão, ligue a Depuração por Wi-Fi na sua rede Wi-Fi, toque em Emparelhar dispositivo com código de emparelhamento e digite o código de seis dígitos na notificação do KeepTomorrow."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 4,
+      "name": "Siga o aviso de contas",
+      "text": "Remova temporariamente do telefone as contas pessoais listadas para que o Android conceda a proteção de proprietário do dispositivo; depois volte ao KeepTomorrow e toque em Verificar novamente."
+    },
+    {
+      "@type": "HowToStep",
+      "position": 5,
+      "name": "Escolha seu bloqueio",
+      "text": "Escolha um período de espera de sete dias ou o PIN de uma pessoa de confiança, selecione categorias extras se desejar, toque em Bloquear agora e, quando aparecer Protegido, entre novamente nas suas contas."
+    }
+  ]
+}
+</script>
+</head>
+<body class="text">
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/pt/" aria-label="KeepTomorrow, página inicial"><span class="k">K</span>eepTomorrow</a>
+    <nav aria-label="Principal">
+      <a href="https://github.com/KeepTomorrow/keeptomorrow">Código-fonte</a>
+      <a href="/pt/privacy">Privacidade</a>
+      <a class="nav-support" href="/pt/support">Apoiar</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Idioma"><img class="flag" src="/flags/pt.svg" alt="" width="20" height="14"><span>PT</span></summary>
+        <div class="lang-menu">
+          <input type="search" class="lang-search" placeholder="Pesquisar idioma..." aria-label="Pesquisar idioma..." autocomplete="off" spellcheck="false">
+          <div class="lang-list">
+            <a href="/android-setup" hreflang="en" lang="en" data-search="English en uk gb us"><img class="flag" src="/flags/gb.svg" alt="" width="20" height="14"><span class="lang-name">English</span><span class="lang-code">EN</span></a>
+            <a href="/de/android-setup" hreflang="de" lang="de" data-search="Deutsch German de"><img class="flag" src="/flags/de.svg" alt="" width="20" height="14"><span class="lang-name">Deutsch</span><span class="lang-code">DE</span></a>
+            <a href="/da/android-setup" hreflang="da" lang="da" data-search="Dansk Danish da dk"><img class="flag" src="/flags/dk.svg" alt="" width="20" height="14"><span class="lang-name">Dansk</span><span class="lang-code">DA</span></a>
+            <a href="/es/android-setup" hreflang="es" lang="es" data-search="Español Spanish Espanol es"><img class="flag" src="/flags/es.svg" alt="" width="20" height="14"><span class="lang-name">Español</span><span class="lang-code">ES</span></a>
+            <a href="/fr/android-setup" hreflang="fr" lang="fr" data-search="Français French Francais fr"><img class="flag" src="/flags/fr.svg" alt="" width="20" height="14"><span class="lang-name">Français</span><span class="lang-code">FR</span></a>
+            <a href="/it/android-setup" hreflang="it" lang="it" data-search="Italiano Italian it"><img class="flag" src="/flags/it.svg" alt="" width="20" height="14"><span class="lang-name">Italiano</span><span class="lang-code">IT</span></a>
+            <a href="/pt/android-setup" hreflang="pt" lang="pt" data-search="Português Portuguese Portugues pt br" aria-current="page"><img class="flag" src="/flags/pt.svg" alt="" width="20" height="14"><span class="lang-name">Português</span><span class="lang-code">PT</span></a>
+            <a href="/nl/android-setup" hreflang="nl" lang="nl" data-search="Nederlands Dutch Holland nl"><img class="flag" src="/flags/nl.svg" alt="" width="20" height="14"><span class="lang-name">Nederlands</span><span class="lang-code">NL</span></a>
+            <a href="/sv/android-setup" hreflang="sv" lang="sv" data-search="Svenska Swedish sv se"><img class="flag" src="/flags/se.svg" alt="" width="20" height="14"><span class="lang-name">Svenska</span><span class="lang-code">SV</span></a>
+            <a href="/nb/android-setup" hreflang="nb" lang="nb" data-search="Norsk bokmål Norwegian bokmal nb no"><img class="flag" src="/flags/no.svg" alt="" width="20" height="14"><span class="lang-name">Norsk bokmål</span><span class="lang-code">NB</span></a>
+            <a href="/fi/android-setup" hreflang="fi" lang="fi" data-search="Suomi Finnish fi"><img class="flag" src="/flags/fi.svg" alt="" width="20" height="14"><span class="lang-name">Suomi</span><span class="lang-code">FI</span></a>
+            <a href="/pl/android-setup" hreflang="pl" lang="pl" data-search="Polski Polish pl"><img class="flag" src="/flags/pl.svg" alt="" width="20" height="14"><span class="lang-name">Polski</span><span class="lang-code">PL</span></a>
+            <a href="/cs/android-setup" hreflang="cs" lang="cs" data-search="Čeština Czech Cestina cs cz"><img class="flag" src="/flags/cz.svg" alt="" width="20" height="14"><span class="lang-name">Čeština</span><span class="lang-code">CS</span></a>
+            <a href="/tr/android-setup" hreflang="tr" lang="tr" data-search="Türkçe Turkish Turkce tr"><img class="flag" src="/flags/tr.svg" alt="" width="20" height="14"><span class="lang-name">Türkçe</span><span class="lang-code">TR</span></a>
+            <a href="/ru/android-setup" hreflang="ru" lang="ru" data-search="Русский Russian Russkiy ru"><img class="flag" src="/flags/ru.svg" alt="" width="20" height="14"><span class="lang-name">Русский</span><span class="lang-code">RU</span></a>
+            <a href="/uk/android-setup" hreflang="uk" lang="uk" data-search="Українська Ukrainian Ukrainska uk ua"><img class="flag" src="/flags/ua.svg" alt="" width="20" height="14"><span class="lang-name">Українська</span><span class="lang-code">UK</span></a>
+            <p class="lang-empty" hidden>Nenhum idioma encontrado</p>
+          </div>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <div class="intro">
+      <h1>Configurar o KeepTomorrow no Android</h1>
+      <p class="lead">Estes cinco passos são para o nível <strong>Rigoroso</strong> (proprietário do dispositivo) no Android 11 ou superior. Se você escolher <strong>Leve</strong> ou <strong>Padrão</strong> no app, vá direto para a instalação e autorização da VPN local (não é preciso remover contas nem emparelhar). <a href="/pt/#levels">Compare os níveis</a>.</p>
+      <details>
+        <summary>Posso usar um PC Windows para ajudar?</summary>
+        <p data-windows-download aria-live="polite"><a class="button" href="/download/phone-setup">Baixar o Phone Setup do Android para Windows</a></p>
+        <p>Abra o <strong>KeepTomorrow Phone Setup</strong> no seu PC Windows (x64). Escolha Wi-Fi (Android 11 ou superior) ou um cabo de dados USB (Android 10 ou superior). Siga as instruções para conectar e selecionar seu telefone.</p>
+        <p>O assistente verifica contas, perfis e gerenciamento do dispositivo. Resolva cada item que precisar de atenção e clique em <strong>Verificar novamente</strong>. Quando o telefone estiver pronto, revise e aprove a configuração. Conclua escolhendo seu bloqueio no telefone no passo 5.</p>
+      </details>
+    </div>
+
+    <div class="rows">
+      <section class="row">
+        <h2>1. Prepare suas contas</h2>
+        <div>
+          <div>O Android pede para remover temporariamente a conta do Google e outras contas pessoais deste telefone durante a configuração. Primeiro sincronize ou faça backup de tudo o que quiser guardar. Certifique-se de saber suas senhas e conseguir receber códigos de login.
+            <details class="why">
+              <summary aria-label="Por que a configuração exige um telefone sem contas?">Por quê?</summary>
+              <p>O Android verifica se há contas ativas antes de conceder a um app permissões de proprietário do dispositivo. Essas permissões permitem que o KeepTomorrow proteja o bloqueio. Você pode entrar novamente após a configuração. <a href="https://developer.android.com/work/guide">Requisitos de proprietário do dispositivo do Android</a>.</p>
+            </details>
+          </div>
+          <p>Se você tiver um perfil de trabalho, uma Pasta Segura, outro usuário ou um bloqueador já instalado, deixe tudo como está e <a href="mailto:hello@keeptomorrow.app">fale conosco sobre a sua configuração</a> antes.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>2. Instale o app</h2>
+        <div>
+          <p>No seu telefone, <a href="/download">baixe o KeepTomorrow para Android</a>. Abra o arquivo baixado. O nome dele termina em <strong>.apk</strong>, o instalador de apps do Android. Se o Android pedir permissão, toque em <strong>Configurações</strong> e permita que este navegador instale o arquivo. Volte e toque em <strong>Instalar</strong>.</p>
+          <p>Abra o KeepTomorrow, leia a tela de boas-vindas e toque em <strong>Continuar</strong>. Permita as notificações para poder inserir o código de emparelhamento.</p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>3. Emparelhe o KeepTomorrow com seu telefone</h2>
+        <div>
+          <details class="why">
+            <summary aria-label="Por que o Android pede um código de emparelhamento?">Por quê?</summary>
+            <p>O código de seis dígitos autoriza uma conexão para a configuração. O Android mostra esse código no telefone para que você escolha o que se conecta. O KeepTomorrow desativa a depuração quando você ativa o bloqueio. <a href="https://developer.android.com/tools/adb#wireless-android11-command-line">Guia de emparelhamento sem fio do Android</a>.</p>
+          </details>
+          <ol>
+            <li>No app, toque em <strong>Abrir informações do telefone</strong>. Em aparelhos Samsung, abra <strong>Informações do software</strong>. Toque sete vezes em <strong>Número da versão</strong> e informe o bloqueio de tela se solicitado.</li>
+            <li>Volte ao KeepTomorrow. Toque em <strong>Abrir opções do desenvolvedor</strong>, ative a <strong>Depuração por Wi-Fi</strong> e autorize sua rede Wi-Fi. Volte ao app.</li>
+            <li>Quando o app exibir <strong>Emparelhar com um código</strong>, abra novamente a <strong>Depuração por Wi-Fi</strong> e toque em <strong>Emparelhar dispositivo com código de emparelhamento</strong>. Deixe o código visível na tela. Deslize a barra de notificações para baixo, toque em <strong>Inserir código de emparelhamento</strong> na notificação do KeepTomorrow e digite os seis dígitos.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>4. Siga o aviso de contas</h2>
+        <div>
+          <p>Se o KeepTomorrow listar contas pessoais, toque em <strong>Abrir contas</strong>. Selecione cada conta listada e escolha <strong>Remover conta</strong>. Isso remove apenas a cópia local. Sua conta online continua sendo sua. Volte ao KeepTomorrow e toque em <strong>Verificar novamente</strong>.</p>
+          <p><a href="https://support.google.com/android/answer/7664951">Guia do Google para remover e adicionar contas</a></p>
+        </div>
+      </section>
+
+      <section class="row">
+        <h2>5. Escolha seu bloqueio</h2>
+        <div>
+          <p>Escolha uma espera de sete dias após solicitar o desbloqueio ou entregue o telefone a alguém em quem você confia. Essa pessoa escolhe um PIN, digita duas vezes e guarda o código. Sem o PIN dela, você pode solicitar uma espera de 30 dias. Os e-mails são opcionais. <a href="/pt/#unlock-choices">Por que essas opções?</a></p>
+          <p>Escolha categorias extras se quiser, revise o que será bloqueado e toque em <strong>Bloquear agora</strong>. O KeepTomorrow desliga a depuração. Quando aparecer <strong>Protegido</strong>, abra as configurações de contas do telefone, toque em <strong>Adicionar conta</strong> e entre novamente em cada conta que você removeu.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Mais">
+      <a href="/pt/faq">Perguntas frequentes</a>
+      <a href="/pt/privacy">Privacidade</a>
+      <a href="/pt/terms">Termos</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/pt/security">Segurança</a>
+    </nav>
+    <p>O KeepTomorrow é uma ferramenta de autoexclusão para jogos de azar. Software livre sob a licença <span class="nowrap">GPL-3.0</span>.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Idioma">
+      <a href="/android-setup" hreflang="en" lang="en"><img class="flag" src="/flags/gb.svg" alt="" width="20" height="14">English</a>
+      <a href="/de/android-setup" hreflang="de" lang="de"><img class="flag" src="/flags/de.svg" alt="" width="20" height="14">Deutsch</a>
+      <a href="/da/android-setup" hreflang="da" lang="da"><img class="flag" src="/flags/dk.svg" alt="" width="20" height="14">Dansk</a>
+      <a href="/es/android-setup" hreflang="es" lang="es"><img class="flag" src="/flags/es.svg" alt="" width="20" height="14">Español</a>
+      <a href="/fr/android-setup" hreflang="fr" lang="fr"><img class="flag" src="/flags/fr.svg" alt="" width="20" height="14">Français</a>
+      <a href="/it/android-setup" hreflang="it" lang="it"><img class="flag" src="/flags/it.svg" alt="" width="20" height="14">Italiano</a>
+      <a href="/pt/android-setup" hreflang="pt" lang="pt" aria-current="page"><img class="flag" src="/flags/pt.svg" alt="" width="20" height="14">Português</a>
+      <a href="/nl/android-setup" hreflang="nl" lang="nl"><img class="flag" src="/flags/nl.svg" alt="" width="20" height="14">Nederlands</a>
+      <a href="/sv/android-setup" hreflang="sv" lang="sv"><img class="flag" src="/flags/se.svg" alt="" width="20" height="14">Svenska</a>
+      <a href="/nb/android-setup" hreflang="nb" lang="nb"><img class="flag" src="/flags/no.svg" alt="" width="20" height="14">Norsk bokmål</a>
+      <a href="/fi/android-setup" hreflang="fi" lang="fi"><img class="flag" src="/flags/fi.svg" alt="" width="20" height="14">Suomi</a>
+      <a href="/pl/android-setup" hreflang="pl" lang="pl"><img class="flag" src="/flags/pl.svg" alt="" width="20" height="14">Polski</a>
+      <a href="/cs/android-setup" hreflang="cs" lang="cs"><img class="flag" src="/flags/cz.svg" alt="" width="20" height="14">Čeština</a>
+      <a href="/tr/android-setup" hreflang="tr" lang="tr"><img class="flag" src="/flags/tr.svg" alt="" width="20" height="14">Türkçe</a>
+      <a href="/ru/android-setup" hreflang="ru" lang="ru"><img class="flag" src="/flags/ru.svg" alt="" width="20" height="14">Русский</a>
+      <a href="/uk/android-setup" hreflang="uk" lang="uk"><img class="flag" src="/flags/ua.svg" alt="" width="20" height="14">Українська</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

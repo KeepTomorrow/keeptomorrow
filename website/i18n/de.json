@@ -1,6 +1,8 @@
 {
   "ui": {
     "langLabel": "Sprache",
+    "langSearchPlaceholder": "Sprache suchen...",
+    "langSearchEmpty": "Keine passende Sprache",
     "whenTemplate": "Wenn du am {start} anfragst, kannst du am {end} entsperren.",
     "lossesAria": "Schätzungsweise {amount} heute weltweit beim Glücksspiel verloren",
     "updatedJustNow": "Gerade eben",

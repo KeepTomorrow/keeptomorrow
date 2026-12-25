@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
+using KeepTomorrow.App;
 
 namespace KeepTomorrow.PhoneSetup;
 
@@ -28,36 +29,34 @@ internal static class PhoneInspection
             && management == PhoneManagement.None && vpnCompatible == true;
         PhoneCheck[] items =
         [
-            new("Android version", api is null ? null : api >= supported, api is null ? "Could not read the Android version."
-                : api >= supported ? "Your Android version supports this connection." : wireless ? "Wireless setup needs Android 11 or later." : "Setup needs Android 10 or later."),
-            new("Personal main user", user is null || profile.Main is null ? null : user == 0 && profile.Main.Value,
-                user is null || profile.Main is null ? "Could not verify the current user." : user == 0 && profile.Main.Value ? "The main personal user is active." : "Switch to the main personal user."),
-            new("Users and profiles", profile.Count is null ? null : profile.Count == 1, profile.Count switch
-                { null => "Could not read the profile list.", 1 => "Only the main user is present.", _ => "Extra users or profiles are present." }),
+            new(Strings.Get("check.android.label"), api is null ? null : api >= supported, Strings.Get(api is null ? "check.android.unknown"
+                : api >= supported ? "check.android.ok" : wireless ? "check.android.need_wifi" : "check.android.need_usb")),
+            new(Strings.Get("check.user.label"), user is null || profile.Main is null ? null : user == 0 && profile.Main.Value,
+                Strings.Get(user is null || profile.Main is null ? "check.user.unknown" : user == 0 && profile.Main.Value ? "check.user.ok" : "check.user.switch")),
+            new(Strings.Get("check.profiles.label"), profile.Count is null ? null : profile.Count == 1, Strings.Get(profile.Count switch
+                { null => "check.profiles.unknown", 1 => "check.profiles.ok", _ => "check.profiles.extra" })),
             management == PhoneManagement.KeepTomorrow
-                ? new("Account requirement", true, "KeepTomorrow is already the owner. You can keep your accounts.")
-                : new("Main-user accounts", count is null ? null : count == 0, count switch
+                ? new(Strings.Get("check.accounts.owner_label"), true, Strings.Get("check.accounts.owner_ok"))
+                : new(Strings.Get("check.accounts.label"), count is null ? null : count == 0, count switch
                     {
-                        null => "Could not read the account count.",
-                        0 => "Android lists no accounts for the main user.",
-                        _ => (count == 1 ? "One account is present." : $"{count} accounts are present.") +
-                            (canPrepareAccounts
-                                ? " Back up or sync your data and check that you can sign in again. In Settings → Passwords & accounts, remove the accounts from this phone. You can sign back in after setup."
-                                : " Keep your accounts in place while other requirements are unmet.")
+                        null => Strings.Get("check.accounts.unknown"),
+                        0 => Strings.Get("check.accounts.none"),
+                        { } n => Strings.Format(canPrepareAccounts ? "check.accounts.remove_guidance" : "check.accounts.keep_guidance",
+                            Strings.Plural("check.accounts.count", n))
                     }),
-            new("Device management", management == PhoneManagement.Unknown ? null : management != PhoneManagement.Other, management switch
+            new(Strings.Get("check.management.label"), management == PhoneManagement.Unknown ? null : management != PhoneManagement.Other, Strings.Get(management switch
                 {
-                    PhoneManagement.None => "No existing manager was found.",
-                    PhoneManagement.KeepTomorrow => "KeepTomorrow is already the device owner.",
-                    PhoneManagement.Other => "Another manager or active device admin is present. Setup must stop.",
-                    _ => "Could not verify device management."
-                }),
-            new("Always-on VPN", vpnCompatible, vpnCompatible switch
+                    PhoneManagement.None => "check.management.none",
+                    PhoneManagement.KeepTomorrow => "check.management.ours",
+                    PhoneManagement.Other => "check.management.other",
+                    _ => "check.management.unknown"
+                })),
+            new(Strings.Get("check.vpn.label"), vpnCompatible, Strings.Get(vpnCompatible switch
                 {
-                    true => "No other always-on VPN is configured.",
-                    false => "Another always-on VPN is protecting this phone. Leave it in place.",
-                    _ => "Could not verify the phone’s always-on VPN setting."
-                })
+                    true => "check.vpn.none",
+                    false => "check.vpn.other",
+                    _ => "check.vpn.unknown"
+                }))
         ];
         return new(items.All(i => i.Passed == true), management == PhoneManagement.KeepTomorrow, items);
     }

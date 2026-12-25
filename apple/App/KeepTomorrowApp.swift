@@ -48,7 +48,7 @@ struct WelcomeView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text("KeepTomorrow")
+                Text(verbatim: "KeepTomorrow")
                     .font(.largeTitle.weight(.bold))
                     .foregroundStyle(KTTheme.ink)
                 Text("A free gambling blocker as strict as you choose. It blocks over 700,000 gambling sites locally on this device.")
@@ -69,7 +69,7 @@ struct WelcomeView: View {
         .background(KTTheme.morning.ignoresSafeArea())
     }
 
-    private func section(_ title: String, _ body: String) -> some View {
+    private func section(_ title: LocalizedStringKey, _ body: LocalizedStringKey) -> some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(title).font(.headline).foregroundStyle(KTTheme.ink)
             Text(body).foregroundStyle(KTTheme.ink)

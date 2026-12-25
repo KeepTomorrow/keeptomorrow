@@ -4,6 +4,7 @@ using System.Globalization;
 using System.Net;
 using System.Net.Sockets;
 using System.Text;
+using KeepTomorrow.App;
 
 namespace KeepTomorrow.PhoneSetup;
 
@@ -52,17 +53,17 @@ internal sealed class AdbClient(string executable, int port)
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
         {
             throw new SetupFailureException(
-                "The phone did not answer in time.",
+                Strings.Get("adb.timeout"),
                 [
-                    "Keep the phone unlocked and the pairing or debugging screen open.",
-                    "Turn off any VPN on both your phone and this PC.",
-                    "Make sure both devices are on the same Wi-Fi network (not Guest Wi-Fi), or connect with a USB data cable."
+                    Strings.Get("adb.timeout_hint_1"),
+                    Strings.Get("adb.timeout_hint_2"),
+                    Strings.Get("adb.timeout_hint_3"),
                 ],
                 suggestUsb: true);
         }
         catch (Exception ex) when (ex is IOException or SocketException or Win32Exception)
         {
-            throw new InvalidOperationException("The Android connection could not be opened. Check the connection and try again.");
+            throw new InvalidOperationException(Strings.Get("adb.open_failed"));
         }
     }
 
@@ -77,6 +78,6 @@ internal sealed class AdbClient(string executable, int port)
         var reply = new byte[12];
         await stream.ReadExactlyAsync(reply, ct);
         if (!reply.AsSpan().SequenceEqual("OKAY00040029"u8))
-            throw new InvalidOperationException("Another Android tool is using an incompatible connection. Close it yourself before retrying setup.");
+            throw new InvalidOperationException(Strings.Get("adb.incompatible_server"));
     }
 }

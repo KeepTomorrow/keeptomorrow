@@ -21,7 +21,7 @@ struct SetupFlowView: View {
                     Text("Every level is free. You can always upgrade later; downgrading requires an unlock.")
                         .foregroundStyle(KTTheme.sky)
                     LevelPickerView(selected: $level)
-                    Button("Continue with \(level.title)") {
+                    Button(String(localized: "Continue with \(level.localizedTitle)")) {
                         step = level.requiresUnlock ? 1 : 2
                     }
                     .buttonStyle(.borderedProminent)
@@ -59,8 +59,8 @@ struct SetupFlowView: View {
                                 set: { on in if on { categories.insert(category) } else { categories.remove(category) } }
                             )) {
                                 VStack(alignment: .leading) {
-                                    Text(category.title).fontWeight(.semibold)
-                                    Text(category.description).font(.caption).foregroundStyle(KTTheme.sky)
+                                    Text(category.localizedTitle).fontWeight(.semibold)
+                                    Text(category.localizedDescription).font(.caption).foregroundStyle(KTTheme.sky)
                                 }
                             }
                         }
@@ -93,8 +93,8 @@ struct SetupFlowView: View {
     }
 
     private var activateLabel: String {
-        if model.activating { return "Starting..." }
-        return level.requiresUnlock ? "Lock now" : "Turn on Light protection"
+        if model.activating { return String(localized: "Starting...") }
+        return level.requiresUnlock ? String(localized: "Lock now") : String(localized: "Turn on Light protection")
     }
 
     private var modeValid: Bool {
@@ -106,7 +106,7 @@ struct SetupFlowView: View {
     }
 
     @ViewBuilder
-    private func pinField(_ placeholder: String, text: Binding<String>) -> some View {
+    private func pinField(_ placeholder: LocalizedStringKey, text: Binding<String>) -> some View {
         #if os(iOS)
         SecureField(placeholder, text: text)
             .textFieldStyle(.roundedBorder)
@@ -118,7 +118,7 @@ struct SetupFlowView: View {
     }
 
     @ViewBuilder
-    private func emailField(_ placeholder: String, text: Binding<String>) -> some View {
+    private func emailField(_ placeholder: LocalizedStringKey, text: Binding<String>) -> some View {
         #if os(iOS)
         TextField(placeholder, text: text)
             .textFieldStyle(.roundedBorder)

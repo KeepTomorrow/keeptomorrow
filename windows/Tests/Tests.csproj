@@ -18,6 +18,7 @@
     <Using Include="Xunit" />
     <Using Include="KeepTomorrow.Filter" />
     <Using Include="KeepTomorrow.Lock" />
+    <ProjectReference Include="../App/App.csproj" Aliases="AppAssembly" />
     <ProjectReference Include="../Filter/Filter.csproj" />
     <ProjectReference Include="../Lock/Lock.csproj" />
     <ProjectReference Include="../PhoneSetup/PhoneSetup.csproj" />

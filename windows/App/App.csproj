@@ -8,8 +8,10 @@
     <ApplicationIcon>KeepTomorrow.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <InternalsVisibleTo Include="KeepTomorrow.Tests" />
     <!-- For the window too, in every size (MainForm.cs). -->
     <EmbeddedResource Include="KeepTomorrow.ico" LogicalName="KeepTomorrow.ico" />
+    <EmbeddedResource Include="i18n\*.json" LogicalName="i18n.%(Filename).json" />
     <!-- The website's fonts with their licences, next to the exe (Theme.cs). -->
     <None Include="fonts\*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

@@ -11,8 +11,9 @@
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="KeepTomorrow.Tests" />
-    <Compile Include="../App/Band.cs;../App/Box.cs;../App/Marks.cs;../App/Page.cs;../App/Pill.cs;../App/Theme.cs" />
+    <Compile Include="../App/Band.cs;../App/Box.cs;../App/Marks.cs;../App/Page.cs;../App/Pill.cs;../App/Strings.cs;../App/Theme.cs" />
     <EmbeddedResource Include="../App/KeepTomorrow.ico" LogicalName="KeepTomorrow.ico" />
+    <EmbeddedResource Include="i18n\*.json" LogicalName="i18n.%(Filename).json" />
     <None Include="../App/fonts/*" Link="fonts/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <Target Name="SignSingleFileAssembly" BeforeTargets="GenerateSingleFileBundle" Condition="'$(SignerThumbprint)' != ''">

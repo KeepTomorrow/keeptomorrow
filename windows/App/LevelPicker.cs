@@ -11,15 +11,15 @@ internal sealed class LevelPicker : Panel
 {
     private static readonly RestrictionLevel[] All = Enum.GetValues<RestrictionLevel>();
 
-    private static readonly (string Label, bool Light, bool Standard, bool Strict)[] Rows =
+    private static readonly (string Key, bool Light, bool Standard, bool Strict)[] Rows =
     [
-        ("700,000+ gambling sites blocked", true, true, true),
-        ("Extra categories (crypto, trading, skins)", true, true, true),
-        ("Blocks proxies, encrypted DNS & bypass apps", false, true, true),
-        ("Unlock barrier (7-day wait or trusted PIN)", false, true, true),
-        ("Trusted-person email alerts", false, true, true),
-        ("Standard account (can't uninstall or stop)", false, false, true),
-        ("Keep Windows admin rights", true, true, false),
+        ("picker.row.sites", true, true, true),
+        ("picker.row.categories", true, true, true),
+        ("picker.row.bypasses", false, true, true),
+        ("picker.row.barrier", false, true, true),
+        ("picker.row.alerts", false, true, true),
+        ("picker.row.standard_account", false, false, true),
+        ("picker.row.keep_admin", true, true, false),
     ];
 
     private readonly RestrictionLevel minLevel;
@@ -279,7 +279,13 @@ internal sealed class LevelPicker : Panel
 
         private (int FeatureW, int ColW) Columns()
         {
-            var colW = Math.Max(LogicalToDeviceUnits(74), (int)(Width * 0.165));
+            var headerMin = Math.Max(
+                All.Max(level => TextRenderer.MeasureText(Texts.LevelTitle(level), Theme.SmallBold).Width),
+                Math.Max(
+                    TextRenderer.MeasureText(Strings.Get("picker.free"), Theme.Small).Width,
+                    TextRenderer.MeasureText(Strings.Get("picker.locked"), Theme.Small).Width)) + LogicalToDeviceUnits(12);
+            var maxCol = Math.Max(LogicalToDeviceUnits(74), (Width - LogicalToDeviceUnits(150)) / 3);
+            var colW = Math.Clamp(Math.Max(headerMin, (int)(Width * 0.165)), LogicalToDeviceUnits(74), Math.Max(LogicalToDeviceUnits(74), maxCol));
             var featureW = Math.Max(LogicalToDeviceUnits(140), Width - colW * 3);
             return (featureW, colW);
         }
@@ -328,7 +334,7 @@ internal sealed class LevelPicker : Panel
 
             // Column headers
             var padX = LogicalToDeviceUnits(12);
-            TextRenderer.DrawText(g, "Protection", Theme.SmallBold, new Rectangle(padX, 0, featureW - padX, headerH),
+            TextRenderer.DrawText(g, Strings.Get("picker.header"), Theme.SmallBold, new Rectangle(padX, 0, featureW - padX, headerH),
                 sky, TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.NoPrefix);
 
             for (var i = 0; i < All.Length; i++)
@@ -340,26 +346,27 @@ internal sealed class LevelPicker : Panel
                 TextRenderer.DrawText(g, Texts.LevelTitle(level), Theme.SmallBold,
                     new Rectangle(colX, LogicalToDeviceUnits(6), colW - LogicalToDeviceUnits(4), LogicalToDeviceUnits(20)),
                     titleColor, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
-                TextRenderer.DrawText(g, allowed ? "Free" : "Locked", Theme.Small,
+                TextRenderer.DrawText(g, Strings.Get(allowed ? "picker.free" : "picker.locked"), Theme.Small,
                     new Rectangle(colX, LogicalToDeviceUnits(25), colW - LogicalToDeviceUnits(4), LogicalToDeviceUnits(18)),
                     allowed ? sky : muted, TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.NoPrefix);
             }
 
             // Rows
             using var rowLine = new Pen(border, 1);
+            var yesText = Strings.Get("picker.yes");
             for (var r = 0; r < Rows.Length; r++)
             {
                 var y = headerH + r * rowH;
                 g.DrawLine(rowLine, padX, y, Width - padX, y);
                 var row = Rows[r];
-                TextRenderer.DrawText(g, row.Label, Theme.Small, new Rectangle(padX, y, featureW - padX - LogicalToDeviceUnits(4), rowH),
+                TextRenderer.DrawText(g, Strings.Get(row.Key), Theme.Small, new Rectangle(padX, y, featureW - padX - LogicalToDeviceUnits(4), rowH),
                     ink, TextFormatFlags.VerticalCenter | TextFormatFlags.Left | TextFormatFlags.EndEllipsis | TextFormatFlags.NoPrefix);
 
                 bool[] values = [row.Light, row.Standard, row.Strict];
                 for (var c = 0; c < 3; c++)
                 {
                     var allowed = (RestrictionLevel)c >= min && (RestrictionLevel)c <= max;
-                    var text = values[c] ? "Yes" : "-";
+                    var text = values[c] ? yesText : "-";
                     var color = !allowed ? muted : values[c] ? ink : muted;
                     var font = values[c] && c == selIdx ? Theme.SmallBold : Theme.Small;
                     TextRenderer.DrawText(g, text, font, new Rectangle(featureW + c * colW, y, colW - LogicalToDeviceUnits(4), rowH),

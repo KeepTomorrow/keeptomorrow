@@ -303,7 +303,7 @@ final class ProtectionModel: ObservableObject {
             message = nil
         } catch {
             applyVpnStatus(.disconnected)
-            message = "Allow the local VPN configuration in Settings to start blocking."
+            message = String(localized: "Allow the local VPN configuration in Settings to start blocking.")
         }
     }
 

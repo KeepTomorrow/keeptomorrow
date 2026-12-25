@@ -6,11 +6,13 @@ on:
     paths:
       - "apple/**"
       - "scripts/build-apple-index.py"
+      - "scripts/check-apple-i18n.py"
       - ".github/workflows/apple.yml"
   pull_request:
     paths:
       - "apple/**"
       - "scripts/build-apple-index.py"
+      - "scripts/check-apple-i18n.py"
       - ".github/workflows/apple.yml"
 
 permissions:
@@ -55,6 +57,9 @@ jobs:
             assert (dst / "lists.version").read_text(encoding="utf-8").strip() == "202612090000"
           print("build-apple-index.py OK")
           PY
+
+      - name: Check Apple String Catalog
+        run: python3 scripts/check-apple-i18n.py
 
       - name: Run KeepTomorrowCore Swift tests
         working-directory: apple/KeepTomorrowCore

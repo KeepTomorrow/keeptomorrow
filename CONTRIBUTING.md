@@ -72,6 +72,21 @@ The English pages in `website/*.html` are the source of truth, and localized sta
 2. Add `<locale android:name="<lang>" />` to `android/app/src/main/res/xml/locales_config.xml`.
 3. Add `<lang>` to `StringsResourceTest.kt` and run `./gradlew :app:testFullDebugUnitTest :app:testPlayDebugUnitTest` to verify matching keys, placeholders, plural forms, and wording rules.
 
+## Adding or improving a Windows translation
+
+Both Windows apps embed UTF-8 JSON catalogs (`windows/App/i18n/` and `windows/PhoneSetup/i18n/`) directly in their assemblies so signed builds never emit unsigned satellite DLLs.
+
+1. Copy `windows/App/i18n/en.json` to `windows/App/i18n/<lang>.json` and `windows/PhoneSetup/i18n/en.json` to `windows/PhoneSetup/i18n/<lang>.json`.
+2. Translate every value, keeping `{0}`, `{1}` placeholders intact and adding the CLDR plural suffixes required for your language (`_one`/`_other`, or `_one`/`_few`/`_many`/`_other` for Slavic languages).
+3. Add `"<lang>"` to `Strings.Locales` in `windows/App/Strings.cs` (and plural rules in `Strings.PluralCategory` if your language uses forms beyond `one`/`other`) and to `ForbiddenByLocale` in `windows/Tests/LocalizationTests.cs`. If the language uses characters outside Western Latin, `Theme.cs` falls back to Georgia and Segoe UI automatically.
+4. Run `dotnet test windows/KeepTomorrow.slnx`.
+
+## Adding or improving an Apple translation
+
+1. Add the new language code to `apple/App/Localizable.xcstrings` (in Xcode or directly in JSON) and to `CFBundleLocalizations` in `apple/project.yml`.
+2. Add the language code and its forbidden medical-term regex to `scripts/check-apple-i18n.py`.
+3. Run `python3 scripts/check-apple-i18n.py` (and `xcodegen generate` plus `xcodebuild` on macOS if available).
+
 ## Code and writing style
 
 - Keep changes focused, small, and easy to audit. Avoid unused code and unnecessary dependencies.

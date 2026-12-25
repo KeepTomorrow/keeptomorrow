@@ -1,4 +1,5 @@
 using KeepTomorrow.PhoneSetup;
+using System.Globalization;
 using System.Net;
 using System.Net.Sockets;
 using System.Security.Cryptography;
@@ -6,8 +7,19 @@ using System.Text;
 
 namespace KeepTomorrow.Tests;
 
-public sealed class PhoneInspectionTests
+public sealed class PhoneInspectionTests : IDisposable
 {
+    private readonly CultureInfo previousUiCulture = CultureInfo.CurrentUICulture;
+
+    public PhoneInspectionTests()
+    {
+        CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo("en");
+    }
+
+    public void Dispose()
+    {
+        CultureInfo.CurrentUICulture = previousUiCulture;
+    }
     private const string Users = "Users:\n    UserInfo{0:Owner:4c13} running\n";
     private const string Accounts = "User UserInfo{0:Owner:4c13}:\n  Accounts: 0\n";
     private const string Policy = """

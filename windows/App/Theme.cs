@@ -1,4 +1,5 @@
 using System.Drawing.Text;
+using System.Globalization;
 using System.Runtime.InteropServices;
 
 namespace KeepTomorrow.App;
@@ -16,9 +17,15 @@ internal static class Theme
     public static readonly Color Paper = Color.FromArgb(0xff, 0xf6, 0xde);
     public static readonly Color Error = Colored ? Color.FromArgb(0xa3, 0x36, 0x2b) : SystemColors.WindowText;
 
+    // Bundled Young Serif and Atkinson Hyperlegible Next only cover Western Latin scripts (no Cyrillic).
+    private static readonly HashSet<string> BundledFontLanguages = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "en", "de", "da", "nl", "fr", "es", "it", "pt", "sv", "nb", "nn", "fi", "is", "iv",
+    };
+
     private static readonly PrivateFontCollection Files = Load();
-    private static readonly FontFamily Serif = Family("Young Serif");
-    private static readonly FontFamily Sans = Family("Atkinson Hyperlegible Next");
+    private static readonly FontFamily Serif = Family("Young Serif", "Georgia");
+    private static readonly FontFamily Sans = Family("Atkinson Hyperlegible Next", "Segoe UI");
     public static readonly Font Body = new(Sans, 11f);
     public static readonly Font Bold = new(Sans, 11f, FontStyle.Bold);
     public static readonly Font Small = new(Sans, 9.5f);
@@ -52,7 +59,13 @@ internal static class Theme
         return fonts;
     }
 
-    private static FontFamily Family(string name) => Files.Families.FirstOrDefault(family => family.Name == name) ?? new FontFamily("Segoe UI");
+    internal static bool UsesBundledFonts(CultureInfo culture) =>
+        BundledFontLanguages.Contains(culture.TwoLetterISOLanguageName);
+
+    private static FontFamily Family(string name, string fallback) =>
+        UsesBundledFonts(CultureInfo.CurrentUICulture)
+            ? Files.Families.FirstOrDefault(family => family.Name == name) ?? new FontFamily(fallback)
+            : new FontFamily(fallback);
 
     private const int DwmDarkMode = 20, DwmBorderColor = 34, DwmCaptionColor = 35;
     private const int NonClient = 1;

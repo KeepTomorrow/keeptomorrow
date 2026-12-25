@@ -1,6 +1,7 @@
 name: KeepTomorrow
 options:
   bundleIdPrefix: app.keeptomorrow
+  developmentLanguage: en
   deploymentTarget:
     iOS: "17.0"
     macOS: "14.0"
@@ -25,7 +26,13 @@ targets:
     info:
       path: App/Info.plist
       properties:
+        CFBundleDevelopmentRegion: "$(DEVELOPMENT_LANGUAGE)"
         CFBundleDisplayName: KeepTomorrow
+        CFBundleLocalizations:
+          - en
+          - de
+          - da
+          - ru
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         ITSAppUsesNonExemptEncryption: false

@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Net;
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;
+using KeepTomorrow.App;
 
 namespace KeepTomorrow.PhoneSetup;
 
@@ -35,7 +36,7 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
         pairedPhone = null;
         var address = Endpoint(pairingAddress);
         if (!Regex.IsMatch(code, @"\A[0-9]{6}\z"))
-            throw new InvalidOperationException("Enter the six-digit pairing code shown on the phone.");
+            throw new InvalidOperationException(Strings.Get("bridge.bad_code"));
         var reply = await run(["pair", address.ToString()], ct, input: code);
         if (!reply.Ok || !reply.Text.Contains("Successfully paired to ", StringComparison.Ordinal))
             throw PairingError(reply);
@@ -46,9 +47,9 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
     {
         var endpoint = Endpoint(address);
         if (!endpoint.Address.Equals(pairedPhone?.Address))
-            throw new InvalidOperationException("Use the connection address from the same phone you just paired.");
+            throw new InvalidOperationException(Strings.Get("bridge.same_phone"));
         if (endpoint.Equals(pairedPhone))
-            throw new InvalidOperationException("Use the port on the main Wireless debugging screen. The pairing port is different.");
+            throw new InvalidOperationException(Strings.Get("bridge.wrong_port"));
         var reply = await run(["connect", endpoint.ToString()], ct);
         if (!reply.Ok || !Regex.IsMatch(reply.Text, @"^(already )?connected to ", RegexOptions.Multiline))
             throw ConnectionError(reply);
@@ -60,7 +61,7 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
             endpoint.Address.Equals(IPAddress.Any) || endpoint.Address.Equals(IPAddress.IPv6Any) ||
             endpoint.Address.Equals(IPAddress.Broadcast) || endpoint.Address.IsIPv6Multicast ||
             (endpoint.Address.GetAddressBytes() is [>= 224 and <= 239, _, _, _]))
-            throw new InvalidOperationException("Enter the IP address and port shown on the phone, such as 192.168.1.12:37121.");
+            throw new InvalidOperationException(Strings.Get("bridge.bad_endpoint"));
         return endpoint;
     }
 
@@ -68,7 +69,7 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
     {
         var reply = await run(["devices", "-l"], ct);
         if (!reply.Ok || !reply.Text.StartsWith("List of devices attached", StringComparison.Ordinal))
-            throw new InvalidOperationException("The Android connection list could not be read.");
+            throw new InvalidOperationException(Strings.Get("bridge.devices_unreadable"));
         var devices = new List<PhoneDevice>();
         foreach (var line in reply.Text.Split('\n').Skip(1))
         {
@@ -76,7 +77,7 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
             if (parts.Length < 2) continue;
             string? Field(string key) => parts.FirstOrDefault(p => p.StartsWith(key + ":", StringComparison.Ordinal))?[(key.Length + 1)..];
             long.TryParse(Field("transport_id"), NumberStyles.None, CultureInfo.InvariantCulture, out var transport);
-            devices.Add(new(parts[0], Field("model")?.Replace('_', ' ') ?? "Android device", parts[1], transport));
+            devices.Add(new(parts[0], Field("model")?.Replace('_', ' ') ?? Strings.Get("common.android_device"), parts[1], transport));
         }
         return devices;
     }
@@ -92,7 +93,7 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
             var current = await OnPhone(phone, ["get-serialno"], ct);
             if (current.Ok && current.Text.Trim() == phone.Serial) return;
         }
-        throw new InvalidOperationException("The selected phone disconnected or changed. Refresh and select it again.");
+        throw new InvalidOperationException(Strings.Get("bridge.phone_changed"));
     }
 
     public async Task<PhoneChecks> InspectAsync(PhoneDevice device, CancellationToken ct)
@@ -116,22 +117,22 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
 
     public async Task ProvisionAsync(PhoneDevice device, string apkPath, bool allowEnrollment, IProgress<string>? progress, CancellationToken ct)
     {
-        progress?.Report("Checking the selected phone again…");
+        progress?.Report(Strings.Get("bridge.progress_recheck"));
         var checks = await InspectAsync(device, ct);
         if (!checks.Eligible)
-            throw new InvalidOperationException("The phone is not ready. Check its current setup before continuing.");
+            throw new InvalidOperationException(Strings.Get("bridge.not_ready"));
         if (!checks.AlreadyOwner && !allowEnrollment)
-            throw new InvalidOperationException("KeepTomorrow is no longer the device owner. Review the phone again before setting it up.");
-        if (!File.Exists(apkPath)) throw new InvalidOperationException("The verified KeepTomorrow app file is missing.");
+            throw new InvalidOperationException(Strings.Get("bridge.no_longer_owner"));
+        if (!File.Exists(apkPath)) throw new InvalidOperationException(Strings.Get("bridge.apk_missing"));
         using var file = File.OpenRead(apkPath); // Keep the checked bytes in place while adb reads them.
         var localHash = Convert.ToHexString(await SHA256.HashDataAsync(file, ct));
         if (!localHash.Equals(apkHash, StringComparison.OrdinalIgnoreCase))
-            throw new InvalidOperationException("The downloaded app no longer matches the official release. Download it again.");
+            throw new InvalidOperationException(Strings.Get("bridge.apk_mismatch"));
 
         await CheckTarget(device, ct);
         if (!checks.AlreadyOwner)
         {
-            progress?.Report("Installing KeepTomorrow…");
+            progress?.Report(Strings.Get("bridge.progress_install"));
             var install = await OnPhone(device, ["install", "-r", "--user", "0", Path.GetFullPath(apkPath)], ct, 180);
             if (!install.Ok || !Regex.IsMatch(install.Text, @"(?m)^Success\s*$"))
                 throw InstallError(install);
@@ -139,17 +140,17 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
         var path = await OnPhone(device, ["shell", "pm path --user 0 " + Package], ct);
         var installed = Regex.Match(path.Text.Trim(), @"\Apackage:(/[A-Za-z0-9._/~+=-]+/base\.apk)\z");
         if (!path.Ok || !installed.Success)
-            throw new InvalidOperationException("Android did not confirm KeepTomorrow is installed for the main user.");
+            throw new InvalidOperationException(Strings.Get("bridge.not_confirmed_installed"));
 
-        progress?.Report("Verifying the installed KeepTomorrow app…");
+        progress?.Report(Strings.Get("bridge.progress_verify_apk"));
         var digest = await OnPhone(device, ["shell", "sha256sum " + installed.Groups[1].Value], ct);
         if (!digest.Ok || !SetupDownloads.MatchesInstalledApp(digest.Text, apkHash, checks.AlreadyOwner))
-            throw new InvalidOperationException("The installed app could not be verified against this release. Setup has stopped. If you already use KeepTomorrow, you can open it on your phone.");
+            throw new InvalidOperationException(Strings.Get("bridge.installed_unverified"));
         if (!checks.AlreadyOwner)
         {
-            progress?.Report("Asking Android to make KeepTomorrow the device owner…");
+            progress?.Report(Strings.Get("bridge.progress_set_owner"));
             checks = await InspectAsync(device, ct);
-            if (!checks.Eligible) throw new InvalidOperationException("The phone's setup changed. Check it again before continuing.");
+            if (!checks.Eligible) throw new InvalidOperationException(Strings.Get("bridge.setup_changed"));
             if (!checks.AlreadyOwner)
             {
                 var set = await OnPhone(device, ["shell", "dpm set-device-owner --user 0 " + Admin + " 2>&1"], ct, 60);
@@ -157,16 +158,16 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
                     throw DeviceOwnerError(set);
             }
         }
-        progress?.Report("Verifying Android device ownership…");
+        progress?.Report(Strings.Get("bridge.progress_verify_owner"));
         await CheckTarget(device, ct);
         var owner = await OnPhone(device, ["shell", "dumpsys device_policy"], ct);
         if (!owner.Ok || PhoneInspection.Management(owner.Text) != PhoneManagement.KeepTomorrow)
-            throw new InvalidOperationException("KeepTomorrow is installed. Android did not confirm it as the device owner.");
-        progress?.Report("Opening KeepTomorrow on your phone…");
+            throw new InvalidOperationException(Strings.Get("bridge.owner_unconfirmed"));
+        progress?.Report(Strings.Get("bridge.progress_open"));
         await CheckTarget(device, ct);
         var open = await OnPhone(device, ["shell", "am start -W --user 0 -n " + Package + "/.MainActivity"], ct, 45);
         if (!open.Ok || !Regex.IsMatch(open.Text, @"(?m)^Status: ok\s*$"))
-            throw new InvalidOperationException("KeepTomorrow is the verified device owner. Open KeepTomorrow on the phone to finish.");
+            throw new InvalidOperationException(Strings.Get("bridge.open_manual"));
     }
 
     internal static SetupFailureException PairingError(AdbReply reply)
@@ -176,11 +177,11 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
         if (ContainsAny(combined, "10061", "connection refused", "actively refused"))
         {
             return new(
-                "Your phone refused the pairing connection on that port.",
+                Strings.Get("err.pair_refused"),
                 [
-                    "Tap 'Pair device with pairing code' on your phone and keep that small popup open while clicking Pair.",
-                    "Use the IP address and port shown inside the small popup, not the port on the main Wireless debugging screen.",
-                    "If the popup closed or the screen turned off, reopen it and type the new port and 6-digit code."
+                    Strings.Get("err.pair_refused_h1"),
+                    Strings.Get("err.pair_refused_h2"),
+                    Strings.Get("err.pair_refused_h3"),
                 ],
                 detail,
                 suggestUsb: true);
@@ -188,23 +189,23 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
         if (ContainsAny(combined, "10060", "timed out", "unreachable", "no route", "cannot connect", "unable to connect", "failed to connect"))
         {
             return new(
-                "This PC could not reach your phone over Wi-Fi.",
+                Strings.Get("err.pair_unreachable"),
                 [
-                    "Turn off any VPN on both your phone and this PC (VPNs block local Wi-Fi pairing).",
-                    "Put your phone and PC on the same Wi-Fi network (not Guest Wi-Fi or mobile data).",
-                    "In Windows Settings -> Network & internet, switch this network to Private so Windows Firewall allows local setup.",
-                    "If your router keeps Wi-Fi devices separate, connect with a USB data cable instead."
+                    Strings.Get("err.pair_unreachable_h1"),
+                    Strings.Get("err.pair_unreachable_h2"),
+                    Strings.Get("err.pair_unreachable_h3"),
+                    Strings.Get("err.pair_unreachable_h4"),
                 ],
                 detail,
                 suggestUsb: true);
         }
         return new(
-            "Pairing failed. The phone did not accept the pairing request.",
+            Strings.Get("err.pair_generic"),
             [
-                "Reopen 'Pair device with pairing code' on your phone and keep that small popup open while clicking Pair.",
-                "Enter the new IP address, pairing port, and 6-digit code from the popup (not the main screen port).",
-                "Turn off any VPN on both your phone and this PC, and make sure both are on the same Private Wi-Fi network.",
-                "If Wi-Fi pairing keeps failing, use a USB data cable instead."
+                Strings.Get("err.pair_generic_h1"),
+                Strings.Get("err.pair_generic_h2"),
+                Strings.Get("err.pair_generic_h3"),
+                Strings.Get("err.pair_generic_h4"),
             ],
             detail,
             suggestUsb: true);
@@ -217,20 +218,20 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
         if (ContainsAny(combined, "10061", "connection refused", "actively refused"))
         {
             return new(
-                "Your phone refused the connection on that port.",
+                Strings.Get("err.connect_refused"),
                 [
-                    "Check that Wireless debugging is still switched on.",
-                    "Use the IP address and port shown on the main Wireless debugging screen (the port changes each time Wireless debugging restarts)."
+                    Strings.Get("err.connect_refused_h1"),
+                    Strings.Get("err.connect_refused_h2"),
                 ],
                 detail,
                 suggestUsb: true);
         }
         return new(
-            "Could not connect to the paired phone over Wi-Fi.",
+            Strings.Get("err.connect_generic"),
             [
-                "Use the IP address and port on the main Wireless debugging screen (not the pairing popup port).",
-                "Keep Wireless debugging turned on and the phone unlocked.",
-                "Turn off any VPN on your phone or PC, and check that both stay on the same Wi-Fi network."
+                Strings.Get("err.connect_generic_h1"),
+                Strings.Get("err.connect_generic_h2"),
+                Strings.Get("err.connect_generic_h3"),
             ],
             detail,
             suggestUsb: true);
@@ -243,30 +244,30 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
         if (ContainsAny(combined, "INSTALL_FAILED_UPDATE_INCOMPATIBLE", "INSTALL_FAILED_VERSION_DOWNGRADE"))
         {
             return new(
-                "An incompatible version of KeepTomorrow is already installed on this phone.",
+                Strings.Get("err.install_incompat"),
                 [
-                    "Uninstall the existing KeepTomorrow app from your phone first (the Google Play edition and direct edition cannot overwrite each other).",
-                    "Then click Try again."
+                    Strings.Get("err.install_incompat_h1"),
+                    Strings.Get("err.install_incompat_h2"),
                 ],
                 detail);
         }
         if (ContainsAny(combined, "INSTALL_FAILED_USER_RESTRICTED", "INSTALL_CANCELED_BY_USER"))
         {
             return new(
-                "Android blocked installing KeepTomorrow over the debugging connection.",
+                Strings.Get("err.install_restricted"),
                 [
-                    "Watch your phone screen and tap Allow if an install prompt appears.",
-                    "On Xiaomi / MIUI / HyperOS, turn on 'Install via USB' and 'USB debugging (Security settings)' in Developer options.",
-                    "On OPPO / Realme / OnePlus, turn on 'Disable permission monitoring' near the bottom of Developer options."
+                    Strings.Get("err.install_restricted_h1"),
+                    Strings.Get("err.install_restricted_h2"),
+                    Strings.Get("err.install_restricted_h3"),
                 ],
                 detail);
         }
         return new(
-            "Android did not install this version of KeepTomorrow.",
+            Strings.Get("err.install_generic"),
             [
-                "Unlock the phone and accept any install prompt shown on the screen.",
-                "If another version of KeepTomorrow is already installed, uninstall it first and try again.",
-                "On Xiaomi, OPPO, Realme or OnePlus phones, allow USB installation in Developer options."
+                Strings.Get("err.install_generic_h1"),
+                Strings.Get("err.install_generic_h2"),
+                Strings.Get("err.install_generic_h3"),
             ],
             detail);
     }
@@ -278,30 +279,30 @@ internal sealed class PhoneBridge(AdbCommand run, string apkHash)
         if (ContainsAny(combined, "already some accounts"))
         {
             return new(
-                "Android says an account is preventing setup. The app is installed and the lock is off.",
+                Strings.Get("err.owner_accounts"),
                 [
-                    "Open Settings -> Passwords & accounts (or Accounts) on the phone and remove every Google, Samsung, Xiaomi, work, or messenger account temporarily.",
-                    "If Settings already lists no accounts, wait 15 seconds on the phone's home screen and click Try again.",
-                    "You can sign back into your accounts right after Strict setup finishes."
+                    Strings.Get("err.owner_accounts_h1"),
+                    Strings.Get("err.owner_accounts_h2"),
+                    Strings.Get("err.owner_accounts_h3"),
                 ],
                 detail);
         }
         if (ContainsAny(combined, "multiple users", "more than one user", "several users"))
         {
             return new(
-                "Android found an extra user or profile on this phone.",
+                Strings.Get("err.owner_users"),
                 [
-                    "Remove any Guest user, secondary user, Work profile, Private Space, Dual Messenger, or Samsung Secure Folder.",
-                    "Then click Try again."
+                    Strings.Get("err.owner_users_h1"),
+                    Strings.Get("err.owner_users_h2"),
                 ],
                 detail);
         }
         return new(
-            "Android declined the device-owner request. KeepTomorrow is installed and the lock is off.",
+            Strings.Get("err.owner_generic"),
             [
-                "Make sure all accounts, work profiles, guest users, and Dual Messenger / Secure Folder profiles are removed temporarily.",
-                "On Xiaomi / OPPO / Realme phones, enable 'USB debugging (Security settings)' or 'Disable permission monitoring' in Developer options.",
-                "Check the phone screen and retry setup."
+                Strings.Get("err.owner_generic_h1"),
+                Strings.Get("err.owner_generic_h2"),
+                Strings.Get("err.owner_generic_h3"),
             ],
             detail);
     }

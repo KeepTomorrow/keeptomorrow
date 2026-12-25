@@ -1,5 +1,6 @@
 using System.IO.Compression;
 using System.Security.Cryptography;
+using KeepTomorrow.App;
 
 namespace KeepTomorrow.PhoneSetup;
 
@@ -27,13 +28,13 @@ internal static class SetupDownloads
 
     public static async Task<string> PrepareToolsAsync(IProgress<string> progress, CancellationToken ct)
     {
-        progress.Report("Checking Google’s Android connection tools…");
+        progress.Report(Strings.Get("download.checking_tools"));
         var zip = await DownloadAsync(ToolsUrl, ToolsHash, 8_188_601, ct);
         var directory = Directory.CreateDirectory(Path.Combine(Cache, "platform-tools-37.0.3")).FullName;
         using var archive = ZipFile.OpenRead(zip);
         foreach (var name in new[] { "adb.exe", "AdbWinApi.dll", "AdbWinUsbApi.dll", "NOTICE.txt" })
         {
-            var entry = archive.GetEntry("platform-tools/" + name) ?? throw new InvalidDataException("The Android tools are incomplete.");
+            var entry = archive.GetEntry("platform-tools/" + name) ?? throw new InvalidDataException(Strings.Get("download.tools_incomplete"));
             await using var expected = entry.Open();
             var hash = await SHA256.HashDataAsync(expected, ct);
             var path = Path.Combine(directory, name);
@@ -46,7 +47,7 @@ internal static class SetupDownloads
 
     public static Task<string> DownloadAppAsync(IProgress<string> progress, CancellationToken ct)
     {
-        progress.Report("Checking the KeepTomorrow Android download…");
+        progress.Report(Strings.Get("download.checking_app"));
         return DownloadAsync(AppUrl, AppHash, 11_097_159, ct);
     }
 
@@ -101,5 +102,5 @@ internal static class SetupDownloads
     }
 
     private static InvalidDataException Damaged() =>
-        new("The download did not match the official release. Check your connection and try again.");
+        new(Strings.Get("download.damaged"));
 }

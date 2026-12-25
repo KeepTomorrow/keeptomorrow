@@ -14,7 +14,7 @@ struct HomeView: View {
                 Text(statusHeading)
                     .font(.largeTitle.bold())
                     .foregroundStyle(KTTheme.ink)
-                Text("Gambling sites are blocked on this device. Restriction level: \(model.state.level.title).")
+                Text(String(localized: "Gambling sites are blocked on this device. Restriction level: \(model.state.level.localizedTitle)."))
 
                 if let msg = model.message ?? errorNote {
                     Text(msg).foregroundStyle(KTTheme.error)
@@ -43,26 +43,26 @@ struct HomeView: View {
                             get: { isOn },
                             set: { wantOn in
                                 if !model.setCategory(category, on: wantOn) {
-                                    errorNote = "Switching off a category needs an unlock first."
+                                    errorNote = String(localized: "Switching off a category needs an unlock first.")
                                 } else {
                                     errorNote = nil
                                 }
                             }
                         )) {
                             VStack(alignment: .leading) {
-                                Text(category.title).fontWeight(.semibold)
-                                Text(category.description).font(.caption).foregroundStyle(KTTheme.sky)
+                                Text(category.localizedTitle).fontWeight(.semibold)
+                                Text(category.localizedDescription).font(.caption).foregroundStyle(KTTheme.sky)
                             }
                         }
                     }
                 }
 
                 HStack {
-                    Text(model.listVersion.map { "Blocklist v\($0) (verified)" } ?? "Bundled blocklists")
+                    Text(model.listVersion.map { String(localized: "Blocklist v\(String($0)) (verified)") } ?? String(localized: "Bundled blocklists"))
                         .font(.caption)
                         .foregroundStyle(KTTheme.sky)
                     Spacer()
-                    Button(model.updatingLists ? "Checking..." : "Check for list updates") {
+                    Button(model.updatingLists ? String(localized: "Checking...") : String(localized: "Check for list updates")) {
                         Task { await model.refreshLists(force: true) }
                     }
                     .font(.caption)
@@ -72,7 +72,7 @@ struct HomeView: View {
 
                 VStack(alignment: .leading, spacing: 10) {
                     if model.state.level < .strict {
-                        Button(model.state.level == .light ? "Upgrade restriction level" : "Upgrade to Strict") {
+                        Button(model.state.level == .light ? String(localized: "Upgrade restriction level") : String(localized: "Upgrade to Strict")) {
                             showUpgrade = true
                         }
                         .buttonStyle(.borderedProminent)
@@ -98,9 +98,9 @@ struct HomeView: View {
     }
 
     private var statusHeading: String {
-        if model.vpnActive { return "Protected" }
-        if model.vpnConnecting { return "Starting protection..." }
-        return "Protection paused"
+        if model.vpnActive { return String(localized: "Protected") }
+        if model.vpnConnecting { return String(localized: "Starting protection...") }
+        return String(localized: "Protection paused")
     }
 
     @ViewBuilder
@@ -111,7 +111,7 @@ struct HomeView: View {
                 .font(.subheadline)
                 .foregroundStyle(KTTheme.ink)
             if status == .waiting || status == .stopped || status == .notSent {
-                Button(status == .notSent ? "Try sending again" : "Send confirmation again") {
+                Button(status == .notSent ? String(localized: "Try sending again") : String(localized: "Send confirmation again")) {
                     model.resendConfirmEmail()
                 }
                 .buttonStyle(.bordered)
@@ -125,12 +125,12 @@ struct HomeView: View {
 
     private func trustedDescription(contact: Contact, status: TrustedStatus) -> String {
         switch status {
-        case .sending: return "Sending a confirmation email to \(contact.email)."
-        case .waiting: return "Waiting for \(contact.email) to click the confirmation link."
-        case .confirmed: return "Alerts active for \(contact.email)."
-        case .stopped: return "\(contact.email) stopped alert emails."
-        case .limited: return "Too many confirmation emails sent recently. Try again tomorrow."
-        case .notSent: return "Couldn't send the confirmation email to \(contact.email)."
+        case .sending: return String(localized: "Sending a confirmation email to \(contact.email).")
+        case .waiting: return String(localized: "Waiting for \(contact.email) to click the confirmation link.")
+        case .confirmed: return String(localized: "Alerts active for \(contact.email).")
+        case .stopped: return String(localized: "\(contact.email) stopped alert emails.")
+        case .limited: return String(localized: "Too many confirmation emails sent recently. Try again tomorrow.")
+        case .notSent: return String(localized: "Couldn't send the confirmation email to \(contact.email).")
         }
     }
 
@@ -239,7 +239,7 @@ struct UpgradeView: View {
 
                 HStack {
                     Button("Cancel") { dismiss() }.buttonStyle(.bordered)
-                    Button("Upgrade to \(target.title)") {
+                    Button(String(localized: "Upgrade to \(target.localizedTitle)")) {
                         let contact = (needsUnlockSetup && mode == .trustedPerson && emailConsent)
                             ? Contact.make(email: email, name: name)
                             : nil
@@ -290,7 +290,7 @@ struct UnlockView: View {
                     if model.state.level > .light {
                         let maxDown: RestrictionLevel = model.state.level == .strict ? .standard : .light
                         LevelPickerView(selected: $downgradeTarget, maxLevel: maxDown)
-                        Button("Downgrade to \(downgradeTarget.title)") {
+                        Button(String(localized: "Downgrade to \(downgradeTarget.localizedTitle)")) {
                             Task {
                                 await model.downgrade(to: downgradeTarget)
                                 dismiss()
@@ -319,18 +319,22 @@ struct UnlockView: View {
                         Button("Unlock with PIN") {
                             switch model.tryPin(pin) {
                             case .ok: approved = true
-                            case .wrong: pinError = "Wrong PIN."
-                            case .tryLater(let secs): pinError = "Too many wrong tries. Wait \(Int(ceil(secs)))s."
+                            case .wrong: pinError = String(localized: "Wrong PIN.")
+                            case .tryLater(let secs):
+                                let waitSeconds = max(1, Int(ceil(secs)))
+                                pinError = String(localized: "Too many wrong tries. Wait \(waitSeconds) seconds.")
                             }
                             pin = ""
                         }
                         .buttonStyle(.borderedProminent)
                     }
                     if let ready = Unlock.readyAt(model.state) {
-                        Text("Unlock requested. Opens on \(ready.formatted(date: .abbreviated, time: .shortened)).")
+                        let openDate = ready.formatted(date: .abbreviated, time: .shortened)
+                        Text(String(localized: "Unlock requested. Opens on \(openDate)."))
                         Button("Cancel request") { model.cancelUnlock() }.buttonStyle(.bordered)
                     } else {
-                        Text("Waiting period: \(Unlock.waitingDays(for: model.state.mode)) days.")
+                        let waitDays = Unlock.waitingDays(for: model.state.mode)
+                        Text(String(localized: "Waiting period: \(waitDays) days."))
                         Button("Ask for an unlock") { model.requestUnlock() }.buttonStyle(.bordered)
                     }
                 }
@@ -367,7 +371,9 @@ struct ReportView: View {
                 Button("Send report") {
                     Task {
                         let ok = await model.reportSite(site)
-                        feedback = ok ? "Thank you. We'll check it." : "Couldn't send the report. Try again later."
+                        feedback = ok
+                            ? String(localized: "Thank you. We'll check it.")
+                            : String(localized: "Couldn't send the report. Try again later.")
                     }
                 }
                 .buttonStyle(.borderedProminent)

@@ -54,6 +54,8 @@ class Page(HTMLParser):
         self.stack, self.ids, self.links, self.h1 = [], [], [], 0
         self.title = self.lang = None
         self.in_title = False
+        self.in_script = False
+        self.visible_chunks: list[str] = []
         self.inline = []
         self.ldjson = None
         self.cur_label = self.consent = None
@@ -72,6 +74,8 @@ class Page(HTMLParser):
             self.h1 += 1
         if tag == "title":
             self.in_title = True
+        if tag in ("script", "style"):
+            self.in_script = True
         if "id" in a:
             self.ids.append(a["id"])
         if "style" in a or tag == "style":
@@ -101,6 +105,8 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        if tag in ("script", "style"):
+            self.in_script = False
         if tag == "script" and self.ldjson is not None:
             try:
                 json.loads("".join(self.ldjson))
@@ -123,6 +129,8 @@ class Page(HTMLParser):
         self.stack.pop()
 
     def handle_data(self, data):
+        if not self.in_script:
+            self.visible_chunks.append(data)
         if self.in_title:
             self.title = (self.title or "") + data
         if self.ldjson is not None:
@@ -185,8 +193,7 @@ for name in pages:
         missing_hl = EXPECTED_HREFLANGS - p.hreflangs
         if missing_hl:
             problems.append(f"{name}: missing hreflang alternates {sorted(missing_hl)}")
-    visible = re.sub(r"<script[^>]*>.*?</script>", " ", text, flags=re.S | re.I)
-    visible = re.sub(r"<[^>]+>", " ", visible)
+    visible = " ".join(p.visible_chunks)
     forbidden_re = FORBIDDEN_BY_LANG.get(p.lang or "en", DEFAULT_FORBIDDEN)
     if forbidden := forbidden_re.search(visible):
         problems.append(f"{name}: forbidden word {forbidden.group(0)!r}")
@@ -225,7 +232,7 @@ if not consent_block:
     problems.append("server/src/trusted.ts: CONSENT_BY_LOCALE not found")
 else:
     stored_by_locale = {}
-    for m in re.finditer(r'\b([a-z]{2})\s*:\s*((?:\s*"[^"]*"\s*\+?)+)\s*,', consent_block.group(1)):
+    for m in re.finditer(r'\b([a-z]{2})\s*:\s*("[^"]*"(?:\s*\+\s*"[^"]*")*)\s*,', consent_block.group(1)):
         stored_by_locale[m.group(1)] = "".join(re.findall(r'"([^"]*)"', m.group(2)))
     for code, stored in sorted(stored_by_locale.items()):
         confirm_page = "confirm.html" if code == "en" else f"{code}/confirm.html"

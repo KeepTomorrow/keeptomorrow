@@ -16,6 +16,10 @@
     "terms.html",
     "security.html"
   ],
+  "actionPages": [
+    "confirm.html",
+    "stop.html"
+  ],
   "locales": [
     {
       "code": "en",

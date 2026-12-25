@@ -94,7 +94,7 @@ export async function checkIn(env: Env, device: Device, body: Body) {
   if (minutes === undefined) return ok();
 
   const trusted = await env.DB.prepare(
-    `SELECT email, name, token, off_alerts, asked_off_alerts FROM trusted_people
+    `SELECT email, name, token, locale, off_alerts, asked_off_alerts FROM trusted_people
      WHERE device_id = ? AND active = 1 AND confirmed_at IS NOT NULL`,
   )
     .bind(device.id)

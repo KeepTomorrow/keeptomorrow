@@ -24,6 +24,9 @@ public class ContactTests
     public void TheServiceTakesOnlyWhatTheAppWouldSend()
     {
         Assert.True(Contact.Of("Sam@Example.com", " Alex ")!.IsValid());
+        Assert.True(Contact.Of("Sam@Example.com", " Alex ", "de")!.IsValid());
+        Assert.Null(Contact.Of("sam@example.com", "Alex", "de-DE"));
+        Assert.False(new Contact("sam@example.com", "Alex", Consent: true, Locale: "bad").IsValid());
         Assert.False(new Contact("sam@example.com", "Alex", Consent: false).IsValid());
         Assert.False(new Contact("Sam@example.com", null, Consent: true).IsValid());
         Assert.False(new Contact("sam@example.com\n", null, Consent: true).IsValid());

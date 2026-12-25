@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Отказаться от писем о блокировке - KeepTomorrow</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/trusted.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/ru/" aria-label="KeepTomorrow, главная страница"><span class="k">K</span>eepTomorrow</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Язык">RU</summary>
+        <div class="lang-menu">
+          <a href="/stop" hreflang="en" lang="en">English</a>
+          <a href="/de/stop" hreflang="de" lang="de">Deutsch</a>
+          <a href="/da/stop" hreflang="da" lang="da">Dansk</a>
+          <a href="/ru/stop" hreflang="ru" lang="ru" aria-current="page">Русский</a>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap action">
+    <h1>Отказаться от писем о блокировке</h1>
+    <p>Вы получаете эти письма, потому что кто-то выбрал вас доверенным лицом в KeepTomorrow, инструменте самоограничения от азартных игр.</p>
+    <p>Если вы откажетесь от них, мы удалим ваш адрес электронной почты и больше не будем писать об этой блокировке. Сама блокировка при этом не изменится. Возможно, стоит сообщить об этом, чтобы человек мог выбрать другое доверенное лицо.</p>
+
+    <div class="panel">
+      <noscript><p>Чтобы отписаться от писем, на этой странице нужен JavaScript.</p></noscript>
+      <form data-endpoint="/api/trusted/stop" hidden>
+        <button class="button" type="submit">Отказаться от писем</button>
+        <p class="error" role="alert" hidden></p>
+      </form>
+
+      <div class="result" id="done" tabindex="-1" hidden>
+        <h2>Письма отключены</h2>
+        <p>Ваш адрес удалён. Вы больше не будете получать письма об этой блокировке.</p>
+      </div>
+      <div class="result" id="used" tabindex="-1" hidden>
+        <h2>Эта ссылка уже использована</h2>
+        <p>Если вы уже отключали письма раньше, ваш адрес уже удалён. Если придёт ещё одно уведомление о запросе разблокировки или пропущенных проверках, используйте ссылку для отказа в том письме.</p>
+      </div>
+      <div class="result" id="broken" tabindex="-1" hidden>
+        <h2>Эта ссылка неполная</h2>
+        <p>Откройте ссылку из письма ещё раз. Если вы копировали её вручную, убедитесь, что она скопирована целиком.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Дополнительные ссылки">
+      <a href="/ru/faq">FAQ</a>
+      <a href="/ru/privacy">Приватность</a>
+      <a href="/ru/terms">Условия</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/ru/security">Безопасность</a>
+    </nav>
+    <p>KeepTomorrow является инструментом самоограничения от азартных игр. Свободное программное обеспечение под лицензией <span class="nowrap">GPL-3.0</span>.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Язык">
+      <a href="/stop" hreflang="en" lang="en">English</a>
+      <a href="/de/stop" hreflang="de" lang="de">Deutsch</a>
+      <a href="/da/stop" hreflang="da" lang="da">Dansk</a>
+      <a href="/ru/stop" hreflang="ru" lang="ru" aria-current="page">Русский</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

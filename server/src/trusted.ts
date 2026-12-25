@@ -1,5 +1,5 @@
 import type { Device } from "./devices";
-import { confirmEmail, send, unlockRequestedEmail, type Recipient } from "./email";
+import { confirmEmail, normalizeLocale, send, unlockRequestedEmail, type Locale, type Recipient } from "./email";
 import type { Env } from "./env";
 import { DAY, HttpError, ok, randomToken, type Body } from "./http";
 
@@ -13,11 +13,27 @@ const EMAIL = /^[^\s@<>()[\],;:"]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/;
 const NAME = /^[\p{L}\p{M}'’ -]{1,40}$/u;
 const TOKEN = /^[0-9a-f]{64}$/;
 
-/** What the trusted person agrees to on the /confirm page, stored with their confirmation. */
-export const CONSENT =
-  "I agree that KeepTomorrow keeps my email address and sends me emails about this lock: when they ask " +
-  "for an unlock without my PIN, when the lock is removed, when their device stops checking in for about " +
-  "48 hours, and when its protection was off for more than about 6 hours. I can stop them at any time.";
+/** What the trusted person agrees to on the /confirm page (per language), stored with their confirmation. */
+export const CONSENT_BY_LOCALE: Record<Locale, string> = {
+  en:
+    "I agree that KeepTomorrow keeps my email address and sends me emails about this lock: when they ask " +
+    "for an unlock without my PIN, when the lock is removed, when their device stops checking in for about " +
+    "48 hours, and when its protection was off for more than about 6 hours. I can stop them at any time.",
+  de:
+    "Ich stimme zu, dass KeepTomorrow meine E-Mail-Adresse speichert und mir E-Mails über diese Sperre sendet: " +
+    "wenn ohne meine PIN eine Entsperrung angefordert wird, wenn die Sperre aufgehoben wird, wenn sich das Gerät " +
+    "etwa 48 Stunden lang nicht meldet und wenn der Schutz länger als etwa 6 Stunden aus war. Ich kann sie jederzeit abbestellen.",
+  da:
+    "Jeg giver samtykke til, at KeepTomorrow gemmer min e-mailadresse og sender mig e-mails om denne lås: " +
+    "når der anmodes om oplåsning uden min PIN-kode, når låsen fjernes, når enheden holder op med at tjekke ind " +
+    "i omkring 48 timer, og når beskyttelsen har været slået fra i mere end omkring 6 timer. Jeg kan stoppe dem når som helst.",
+  ru:
+    "Я соглашаюсь с тем, что KeepTomorrow хранит мой адрес электронной почты и отправляет мне письма об этой блокировке: " +
+    "при запросе разблокировки без моего ПИН-кода, при снятии блокировки, если устройство не выходит на связь около 48 часов " +
+    "и если защита была отключена более 6 часов. Я могу отказаться от них в любой момент.",
+};
+
+export const CONSENT = CONSENT_BY_LOCALE.en;
 
 /** The mailbox an address reaches: without a +tag, and for Gmail without dots. */
 export function mailbox(email: string) {
@@ -27,8 +43,8 @@ export function mailbox(email: string) {
 }
 
 /**
- * PUT /api/devices/:id/trusted: {"email", "name"?}. Replaces the trusted person and emails them a confirm link,
- * or only changes the name if this address already confirmed.
+ * PUT /api/devices/:id/trusted: {"email", "name"?, "locale"?}. Replaces the trusted person and emails them a confirm link,
+ * or only changes the name/locale if this address already confirmed.
  */
 export async function setTrusted(env: Env, device: Device, body: Body) {
   if (device.mode !== "trusted") throw new HttpError(409, "this lock has no trusted person");
@@ -36,13 +52,20 @@ export async function setTrusted(env: Env, device: Device, body: Body) {
   if (email.length > 254 || !EMAIL.test(email)) throw new HttpError(400, "invalid email");
   const name = body.name == null ? null : String(body.name).trim() || null;
   if (name !== null && !NAME.test(name)) throw new HttpError(400, "invalid name");
+  const locale = normalizeLocale(body.locale);
 
   const current = await env.DB.prepare("SELECT email, confirmed_at FROM trusted_people WHERE device_id = ? AND active = 1")
     .bind(device.id)
     .first<{ email: string; confirmed_at: number | null }>();
   if (current?.email === email && current.confirmed_at !== null) {
     // Asking again never undoes a confirmation.
-    await env.DB.prepare("UPDATE trusted_people SET name = ? WHERE device_id = ? AND active = 1").bind(name, device.id).run();
+    if (body.locale !== undefined) {
+      await env.DB.prepare("UPDATE trusted_people SET name = ?, locale = ? WHERE device_id = ? AND active = 1")
+        .bind(name, locale, device.id)
+        .run();
+    } else {
+      await env.DB.prepare("UPDATE trusted_people SET name = ? WHERE device_id = ? AND active = 1").bind(name, device.id).run();
+    }
     return ok();
   }
   // Someone new: the old person gets no more emails, even if this confirm email can't go out.
@@ -63,12 +86,12 @@ export async function setTrusted(env: Env, device: Device, body: Body) {
   }
 
   const token = randomToken();
-  if (!(await send(env, email, confirmEmail(env, token, device.platform)))) throw new HttpError(502, "email not sent");
+  if (!(await send(env, email, confirmEmail(env, token, device.platform, locale)))) throw new HttpError(502, "email not sent");
   await env.DB.batch([
     ...endTrusted(env, device.id),
     env.DB.prepare(
-      "INSERT INTO trusted_people (device_id, email, mailbox, name, token, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-    ).bind(device.id, email, box, name, token, now),
+      "INSERT INTO trusted_people (device_id, email, mailbox, name, token, created_at, locale) VALUES (?, ?, ?, ?, ?, ?, ?)",
+    ).bind(device.id, email, box, name, token, now, locale),
     env.DB.prepare("INSERT INTO confirm_emails (day, count) VALUES (?, 1) ON CONFLICT (day) DO UPDATE SET count = count + 1")
       .bind(today),
   ]);
@@ -89,7 +112,7 @@ export const endTrusted = (env: Env, deviceId: string) => endTrustedOf(env, "?",
 /** The device's trusted person, if they confirmed. Only they get emails about the lock. */
 export const confirmedTrusted = (env: Env, deviceId: string) =>
   env.DB.prepare(
-    "SELECT email, name, token FROM trusted_people WHERE device_id = ? AND active = 1 AND confirmed_at IS NOT NULL",
+    "SELECT email, name, token, locale FROM trusted_people WHERE device_id = ? AND active = 1 AND confirmed_at IS NOT NULL",
   )
     .bind(deviceId)
     .first<Recipient>();
@@ -99,35 +122,42 @@ function linkToken(body: Body) {
   return body.token;
 }
 
-/** POST /api/trusted/confirm: {"token"}, sent by the /confirm page after the person ticks their consent. */
+/** POST /api/trusted/confirm: {"token", "locale"?}, sent by the /confirm page after the person ticks their consent. */
 export async function confirm(env: Env, body: Body) {
   const link = linkToken(body);
   const person = await env.DB.prepare(
-    `SELECT t.email, t.name, t.token, t.confirmed_at, t.off_alerts, d.platform, d.unlock_ready_at
+    `SELECT t.email, t.name, t.token, t.locale, t.confirmed_at, t.off_alerts, d.platform, d.unlock_ready_at
      FROM trusted_people t JOIN devices d ON d.id = t.device_id WHERE t.token = ? AND t.active = 1`,
   )
     .bind(link)
     .first<Recipient & Pick<Device, "platform" | "unlock_ready_at"> & { confirmed_at: number | null; off_alerts: number }>();
   if (!person) throw new HttpError(404, "link not valid");
+
+  // Store the exact consent words from the page language the trusted person read and ticked.
+  const locale = body.locale !== undefined ? normalizeLocale(body.locale) : normalizeLocale(person.locale);
+  const consent = CONSENT_BY_LOCALE[locale];
+
   if (person.confirmed_at !== null) {
     // Confirmed before "protection was off" emails existed: agreeing to the new words adds them.
     if (!person.off_alerts) {
-      await env.DB.prepare("UPDATE trusted_people SET consent = ?, off_alerts = 1 WHERE token = ?").bind(CONSENT, link).run();
+      await env.DB.prepare("UPDATE trusted_people SET consent = ?, locale = ?, off_alerts = 1 WHERE token = ?")
+        .bind(consent, locale, link)
+        .run();
     }
     return ok();
   }
 
   const now = Date.now();
   const first = await env.DB.prepare(
-    "UPDATE trusted_people SET confirmed_at = ?, consent = ?, off_alerts = 1 WHERE token = ? AND active = 1 AND confirmed_at IS NULL",
+    "UPDATE trusted_people SET confirmed_at = ?, consent = ?, locale = ?, off_alerts = 1 WHERE token = ? AND active = 1 AND confirmed_at IS NULL",
   )
-    .bind(now, CONSENT, link)
+    .bind(now, consent, locale, link)
     .run();
   // An unlock requested before they confirmed was emailed to no one, so they hear about it now.
   const readyAt = person.unlock_ready_at;
   if (first.meta.changes && readyAt !== null) {
     const days = Math.max(0, Math.ceil((readyAt - now) / DAY));
-    if (!(await send(env, person.email, unlockRequestedEmail(env, person, person.platform, days, readyAt)))) {
+    if (!(await send(env, person.email, unlockRequestedEmail(env, { ...person, locale }, person.platform, days, readyAt)))) {
       await env.DB.prepare("UPDATE trusted_people SET confirmed_at = NULL, consent = NULL, off_alerts = 0 WHERE token = ?")
         .bind(link)
         .run();

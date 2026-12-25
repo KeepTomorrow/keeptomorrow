@@ -55,6 +55,14 @@ public class ApiTests
     }
 
     [Fact]
+    public async Task SendsOptionalLocaleWhenSettingTrustedPerson()
+    {
+        var server = new FakeServer(_ => (200, """{"ok":true}"""));
+        await new Api(server.Client()).SetTrustedAsync(Device, "sam@example.com", "Alex", None, "de");
+        Assert.Equal("""{"email":"sam@example.com","name":"Alex","locale":"de"}""", Assert.Single(server.Requests).Body);
+    }
+
+    [Fact]
     public async Task ReadsWhetherTheTrustedPersonConfirmed()
     {
         var trusted = "null";

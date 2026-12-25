@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { CONSENT, mailbox } from "../src/trusted";
+import { LOCALES } from "../src/email";
+import { CONSENT, CONSENT_BY_LOCALE, mailbox } from "../src/trusted";
 import { call, DAY, lastToken, mail, newDevice, request, SITE, sql, withTrusted } from "./helpers";
 
-const setTrusted = (device: { id: string; secret: string }, email: string, name?: string | null) =>
-  call("PUT", `/api/devices/${device.id}/trusted`, { email, name }, device.secret);
+const setTrusted = (device: { id: string; secret: string }, email: string, name?: string | null, locale?: string) =>
+  call("PUT", `/api/devices/${device.id}/trusted`, locale === undefined ? { email, name } : { email, name, locale }, device.secret);
 
 describe("trusted person", () => {
   it("emails a confirm link and keeps the address unconfirmed", async () => {
@@ -60,8 +61,44 @@ describe("trusted person", () => {
     expect((await call("GET", `/api/devices/${device.id}`, undefined, device.secret)).body.trusted.confirmed).toBe(true);
   });
 
-  it("stores the words the confirm page shows", async () => {
-    expect(await (await request("/confirm")).text()).toContain(CONSENT);
+  it("stores the words the confirm page shows in every language", async () => {
+    for (const locale of LOCALES) {
+      const path = locale === "en" ? "/confirm" : `/${locale}/confirm`;
+      expect(await (await request(path)).text(), path).toContain(CONSENT_BY_LOCALE[locale]);
+    }
+  });
+
+  it("sends localized emails, stores exact localized consent, and honors language switch on /confirm", async () => {
+    const device = await newDevice("windows");
+    expect((await setTrusted(device, "sam@example.com", "Alex", "de-DE")).status).toBe(200);
+    expect(mail.sent[0].subject).toBe("Jemand hat dich als Vertrauensperson angefragt");
+    expect(mail.sent[0].text).toContain(`${SITE}/de/confirm?token=${lastToken()}`);
+
+    const token = lastToken();
+    await call("POST", `/api/devices/${device.id}/events`, { type: "unlock_requested", days: 30 }, device.secret);
+    expect((await call("POST", "/api/trusted/confirm", { token, locale: "de" })).status).toBe(200);
+    const row = await sql("SELECT consent, locale FROM trusted_people").first<{ consent: string; locale: string }>();
+    expect(row).toEqual({ consent: CONSENT_BY_LOCALE.de, locale: "de" });
+    expect(mail.sent[1].subject).toBe("Eine Entsperrung wurde angefordert");
+    expect(mail.sent[1].text).toContain("auf dem Computer von Alex".slice(4));
+    expect(mail.sent[1].text).toContain(`${SITE}/de/stop?token=${token}`);
+
+    // If a Russian user invited a Danish-speaking friend who switches to /da/confirm, store Danish consent and send Danish alerts.
+    const other = await newDevice("android");
+    mail.sent = [];
+    expect((await setTrusted(other, "kim@example.com", "Alex", "ru")).status).toBe(200);
+    expect(mail.sent[0].text).toContain(`${SITE}/ru/confirm?token=${lastToken()}`);
+    const otherToken = lastToken();
+    expect((await call("POST", "/api/trusted/confirm", { token: otherToken, locale: "da" })).status).toBe(200);
+    const switched = await sql("SELECT consent, locale FROM trusted_people WHERE token = ?", otherToken).first<{
+      consent: string;
+      locale: string;
+    }>();
+    expect(switched).toEqual({ consent: CONSENT_BY_LOCALE.da, locale: "da" });
+    mail.sent = [];
+    expect((await call("DELETE", `/api/devices/${other.id}`, undefined, other.secret)).status).toBe(200);
+    expect(mail.sent[0].subject).toBe("Låsen blev fjernet");
+    expect(mail.sent[0].text).toContain("Alex' telefon");
   });
 
   it("invalidates the old link when the trusted person is replaced", async () => {

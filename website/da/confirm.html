@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Bekræft din e-mailadresse - KeepTomorrow</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/trusted.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Spring til indhold</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/da/" aria-label="KeepTomorrow, forside"><span class="k">K</span>eepTomorrow</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Sprog">DA</summary>
+        <div class="lang-menu">
+          <a href="/confirm" hreflang="en" lang="en">English</a>
+          <a href="/de/confirm" hreflang="de" lang="de">Deutsch</a>
+          <a href="/da/confirm" hreflang="da" lang="da" aria-current="page">Dansk</a>
+          <a href="/ru/confirm" hreflang="ru" lang="ru">Русский</a>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap action">
+    <h1>Bekræft din e-mailadresse</h1>
+    <p>Nogen har valgt dig som sin betroede person i KeepTomorrow, et selvudelukkelsesværktøj der blokerer spillesider på telefon eller computer. Din PIN-kode er det, der låser op.</p>
+    <p>Hvis de anmoder om oplåsning uden din PIN-kode, åbner den efter 30 dage. Du kan ikke stoppe det, og du behøver ikke gøre noget, men du får besked, så I kan tale sammen, hvis du har lyst.</p>
+    <p>Vores e-mails handler kun om låsen, aldrig om hvilke sider de har besøgt. Se detaljerne i <a href="/da/privacy">privatlivspolitikken</a>.</p>
+
+    <div class="panel">
+      <noscript><p>Denne side kræver JavaScript for at sende din bekræftelse.</p></noscript>
+      <form data-endpoint="/api/trusted/confirm" hidden>
+        <!-- The server stores these exact words as the record of consent (CONSENT in server/src/trusted.ts). Change both together. -->
+        <label class="consent">
+          <input type="checkbox" required>
+          <span>Jeg giver samtykke til, at KeepTomorrow gemmer min e-mailadresse og sender mig e-mails om denne lås: når der anmodes om oplåsning uden min PIN-kode, når låsen fjernes, når enheden holder op med at tjekke ind i omkring 48 timer, og når beskyttelsen har været slået fra i mere end omkring 6 timer. Jeg kan stoppe dem når som helst.</span>
+        </label>
+        <button class="button" type="submit">Bekræft min adresse</button>
+        <p class="error" role="alert" hidden></p>
+      </form>
+
+      <div class="result" id="done" tabindex="-1" hidden>
+        <h2>Din adresse er bekræftet</h2>
+        <p>Tak fordi du er der for dem. Du hører kun fra os om denne lås.</p>
+      </div>
+      <div class="result" id="used" tabindex="-1" hidden>
+        <h2>Dette link er allerede brugt eller er udløbet</h2>
+        <p>Hvis du allerede har bekræftet din adresse, er der ikke mere at gøre. Ubekræftede adresser slettes efter 7 dage. Hvis det skete, kan du bede dem om at tilføje din adresse igen i KeepTomorrow.</p>
+      </div>
+      <div class="result" id="broken" tabindex="-1" hidden>
+        <h2>Dette link er ufuldstændigt</h2>
+        <p>Åbn linket fra e-mailen igen. Hvis du kopierede det, skal du sikre dig, at du fik det hele med.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Flere sider">
+      <a href="/da/faq">FAQ</a>
+      <a href="/da/privacy">Privatliv</a>
+      <a href="/da/terms">Vilkår</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/da/security">Sikkerhed</a>
+    </nav>
+    <p>KeepTomorrow er et værktøj til selvudelukkelse fra gambling. Fri software under <span class="nowrap">GPL-3.0</span>-licensen.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Sprog">
+      <a href="/confirm" hreflang="en" lang="en">English</a>
+      <a href="/de/confirm" hreflang="de" lang="de">Deutsch</a>
+      <a href="/da/confirm" hreflang="da" lang="da" aria-current="page">Dansk</a>
+      <a href="/ru/confirm" hreflang="ru" lang="ru">Русский</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Подтвердите адрес электронной почты - KeepTomorrow</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/trusted.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/ru/" aria-label="KeepTomorrow, главная страница"><span class="k">K</span>eepTomorrow</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Язык">RU</summary>
+        <div class="lang-menu">
+          <a href="/confirm" hreflang="en" lang="en">English</a>
+          <a href="/de/confirm" hreflang="de" lang="de">Deutsch</a>
+          <a href="/da/confirm" hreflang="da" lang="da">Dansk</a>
+          <a href="/ru/confirm" hreflang="ru" lang="ru" aria-current="page">Русский</a>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap action">
+    <h1>Подтвердите адрес электронной почты</h1>
+    <p>Кто-то выбрал вас доверенным лицом в KeepTomorrow, инструменте самоограничения, который блокирует игорные сайты на телефоне или компьютере. Ваш ПИН-код используется для разблокировки.</p>
+    <p>Если разблокировку запросят без вашего ПИН-кода, она откроется через 30 дней. Вы не можете остановить её и ничего не обязаны делать, но будете в курсе и сможете поговорить об этом, если захотите.</p>
+    <p>Наши письма касаются только блокировки и никогда не содержат сведений о посещённых сайтах. Подробности в <a href="/ru/privacy">политике конфиденциальности</a>.</p>
+
+    <div class="panel">
+      <noscript><p>Для отправки подтверждения на этой странице нужен JavaScript.</p></noscript>
+      <form data-endpoint="/api/trusted/confirm" hidden>
+        <!-- The server stores these exact words as the record of consent (CONSENT in server/src/trusted.ts). Change both together. -->
+        <label class="consent">
+          <input type="checkbox" required>
+          <span>Я соглашаюсь с тем, что KeepTomorrow хранит мой адрес электронной почты и отправляет мне письма об этой блокировке: при запросе разблокировки без моего ПИН-кода, при снятии блокировки, если устройство не выходит на связь около 48 часов и если защита была отключена более 6 часов. Я могу отказаться от них в любой момент.</span>
+        </label>
+        <button class="button" type="submit">Подтвердить адрес</button>
+        <p class="error" role="alert" hidden></p>
+      </form>
+
+      <div class="result" id="done" tabindex="-1" hidden>
+        <h2>Ваш адрес подтверждён</h2>
+        <p>Спасибо за поддержку. Мы будем писать вам только об этой блокировке.</p>
+      </div>
+      <div class="result" id="used" tabindex="-1" hidden>
+        <h2>Эта ссылка уже использована или устарела</h2>
+        <p>Если вы уже подтвердили адрес, больше ничего делать не нужно. Неподтверждённые адреса удаляются через 7 дней. Если это произошло, попросите добавить ваш адрес в KeepTomorrow заново.</p>
+      </div>
+      <div class="result" id="broken" tabindex="-1" hidden>
+        <h2>Эта ссылка неполная</h2>
+        <p>Откройте ссылку из письма ещё раз. Если вы копировали её вручную, убедитесь, что она скопирована целиком.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Дополнительные ссылки">
+      <a href="/ru/faq">FAQ</a>
+      <a href="/ru/privacy">Приватность</a>
+      <a href="/ru/terms">Условия</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/ru/security">Безопасность</a>
+    </nav>
+    <p>KeepTomorrow является инструментом самоограничения от азартных игр. Свободное программное обеспечение под лицензией <span class="nowrap">GPL-3.0</span>.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Язык">
+      <a href="/confirm" hreflang="en" lang="en">English</a>
+      <a href="/de/confirm" hreflang="de" lang="de">Deutsch</a>
+      <a href="/da/confirm" hreflang="da" lang="da">Dansk</a>
+      <a href="/ru/confirm" hreflang="ru" lang="ru" aria-current="page">Русский</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

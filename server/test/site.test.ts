@@ -21,12 +21,24 @@ describe("website", () => {
     }
   });
 
-  it("serves the pages the emails link to without .html", async () => {
-    for (const path of ["/confirm", "/stop"]) {
-      const response = await request(`${path}?token=${"a".repeat(64)}`);
-      expect(response.status, path).toBe(200);
-      expect(response.headers.get("Content-Type")).toContain("text/html");
+  it("serves the pages the emails link to without .html across all locales", async () => {
+    for (const prefix of ["", "/de", "/da", "/ru"]) {
+      const lang = prefix ? prefix.slice(1) : "en";
+      for (const page of ["/confirm", "/stop"]) {
+        const path = `${prefix}${page}`;
+        const response = await request(`${path}?token=${"a".repeat(64)}`);
+        expect(response.status, path).toBe(200);
+        expect(response.headers.get("Content-Type")).toContain("text/html");
+        const html = await response.text();
+        expect(html, path).toContain(`<html lang="${lang}">`);
+        expect(html, path).toContain('<meta name="robots" content="noindex">');
+        expect(html, path).toContain('<script src="/i18n.js" defer></script>');
+        expect(html, path).toContain('<script src="/trusted.js" defer></script>');
+      }
     }
+    const sitemapXml = await (await request("/sitemap.xml")).text();
+    expect(sitemapXml).not.toContain("/confirm");
+    expect(sitemapXml).not.toContain("/stop");
   });
 
   it("serves the 404 page for unknown pages", async () => {

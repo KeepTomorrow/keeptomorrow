@@ -214,12 +214,23 @@ for src, target, frag in fragments:
     if target in parsed and frag not in parsed[target].ids:
         problems.append(f"{src}: #{frag} missing in {target}")
 
-# The consent the trusted person ticks must be the text the server stores.
-consent = re.search(r"CONSENT\s*=\s*((?:\s*\"[^\"]*\"\s*\+?)+);", SERVER.read_text(encoding="utf-8"))
-stored = "".join(re.findall(r"\"([^\"]*)\"", consent.group(1)))
-shown = parsed["confirm.html"].consent
-if shown != stored:
-    problems.append(f"confirm.html consent differs from server CONSENT:\n  shown:  {shown}\n  stored: {stored}")
+# The consent the trusted person ticks must be the exact text the server stores for every language.
+trusted_src = SERVER.read_text(encoding="utf-8")
+consent_block = re.search(r"CONSENT_BY_LOCALE\s*:\s*Record<Locale,\s*string>\s*=\s*\{(.*?)\n\};", trusted_src, re.S)
+if not consent_block:
+    problems.append("server/src/trusted.ts: CONSENT_BY_LOCALE not found")
+else:
+    stored_by_locale = {}
+    for m in re.finditer(r'\b([a-z]{2})\s*:\s*((?:\s*"[^"]*"\s*\+?)+)\s*,', consent_block.group(1)):
+        stored_by_locale[m.group(1)] = "".join(re.findall(r'"([^"]*)"', m.group(2)))
+    for code, stored in sorted(stored_by_locale.items()):
+        confirm_page = "confirm.html" if code == "en" else f"{code}/confirm.html"
+        if confirm_page not in parsed:
+            problems.append(f"{confirm_page}: missing localized confirm page for server locale {code!r}")
+            continue
+        shown = parsed[confirm_page].consent
+        if shown != stored:
+            problems.append(f"{confirm_page} consent differs from server CONSENT_BY_LOCALE[{code!r}]:\n  shown:  {shown}\n  stored: {stored}")
 
 print(f"pages: {len(parsed)}, internal paths: {len(assets)}, fragments: {len(fragments)}")
 print("\n".join(problems) or "all checks passed")

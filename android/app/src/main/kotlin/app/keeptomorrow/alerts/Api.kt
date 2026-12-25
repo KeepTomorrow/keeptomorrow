@@ -23,8 +23,9 @@ class Api(private val server: String = BuildConfig.SERVER_URL) {
     }
 
     /** Emails [email] a link to confirm. [name] is the user's first name, for the emails after that. */
-    fun setTrusted(device: Device, email: String, name: String?) {
-        call("PUT", device, "/trusted", """{"email":${quote(email)},"name":${name?.let(::quote) ?: "null"}}""")
+    fun setTrusted(device: Device, email: String, name: String?, locale: String? = null) {
+        val localeField = locale?.let { ""","locale":${quote(it)}""" } ?: ""
+        call("PUT", device, "/trusted", """{"email":${quote(email)},"name":${name?.let(::quote) ?: "null"}$localeField}""")
     }
 
     /** [offMinutes]: how long protection was off since the last check-in. */

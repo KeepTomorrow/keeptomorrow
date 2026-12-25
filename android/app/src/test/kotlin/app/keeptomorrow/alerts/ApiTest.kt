@@ -70,6 +70,14 @@ class ApiTest {
     }
 
     @Test
+    fun sendsOptionalLocaleWhenSettingTrustedPerson() {
+        FakeServer { 200 to """{"ok":true}""" }.use { server ->
+            Api(server.url).setTrusted(device, "sam@example.com", "Alex", "de")
+            assertEquals("""{"email":"sam@example.com","name":"Alex","locale":"de"}""", server.requests.single().body)
+        }
+    }
+
+    @Test
     fun readsWhetherTheTrustedPersonConfirmed() {
         FakeServer { 200 to """{"platform":"android","mode":"trusted","unlock_ready_at":null,"trusted":$trusted}""" }
             .use { server ->

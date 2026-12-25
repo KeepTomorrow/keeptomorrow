@@ -229,7 +229,7 @@ internal sealed class MainForm : Form
             setup.Contact = contact;
             Open(StepPage(setup, Step.Email, 1));
         }
-        var next = page.Button(Strings.Get("common.continue"), () => Next(Contact.Of(email.Text, name.Text)), main: true);
+        var next = page.Button(Strings.Get("common.continue"), () => Next(Contact.Of(email.Text, name.Text, Strings.ResolveLanguage())), main: true);
         page.Button(Strings.Get("choose_email.skip"), () => Next(null));
         page.Button(Strings.Get("common.back"), () => Open(StepPage(setup, Step.Email, -1)));
         void Check()

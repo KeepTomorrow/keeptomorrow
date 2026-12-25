@@ -4,6 +4,14 @@ const form = document.querySelector('form[data-endpoint]');
 const error = form.querySelector('.error');
 const button = form.querySelector('button');
 const token = new URLSearchParams(location.search).get('token');
+const locale = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+
+// Preserve ?token=... when a trusted person switches page language.
+if (location.search) {
+  for (const link of document.querySelectorAll('.lang-switch a, .footer-langs a')) {
+    link.search = location.search;
+  }
+}
 
 function show(id) {
   form.hidden = true;
@@ -27,10 +35,11 @@ async function send(event) {
   const t = (key, fallback) => (window.KT_I18N ? window.KT_I18N.t(key) : fallback);
   let response;
   try {
+    const payload = form.dataset.endpoint === '/api/trusted/confirm' ? { token, locale } : { token };
     response = await fetch(form.dataset.endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ token }),
+      body: JSON.stringify(payload),
     });
   } catch {
     return fail(t('trustedOffline', 'Couldn’t reach KeepTomorrow. Check your connection and try again.'));

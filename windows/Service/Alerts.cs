@@ -112,6 +112,7 @@ internal sealed class Alerts(LockStore store, Api api)
     /// <summary>Whether choosing <paramref name="contact"/> must reach the server: someone new, a new name, or the same person after they stopped.</summary>
     internal static bool MustSend(AlertChoice choice, ServerState state, Contact? contact) =>
         contact?.Email != choice.Contact?.Email || contact?.Name != choice.Contact?.Name ||
+        contact?.Locale != choice.Contact?.Locale ||
         (contact is not null && Status(choice, state)?.State == Trusted.Stopped);
 
     internal static (Contact Contact, Trusted State)? Status(AlertChoice choice, ServerState state) =>
@@ -165,7 +166,7 @@ internal sealed class Alerts(LockStore store, Api api)
         {
             try
             {
-                await api.SetTrustedAsync(device, contact.Email, contact.Name, stop);
+                await api.SetTrustedAsync(device, contact.Email, contact.Name, stop, contact.Locale);
                 state.ConfirmsSent = choice.ConfirmsWanted;
                 state.Trusted = Trusted.Waiting;
             }

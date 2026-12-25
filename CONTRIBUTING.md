@@ -87,6 +87,12 @@ Both Windows apps embed UTF-8 JSON catalogs (`windows/App/i18n/` and `windows/Ph
 2. Add the language code and its forbidden medical-term regex to `scripts/check-apple-i18n.py`.
 3. Run `python3 scripts/check-apple-i18n.py` (and `xcodegen generate` plus `xcodebuild` on macOS if available).
 
+## Adding or improving a server email translation
+
+1. Add the new language code to `LOCALES` and all 6 email templates in `server/src/email.ts`.
+2. Add the matching GDPR consent wording to `CONSENT_BY_LOCALE` in `server/src/trusted.ts` (it must match the translated checkbox text on `website/<lang>/confirm.html` word for word).
+3. Run `python3 scripts/build-site.py`, `python3 scripts/check-site.py`, and `cd server && npm run check && npm test`.
+
 ## Code and writing style
 
 - Keep changes focused, small, and easy to audit. Avoid unused code and unnecessary dependencies.

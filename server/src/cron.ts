@@ -22,7 +22,7 @@ export async function cron(env: Env) {
   // Once per silence: `alerted` stays set until the device checks in again. Emails and database calls
   // count toward the free plan's 50 subrequests a run, so at most 40 emails; the rest go out in the next runs.
   const { results } = await env.DB.prepare(
-    `SELECT d.id, d.platform, t.email, t.name, t.token FROM devices d
+    `SELECT d.id, d.platform, t.email, t.name, t.token, t.locale FROM devices d
      JOIN trusted_people t ON t.device_id = d.id AND t.active = 1 AND t.confirmed_at IS NOT NULL
      WHERE d.alerted = 0 AND d.last_check_in < ? LIMIT 40`,
   )

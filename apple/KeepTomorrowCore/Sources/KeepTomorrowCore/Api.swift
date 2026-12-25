@@ -39,6 +39,8 @@ public final class KeepTomorrowApi: AlertsTransport, Sendable {
     public func setTrusted(device: DeviceCredentials, contact: Contact) async throws {
         var body: [String: String] = ["email": contact.email]
         if let name = contact.name { body["name"] = name }
+        let rawLocale = Bundle.main.preferredLocalizations.first ?? Locale.current.language.languageCode?.identifier ?? "en"
+        body["locale"] = String(rawLocale.split(whereSeparator: { $0 == "-" || $0 == "_" }).first ?? "en").lowercased()
         _ = try await send(path: "/api/devices/\(device.id)/trusted", method: "PUT", bearer: device.secret, body: body)
     }
 

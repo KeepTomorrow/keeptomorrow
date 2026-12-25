@@ -13,6 +13,7 @@
 <link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
 <script src="/trusted.js" defer></script>
 </head>
 <body>
@@ -20,6 +21,17 @@
 <header class="sky">
   <div class="wrap bar">
     <a class="name" href="/" aria-label="KeepTomorrow, home"><span class="k">K</span>eepTomorrow</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Language">EN</summary>
+        <div class="lang-menu">
+          <a href="/stop" hreflang="en" lang="en" aria-current="page">English</a>
+          <a href="/de/stop" hreflang="de" lang="de">Deutsch</a>
+          <a href="/da/stop" hreflang="da" lang="da">Dansk</a>
+          <a href="/ru/stop" hreflang="ru" lang="ru">Русский</a>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
   </div>
 </header>
 
@@ -62,6 +74,14 @@
       <a href="/security">Security</a>
     </nav>
     <p>KeepTomorrow is a self-exclusion tool for gambling. Free software under the <span class="nowrap">GPL-3.0</span> licence.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Language">
+      <a href="/stop" hreflang="en" lang="en" aria-current="page">English</a>
+      <a href="/de/stop" hreflang="de" lang="de">Deutsch</a>
+      <a href="/da/stop" hreflang="da" lang="da">Dansk</a>
+      <a href="/ru/stop" hreflang="ru" lang="ru">Русский</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
   </div>
 </footer>
 </body>

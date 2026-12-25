@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>E-Mails zu einer Sperre abbestellen - KeepTomorrow</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/trusted.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/de/" aria-label="KeepTomorrow, Startseite"><span class="k">K</span>eepTomorrow</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Sprache">DE</summary>
+        <div class="lang-menu">
+          <a href="/stop" hreflang="en" lang="en">English</a>
+          <a href="/de/stop" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+          <a href="/da/stop" hreflang="da" lang="da">Dansk</a>
+          <a href="/ru/stop" hreflang="ru" lang="ru">Русский</a>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap action">
+    <h1>E-Mails zu einer Sperre abbestellen</h1>
+    <p>Du erhältst diese E-Mails, weil dich jemand als Vertrauensperson in KeepTomorrow ausgewählt hat, einem Selbstsperre-Werkzeug gegen Glücksspiel.</p>
+    <p>Wenn du sie abbestellst, löschen wir deine E-Mail-Adresse und senden dir nichts weiter zu dieser Sperre. Die Sperre selbst ändert sich dadurch nicht. Vielleicht möchtest du Bescheid sagen, damit auf Wunsch jemand anderes gewählt werden kann.</p>
+
+    <div class="panel">
+      <noscript><p>Diese Seite benötigt JavaScript, um die E-Mails abzubestellen.</p></noscript>
+      <form data-endpoint="/api/trusted/stop" hidden>
+        <button class="button" type="submit">E-Mails abbestellen</button>
+        <p class="error" role="alert" hidden></p>
+      </form>
+
+      <div class="result" id="done" tabindex="-1" hidden>
+        <h2>Die E-Mails sind abbestellt</h2>
+        <p>Deine Adresse wurde gelöscht. Du erhältst keine weiteren E-Mails mehr zu dieser Sperre.</p>
+      </div>
+      <div class="result" id="used" tabindex="-1" hidden>
+        <h2>Dieser Link wurde bereits verwendet</h2>
+        <p>Wenn du die E-Mails schon abbestellt hast, ist deine Adresse bereits gelöscht. Falls du noch eine weitere Nachricht zu einer Entsperranfrage oder ausgebliebenen Lebenszeichen erhältst, nutze den Abbestell-Link in jener E-Mail.</p>
+      </div>
+      <div class="result" id="broken" tabindex="-1" hidden>
+        <h2>Dieser Link ist unvollständig</h2>
+        <p>Öffne den Link aus der E-Mail erneut. Falls du ihn kopiert hast, achte darauf, ihn vollständig zu kopieren.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Weitere Seiten">
+      <a href="/de/faq">FAQ</a>
+      <a href="/de/privacy">Datenschutz</a>
+      <a href="/de/terms">Nutzungsbedingungen</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/de/security">Sicherheit</a>
+    </nav>
+    <p>KeepTomorrow ist ein Selbstsperr-Tool gegen Glücksspiel. Freie Software unter der <span class="nowrap">GPL-3.0</span>-Lizenz.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Sprache">
+      <a href="/stop" hreflang="en" lang="en">English</a>
+      <a href="/de/stop" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+      <a href="/da/stop" hreflang="da" lang="da">Dansk</a>
+      <a href="/ru/stop" hreflang="ru" lang="ru">Русский</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

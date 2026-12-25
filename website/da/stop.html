@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>Stop e-mails om en lås - KeepTomorrow</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/trusted.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Spring til indhold</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/da/" aria-label="KeepTomorrow, forside"><span class="k">K</span>eepTomorrow</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Sprog">DA</summary>
+        <div class="lang-menu">
+          <a href="/stop" hreflang="en" lang="en">English</a>
+          <a href="/de/stop" hreflang="de" lang="de">Deutsch</a>
+          <a href="/da/stop" hreflang="da" lang="da" aria-current="page">Dansk</a>
+          <a href="/ru/stop" hreflang="ru" lang="ru">Русский</a>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap action">
+    <h1>Stop e-mails om en lås</h1>
+    <p>Du modtager disse e-mails, fordi nogen har valgt dig som sin betroede person i KeepTomorrow, et selvudelukkelsesværktøj mod pengespil.</p>
+    <p>Hvis du stopper dem, sletter vi din e-mailadresse og sender dig intet mere om denne lås. Selve låsen ændrer sig ikke. Du kan eventuelt give dem besked, så de kan vælge en anden, hvis de vil.</p>
+
+    <div class="panel">
+      <noscript><p>Denne side kræver JavaScript for at stoppe e-mailsene.</p></noscript>
+      <form data-endpoint="/api/trusted/stop" hidden>
+        <button class="button" type="submit">Stop e-mailsene</button>
+        <p class="error" role="alert" hidden></p>
+      </form>
+
+      <div class="result" id="done" tabindex="-1" hidden>
+        <h2>E-mailsene er stoppet</h2>
+        <p>Din adresse er slettet. Du modtager ikke flere e-mails om denne lås.</p>
+      </div>
+      <div class="result" id="used" tabindex="-1" hidden>
+        <h2>Dette link er allerede brugt</h2>
+        <p>Hvis du tidligere har stoppet e-mailsene, er din adresse allerede slettet. Hvis du modtager endnu en besked om en oplåsningsanmodning eller manglende tjek-ind, skal du bruge stoplinket i den e-mail.</p>
+      </div>
+      <div class="result" id="broken" tabindex="-1" hidden>
+        <h2>Dette link er ufuldstændigt</h2>
+        <p>Åbn linket fra e-mailen igen. Hvis du kopierede det, skal du sikre dig, at du fik det hele med.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Flere sider">
+      <a href="/da/faq">FAQ</a>
+      <a href="/da/privacy">Privatliv</a>
+      <a href="/da/terms">Vilkår</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/da/security">Sikkerhed</a>
+    </nav>
+    <p>KeepTomorrow er et værktøj til selvudelukkelse fra gambling. Fri software under <span class="nowrap">GPL-3.0</span>-licensen.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Sprog">
+      <a href="/stop" hreflang="en" lang="en">English</a>
+      <a href="/de/stop" hreflang="de" lang="de">Deutsch</a>
+      <a href="/da/stop" hreflang="da" lang="da" aria-current="page">Dansk</a>
+      <a href="/ru/stop" hreflang="ru" lang="ru">Русский</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

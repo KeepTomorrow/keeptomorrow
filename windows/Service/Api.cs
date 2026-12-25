@@ -29,8 +29,8 @@ internal sealed partial class Api(HttpClient http)
     }
 
     /// <summary>Emails <paramref name="email"/> a link to confirm. <paramref name="name"/> is the user's first name, for the emails after that.</summary>
-    public Task SetTrustedAsync(Device device, string email, string? name, CancellationToken stop) =>
-        SendAsync(HttpMethod.Put, device, "/trusted", new { email, name }, stop);
+    public Task SetTrustedAsync(Device device, string email, string? name, CancellationToken stop, string? locale = null) =>
+        SendAsync(HttpMethod.Put, device, "/trusted", locale is null ? (object)new { email, name } : new { email, name, locale }, stop);
 
     public Task CheckInAsync(Device device, CancellationToken stop) => SendAsync(HttpMethod.Post, device, "/check-in", new { }, stop);
 

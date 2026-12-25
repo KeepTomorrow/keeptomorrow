@@ -100,7 +100,8 @@ object Alerts {
         val state = load(context)
         val now = System.currentTimeMillis()
         val off = OffTime.unreported(context, now)
-        sync(state, LockState.load(context), api, now, (off / MINUTE).toInt()) { save(context, state) }
+        val locale = context.resources.configuration.locales[0]?.language
+        sync(state, LockState.load(context), api, now, (off / MINUTE).toInt(), locale) { save(context, state) }
         OffTime.reported(context, off) // Also without a trusted person, so it isn't reported to a later one.
     }
 
@@ -118,7 +119,15 @@ object Alerts {
         }
     }
 
-    internal fun sync(state: AlertState, lock: LockState, api: Api, now: Long, offMinutes: Int = 0, save: () -> Unit) {
+    internal fun sync(
+        state: AlertState,
+        lock: LockState,
+        api: Api,
+        now: Long,
+        offMinutes: Int = 0,
+        locale: String? = null,
+        save: () -> Unit,
+    ) {
         if (state.removalsSent != state.removals) {
             state.device?.let { device -> end { api.remove(device) } }
             state.device = null
@@ -134,16 +143,16 @@ object Alerts {
             return
         }
         try {
-            update(state, lock, api, now, offMinutes, save)
+            update(state, lock, api, now, offMinutes, locale, save)
         } catch (e: Api.Refused) {
             if (e.code != 401) throw e
             state.device = null // The server forgot this phone, after 90 days without a check-in: start again.
             save()
-            update(state, lock, api, now, offMinutes, save)
+            update(state, lock, api, now, offMinutes, locale, save)
         }
     }
 
-    private fun update(state: AlertState, lock: LockState, api: Api, now: Long, offMinutes: Int, save: () -> Unit) {
+    private fun update(state: AlertState, lock: LockState, api: Api, now: Long, offMinutes: Int, locale: String?, save: () -> Unit) {
         val contact = state.contact!!
         val device = state.device ?: api.register().also {
             state.device = it
@@ -155,7 +164,7 @@ object Alerts {
         if (state.confirmsSent != state.confirmsWanted) {
             val wanted = state.confirmsWanted
             state.trusted = try {
-                api.setTrusted(device, contact.email, contact.name)
+                api.setTrusted(device, contact.email, contact.name, locale)
                 state.confirmsSent = wanted
                 Trusted.WAITING
             } catch (e: Api.Refused) {

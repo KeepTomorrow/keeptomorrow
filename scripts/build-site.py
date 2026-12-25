@@ -280,6 +280,7 @@ class SpanFinder(HTMLParser):
             elif tag == "span" and (
                 "ends" in parent_classes
                 or "coverage-head" in parent_classes
+                or "consent" in parent_classes
                 or elem_id == "stat-updated"
             ):
                 capture = "block"
@@ -486,17 +487,18 @@ def build_footer_langs(cfg: dict, current: dict, filename: str, lang_label: str)
     )
 
 
-def inject_chrome(text: str, cfg: dict, loc: dict, filename: str, lang_label: str) -> str:
-    # 1. Inject hreflang links right after canonical link.
-    hreflang = build_hreflang_block(cfg, filename)
-    text, count = re.subn(
-        r'(<link rel="canonical" href="[^"]+">)',
-        lambda m: m.group(1) + "\n" + hreflang,
-        text,
-        count=1,
-    )
-    if count != 1:
-        raise RuntimeError(f"{filename}: missing canonical link")
+def inject_chrome(text: str, cfg: dict, loc: dict, filename: str, lang_label: str, include_hreflang: bool = True) -> str:
+    # 1. Inject hreflang links right after canonical link (skipped for noindex action pages).
+    if include_hreflang:
+        hreflang = build_hreflang_block(cfg, filename)
+        text, count = re.subn(
+            r'(<link rel="canonical" href="[^"]+">)',
+            lambda m: m.group(1) + "\n" + hreflang,
+            text,
+            count=1,
+        )
+        if count != 1:
+            raise RuntimeError(f"{filename}: missing canonical link")
 
     # 2. Inject /i18n.js before the first defer script (or before </head>).
     script_tag = '<script src="/i18n.js" defer></script>'
@@ -505,7 +507,7 @@ def inject_chrome(text: str, cfg: dict, loc: dict, filename: str, lang_label: st
     else:
         text = text.replace("</head>", script_tag + "\n</head>", 1)
 
-    # 3. Inject header language switcher at end of Main nav.
+    # 3. Inject header language switcher at end of Main nav (or inside .wrap.bar on action pages without a nav).
     switcher = build_lang_switcher(cfg, loc, filename, lang_label)
     text, count = re.subn(
         r'(<nav aria-label="[^"]+">.*?)(\n[ \t]*</nav>\n[ \t]*</div>\n[ \t]*</header>)',
@@ -518,6 +520,15 @@ def inject_chrome(text: str, cfg: dict, loc: dict, filename: str, lang_label: st
         # Homepage has <div class="bar"><nav ...>...</nav></div> followed by SVG wordmark.
         text, count = re.subn(
             r'(<div class="bar">\s*<nav aria-label="[^"]+">.*?)(\n[ \t]*</nav>\n[ \t]*</div>)',
+            lambda m: m.group(1) + "\n" + switcher + m.group(2),
+            text,
+            count=1,
+            flags=re.S,
+        )
+    if count != 1:
+        # Action pages (confirm.html, stop.html) have <div class="wrap bar"> without a header <nav>.
+        text, count = re.subn(
+            r'(<div class="wrap bar">.*?)(\n[ \t]*</div>\n[ \t]*</header>)',
             lambda m: m.group(1) + "\n" + switcher + m.group(2),
             text,
             count=1,
@@ -541,7 +552,14 @@ def inject_chrome(text: str, cfg: dict, loc: dict, filename: str, lang_label: st
     return text
 
 
-def render_locale_page(cfg: dict, loc: dict, filename: str, catalog: dict, localized_routes: set[str]) -> str:
+def render_locale_page(
+    cfg: dict,
+    loc: dict,
+    filename: str,
+    catalog: dict,
+    localized_routes: set[str],
+    include_hreflang: bool = True,
+) -> str:
     raw, spans, _ = extract_page(filename)
     code = loc["code"]
     prefix = loc["prefix"]
@@ -550,7 +568,7 @@ def render_locale_page(cfg: dict, loc: dict, filename: str, catalog: dict, local
     lang_label = catalog["ui"].get("langLabel", "Language")
 
     if code == cfg["default"]:
-        return inject_chrome(raw, cfg, loc, filename, lang_label)
+        return inject_chrome(raw, cfg, loc, filename, lang_label, include_hreflang=include_hreflang)
 
     def tr(src: str) -> str:
         val = strings_map.get(src)
@@ -585,7 +603,7 @@ def render_locale_page(cfg: dict, loc: dict, filename: str, catalog: dict, local
     out = re.sub(r'<link rel="canonical" href="[^"]+">', f'<link rel="canonical" href="{canon}">', out, count=1)
     out = re.sub(r'<meta property="og:url" content="[^"]+">', f'<meta property="og:url" content="{canon}">', out, count=1)
     out = rewrite_hrefs(out, prefix, localized_routes)
-    out = inject_chrome(out, cfg, loc, filename, lang_label)
+    out = inject_chrome(out, cfg, loc, filename, lang_label, include_hreflang=include_hreflang)
     return out
 
 
@@ -712,11 +730,13 @@ def main() -> int:
     args = parser.parse_args()
 
     cfg = load_config()
-    localized_routes = {page_route(f) for f in cfg["pages"]}
+    action_pages = cfg.get("actionPages", [])
+    all_pages = list(cfg["pages"]) + list(action_pages)
+    localized_routes = {page_route(f) for f in all_pages}
 
     # Extract English strings in deterministic page order.
     en_strings: dict[str, str] = {}
-    for filename in cfg["pages"]:
+    for filename in all_pages:
         _, _, page_strings = extract_page(filename)
         for s in page_strings:
             en_strings.setdefault(s, s)
@@ -766,10 +786,13 @@ def main() -> int:
         code = loc["code"]
         out_dir = SITE if code == cfg["default"] else SITE / code
         for filename in cfg["pages"]:
-            rendered = render_locale_page(cfg, loc, filename, catalogs[code], localized_routes)
+            rendered = render_locale_page(cfg, loc, filename, catalogs[code], localized_routes, include_hreflang=True)
+            write_or_check(out_dir / filename, rendered, args.check, stale)
+        for filename in action_pages:
+            rendered = render_locale_page(cfg, loc, filename, catalogs[code], localized_routes, include_hreflang=False)
             write_or_check(out_dir / filename, rendered, args.check, stale)
 
-    # Generate multilingual sitemap.xml.
+    # Generate multilingual sitemap.xml (public SEO pages only, never noindex action pages).
     write_or_check(SITE / "sitemap.xml", build_sitemap(cfg), args.check, stale)
 
     if args.check:
@@ -778,10 +801,10 @@ def main() -> int:
             for item in stale:
                 print(f"  - {item}", file=sys.stderr)
             return 1
-        print(f"i18n build check passed ({len(cfg['locales'])} locales x {len(cfg['pages'])} pages)")
+        print(f"i18n build check passed ({len(cfg['locales'])} locales x {len(all_pages)} pages)")
         return 0
 
-    print(f"Built {len(cfg['locales'])} locales x {len(cfg['pages'])} pages + website/i18n.js + website/sitemap.xml")
+    print(f"Built {len(cfg['locales'])} locales x {len(all_pages)} pages + website/i18n.js + website/sitemap.xml")
     return 0
 
 

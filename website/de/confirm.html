@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#2B6A5C">
+<title>E-Mail-Adresse bestätigen - KeepTomorrow</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/YoungSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/AtkinsonHyperlegibleNext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/i18n.js" defer></script>
+<script src="/trusted.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="sky">
+  <div class="wrap bar">
+    <a class="name" href="/de/" aria-label="KeepTomorrow, Startseite"><span class="k">K</span>eepTomorrow</a>
+      <!-- i18n:lang-switch -->
+      <details class="lang-switch">
+        <summary aria-label="Sprache">DE</summary>
+        <div class="lang-menu">
+          <a href="/confirm" hreflang="en" lang="en">English</a>
+          <a href="/de/confirm" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+          <a href="/da/confirm" hreflang="da" lang="da">Dansk</a>
+          <a href="/ru/confirm" hreflang="ru" lang="ru">Русский</a>
+        </div>
+      </details>
+      <!-- /i18n:lang-switch -->
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap action">
+    <h1>E-Mail-Adresse bestätigen</h1>
+    <p>Jemand hat dich als Vertrauensperson in KeepTomorrow ausgewählt, einem Selbstsperre-Werkzeug, das Glücksspielseiten auf Handy oder Computer blockiert. Mit deiner PIN lässt es sich entsperren.</p>
+    <p>Wenn ohne deine PIN eine Entsperrung angefordert wird, öffnet sie sich nach 30 Tagen. Du kannst es nicht aufhalten und musst nichts tun, aber du weißt Bescheid und kannst das Gespräch suchen, wenn du möchtest.</p>
+    <p>Unsere E-Mails betreffen nur die Sperre, niemals besuchte Webseiten. Einzelheiten findest du in der <a href="/de/privacy">Datenschutzerklärung</a>.</p>
+
+    <div class="panel">
+      <noscript><p>Diese Seite benötigt JavaScript, um deine Bestätigung zu senden.</p></noscript>
+      <form data-endpoint="/api/trusted/confirm" hidden>
+        <!-- The server stores these exact words as the record of consent (CONSENT in server/src/trusted.ts). Change both together. -->
+        <label class="consent">
+          <input type="checkbox" required>
+          <span>Ich stimme zu, dass KeepTomorrow meine E-Mail-Adresse speichert und mir E-Mails über diese Sperre sendet: wenn ohne meine PIN eine Entsperrung angefordert wird, wenn die Sperre aufgehoben wird, wenn sich das Gerät etwa 48 Stunden lang nicht meldet und wenn der Schutz länger als etwa 6 Stunden aus war. Ich kann sie jederzeit abbestellen.</span>
+        </label>
+        <button class="button" type="submit">Meine Adresse bestätigen</button>
+        <p class="error" role="alert" hidden></p>
+      </form>
+
+      <div class="result" id="done" tabindex="-1" hidden>
+        <h2>Deine Adresse ist bestätigt</h2>
+        <p>Danke, dass du für sie da bist. Du hörst von uns nur zu dieser Sperre.</p>
+      </div>
+      <div class="result" id="used" tabindex="-1" hidden>
+        <h2>Dieser Link wurde bereits verwendet oder ist abgelaufen</h2>
+        <p>Wenn du deine Adresse bereits bestätigt hast, musst du nichts weiter tun. Unbestätigte Adressen werden nach 7 Tagen gelöscht. Falls das passiert ist, bitte die Person, deine Adresse in KeepTomorrow erneut einzutragen.</p>
+      </div>
+      <div class="result" id="broken" tabindex="-1" hidden>
+        <h2>Dieser Link ist unvollständig</h2>
+        <p>Öffne den Link aus der E-Mail erneut. Falls du ihn kopiert hast, achte darauf, ihn vollständig zu kopieren.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav aria-label="Weitere Seiten">
+      <a href="/de/faq">FAQ</a>
+      <a href="/de/privacy">Datenschutz</a>
+      <a href="/de/terms">Nutzungsbedingungen</a>
+      <a href="/impressum">Impressum</a>
+      <a href="/de/security">Sicherheit</a>
+    </nav>
+    <p>KeepTomorrow ist ein Selbstsperr-Tool gegen Glücksspiel. Freie Software unter der <span class="nowrap">GPL-3.0</span>-Lizenz.</p>
+    <!-- i18n:footer-langs -->
+    <nav class="footer-langs" aria-label="Sprache">
+      <a href="/confirm" hreflang="en" lang="en">English</a>
+      <a href="/de/confirm" hreflang="de" lang="de" aria-current="page">Deutsch</a>
+      <a href="/da/confirm" hreflang="da" lang="da">Dansk</a>
+      <a href="/ru/confirm" hreflang="ru" lang="ru">Русский</a>
+    </nav>
+    <!-- /i18n:footer-langs -->
+  </div>
+</footer>
+</body>
+</html>

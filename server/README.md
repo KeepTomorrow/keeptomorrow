@@ -27,7 +27,7 @@ A device registers when it locks and keeps the secret where the user can't read 
 | `DELETE /api/devices/<id>` | | `200 {"ok": true}` |
 | `POST /api/devices/<id>/check-in` | `{"off_minutes"}` (optional) | `200 {"ok": true}` |
 | `POST /api/devices/<id>/events` | `{"type": "unlock_requested", "days": 0 to 60}` or `{"type": "unlock_cancelled"}` | `200 {"ok": true}` |
-| `PUT /api/devices/<id>/trusted` | `{"email", "name" (optional)}` | `200 {"ok": true}` |
+| `PUT /api/devices/<id>/trusted` | `{"email", "name" (optional), "locale" (optional)}` | `200 {"ok": true}` |
 
 - **Status:** `{"platform", "mode", "unlock_ready_at", "trusted": {"email", "name", "confirmed"}}`. `trusted` is `null` when there is none, and `unlock_ready_at` when nothing is requested.
 - **Mode:** sent after the user changed who can unlock. `waiting` ends the trusted person.
@@ -43,14 +43,14 @@ The emails link to the website's `/confirm?token=...` and `/stop?token=...` page
 
 | Call | Body | Answer |
 |---|---|---|
-| `POST /api/trusted/confirm` | `{"token"}` | `200 {"ok": true}` |
+| `POST /api/trusted/confirm` | `{"token", "locale" (optional)}` | `200 {"ok": true}` |
 | `POST /api/trusted/stop` | `{"token"}` | `200 {"ok": true}` |
 
 A token that isn't 64 hex characters gets `400 {"error": "invalid token"}`. Confirm answers `404 {"error": "link not valid"}` for a token that's unknown, replaced, stopped or whose lock was removed, and stop when the address is already deleted. Confirming twice is fine. If the email about a pending unlock fails, confirm answers `502` and can be tried again.
 
-Confirming stores the consent the confirm page shows, which must match `CONSENT` in `src/trusted.ts` word for word (a test checks it).
+Confirming stores the consent the confirm page shows, which must match `CONSENT_BY_LOCALE[locale]` in `src/trusted.ts` word for word (checked by tests and `scripts/check-site.py`). Supported locales are `en`, `de`, `da` and `ru` (unknown or omitted locales fall back to `en`).
 
-Emails are plain text and about the lock only: the confirm link, an unlock was requested, the lock was removed, and check-ins stopped. The alerts carry a stop link; "the lock was removed" is the last one, sent as the address is deleted.
+Emails are plain text in the trusted person's language and about the lock only: the confirm link (`/<lang>/confirm?token=...` or `/confirm?token=...` for English), an unlock was requested, the lock was removed, protection was off and check-ins stopped. The alerts carry a stop link; "the lock was removed" is the last one, sent as the address is deleted.
 
 ### Reports
 

@@ -12,14 +12,19 @@ cd "$(dirname "$0")/.."
 
 ASSETS=android/app/src/main/assets
 HAGEZI=https://raw.githubusercontent.com/hagezi/dns-blocklists/main
+HAGEZI_MIRROR=https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@main
 PRIVATE=lists/private
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
 # Downloads to a temp file first, so a broken download keeps the previous file.
+# Falls back to jsDelivr if raw.githubusercontent.com returns transient 503s.
 fetch() {
-  curl -fsSL --retry 4 --retry-delay 2 --retry-all-errors "$1" -o "$TMP/download"
-  mv "$TMP/download" "$2"
+  local path="$1" dest="$2"
+  if ! curl -fsSL --retry 4 --retry-delay 2 --retry-all-errors "$HAGEZI/$path" -o "$TMP/download"; then
+    curl -fsSL --retry 4 --retry-delay 2 --retry-all-errors "$HAGEZI_MIRROR/$path" -o "$TMP/download"
+  fi
+  mv "$TMP/download" "$dest"
 }
 
 mkdir -p "$ASSETS/blocklist" "$ASSETS/categories" "$ASSETS/licenses"
@@ -29,9 +34,9 @@ if ! command -v python3 >/dev/null 2>&1 || ! python3 -c "" >/dev/null 2>&1; then
 fi
 # Our own lists only go in hashed, so drop any plain copy an older run or a hand copy left there.
 rm -f "$ASSETS"/blocklist/own-*.txt "$ASSETS"/categories/*.txt
-fetch "$HAGEZI/wildcard/gambling-onlydomains.txt" "$ASSETS/blocklist/hagezi-gambling.txt"
-fetch "$HAGEZI/wildcard/doh-vpn-proxy-bypass-onlydomains.txt" "$ASSETS/blocklist/hagezi-bypass.txt"
-fetch "$HAGEZI/LICENSE" "$ASSETS/licenses/hagezi-gpl-3.0.txt"
+fetch "wildcard/gambling-onlydomains.txt" "$ASSETS/blocklist/hagezi-gambling.txt"
+fetch "wildcard/doh-vpn-proxy-bypass-onlydomains.txt" "$ASSETS/blocklist/hagezi-bypass.txt"
+fetch "LICENSE" "$ASSETS/licenses/hagezi-gpl-3.0.txt"
 for list in gambling bypass; do
   echo "HaGeZi $list: $(grep -cv '^#' "$ASSETS/blocklist/hagezi-$list.txt") domains"
 done

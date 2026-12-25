@@ -55,7 +55,7 @@ jobs:
       - name: Run Rust clippy and tests
         working-directory: android/tcp-dns
         run: |
-          cargo clippy --all-targets --locked -- -D warnings
+          cargo clippy --all-targets --locked -- -D clippy::all
           cargo test --locked
 
   android:

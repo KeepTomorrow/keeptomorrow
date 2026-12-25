@@ -49,7 +49,10 @@ fun WelcomeScreen(onAgree: () -> Unit) {
     var agreed by remember { mutableStateOf(false) }
     Page(
         "KeepTomorrow",
-        buttons = { MainButton(stringResource(R.string.action_continue), enabled = agreed, onClick = onAgree) },
+        buttons = {
+            Agree(stringResource(R.string.welcome_agree), agreed) { agreed = it }
+            MainButton(stringResource(R.string.action_continue), enabled = agreed, onClick = onAgree)
+        },
     ) {
         Paragraph(stringResource(R.string.welcome_intro))
         Heading(stringResource(R.string.welcome_blocks_heading))
@@ -59,7 +62,6 @@ fun WelcomeScreen(onAgree: () -> Unit) {
         Paragraph(stringResource(R.string.welcome_levels_free))
         Heading(stringResource(R.string.welcome_private_heading))
         Paragraph(stringResource(R.string.welcome_private_body))
-        Agree(stringResource(R.string.welcome_agree), agreed) { agreed = it }
     }
 }
 

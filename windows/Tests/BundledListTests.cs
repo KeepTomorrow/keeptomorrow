@@ -34,6 +34,23 @@ public class BundledListTests
     [InlineData("twitch.tv")]
     [InlineData("paypal.com")]
     [InlineData("wikipedia.org")]
+    [InlineData("whatsapp.com")]
+    [InlineData("web.whatsapp.com")]
+    [InlineData("whatsapp.net")]
+    [InlineData("g.whatsapp.net")]
+    [InlineData("wa.me")]
+    [InlineData("signal.org")]
+    [InlineData("telegram.org")]
+    [InlineData("mitid.dk")]
+    [InlineData("mobilepay.dk")]
+    [InlineData("danskebank.dk")]
+    [InlineData("sparkasse.de")]
+    [InlineData("dkb.de")]
+    [InlineData("ing.de")]
+    [InlineData("ausweisapp.bund.de")]
+    [InlineData("revolut.com")]
+    [InlineData("monzo.com")]
+    [InlineData("chase.com")]
     public void LeavesEverydaySitesAlone(string site) => Assert.False(List.IsBlocked(site));
 
 #if PRIVATE_LISTS

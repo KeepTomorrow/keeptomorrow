@@ -23,7 +23,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import app.keeptomorrow.BuildConfig
 import app.keeptomorrow.R
 import app.keeptomorrow.lock.RestrictionLevel
@@ -119,7 +121,7 @@ fun LevelPicker(
                 ) {
                     Text(
                         stringResource(R.string.level_col_protection),
-                        Modifier.weight(2.1f),
+                        Modifier.weight(1.6f),
                         fontWeight = FontWeight.Bold,
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -127,6 +129,7 @@ fun LevelPicker(
                     for (level in RestrictionLevel.entries) {
                         val enabled = level in allowed
                         val active = level == selected
+                        val title = levelTitle(level)
                         val sub = stringResource(
                             when {
                                 level == RestrictionLevel.STRICT && !BuildConfig.SUPPORTS_STRICT -> R.string.level_sub_direct
@@ -140,21 +143,31 @@ fun LevelPicker(
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(if (active) MaterialTheme.colorScheme.primaryContainer else Color.Transparent)
                                 .clickable(enabled = enabled) { pick(level) }
-                                .padding(vertical = 4.dp),
+                                .padding(horizontal = 2.dp, vertical = 4.dp),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Text(
-                                levelTitle(level),
+                                title,
                                 fontWeight = FontWeight.Bold,
-                                style = MaterialTheme.typography.labelMedium,
+                                style = MaterialTheme.typography.labelMedium.copy(
+                                    fontSize = if (title.length > 9) 10.5.sp else MaterialTheme.typography.labelMedium.fontSize,
+                                ),
                                 color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                 textAlign = TextAlign.Center,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis,
                             )
                             Text(
                                 sub,
-                                style = MaterialTheme.typography.labelSmall,
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontSize = if (sub.length > 7) 10.sp else MaterialTheme.typography.labelSmall.fontSize,
+                                ),
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = TextAlign.Center,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis,
                             )
                         }
                     }
@@ -165,7 +178,7 @@ fun LevelPicker(
                         Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(stringResource(row.labelRes), Modifier.weight(2.1f), style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(row.labelRes), Modifier.weight(1.6f), style = MaterialTheme.typography.bodySmall)
                         val marks = listOf(row.light, row.standard, row.strict)
                         marks.forEachIndexed { i, on ->
                             val level = RestrictionLevel.entries[i]

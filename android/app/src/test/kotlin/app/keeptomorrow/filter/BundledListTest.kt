@@ -44,6 +44,11 @@ class BundledListTest {
         for (site in listOf(
             "google.com", "play.google.com", "youtube.com", "steampowered.com", "steamcommunity.com",
             "discord.com", "twitch.tv", "paypal.com", "wikipedia.org", "example.com",
+            "whatsapp.com", "web.whatsapp.com", "whatsapp.net", "g.whatsapp.net", "mmg.whatsapp.net", "wa.me",
+            "signal.org", "telegram.org",
+            "mitid.dk", "mobilepay.dk", "danskebank.dk", "nordea.dk", "e-boks.dk",
+            "sparkasse.de", "dkb.de", "ing.de", "commerzbank.de", "deutsche-bank.de", "ausweisapp.bund.de",
+            "revolut.com", "wise.com", "monzo.com", "chase.com",
         )) {
             assertFalse(site, list.isBlocked(site))
         }

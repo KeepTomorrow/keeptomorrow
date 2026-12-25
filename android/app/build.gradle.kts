@@ -67,6 +67,13 @@ android {
         buildConfig = true
     }
 
+    bundle {
+        language {
+            // Keep all 16 languages in the Play base APK so the in-app language picker works offline.
+            enableSplit = false
+        }
+    }
+
     packaging {
         // Bouncy Castle (used by Kadb) ships the same licence files in several jars.
         resources.pickFirsts += setOf("META-INF/LICENSE.md", "META-INF/NOTICE.md", "META-INF/versions/9/OSGI-INF/MANIFEST.MF")

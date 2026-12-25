@@ -15,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -35,6 +36,7 @@ import java.util.Date
 @Composable
 fun UnlockScreen(lock: LockState, approved: MutableState<Boolean>, refresh: () -> Unit, onBack: () -> Unit) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val now by produceState(System.currentTimeMillis()) {
         while (true) {
             delay(30_000)
@@ -45,7 +47,7 @@ fun UnlockScreen(lock: LockState, approved: MutableState<Boolean>, refresh: () -
     LaunchedEffect(lapsed) {
         if (!lapsed) return@LaunchedEffect
         io { Lock.cancelUnlockRequest(context) }
-        context.toast(context.getString(R.string.unlock_lapsed, Unlock.OPEN_DAYS))
+        context.toast(resources.getString(R.string.unlock_lapsed, Unlock.OPEN_DAYS))
         refresh()
     }
 
@@ -67,6 +69,7 @@ fun UnlockScreen(lock: LockState, approved: MutableState<Boolean>, refresh: () -
 @Composable
 private fun PinEntry(onRight: () -> Unit) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     var pin by remember { mutableStateOf("") }
     var message by remember { mutableStateOf<String?>(null) }
@@ -82,8 +85,8 @@ private fun PinEntry(onRight: () -> Unit) {
         scope.launch {
             when (val result = io { Lock.tryPin(context, pin) }) {
                 Unlock.PinResult.Ok -> if (visit == typedIn) onRight() // Not if the app was left meanwhile.
-                Unlock.PinResult.Wrong -> message = context.getString(R.string.unlock_wrong_pin)
-                is Unlock.PinResult.TryLater -> message = context.getString(R.string.unlock_try_later, duration(context, result.ms))
+                Unlock.PinResult.Wrong -> message = resources.getString(R.string.unlock_wrong_pin)
+                is Unlock.PinResult.TryLater -> message = resources.getString(R.string.unlock_try_later, duration(context, result.ms))
             }
             pin = ""
             checking = false
@@ -110,6 +113,7 @@ private fun WaitingPeriod(lock: LockState, now: Long, refresh: () -> Unit) {
 @Composable
 private fun Unlocked(lock: LockState, refresh: () -> Unit, onDone: () -> Unit) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     var busy by remember { mutableStateOf(false) }
     var confirmRemove by remember { mutableStateOf(false) }
@@ -128,7 +132,7 @@ private fun Unlocked(lock: LockState, refresh: () -> Unit, onDone: () -> Unit) {
                     scope.launch {
                         val problems = io { Lock.downgrade(context, picked) }
                         context.toast(
-                            if (problems.isEmpty()) context.getString(R.string.unlocked_downgrade_done, levelTitle(context, picked))
+                            if (problems.isEmpty()) resources.getString(R.string.unlocked_downgrade_done, levelTitle(context, picked))
                             else problems.joinToString("\n"),
                         )
                         onDone()
@@ -155,12 +159,12 @@ private fun Unlocked(lock: LockState, refresh: () -> Unit, onDone: () -> Unit) {
         Paragraph(stringResource(R.string.unlocked_intro))
         if (lock.level.requiresDeviceOwner) {
             OtherButton(stringResource(R.string.unlocked_maintenance), enabled = !busy) {
-                run(context.getString(R.string.unlocked_maintenance_done)) { Lock.allowMaintenance(context) }
+                run(resources.getString(R.string.unlocked_maintenance_done)) { Lock.allowMaintenance(context) }
             }
         }
         if (Category.enabled(context).isNotEmpty()) {
             OtherButton(stringResource(R.string.unlocked_clear_categories), enabled = !busy) {
-                run(context.getString(R.string.unlocked_clear_categories_done)) { Lock.clearCategories(context); emptyList() }
+                run(resources.getString(R.string.unlocked_clear_categories_done)) { Lock.clearCategories(context); emptyList() }
             }
         }
         if (lock.level.ordinal > 0) {
@@ -178,12 +182,12 @@ private fun Unlocked(lock: LockState, refresh: () -> Unit, onDone: () -> Unit) {
             confirmButton = {
                 TextButton({
                     confirmRemove = false
-                    run(context.getString(R.string.unlocked_remove_done)) {
+                    run(resources.getString(R.string.unlocked_remove_done)) {
                         val problems = Lock.remove(context)
                         Welcome.reset(context) // Start from the beginning next time.
                         // The server emails the trusted person. Uninstalling before it heard of it would stop that.
                         if (runCatching { Alerts.sync(context) }.isSuccess) problems
-                        else problems + context.getString(R.string.unlocked_remove_keep_online)
+                        else problems + resources.getString(R.string.unlocked_remove_keep_online)
                     }
                 }) { Text(stringResource(R.string.action_remove)) }
             },

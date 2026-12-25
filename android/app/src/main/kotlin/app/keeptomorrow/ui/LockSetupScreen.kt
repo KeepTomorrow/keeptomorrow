@@ -19,6 +19,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import app.keeptomorrow.R
@@ -220,6 +221,7 @@ private fun ConfirmLock(
     onLocked: () -> Unit,
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     var locking by remember { mutableStateOf(false) }
     val extras = Category.enabled(context).joinToString { it.title(context) }
@@ -232,7 +234,7 @@ private fun ConfirmLock(
                     if (level.requiresUnlock) Alerts.choose(context, contact)
                 }
             }
-            val doneText = context.getString(
+            val doneText = resources.getString(
                 if (level.requiresUnlock) R.string.setup_confirm_done_locked else R.string.setup_confirm_done_light,
             )
             context.toast(if (problems.isEmpty()) doneText else problems.joinToString("\n"))
@@ -242,7 +244,7 @@ private fun ConfirmLock(
 
     val vpnPermission = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == Activity.RESULT_OK) finishLock()
-        else context.toast(context.getString(R.string.setup_confirm_vpn_needed))
+        else context.toast(resources.getString(R.string.setup_confirm_vpn_needed))
     }
 
     val actionLabel = when {

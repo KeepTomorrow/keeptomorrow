@@ -22,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
@@ -51,6 +52,7 @@ fun HomeScreen(
     onRemoved: () -> Unit = {},
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     var problems by remember { mutableStateOf(emptyList<String>()) }
     var enabled by remember { mutableStateOf(Category.enabled(context)) }
@@ -145,7 +147,7 @@ fun HomeScreen(
                         FilterVpnService.send(context, FilterVpnService.ACTION_RELOAD)
                         enabled = Category.enabled(context)
                     } else {
-                        context.toast(context.getString(R.string.home_category_locked_toast))
+                        context.toast(resources.getString(R.string.home_category_locked_toast))
                     }
                 }
             }
@@ -191,7 +193,7 @@ fun HomeScreen(
                             Lock.remove(context)
                             Welcome.reset(context)
                         }
-                        context.toast(context.getString(R.string.home_turn_off_done))
+                        context.toast(resources.getString(R.string.home_turn_off_done))
                         onRemoved()
                     }
                 }) { Text(stringResource(R.string.action_turn_off)) }
@@ -270,6 +272,7 @@ private fun TrustedPersonEmails() {
 @Composable
 private fun ReportScreen(onDone: () -> Unit) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     var input by remember { mutableStateOf("") }
     var sending by remember { mutableStateOf(false) }
@@ -282,7 +285,7 @@ private fun ReportScreen(onDone: () -> Unit) {
                 sending = true
                 scope.launch {
                     val sent = io { Reports.send(domain!!) }
-                    context.toast(context.getString(if (sent) R.string.report_sent else R.string.report_failed))
+                    context.toast(resources.getString(if (sent) R.string.report_sent else R.string.report_failed))
                     onDone()
                 }
             }

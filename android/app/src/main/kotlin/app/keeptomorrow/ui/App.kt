@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import app.keeptomorrow.BuildConfig
 import app.keeptomorrow.R
@@ -25,6 +26,7 @@ import app.keeptomorrow.setup.PhoneSetup
 @Composable
 fun App(tick: Int, approved: MutableState<Boolean>, refresh: () -> Unit) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val welcomed = remember(tick) { Welcome.isDone(context) }
     val owner = remember(tick) { Policies.isOwner(context) }
     val lock = remember(tick) { LockState.load(context) }
@@ -42,7 +44,7 @@ fun App(tick: Int, approved: MutableState<Boolean>, refresh: () -> Unit) {
         if (!finishingStrictUpgrade) return@LaunchedEffect
         val problems = io { Lock.upgradeToStrict(context) }
         Welcome.chooseLevel(context, null)
-        context.toast(if (problems.isEmpty()) context.getString(R.string.toast_upgraded_strict) else problems.joinToString("\n"))
+        context.toast(if (problems.isEmpty()) resources.getString(R.string.toast_upgraded_strict) else problems.joinToString("\n"))
         refresh()
     }
 

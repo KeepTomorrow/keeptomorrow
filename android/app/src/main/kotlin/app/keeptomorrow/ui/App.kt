@@ -8,7 +8,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import app.keeptomorrow.BuildConfig
+import app.keeptomorrow.R
 import app.keeptomorrow.lock.Lock
 import app.keeptomorrow.lock.LockState
 import app.keeptomorrow.lock.Policies
@@ -40,7 +42,7 @@ fun App(tick: Int, approved: MutableState<Boolean>, refresh: () -> Unit) {
         if (!finishingStrictUpgrade) return@LaunchedEffect
         val problems = io { Lock.upgradeToStrict(context) }
         Welcome.chooseLevel(context, null)
-        context.toast(if (problems.isEmpty()) "Upgraded to Strict." else problems.joinToString("\n"))
+        context.toast(if (problems.isEmpty()) context.getString(R.string.toast_upgraded_strict) else problems.joinToString("\n"))
         refresh()
     }
 
@@ -125,13 +127,12 @@ fun ChooseLevelScreen(
     val maxLevel = if (BuildConfig.SUPPORTS_STRICT) RestrictionLevel.STRICT else RestrictionLevel.STANDARD
     var picked by remember { mutableStateOf(initial.coerceIn(minLevel, maxLevel)) }
     Page(
-        if (upgrading) "Upgrade restriction level" else "Choose your restriction level",
+        stringResource(if (upgrading) R.string.upgrade_level_title else R.string.choose_level_title),
         onBack = onBack,
-        buttons = { MainButton("Continue with ${levelTitle(picked)}") { onContinue(picked) } },
+        buttons = { MainButton(stringResource(R.string.choose_level_continue, levelTitle(picked))) { onContinue(picked) } },
     ) {
         Paragraph(
-            if (upgrading) "You can always move to a stricter level right away. Downgrading later requires an unlock."
-            else "Slide or tap a column to compare levels. Every level is free. You can always upgrade later; downgrading requires an unlock.",
+            stringResource(if (upgrading) R.string.upgrade_level_intro else R.string.choose_level_intro),
         )
         LevelPicker(selected = picked, minLevel = minLevel, maxLevel = maxLevel) { picked = it }
     }

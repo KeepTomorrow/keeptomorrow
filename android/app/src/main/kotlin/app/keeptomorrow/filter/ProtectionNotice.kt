@@ -19,12 +19,12 @@ object ProtectionNotice {
 
     fun build(context: Context): Notification {
         context.getSystemService(NotificationManager::class.java).createNotificationChannel(
-            NotificationChannel(CHANNEL, "Protection", NotificationManager.IMPORTANCE_LOW),
+            NotificationChannel(CHANNEL, context.getString(R.string.channel_protection), NotificationManager.IMPORTANCE_LOW),
         )
         return Notification.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("KeepTomorrow is on")
-            .setContentText("Gambling sites are blocked on this phone.")
+            .setContentTitle(context.getString(R.string.notice_on_title))
+            .setContentText(context.getString(R.string.notice_on_text))
             .setContentIntent(MainActivity.open(context))
             .setOngoing(true)
             .build()
@@ -34,12 +34,12 @@ object ProtectionNotice {
     fun showStopped(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(
-            NotificationChannel(ALERT_CHANNEL, "Protection alerts", NotificationManager.IMPORTANCE_HIGH),
+            NotificationChannel(ALERT_CHANNEL, context.getString(R.string.channel_protection_alerts), NotificationManager.IMPORTANCE_HIGH),
         )
         val notice = Notification.Builder(context, ALERT_CHANNEL)
             .setSmallIcon(R.drawable.ic_notification)
-            .setContentTitle("KeepTomorrow protection is off")
-            .setContentText("Tap to resume gambling blocking.")
+            .setContentTitle(context.getString(R.string.notice_off_title))
+            .setContentText(context.getString(R.string.notice_off_text))
             .setContentIntent(MainActivity.open(context))
             .setAutoCancel(true)
             .build()

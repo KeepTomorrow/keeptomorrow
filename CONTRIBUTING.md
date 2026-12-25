@@ -66,6 +66,12 @@ The English pages in `website/*.html` are the source of truth, and localized sta
    python3 scripts/check-site.py
    ```
 
+## Adding or improving an Android translation
+
+1. Copy `android/app/src/main/res/values/strings.xml` to `android/app/src/main/res/values-<lang>/strings.xml` and `android/app/src/play/res/values/strings.xml` to `android/app/src/play/res/values-<lang>/strings.xml`.
+2. Add `<locale android:name="<lang>" />` to `android/app/src/main/res/xml/locales_config.xml`.
+3. Add `<lang>` to `StringsResourceTest.kt` and run `./gradlew :app:testFullDebugUnitTest :app:testPlayDebugUnitTest` to verify matching keys, placeholders, plural forms, and wording rules.
+
 ## Code and writing style
 
 - Keep changes focused, small, and easy to audit. Avoid unused code and unnecessary dependencies.

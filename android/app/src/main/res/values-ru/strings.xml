@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common actions and labels -->
+    <string name="action_continue">Продолжить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_agree">Согласиться</string>
+    <string name="action_not_now">Не сейчас</string>
+    <string name="action_check_again">Проверить снова</string>
+    <string name="action_try_again">Попробовать снова</string>
+    <string name="action_block">Заблокировать</string>
+    <string name="action_turn_off">Отключить</string>
+    <string name="action_remove">Снять</string>
+    <string name="action_unlock">Разблокировать</string>
+    <string name="label_yes">Да</string>
+    <string name="label_dash">-</string>
+    <string name="label_pin">ПИН-код</string>
+    <string name="label_pin_again">ПИН-код ещё раз</string>
+    <string name="label_version">Версия %1$s</string>
+
+    <!-- List formatting -->
+    <string name="list_pair">%1$s и %2$s</string>
+    <string name="list_last">%1$s и %2$s</string>
+    <string name="duration_join">%1$s, %2$s</string>
+
+    <!-- Durations (Accusative for "через ...") -->
+    <plurals name="duration_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дня</item>
+    </plurals>
+    <plurals name="duration_hours">
+        <item quantity="one">%1$d час</item>
+        <item quantity="few">%1$d часа</item>
+        <item quantity="many">%1$d часов</item>
+        <item quantity="other">%1$d часа</item>
+    </plurals>
+    <plurals name="duration_minutes">
+        <item quantity="one">%1$d минуту</item>
+        <item quantity="few">%1$d минуты</item>
+        <item quantity="many">%1$d минут</item>
+        <item quantity="other">%1$d минуты</item>
+    </plurals>
+    <plurals name="duration_seconds">
+        <item quantity="one">%1$d секунду</item>
+        <item quantity="few">%1$d секунды</item>
+        <item quantity="many">%1$d секунд</item>
+        <item quantity="other">%1$d секунды</item>
+    </plurals>
+
+    <!-- Optional categories -->
+    <string name="category_crypto_title">Торговля криптовалютой</string>
+    <string name="category_crypto_phrase">торговлю криптовалютой</string>
+    <string name="category_crypto_desc">Биржи, приложения для трейдинга и сайты с мемкоинами.</string>
+    <string name="category_trading_title">Торговля акциями, CFD и Форекс</string>
+    <string name="category_trading_phrase">торговлю акциями и Форекс</string>
+    <string name="category_trading_desc">Брокеры, платформы CFD и Форекс, проп-трейдинг челленджи.</string>
+    <string name="category_skins_title">Торговые площадки скинов</string>
+    <string name="category_skins_phrase">рынки игровых скинов</string>
+    <string name="category_skins_desc">Площадки для обмена и продажи скинов. Сам Steam остаётся доступен.</string>
+
+    <!-- Restriction levels -->
+    <string name="level_light">Лёгкий</string>
+    <string name="level_standard">Стандартный</string>
+    <string name="level_strict">Строгий</string>
+    <string name="level_light_summary">Простой локальный VPN-фильтр. Без удаления аккаунтов и сопряжения, можно отключить или удалить в любой момент.</string>
+    <string name="level_standard_summary">Локальный VPN-фильтр с 7-дневным ожиданием или ПИН-кодом доверенного лица и необязательными письмами, без режима владельца устройства.</string>
+    <string name="level_strict_summary">Полная блокировка в режиме владельца устройства. Запрещает удаление, Безопасный режим, сброс настроек, смену Персонального DNS и приложения для обхода.</string>
+    <string name="level_col_protection">Защита</string>
+    <string name="level_sub_direct">APK</string>
+    <string name="level_sub_free">Бесплатно</string>
+    <string name="level_sub_locked">Закрыто</string>
+    <string name="level_row_sites">Блокировка более 700 000 игорных сайтов</string>
+    <string name="level_row_categories">Доп. категории (крипто, трейдинг, скины)</string>
+    <string name="level_row_no_accounts">Без удаления аккаунтов и сопряжения</string>
+    <string name="level_row_unlock">Ожидание 7 дней или ПИН доверенного лица</string>
+    <string name="level_row_alerts">Письма доверенному лицу</string>
+    <string name="level_row_strict">Запрет удаления, Безопасного режима и Персонального DNS</string>
+    <string name="level_row_bypass">Приостановка приложений обхода (Tor, Opera и др.)</string>
+    <string name="level_play_strict_note">Строгий режим использует права владельца устройства Android, которые недоступны в версии из Google Play. Подробнее на keeptomorrow.app.</string>
+
+    <!-- Welcome screen -->
+    <string name="welcome_intro">Бесплатный инструмент самоограничения от азартных игр. Он блокирует игорные сайты на этом телефоне во всех браузерах и приложениях.</string>
+    <string name="welcome_blocks_heading">Что блокируется</string>
+    <string name="welcome_blocks_gambling">Казино, ставки на спорт, лотереи, а также сайты с открытием кейсов и ставками на скины.</string>
+    <string name="welcome_blocks_extras">%1$s По желанию также %2$s.</string>
+    <string name="welcome_levels_heading">Выберите уровень ограничений</string>
+    <string name="welcome_levels_body">Выберите Лёгкий для простого фильтра, Стандартный для ПИН-кода или 7-дневного ожидания без удаления аккаунтов или Строгий для полной блокировки в режиме владельца устройства.</string>
+    <string name="welcome_levels_free">Каждый уровень бесплатен. Повысить уровень можно в любой момент; для понижения потребуется разблокировка.</string>
+    <string name="welcome_private_heading">Приватность</string>
+    <string name="welcome_private_body">Фильтр работает локально на этом телефоне. То, что вы открываете, никогда нам не отправляется.</string>
+    <string name="welcome_agree">Это мой собственный телефон, и я понимаю, как работает KeepTomorrow.</string>
+
+    <!-- Level chooser and upgrades -->
+    <string name="choose_level_title">Выберите уровень ограничений</string>
+    <string name="upgrade_level_title">Повысить уровень ограничений</string>
+    <string name="choose_level_continue">Продолжить: %1$s</string>
+    <string name="choose_level_intro">Передвиньте ползунок или нажмите на столбец, чтобы сравнить уровни. Все уровни бесплатны. Повысить уровень можно позже в любой момент; для понижения нужна разблокировка.</string>
+    <string name="upgrade_level_intro">Перейти на более строгий уровень можно сразу. Понизить его позже можно только после разблокировки.</string>
+    <string name="toast_upgraded_strict">Уровень повышен до Строгого.</string>
+
+    <!-- Lock setup -->
+    <string name="setup_mode_title">Кто сможет снять блокировку?</string>
+    <string name="setup_mode_trusted_title">Доверенное лицо</string>
+    <string name="setup_mode_trusted_desc">Человек, которому вы доверяете, задаёт ПИН-код, и только он может разблокировать защиту. Если с ним не удастся связаться, вы всё равно сможете запросить разблокировку: она откроется через %1$d дней.</string>
+    <string name="setup_mode_waiting_title">Период ожидания</string>
+    <string name="setup_mode_waiting_desc">Никто другой не участвует. Вы можете запросить разблокировку в любой момент, и она откроется через %1$d дней.</string>
+
+    <string name="setup_pin_title">Передайте телефон доверенному лицу</string>
+    <string name="setup_pin_save">Сохранить ПИН-код</string>
+    <string name="setup_pin_desc">Пожалуйста, придумайте ПИН-код минимум из %1$d цифр и введите его дважды. Сохраните его в секрете.</string>
+    <string name="setup_pin_too_short">Минимум %1$d цифр.</string>
+    <string name="setup_pin_mismatch">ПИН-коды не совпадают.</string>
+
+    <string name="setup_email_title">Отправлять письма доверенному лицу?</string>
+    <string name="setup_email_skip">Никому не отправлять письма</string>
+    <string name="setup_email_intro">По вашему желанию KeepTomorrow отправит письмо, если вы запросите разблокировку без их ПИН-кода, снимете блокировку, если телефон перестанет выходить на связь или защита будет выключена более 6 часов. Никаких сведений о посещённых сайтах.</string>
+    <string name="setup_email_label">Их адрес электронной почты</string>
+    <string name="setup_email_invalid">Это не похоже на адрес электронной почты.</string>
+    <string name="setup_name_label">Ваше имя (необязательно)</string>
+    <string name="setup_name_hint">Указывается в письмах, чтобы получатель знал, о ком речь.</string>
+    <string name="setup_name_invalid">Только буквы, пробелы, дефисы и апострофы, до 40 символов.</string>
+    <string name="setup_email_consent">Я согласен с тем, что этот телефон отправляет на сервер KeepTomorrow адрес электронной почты моего доверенного лица, моё имя (если я его указал), статус блокировки и ежедневную отметку с длительностью отключения защиты, чтобы сервер отправлял им письма при запросе разблокировки, снятии блокировки, прекращении отметок или длительном отключении защиты. Из этого KeepTomorrow становится известно, что я использую инструмент самоограничения.</string>
+    <string name="setup_email_withdraw">Чтобы отозвать согласие позже, измените способ разблокировки или снимите блокировку. Подробнее на keeptomorrow.app/ru/privacy.</string>
+
+    <string name="setup_categories_title">Блокировать что-то ещё?</string>
+    <string name="setup_categories_intro">Азартные игры блокируются всегда. Эти категории необязательны, их можно включить позже в любой момент.</string>
+    <string name="setup_categories_locked_note">После блокировки для отключения категории потребуется %1$s.</string>
+    <string name="setup_categories_light_note">На Лёгком уровне их можно включать и выключать в любой момент.</string>
+
+    <string name="setup_confirm_title_lock">Готово к блокировке</string>
+    <string name="setup_confirm_title_light">Готово к защите</string>
+    <string name="setup_confirm_action_light">Включить Лёгкую защиту</string>
+    <string name="setup_confirm_action_upgrade">Повысить до: %1$s</string>
+    <string name="setup_confirm_action_lock">Заблокировать сейчас</string>
+    <string name="setup_confirm_done_locked">Заблокировано.</string>
+    <string name="setup_confirm_done_light">Лёгкая защита включена.</string>
+    <string name="setup_confirm_vpn_needed">Разрешите VPN-доступ, чтобы KeepTomorrow мог блокировать игорные сайты.</string>
+    <string name="setup_confirm_bullet_level">Уровень ограничений: %1$s (Бесплатно).</string>
+    <string name="setup_confirm_bullet_gambling">Игорные сайты заблокированы на этом телефоне.</string>
+    <string name="setup_confirm_bullet_extras">Также заблокировано: %1$s.</string>
+    <string name="setup_confirm_bullet_light">Без режима владельца устройства. Вы можете отключить защиту или удалить приложение в любой момент.</string>
+    <string name="setup_confirm_bullet_standard">Без режима владельца устройства. Изменения внутри приложения требуют разблокировки, а перейти на Строгий уровень можно в любой момент.</string>
+    <string name="setup_confirm_bullet_strict">KeepTomorrow нельзя удалить или остановить. Безопасный режим, сброс до заводских настроек, сторонние VPN и Персональный DNS заблокированы.</string>
+    <string name="setup_confirm_bullet_unlock">Для разблокировки, понижения уровня или снятия блокировки потребуется %1$s.</string>
+    <string name="setup_confirm_bullet_emails_on">%1$s будет получать письма о блокировке после подтверждения.</string>
+    <string name="setup_confirm_bullet_emails_off">Письма о блокировке никому не отправляются.</string>
+
+    <string name="approval_trusted">ПИН-код доверенного лица или ожидание в течение %1$d дней, если с ним нельзя связаться</string>
+    <string name="approval_waiting">ожидание в течение %1$d дней после запроса</string>
+
+    <!-- Home screen -->
+    <string name="home_title_problems">Защита не полная</string>
+    <string name="home_title_starting">Запуск защиты…</string>
+    <string name="home_title_protected">Защищено</string>
+    <string name="home_allow_vpn">Разрешить VPN-доступ</string>
+    <string name="home_upgrade_level">Повысить уровень ограничений</string>
+    <string name="home_turn_off">Отключить защиту</string>
+    <string name="home_upgrade_strict">Перейти на Строгий уровень</string>
+    <string name="home_unlock_options">Параметры разблокировки</string>
+    <string name="home_report_site">Сообщить об ошибочно заблокированном сайте</string>
+    <string name="home_status_filtering">Игорные сайты заблокированы на этом телефоне. Уровень ограничений: %1$s.</string>
+    <string name="home_status_starting">Уровень ограничений: %1$s. Если защита не запустится в течение минуты, перезагрузите телефон.</string>
+    <string name="home_play_strict_note">Строгий режим (владелец устройства) недоступен в версии из Google Play. Подробнее на keeptomorrow.app.</string>
+    <string name="home_problems_heading">Часть защиты отсутствует:</string>
+    <string name="home_proxy_warning">Для этой сети задан прокси-сервер. KeepTomorrow блокирует его, так как он может обойти фильтр.</string>
+    <string name="home_private_dns_warning">В настройках Android включён Персональный DNS-сервер (%1$s). Это может мешать открытию сайтов или обходить фильтр. Переключите его на Авто или Откл.</string>
+    <string name="home_also_block">Также блокировать</string>
+    <string name="home_category_locked_toast">Для отключения сначала нужна разблокировка.</string>
+    <string name="home_categories_locked_note">Для разблокировки, понижения уровня или отключения категории потребуется %1$s.</string>
+    <string name="home_categories_light_note">На Лёгком уровне можно отключать категории, выключать защиту или повысить уровень в любой момент.</string>
+    <string name="home_locked_note">Для разблокировки или понижения уровня потребуется %1$s.</string>
+    <string name="home_light_note">На Лёгком уровне можно отключить защиту или перейти на более строгий уровень в любой момент.</string>
+    <string name="home_confirm_category_title">Заблокировать «%1$s»?</string>
+    <string name="home_confirm_category_text">Чтобы отключить позже, потребуется %1$s.</string>
+    <string name="home_turn_off_title">Отключить защиту?</string>
+    <string name="home_turn_off_text">Игорные сайты больше не будут блокироваться, и вы сможете удалить KeepTomorrow.</string>
+    <string name="home_turn_off_done">Защита отключена.</string>
+
+    <plurals name="paused_gambling_apps">
+        <item quantity="one">На этом телефоне приостановлено %1$d игорное приложение.</item>
+        <item quantity="few">На этом телефоне приостановлено %1$d игорных приложения.</item>
+        <item quantity="many">На этом телефоне приостановлено %1$d игорных приложений.</item>
+        <item quantity="other">На этом телефоне приостановлено %1$d игорных приложения.</item>
+    </plurals>
+
+    <!-- App guard (Play edition) -->
+    <string name="guard_heading">Защита от приложений</string>
+    <string name="guard_state_off">Выключена. Включите, чтобы закрывать игорные приложения сразу при открытии.</string>
+    <string name="guard_state_on_switches">Включена. Закрывает игорные приложения, а также экраны настроек, отключающие KeepTomorrow.</string>
+    <string name="guard_state_on_apps">Включена. Закрывает игорные приложения сразу при открытии.</string>
+    <string name="guard_turn_on">Включить защиту от приложений</string>
+    <string name="guard_dialog_title">Включить защиту от приложений?</string>
+    <string name="guard_dialog_text">KeepTomorrow использует Специальные возможности Android, чтобы определять, какое приложение открывается. Если это известное игорное приложение, KeepTomorrow закрывает его. На Стандартном уровне он также закрывает экраны удаления KeepTomorrow и отключения его VPN или этой службы до вашей разблокировки.\n\nСчитывается только название открытого приложения и текст этих нескольких экранов настроек. Ничего не сохраняется и не покидает телефон.\n\nНекоторые банковские приложения блокируют вход при включённых Специальных возможностях. Если ваш банк так делает, оставьте эту функцию выключенной: блокировка сайтов продолжит работать без неё.\n\nНа следующем экране включите KeepTomorrow.</string>
+
+    <!-- Trusted person email status -->
+    <string name="trusted_heading">Доверенное лицо</string>
+    <string name="trusted_sending">Отправляем письмо на %1$s с просьбой подтвердить адрес…</string>
+    <string name="trusted_waiting">Мы отправили письмо на %1$s. Ожидаем подтверждения.</string>
+    <string name="trusted_confirmed">%1$s получает письма о блокировке.</string>
+    <string name="trusted_stopped">%1$s не получает письма о блокировке: рассылка остановлена или не подтверждена за 7 дней.</string>
+    <string name="trusted_limited">Сегодня отправлено слишком много писем с подтверждением. Попробуем снова завтра.</string>
+    <string name="trusted_not_sent">Не удалось отправить письмо на %1$s. Мы продолжим попытки.</string>
+    <string name="trusted_resend">Отправить письмо с подтверждением снова</string>
+
+    <!-- Report wrongly blocked site -->
+    <string name="report_title">Сообщить об ошибочно заблокированном сайте</string>
+    <string name="report_send">Отправить сообщение</string>
+    <string name="report_sent">Спасибо. Мы проверим.</string>
+    <string name="report_failed">Не удалось отправить сообщение. Попробуйте позже.</string>
+    <string name="report_intro">Сообщите нам, какой сайт заблокирован по ошибке, и мы исправим список для всех.</string>
+    <string name="report_field_label">Сайт, например example.com</string>
+    <string name="report_privacy">Отправляется только имя сайта, наш сервер не хранит IP-адреса.</string>
+
+    <!-- Unlock screen -->
+    <string name="unlock_title">Разблокировка</string>
+    <string name="unlock_lapsed">Разблокировка не была использована в течение %1$d дней, поэтому срок её действия истёк.</string>
+    <string name="unlock_cant_reach">Не удаётся связаться с доверенным лицом?</string>
+    <string name="unlock_wrong_pin">Неверный ПИН-код.</string>
+    <string name="unlock_try_later">Слишком много неверных попыток. Попробуйте снова через %1$s.</string>
+    <string name="unlock_wait_intro">Запросите разблокировку. Она откроется через %1$d дней и останется открытой %2$d дня.</string>
+    <string name="unlock_request">Запросить разблокировку</string>
+    <string name="unlock_pending">Вы запросили разблокировку. Она откроется через %1$s, %2$s.</string>
+    <string name="unlock_cancel_request">Отменить запрос</string>
+
+    <string name="unlocked_title">Разблокировано</string>
+    <string name="unlocked_intro">Выберите одно действие. После этого KeepTomorrow снова заблокируется.</string>
+    <string name="unlocked_maintenance">Разрешить параметры разработчика на 1 час</string>
+    <string name="unlocked_maintenance_done">Параметры разработчика разрешены на 1 час.</string>
+    <string name="unlocked_clear_categories">Отключить дополнительные категории</string>
+    <string name="unlocked_clear_categories_done">Дополнительные категории отключены.</string>
+    <string name="unlocked_change_level">Изменить уровень ограничений</string>
+    <string name="unlocked_change_mode">Изменить способ разблокировки</string>
+    <string name="unlocked_remove">Снять блокировку</string>
+    <string name="unlocked_downgrade_action">Переключить на: %1$s</string>
+    <string name="unlocked_downgrade_done">Переключено на: %1$s.</string>
+    <string name="unlocked_downgrade_intro">Выберите более лёгкий уровень. После этого KeepTomorrow снова заблокируется (или перейдёт в режим Лёгкого фильтра).</string>
+    <string name="unlocked_remove_title">Снять блокировку?</string>
+    <string name="unlocked_remove_text">Игорные сайты больше не будут блокироваться, и KeepTomorrow можно будет удалить.</string>
+    <string name="unlocked_remove_done">Блокировка снята. Теперь можно удалить KeepTomorrow.</string>
+    <string name="unlocked_remove_keep_online">Не удаляйте KeepTomorrow, пока телефон не выйдет в сеть, чтобы ваше доверенное лицо получило уведомление.</string>
+
+    <!-- Strict phone setup -->
+    <string name="phone_setup_needs_pc_title">Для этого телефона нужен компьютер</string>
+    <string name="phone_setup_needs_pc_body">Настройка без компьютера требует Android 11 или новее. На этом телефоне более старая версия.</string>
+    <string name="phone_setup_wifi_title">Подключитесь к Wi-Fi</string>
+    <string name="phone_setup_wifi_action">Открыть настройки Wi-Fi</string>
+    <string name="phone_setup_wifi_body">Настройка использует функцию Android, которая работает только через Wi-Fi. Подойдёт любая сеть, даже без доступа в интернет.</string>
+    <string name="phone_setup_dev_title">Включите режим разработчика</string>
+    <string name="phone_setup_dev_action">Открыть сведения о телефоне</string>
+    <string name="phone_setup_dev_body">KeepTomorrow нужна скрытая настройка Android, чтобы защитить самого себя.</string>
+    <string name="phone_setup_dev_step1">Нажмите «Открыть сведения о телефоне».</string>
+    <string name="phone_setup_dev_step2">Нажмите на «Номер сборки» 7 раз. На Samsung сначала откройте «Сведения о ПО».</string>
+    <string name="phone_setup_dev_step3">Если потребуется, введите пароль экрана и вернитесь сюда.</string>
+    <string name="phone_setup_wireless_title">Включите Отладку по Wi-Fi</string>
+    <string name="phone_setup_wireless_action">Открыть параметры разработчика</string>
+    <string name="phone_setup_wireless_step1">Нажмите «Открыть параметры разработчика».</string>
+    <string name="phone_setup_wireless_step2">Найдите «Отладка по Wi-Fi» и включите её.</string>
+    <string name="phone_setup_wireless_step3">Нажмите «Разрешить» для этой сети и вернитесь сюда.</string>
+    <string name="phone_setup_wireless_body">KeepTomorrow использует эту настройку один раз, чтобы получить нужные права. После включения блокировки она автоматически отключается.</string>
+    <string name="phone_setup_pair_title">Подключение по коду</string>
+    <string name="phone_setup_pair_step1">Откройте «Отладка по Wi-Fi» и нажмите «Подключить устройство с помощью кода подключения».</string>
+    <string name="phone_setup_pair_step2">Откройте шторку уведомлений и в уведомлении KeepTomorrow нажмите «Ввести код подключения».</string>
+    <string name="phone_setup_pair_step3">Введите 6-значный код. Не закрывайте экран с кодом, пока KeepTomorrow не сообщит «Подключено».</string>
+    <string name="phone_setup_accounts_title">Временно удалите аккаунты</string>
+    <string name="phone_setup_accounts_action">Открыть аккаунты</string>
+    <string name="phone_setup_accounts_body">Android разрешает эту настройку только тогда, когда на телефоне нет аккаунтов и дополнительных пользователей. Удалите следующие записи:</string>
+    <string name="phone_setup_accounts_reassure">Ваши данные останутся в каждом аккаунте. Сразу после настройки вы сможете войти снова.</string>
+    <string name="phone_setup_failed_title">Не удалось выполнить</string>
+    <string name="phone_setup_working_title">Настройка</string>
+    <string name="phone_setup_working_default">Минуту…</string>
+    <string name="phone_setup_working_pairing">Сопряжение…</string>
+    <string name="phone_setup_working_connecting">Подключение…</string>
+    <string name="phone_setup_working_setting_up">Настройка…</string>
+    <string name="phone_setup_err_code_format">Код подключения состоит из 6 цифр. Введите его ещё раз.</string>
+    <string name="phone_setup_err_no_pairing_screen">Не удалось найти экран подключения. Откройте его снова и введите новый код.</string>
+    <string name="phone_setup_err_pairing_failed">Сопряжение не удалось. Проверьте код и попробуйте снова.</string>
+    <string name="phone_setup_err_wireless_unresponsive">Отладка по Wi-Fi не отвечает. Выключите и снова включите её.</string>
+    <string name="phone_setup_err_refused">Android отклонил настройку.</string>
+
+    <string name="notifications_title">Разрешите уведомления</string>
+    <string name="notifications_body1">Во время настройки вам нужно будет ввести код в уведомлении от KeepTomorrow.</string>
+    <string name="notifications_body2">Позже уведомление будет показывать, что телефон защищён.</string>
+
+    <!-- Notifications and protection warnings -->
+    <string name="channel_protection">Защита</string>
+    <string name="channel_protection_alerts">Предупреждения о защите</string>
+    <string name="channel_setup">Настройка</string>
+    <string name="notice_on_title">KeepTomorrow включён</string>
+    <string name="notice_on_text">Игорные сайты заблокированы на этом телефоне.</string>
+    <string name="notice_off_title">Защита KeepTomorrow отключена</string>
+    <string name="notice_off_text">Нажмите, чтобы возобновить блокировку азартных игр.</string>
+    <string name="notice_pair_action">Ввести код подключения</string>
+    <string name="notice_pair_input_label">6-значный код</string>
+    <string name="notice_pair_title">Введите код подключения</string>
+    <string name="notice_pair_text">В разделе «Отладка по Wi-Fi» нажмите «Подключить устройство с помощью кода подключения» и введите код здесь.</string>
+    <string name="notice_paired_title">Подключено</string>
+    <string name="notice_paired_text">Нажмите, чтобы продолжить в KeepTomorrow.</string>
+
+    <string name="problem_device_owner_inactive">Защита владельца устройства не активна.</string>
+    <string name="problem_vpn_permission_off">Доступ к VPN отключён. Разрешите VPN, чтобы возобновить блокировку.</string>
+    <string name="problem_filter_error">Фильтр: %1$s</string>
+</resources>

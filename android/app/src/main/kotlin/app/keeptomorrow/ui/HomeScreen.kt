@@ -22,10 +22,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import app.keeptomorrow.BuildConfig
+import app.keeptomorrow.R
 import app.keeptomorrow.alerts.AlertJob
 import app.keeptomorrow.alerts.Alerts
 import app.keeptomorrow.alerts.Trusted
@@ -71,29 +74,31 @@ fun HomeScreen(
     if (reporting) return ReportScreen { reporting = false }
 
     Page(
-        when {
-            problems.isNotEmpty() -> "Not fully protected"
-            !filtering -> "Starting protection…"
-            else -> "Protected"
-        },
+        stringResource(
+            when {
+                problems.isNotEmpty() -> R.string.home_title_problems
+                !filtering -> R.string.home_title_starting
+                else -> R.string.home_title_protected
+            },
+        ),
         buttons = {
             if (needsVpnConsent) {
-                MainButton("Allow VPN access") {
+                MainButton(stringResource(R.string.home_allow_vpn)) {
                     VpnService.prepare(context)?.let { vpnPermission.launch(it) }
                 }
             }
             if (lock.level == RestrictionLevel.LIGHT) {
-                MainButton("Upgrade restriction level", onClick = onUpgrade)
-                OtherButton("Turn off protection") { confirmTurnOff = true }
+                MainButton(stringResource(R.string.home_upgrade_level), onClick = onUpgrade)
+                OtherButton(stringResource(R.string.home_turn_off)) { confirmTurnOff = true }
             } else {
                 if (lock.level == RestrictionLevel.STANDARD && BuildConfig.SUPPORTS_STRICT) {
-                    MainButton("Upgrade to Strict", onClick = onUpgrade)
+                    MainButton(stringResource(R.string.home_upgrade_strict), onClick = onUpgrade)
                 }
-                OtherButton("Unlock options", onClick = onUnlock)
+                OtherButton(stringResource(R.string.home_unlock_options), onClick = onUnlock)
             }
-            OtherButton("Report a wrongly blocked site") { reporting = true }
+            OtherButton(stringResource(R.string.home_report_site)) { reporting = true }
             Text( // So testers can tell which version they run.
-                "Version ${BuildConfig.VERSION_NAME}",
+                stringResource(R.string.label_version, BuildConfig.VERSION_NAME),
                 Modifier.align(Alignment.CenterHorizontally),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodySmall,
@@ -101,20 +106,22 @@ fun HomeScreen(
         },
     ) {
         Paragraph(
-            if (filtering) "Gambling sites are blocked on this phone. Restriction level: ${levelTitle(lock.level)}."
-            else "Restriction level: ${levelTitle(lock.level)}. If protection doesn't start within a minute, restart your phone.",
+            stringResource(
+                if (filtering) R.string.home_status_filtering else R.string.home_status_starting,
+                levelTitle(lock.level),
+            ),
         )
         if (lock.level == RestrictionLevel.STANDARD && !BuildConfig.SUPPORTS_STRICT) {
-            Paragraph("Strict (device-owner) mode isn't available in the Google Play edition. Learn more at keeptomorrow.app.")
+            Paragraph(stringResource(R.string.home_play_strict_note))
         }
         if (problems.isNotEmpty()) {
-            Text("Some protection is missing:", color = MaterialTheme.colorScheme.error)
+            Text(stringResource(R.string.home_problems_heading), color = MaterialTheme.colorScheme.error)
             Bullets(problems)
         }
-        if (proxy) Paragraph("A proxy is set for this network. KeepTomorrow blocks it, because it could skip the filter.")
+        if (proxy) Paragraph(stringResource(R.string.home_proxy_warning))
         if (!lock.level.requiresDeviceOwner && privateDns != null) {
             Text(
-                "Private DNS ($privateDns) is turned on in Android Settings. That can stop sites from loading or skip the filter. Set Private DNS to Automatic or Off.",
+                stringResource(R.string.home_private_dns_warning, privateDns!!),
                 color = MaterialTheme.colorScheme.error,
             )
         }
@@ -123,9 +130,9 @@ fun HomeScreen(
         if (needsUnlock) TrustedPersonEmails()
         val categories = Category.available(context)
         if (categories.isNotEmpty()) {
-            Heading("Also block")
+            Heading(stringResource(R.string.home_also_block))
             for (category in categories) {
-                Toggle(category.title, category.description, on = category in enabled) { wantOn ->
+                Toggle(category.title(context), category.description(context), on = category in enabled) { wantOn ->
                     if (wantOn) {
                         if (needsUnlock) confirm = category
                         else {
@@ -138,18 +145,18 @@ fun HomeScreen(
                         FilterVpnService.send(context, FilterVpnService.ACTION_RELOAD)
                         enabled = Category.enabled(context)
                     } else {
-                        context.toast("Switching it off needs an unlock first.")
+                        context.toast(context.getString(R.string.home_category_locked_toast))
                     }
                 }
             }
             Paragraph(
-                if (needsUnlock) "Unlocking, downgrading or switching one off needs ${approvalBy(lock.mode)}."
-                else "At Light level you can switch categories off, turn protection off, or upgrade anytime.",
+                if (needsUnlock) stringResource(R.string.home_categories_locked_note, approvalBy(lock.mode))
+                else stringResource(R.string.home_categories_light_note),
             )
         } else {
             Paragraph(
-                if (needsUnlock) "Unlocking or downgrading needs ${approvalBy(lock.mode)}."
-                else "At Light level you can turn protection off or upgrade to a stricter level anytime.",
+                if (needsUnlock) stringResource(R.string.home_locked_note, approvalBy(lock.mode))
+                else stringResource(R.string.home_light_note),
             )
         }
     }
@@ -157,25 +164,25 @@ fun HomeScreen(
     confirm?.let { category ->
         AlertDialog(
             onDismissRequest = { confirm = null },
-            title = { Text("Block ${category.title}?") },
-            text = { Text("Switching it off later needs ${approvalBy(lock.mode)}.") },
+            title = { Text(stringResource(R.string.home_confirm_category_title, category.title(context))) },
+            text = { Text(stringResource(R.string.home_confirm_category_text, approvalBy(lock.mode))) },
             confirmButton = {
                 TextButton({
                     Category.set(context, category, on = true)
                     FilterVpnService.send(context, FilterVpnService.ACTION_RELOAD)
                     enabled = Category.enabled(context)
                     confirm = null
-                }) { Text("Block") }
+                }) { Text(stringResource(R.string.action_block)) }
             },
-            dismissButton = { TextButton({ confirm = null }) { Text("Cancel") } },
+            dismissButton = { TextButton({ confirm = null }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 
     if (confirmTurnOff) {
         AlertDialog(
             onDismissRequest = { confirmTurnOff = false },
-            title = { Text("Turn off protection?") },
-            text = { Text("Gambling sites won't be blocked anymore, and you can uninstall KeepTomorrow.") },
+            title = { Text(stringResource(R.string.home_turn_off_title)) },
+            text = { Text(stringResource(R.string.home_turn_off_text)) },
             confirmButton = {
                 TextButton({
                     confirmTurnOff = false
@@ -184,12 +191,12 @@ fun HomeScreen(
                             Lock.remove(context)
                             Welcome.reset(context)
                         }
-                        context.toast("Protection is off.")
+                        context.toast(context.getString(R.string.home_turn_off_done))
                         onRemoved()
                     }
-                }) { Text("Turn off") }
+                }) { Text(stringResource(R.string.action_turn_off)) }
             },
-            dismissButton = { TextButton({ confirmTurnOff = false }) { Text("Cancel") } },
+            dismissButton = { TextButton({ confirmTurnOff = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 }
@@ -198,7 +205,7 @@ fun HomeScreen(
 @Composable
 private fun PausedApps() {
     val paused = Policies.pausedApps(LocalContext.current).size
-    if (paused > 0) Paragraph("$paused gambling ${if (paused == 1) "app is" else "apps are"} paused on this phone.")
+    if (paused > 0) Paragraph(pluralStringResource(R.plurals.paused_gambling_apps, paused, paused))
 }
 
 /** The app guard's state, and a way to turn it on after the disclosure Google Play asks for. */
@@ -208,37 +215,29 @@ private fun AppGuard(lock: LockState) {
     var on by remember { mutableStateOf(Guard.isOn(context)) }
     var asking by remember { mutableStateOf(false) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { on = Guard.isOn(context) }
-    Heading("App guard")
+    Heading(stringResource(R.string.guard_heading))
     Paragraph(
-        when {
-            !on -> "Off. Turn it on to close gambling apps as soon as they open."
-            Guard.guardsOffSwitches(lock) -> "On. It closes gambling apps, and the screens that would turn KeepTomorrow off."
-            else -> "On. It closes gambling apps as soon as they open."
-        },
+        stringResource(
+            when {
+                !on -> R.string.guard_state_off
+                Guard.guardsOffSwitches(lock) -> R.string.guard_state_on_switches
+                else -> R.string.guard_state_on_apps
+            },
+        ),
     )
-    if (!on) OtherButton("Turn on the app guard") { asking = true }
+    if (!on) OtherButton(stringResource(R.string.guard_turn_on)) { asking = true }
     if (asking) {
         AlertDialog(
             onDismissRequest = { asking = false },
-            title = { Text("Turn on the app guard?") },
-            text = {
-                Text(
-                    "KeepTomorrow uses Android's Accessibility service to see which app opens. If it's a known " +
-                        "gambling app, KeepTomorrow closes it. At Standard level it also closes the screens that " +
-                        "would uninstall KeepTomorrow or turn off its VPN or the app guard, until you unlock.\n\n" +
-                        "It reads only the name of the app that opens, and the text of those few settings screens. " +
-                        "Nothing is stored or leaves your phone.\n\n" +
-                        "Some banking apps block login while an Accessibility service is on. If yours does, leave " +
-                        "the app guard off; website blocking still works without it.\n\nOn the next screen, turn on KeepTomorrow.",
-                )
-            },
+            title = { Text(stringResource(R.string.guard_dialog_title)) },
+            text = { Text(stringResource(R.string.guard_dialog_text)) },
             confirmButton = {
                 TextButton({
                     asking = false
                     context.startActivity(Guard.settings())
-                }) { Text("Agree") }
+                }) { Text(stringResource(R.string.action_agree)) }
             },
-            dismissButton = { TextButton({ asking = false }) { Text("Not now") } },
+            dismissButton = { TextButton({ asking = false }) { Text(stringResource(R.string.action_not_now)) } },
         )
     }
 }
@@ -252,19 +251,19 @@ private fun TrustedPersonEmails() {
     val (email, trusted) = remember(changes) { Alerts.status(context) } ?: return
     // They may have confirmed while the app was in the background.
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { if (trusted == Trusted.WAITING) AlertJob.soon(context) }
-    Heading("Trusted person")
+    Heading(stringResource(R.string.trusted_heading))
     Paragraph(
         when (trusted) {
-            Trusted.SENDING -> "Emailing $email to ask them to confirm…"
-            Trusted.WAITING -> "We emailed $email. Waiting for them to confirm."
-            Trusted.CONFIRMED -> "$email gets lock emails."
-            Trusted.STOPPED -> "$email doesn't get lock emails: they stopped them, or didn't confirm within 7 days."
-            Trusted.LIMITED -> "Too many confirm emails were sent today. We'll try again tomorrow."
-            Trusted.NOT_SENT -> "The email to $email couldn't be sent. We'll keep trying."
+            Trusted.SENDING -> stringResource(R.string.trusted_sending, email)
+            Trusted.WAITING -> stringResource(R.string.trusted_waiting, email)
+            Trusted.CONFIRMED -> stringResource(R.string.trusted_confirmed, email)
+            Trusted.STOPPED -> stringResource(R.string.trusted_stopped, email)
+            Trusted.LIMITED -> stringResource(R.string.trusted_limited)
+            Trusted.NOT_SENT -> stringResource(R.string.trusted_not_sent, email)
         },
     )
     if (trusted == Trusted.WAITING || trusted == Trusted.STOPPED) {
-        OtherButton("Send the confirm email again") { scope.launch { io { Alerts.resend(context) } } }
+        OtherButton(stringResource(R.string.trusted_resend)) { scope.launch { io { Alerts.resend(context) } } }
     }
 }
 
@@ -276,28 +275,28 @@ private fun ReportScreen(onDone: () -> Unit) {
     var sending by remember { mutableStateOf(false) }
     val domain = Reports.domainFrom(input)
     Page(
-        "Report a wrongly blocked site",
+        stringResource(R.string.report_title),
         onBack = onDone,
         buttons = {
-            MainButton("Send report", enabled = domain != null && !sending) {
+            MainButton(stringResource(R.string.report_send), enabled = domain != null && !sending) {
                 sending = true
                 scope.launch {
                     val sent = io { Reports.send(domain!!) }
-                    context.toast(if (sent) "Thank you. We'll check it." else "Couldn't send the report. Please try again later.")
+                    context.toast(context.getString(if (sent) R.string.report_sent else R.string.report_failed))
                     onDone()
                 }
             }
         },
     ) {
-        Paragraph("Tell us which site is blocked by mistake, and we'll fix the list for everyone.")
+        Paragraph(stringResource(R.string.report_intro))
         OutlinedTextField(
             input,
             onValueChange = { input = it },
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Site, for example example.com") },
+            label = { Text(stringResource(R.string.report_field_label)) },
             singleLine = true,
             keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Uri),
         )
-        Paragraph("Only the site's name is sent, and our server doesn't keep IP addresses.")
+        Paragraph(stringResource(R.string.report_privacy))
     }
 }

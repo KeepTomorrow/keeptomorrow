@@ -5,6 +5,7 @@ import android.content.pm.ApplicationInfo
 import android.net.VpnService
 import android.util.Log
 import app.keeptomorrow.BuildConfig
+import app.keeptomorrow.R
 import app.keeptomorrow.alerts.AlertJob
 import app.keeptomorrow.alerts.Alerts
 import app.keeptomorrow.alerts.OffTime
@@ -95,7 +96,7 @@ object Lock {
         ListUpdateJob.schedule(context)
         val problems = mutableListOf<String>()
         if (state.level.requiresDeviceOwner) {
-            if (!Policies.isOwner(context)) return listOf("Device-owner protection is not active.")
+            if (!Policies.isOwner(context)) return listOf(context.getString(R.string.problem_device_owner_inactive))
             if (BuildConfig.SUPPORTS_STRICT) AppUpdateJob.schedule(context)
             AlertJob.schedule(context)
             val maintenance = System.currentTimeMillis() < state.maintenanceUntil || isDebugBuild(context)
@@ -105,7 +106,7 @@ object Lock {
             if (VpnService.prepare(context) != null) {
                 OffTime.stopped(context)
                 ProtectionNotice.showStopped(context)
-                problems += "VPN permission is off. Allow VPN access to resume blocking."
+                problems += context.getString(R.string.problem_vpn_permission_off)
                 return problems
             }
         }
@@ -113,7 +114,7 @@ object Lock {
         runCatching { FilterVpnService.start(context) }.onFailure {
             OffTime.stopped(context)
             ProtectionNotice.showStopped(context)
-            problems += "Filter: ${it.message}"
+            problems += context.getString(R.string.problem_filter_error, it.message.orEmpty())
         }
         if (problems.isNotEmpty()) Log.w(TAG, "Rules not applied: ${problems.joinToString()}")
         return problems

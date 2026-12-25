@@ -1,5 +1,7 @@
 package app.keeptomorrow.ui
 
+import android.content.Context
+import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,39 +20,48 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.keeptomorrow.BuildConfig
+import app.keeptomorrow.R
 import app.keeptomorrow.lock.RestrictionLevel
 import kotlin.math.roundToInt
 
-private data class FeatureRow(val label: String, val light: Boolean, val standard: Boolean, val strict: Boolean)
+private data class FeatureRow(@StringRes val labelRes: Int, val light: Boolean, val standard: Boolean, val strict: Boolean)
 
 private val COMPARISON_ROWS = listOf(
-    FeatureRow("700,000+ gambling sites blocked", true, true, true),
-    FeatureRow("Extra categories (crypto, trading, skins)", true, true, true),
-    FeatureRow("No account removal or pairing", true, true, false),
-    FeatureRow("7-day wait or trusted-person PIN", false, true, true),
-    FeatureRow("Trusted-person email alerts", false, true, true),
-    FeatureRow("Blocks uninstall, Safe Mode & Private DNS", false, false, true),
-    FeatureRow("Suspends bypass apps (Tor, Opera, etc.)", false, false, true),
+    FeatureRow(R.string.level_row_sites, true, true, true),
+    FeatureRow(R.string.level_row_categories, true, true, true),
+    FeatureRow(R.string.level_row_no_accounts, true, true, false),
+    FeatureRow(R.string.level_row_unlock, false, true, true),
+    FeatureRow(R.string.level_row_alerts, false, true, true),
+    FeatureRow(R.string.level_row_strict, false, false, true),
+    FeatureRow(R.string.level_row_bypass, false, false, true),
 )
 
-fun levelTitle(level: RestrictionLevel) = when (level) {
-    RestrictionLevel.LIGHT -> "Light"
-    RestrictionLevel.STANDARD -> "Standard"
-    RestrictionLevel.STRICT -> "Strict"
+@StringRes
+fun levelTitleRes(level: RestrictionLevel) = when (level) {
+    RestrictionLevel.LIGHT -> R.string.level_light
+    RestrictionLevel.STANDARD -> R.string.level_standard
+    RestrictionLevel.STRICT -> R.string.level_strict
 }
 
-fun levelSummary(level: RestrictionLevel) = when (level) {
-    RestrictionLevel.LIGHT ->
-        "Simple local VPN filter. No account removal or pairing, and you can switch it off or uninstall anytime."
-    RestrictionLevel.STANDARD ->
-        "Local VPN filter with a 7-day wait or trusted-person PIN and optional email alerts, without device-owner setup."
-    RestrictionLevel.STRICT ->
-        "Full device-owner lock. Blocks uninstalling, Safe Mode, factory reset, Private DNS changes and bypass apps."
+@StringRes
+fun levelSummaryRes(level: RestrictionLevel) = when (level) {
+    RestrictionLevel.LIGHT -> R.string.level_light_summary
+    RestrictionLevel.STANDARD -> R.string.level_standard_summary
+    RestrictionLevel.STRICT -> R.string.level_strict_summary
 }
+
+@Composable
+fun levelTitle(level: RestrictionLevel): String = stringResource(levelTitleRes(level))
+
+fun levelTitle(context: Context, level: RestrictionLevel): String = context.getString(levelTitleRes(level))
+
+@Composable
+fun levelSummary(level: RestrictionLevel): String = stringResource(levelSummaryRes(level))
 
 /**
  * A three-stop level slider above a side-by-side plan comparison table.
@@ -107,7 +118,7 @@ fun LevelPicker(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        "Protection",
+                        stringResource(R.string.level_col_protection),
                         Modifier.weight(2.1f),
                         fontWeight = FontWeight.Bold,
                         style = MaterialTheme.typography.labelMedium,
@@ -116,11 +127,13 @@ fun LevelPicker(
                     for (level in RestrictionLevel.entries) {
                         val enabled = level in allowed
                         val active = level == selected
-                        val sub = when {
-                            level == RestrictionLevel.STRICT && !BuildConfig.SUPPORTS_STRICT -> "Direct"
-                            enabled -> "Free"
-                            else -> "Locked"
-                        }
+                        val sub = stringResource(
+                            when {
+                                level == RestrictionLevel.STRICT && !BuildConfig.SUPPORTS_STRICT -> R.string.level_sub_direct
+                                enabled -> R.string.level_sub_free
+                                else -> R.string.level_sub_locked
+                            },
+                        )
                         Column(
                             Modifier
                                 .weight(1f)
@@ -152,14 +165,14 @@ fun LevelPicker(
                         Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Text(row.label, Modifier.weight(2.1f), style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(row.labelRes), Modifier.weight(2.1f), style = MaterialTheme.typography.bodySmall)
                         val marks = listOf(row.light, row.standard, row.strict)
                         marks.forEachIndexed { i, on ->
                             val level = RestrictionLevel.entries[i]
                             val active = level == selected
                             val enabled = level in allowed
                             Text(
-                                if (on) "Yes" else "-",
+                                stringResource(if (on) R.string.label_yes else R.string.label_dash),
                                 Modifier
                                     .weight(1f)
                                     .clip(RoundedCornerShape(6.dp))
@@ -181,7 +194,7 @@ fun LevelPicker(
 
         if (!BuildConfig.SUPPORTS_STRICT) {
             Text(
-                "Strict mode uses Android device-owner permissions, which aren't available in the Google Play edition. Learn more at keeptomorrow.app.",
+                stringResource(R.string.level_play_strict_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

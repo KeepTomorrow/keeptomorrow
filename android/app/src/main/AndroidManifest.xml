@@ -104,6 +104,7 @@
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="KeepTomorrow"
+        android:localeConfig="@xml/locales_config"
         android:theme="@style/Theme.KeepTomorrow">
 
         <activity

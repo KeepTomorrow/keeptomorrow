@@ -18,7 +18,7 @@ trap 'rm -rf "$TMP"' EXIT
 
 # Downloads to a temp file first, so a broken download keeps the previous file.
 fetch() {
-  curl -fsSL "$1" -o "$TMP/download"
+  curl -fsSL --retry 4 --retry-delay 2 --retry-all-errors "$1" -o "$TMP/download"
   mv "$TMP/download" "$2"
 }
 

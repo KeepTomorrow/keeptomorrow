@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common actions and labels -->
+    <string name="action_continue">Weiter</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_agree">Zustimmen</string>
+    <string name="action_not_now">Nicht jetzt</string>
+    <string name="action_check_again">Erneut prüfen</string>
+    <string name="action_try_again">Erneut versuchen</string>
+    <string name="action_block">Blockieren</string>
+    <string name="action_turn_off">Ausschalten</string>
+    <string name="action_remove">Entfernen</string>
+    <string name="action_unlock">Entsperren</string>
+    <string name="label_yes">Ja</string>
+    <string name="label_dash">-</string>
+    <string name="label_pin">PIN</string>
+    <string name="label_pin_again">PIN wiederholen</string>
+    <string name="label_version">Version %1$s</string>
+
+    <!-- List formatting -->
+    <string name="list_pair">%1$s und %2$s</string>
+    <string name="list_last">%1$s und %2$s</string>
+    <string name="duration_join">%1$s, %2$s</string>
+
+    <!-- Durations (Dative for "in ...") -->
+    <plurals name="duration_days">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tagen</item>
+    </plurals>
+    <plurals name="duration_hours">
+        <item quantity="one">%1$d Stunde</item>
+        <item quantity="other">%1$d Stunden</item>
+    </plurals>
+    <plurals name="duration_minutes">
+        <item quantity="one">%1$d Minute</item>
+        <item quantity="other">%1$d Minuten</item>
+    </plurals>
+    <plurals name="duration_seconds">
+        <item quantity="one">%1$d Sekunde</item>
+        <item quantity="other">%1$d Sekunden</item>
+    </plurals>
+
+    <!-- Optional categories -->
+    <string name="category_crypto_title">Kryptohandel</string>
+    <string name="category_crypto_phrase">Kryptohandel</string>
+    <string name="category_crypto_desc">Börsen, Trading-Apps und Memecoin-Seiten.</string>
+    <string name="category_trading_title">Aktien-, CFD- und Forex-Handel</string>
+    <string name="category_trading_phrase">Aktien- und Forex-Handel</string>
+    <string name="category_trading_desc">Broker, CFD- und Forex-Plattformen, Prop-Trading-Challenges.</string>
+    <string name="category_skins_title">Skin-Handelsmärkte</string>
+    <string name="category_skins_phrase">Skin-Märkte</string>
+    <string name="category_skins_desc">Marktplätze für Spiel-Skins. Steam selbst bleibt erlaubt.</string>
+
+    <!-- Restriction levels -->
+    <string name="level_light">Leicht</string>
+    <string name="level_standard">Standard</string>
+    <string name="level_strict">Strikt</string>
+    <string name="level_light_summary">Einfacher lokaler VPN-Filter. Keine Kontoentfernung oder Kopplung, und du kannst ihn jederzeit ausschalten oder deinstallieren.</string>
+    <string name="level_standard_summary">Lokaler VPN-Filter mit 7-tägiger Wartezeit oder PIN einer Vertrauensperson und optionalen E-Mail-Hinweisen, ohne Gerätebesitzer-Einrichtung.</string>
+    <string name="level_strict_summary">Vollständige Gerätebesitzer-Sperre. Blockiert Deinstallation, Abgesicherten Modus, Werksreset, Private-DNS-Änderungen und Umgehungs-Apps.</string>
+    <string name="level_col_protection">Schutz</string>
+    <string name="level_sub_direct">Direkt</string>
+    <string name="level_sub_free">Gratis</string>
+    <string name="level_sub_locked">Gesperrt</string>
+    <string name="level_row_sites">Über 700.000 Glücksspielseiten blockiert</string>
+    <string name="level_row_categories">Zusatzkategorien (Krypto, Trading, Skins)</string>
+    <string name="level_row_no_accounts">Ohne Kontoentfernung oder Kopplung</string>
+    <string name="level_row_unlock">7 Tage Wartezeit oder PIN einer Vertrauensperson</string>
+    <string name="level_row_alerts">E-Mail-Hinweise an Vertrauensperson</string>
+    <string name="level_row_strict">Blockiert Deinstallation, Abgesicherten Modus &amp; Privates DNS</string>
+    <string name="level_row_bypass">Pausiert Umgehungs-Apps (Tor, Opera usw.)</string>
+    <string name="level_play_strict_note">Die Stufe Strikt nutzt Android-Gerätebesitzerrechte, die in der Google-Play-Version nicht verfügbar sind. Mehr dazu unter keeptomorrow.app.</string>
+
+    <!-- Welcome screen -->
+    <string name="welcome_intro">Ein kostenloses Selbstsperr-Tool gegen Glücksspiel. Es blockiert Glücksspielseiten auf diesem Handy in jedem Browser und jeder App.</string>
+    <string name="welcome_blocks_heading">Was blockiert wird</string>
+    <string name="welcome_blocks_gambling">Casinos, Sportwetten, Lotterien sowie Case-Opening- und Skin-Glücksspielseiten.</string>
+    <string name="welcome_blocks_extras">%1$s Wenn du möchtest, auch %2$s.</string>
+    <string name="welcome_levels_heading">Wähle deine Schutzstufe</string>
+    <string name="welcome_levels_body">Wähle Leicht für einen einfachen Filter, Standard für eine PIN oder 7-tägige Wartezeit ohne Kontoentfernung oder Strikt für eine vollständige Gerätebesitzer-Sperre.</string>
+    <string name="welcome_levels_free">Jede Stufe ist kostenlos. Du kannst jederzeit auf eine strengere Stufe wechseln; zum Herabstufen ist deine Entsperrung nötig.</string>
+    <string name="welcome_private_heading">Privat</string>
+    <string name="welcome_private_body">Der Filter läuft lokal auf diesem Handy. Was du aufrufst, wird niemals an uns gesendet.</string>
+    <string name="welcome_agree">Dies ist mein eigenes Handy, und ich verstehe, wie KeepTomorrow funktioniert.</string>
+
+    <!-- Level chooser and upgrades -->
+    <string name="choose_level_title">Schutzstufe wählen</string>
+    <string name="upgrade_level_title">Schutzstufe erhöhen</string>
+    <string name="choose_level_continue">Weiter mit %1$s</string>
+    <string name="choose_level_intro">Schiebe den Regler oder tippe auf eine Spalte, um die Stufen zu vergleichen. Jede Stufe ist kostenlos. Du kannst später jederzeit erhöhen; zum Herabstufen ist eine Entsperrung nötig.</string>
+    <string name="upgrade_level_intro">Du kannst sofort auf eine strengere Stufe wechseln. Ein späteres Herabstufen erfordert eine Entsperrung.</string>
+    <string name="toast_upgraded_strict">Auf Strikt erhöht.</string>
+
+    <!-- Lock setup -->
+    <string name="setup_mode_title">Wer kann entsperren?</string>
+    <string name="setup_mode_trusted_title">Eine Vertrauensperson</string>
+    <string name="setup_mode_trusted_desc">Jemand, dem du vertraust, wählt eine PIN und nur diese Person kann entsperren. Wenn du sie nicht erreichst, kannst du trotzdem eine Entsperrung anfordern, die sich nach %1$d Tagen öffnet.</string>
+    <string name="setup_mode_waiting_title">Eine Wartezeit</string>
+    <string name="setup_mode_waiting_desc">Niemand sonst wird eingebunden. Du kannst jederzeit eine Entsperrung anfordern, und sie öffnet sich nach %1$d Tagen.</string>
+
+    <string name="setup_pin_title">Gib das Handy deiner Vertrauensperson</string>
+    <string name="setup_pin_save">PIN speichern</string>
+    <string name="setup_pin_desc">Bitte wähle eine PIN mit mindestens %1$d Ziffern und gib sie zweimal ein. Behalte sie für dich.</string>
+    <string name="setup_pin_too_short">Mindestens %1$d Ziffern.</string>
+    <string name="setup_pin_mismatch">Die PINs stimmen nicht überein.</string>
+
+    <string name="setup_email_title">Vertrauensperson per E-Mail informieren?</string>
+    <string name="setup_email_skip">Niemanden per E-Mail informieren</string>
+    <string name="setup_email_intro">Wenn du möchtest, schreibt KeepTomorrow ihr eine E-Mail, wenn du ohne ihre PIN eine Entsperrung anforderst, wenn die Sperre entfernt wird, wenn sich dieses Handy nicht mehr meldet oder wenn der Schutz länger als etwa 6 Stunden aus war. Niemals darüber, welche Seiten du besuchst.</string>
+    <string name="setup_email_label">Ihre E-Mail-Adresse</string>
+    <string name="setup_email_invalid">Das ist keine gültige E-Mail-Adresse.</string>
+    <string name="setup_name_label">Dein Vorname (optional)</string>
+    <string name="setup_name_hint">Wird in E-Mails angezeigt, damit sie weiß, um wen es geht.</string>
+    <string name="setup_name_invalid">Nur Buchstaben, Leerzeichen, Bindestriche und Apostrophe, bis zu 40 Zeichen.</string>
+    <string name="setup_email_consent">Ich stimme zu, dass dieses Handy die E-Mail-Adresse meiner Vertrauensperson, meinen Vornamen (falls angegeben), den Sperrstatus und eine tägliche Rückmeldung mit der Dauer eventueller Schutzpausen an den Server von KeepTomorrow sendet, der ihr schreibt, wenn eine Entsperrung angefordert wird, die Sperre entfernt wird, Rückmeldungen ausbleiben oder der Schutz stundenlang aus war. Daraus ergibt sich für KeepTomorrow, dass ich ein Selbstsperr-Tool nutze.</string>
+    <string name="setup_email_withdraw">Um diese Zustimmung später zu widerrufen, ändere die Entsperr-Option oder entferne die Sperre. Mehr unter keeptomorrow.app/de/privacy.</string>
+
+    <string name="setup_categories_title">Mehr blockieren?</string>
+    <string name="setup_categories_intro">Glücksspiel ist immer blockiert. Diese Kategorien sind optional. Du kannst sie später jederzeit einschalten.</string>
+    <string name="setup_categories_locked_note">Sobald gesperrt, erfordert das Ausschalten %1$s.</string>
+    <string name="setup_categories_light_note">Auf Stufe Leicht kannst du sie jederzeit ein- oder ausschalten.</string>
+
+    <string name="setup_confirm_title_lock">Bereit zum Sperren</string>
+    <string name="setup_confirm_title_light">Bereit zum Schützen</string>
+    <string name="setup_confirm_action_light">Schutzstufe Leicht einschalten</string>
+    <string name="setup_confirm_action_upgrade">Auf %1$s erhöhen</string>
+    <string name="setup_confirm_action_lock">Jetzt sperren</string>
+    <string name="setup_confirm_done_locked">Gesperrt.</string>
+    <string name="setup_confirm_done_light">Schutzstufe Leicht ist aktiv.</string>
+    <string name="setup_confirm_vpn_needed">Erlaube die VPN-Berechtigung, damit KeepTomorrow Glücksspielseiten blockieren kann.</string>
+    <string name="setup_confirm_bullet_level">Schutzstufe: %1$s (Kostenlos).</string>
+    <string name="setup_confirm_bullet_gambling">Glücksspielseiten werden auf diesem Handy blockiert.</string>
+    <string name="setup_confirm_bullet_extras">Zusätzlich blockiert: %1$s.</string>
+    <string name="setup_confirm_bullet_light">Ohne Gerätebesitzer-Einrichtung. Du kannst den Schutz jederzeit ausschalten oder die App deinstallieren.</string>
+    <string name="setup_confirm_bullet_standard">Ohne Gerätebesitzer-Einrichtung. Änderungen in der App erfordern deine Entsperrung, und du kannst jederzeit auf Strikt erhöhen.</string>
+    <string name="setup_confirm_bullet_strict">KeepTomorrow kann nicht deinstalliert oder gestoppt werden. Abgesicherter Modus, Werksreset, andere VPNs und Privates DNS sind blockiert.</string>
+    <string name="setup_confirm_bullet_unlock">Zum Entsperren, Herabstufen oder Entfernen der Sperre brauchst du %1$s.</string>
+    <string name="setup_confirm_bullet_emails_on">%1$s erhält Sperr-E-Mails, sobald sie zugestimmt hat.</string>
+    <string name="setup_confirm_bullet_emails_off">Niemand erhält Sperr-E-Mails.</string>
+
+    <string name="approval_trusted">die PIN deiner Vertrauensperson oder eine %1$d-tägige Wartezeit, falls du sie nicht erreichst</string>
+    <string name="approval_waiting">eine %1$d-tägige Wartezeit nach deiner Anfrage</string>
+
+    <!-- Home screen -->
+    <string name="home_title_problems">Nicht vollständig geschützt</string>
+    <string name="home_title_starting">Schutz wird gestartet…</string>
+    <string name="home_title_protected">Geschützt</string>
+    <string name="home_allow_vpn">VPN-Zugriff erlauben</string>
+    <string name="home_upgrade_level">Schutzstufe erhöhen</string>
+    <string name="home_turn_off">Schutz ausschalten</string>
+    <string name="home_upgrade_strict">Auf Strikt erhöhen</string>
+    <string name="home_unlock_options">Entsperr-Optionen</string>
+    <string name="home_report_site">Fälschlich blockierte Seite melden</string>
+    <string name="home_status_filtering">Glücksspielseiten werden auf diesem Handy blockiert. Schutzstufe: %1$s.</string>
+    <string name="home_status_starting">Schutzstufe: %1$s. Wenn der Schutz nicht innerhalb einer Minute startet, starte dein Handy neu.</string>
+    <string name="home_play_strict_note">Die Stufe Strikt (Gerätebesitzer) ist in der Google-Play-Version nicht verfügbar. Mehr unter keeptomorrow.app.</string>
+    <string name="home_problems_heading">Ein Teil des Schutzes fehlt:</string>
+    <string name="home_proxy_warning">Für dieses Netzwerk ist ein Proxy eingestellt. KeepTomorrow blockiert ihn, weil er den Filter umgehen könnte.</string>
+    <string name="home_private_dns_warning">Privates DNS (%1$s) ist in den Android-Einstellungen aktiviert. Das kann Seiten blockieren oder den Filter umgehen. Stelle Privates DNS auf Automatisch oder Aus.</string>
+    <string name="home_also_block">Zusätzlich blockieren</string>
+    <string name="home_category_locked_toast">Zum Ausschalten ist zuerst eine Entsperrung nötig.</string>
+    <string name="home_categories_locked_note">Entsperren, Herabstufen oder Ausschalten erfordert %1$s.</string>
+    <string name="home_categories_light_note">Auf Stufe Leicht kannst du Kategorien ausschalten, den Schutz beenden oder jederzeit erhöhen.</string>
+    <string name="home_locked_note">Entsperren oder Herabstufen erfordert %1$s.</string>
+    <string name="home_light_note">Auf Stufe Leicht kannst du den Schutz jederzeit ausschalten oder auf eine strengere Stufe wechseln.</string>
+    <string name="home_confirm_category_title">%1$s blockieren?</string>
+    <string name="home_confirm_category_text">Späteres Ausschalten erfordert %1$s.</string>
+    <string name="home_turn_off_title">Schutz ausschalten?</string>
+    <string name="home_turn_off_text">Glücksspielseiten werden nicht mehr blockiert, und du kannst KeepTomorrow deinstallieren.</string>
+    <string name="home_turn_off_done">Der Schutz ist aus.</string>
+
+    <plurals name="paused_gambling_apps">
+        <item quantity="one">%1$d Glücksspiel-App ist auf diesem Handy pausiert.</item>
+        <item quantity="other">%1$d Glücksspiel-Apps sind auf diesem Handy pausiert.</item>
+    </plurals>
+
+    <!-- App guard (Play edition) -->
+    <string name="guard_heading">App-Schutz</string>
+    <string name="guard_state_off">Aus. Schalte ihn ein, um Glücksspiel-Apps sofort beim Öffnen zu schließen.</string>
+    <string name="guard_state_on_switches">Ein. Schließt Glücksspiel-Apps sowie die Bildschirme, die KeepTomorrow abschalten würden.</string>
+    <string name="guard_state_on_apps">Ein. Schließt Glücksspiel-Apps sofort beim Öffnen.</string>
+    <string name="guard_turn_on">App-Schutz einschalten</string>
+    <string name="guard_dialog_title">App-Schutz einschalten?</string>
+    <string name="guard_dialog_text">KeepTomorrow nutzt die Android-Bedienungshilfen, um zu erkennen, welche App geöffnet wird. Handelt es sich um eine bekannte Glücksspiel-App, schließt KeepTomorrow sie. Auf Stufe Standard schließt es außerdem die Bildschirme zum Deinstallieren von KeepTomorrow oder zum Abschalten des VPNs oder des App-Schutzes, bis du entsperrst.\n\nEs werden nur der Name der geöffneten App und der Text dieser wenigen Einstellungsbildschirme gelesen. Nichts wird gespeichert oder von deinem Handy gesendet.\n\nEinige Banking-Apps blockieren die Anmeldung, solange eine Bedienungshilfe aktiv ist. Wenn das bei deiner Bank zutrifft, lass den App-Schutz aus; die Webseiten-Blockierung funktioniert auch ohne ihn.\n\nSchalte auf dem nächsten Bildschirm KeepTomorrow ein.</string>
+
+    <!-- Trusted person email status -->
+    <string name="trusted_heading">Vertrauensperson</string>
+    <string name="trusted_sending">E-Mail zur Bestätigung an %1$s wird gesendet…</string>
+    <string name="trusted_waiting">Wir haben %1$s geschrieben und warten auf die Bestätigung.</string>
+    <string name="trusted_confirmed">%1$s erhält Sperr-E-Mails.</string>
+    <string name="trusted_stopped">%1$s erhält keine Sperr-E-Mails: Sie wurden gestoppt oder nicht innerhalb von 7 Tagen bestätigt.</string>
+    <string name="trusted_limited">Heute wurden zu viele Bestätigungs-E-Mails gesendet. Wir versuchen es morgen erneut.</string>
+    <string name="trusted_not_sent">Die E-Mail an %1$s konnte nicht gesendet werden. Wir versuchen es weiter.</string>
+    <string name="trusted_resend">Bestätigungs-E-Mail erneut senden</string>
+
+    <!-- Report wrongly blocked site -->
+    <string name="report_title">Fälschlich blockierte Seite melden</string>
+    <string name="report_send">Meldung senden</string>
+    <string name="report_sent">Danke. Wir prüfen das.</string>
+    <string name="report_failed">Meldung konnte nicht gesendet werden. Bitte versuche es später erneut.</string>
+    <string name="report_intro">Sag uns, welche Seite versehentlich blockiert wird, damit wir die Liste für alle korrigieren können.</string>
+    <string name="report_field_label">Seite, zum Beispiel example.com</string>
+    <string name="report_privacy">Es wird nur der Domainname gesendet, und unser Server speichert keine IP-Adressen.</string>
+
+    <!-- Unlock screen -->
+    <string name="unlock_title">Entsperren</string>
+    <string name="unlock_lapsed">Deine Entsperrung wurde nicht innerhalb von %1$d Tagen genutzt und ist abgelaufen.</string>
+    <string name="unlock_cant_reach">Vertrauensperson nicht erreichbar?</string>
+    <string name="unlock_wrong_pin">Falsche PIN.</string>
+    <string name="unlock_try_later">Zu viele falsche Versuche. Versuche es in %1$s erneut.</string>
+    <string name="unlock_wait_intro">Fordere eine Entsperrung an. Sie öffnet sich in %1$d Tagen und bleibt dann %2$d Tage lang offen.</string>
+    <string name="unlock_request">Entsperrung anfordern</string>
+    <string name="unlock_pending">Du hast eine Entsperrung angefordert. Sie öffnet sich in %1$s, am %2$s.</string>
+    <string name="unlock_cancel_request">Anfrage abbrechen</string>
+
+    <string name="unlocked_title">Entsperrt</string>
+    <string name="unlocked_intro">Wähle eine Aktion. Danach sperrt KeepTomorrow wieder.</string>
+    <string name="unlocked_maintenance">Entwickleroptionen für 1 Stunde erlauben</string>
+    <string name="unlocked_maintenance_done">Entwickleroptionen sind für 1 Stunde erlaubt.</string>
+    <string name="unlocked_clear_categories">Zusatzkategorien ausschalten</string>
+    <string name="unlocked_clear_categories_done">Zusatzkategorien sind aus.</string>
+    <string name="unlocked_change_level">Schutzstufe ändern</string>
+    <string name="unlocked_change_mode">Entsperr-Option ändern</string>
+    <string name="unlocked_remove">Sperre entfernen</string>
+    <string name="unlocked_downgrade_action">Zu %1$s wechseln</string>
+    <string name="unlocked_downgrade_done">Zu %1$s gewechselt.</string>
+    <string name="unlocked_downgrade_intro">Wähle eine leichtere Stufe. Nach dieser Änderung sperrt KeepTomorrow wieder (oder wechselt in den Filtermodus Leicht).</string>
+    <string name="unlocked_remove_title">Sperre entfernen?</string>
+    <string name="unlocked_remove_text">Glücksspielseiten werden nicht mehr blockiert, und KeepTomorrow kann deinstalliert werden.</string>
+    <string name="unlocked_remove_done">Die Sperre wurde entfernt. Du kannst KeepTomorrow jetzt deinstallieren.</string>
+    <string name="unlocked_remove_keep_online">Lass KeepTomorrow installiert, bis wieder Internet besteht, damit deine Vertrauensperson benachrichtigt wird.</string>
+
+    <!-- Strict phone setup -->
+    <string name="phone_setup_needs_pc_title">Dieses Handy braucht einen Computer</string>
+    <string name="phone_setup_needs_pc_body">Die Einrichtung ohne Computer erfordert Android 11 oder neuer. Dieses Handy hat eine ältere Version.</string>
+    <string name="phone_setup_wifi_title">Mit WLAN verbinden</string>
+    <string name="phone_setup_wifi_action">WLAN-Einstellungen öffnen</string>
+    <string name="phone_setup_wifi_body">Die Einrichtung nutzt eine Android-Funktion, die nur im WLAN funktioniert. Jedes Netzwerk reicht aus, auch ohne Internet.</string>
+    <string name="phone_setup_dev_title">Entwickleroptionen einschalten</string>
+    <string name="phone_setup_dev_action">Telefoninfo öffnen</string>
+    <string name="phone_setup_dev_body">KeepTomorrow benötigt eine versteckte Android-Einstellung, um sich selbst zu schützen.</string>
+    <string name="phone_setup_dev_step1">Tippe auf \"Telefoninfo öffnen\".</string>
+    <string name="phone_setup_dev_step2">Tippe 7-mal auf \"Build-Nummer\". Auf Samsung tippe zuerst auf \"Softwareinformationen\".</string>
+    <string name="phone_setup_dev_step3">Gib bei Aufforderung deine Displaysperre ein und kehre dann hierher zurück.</string>
+    <string name="phone_setup_wireless_title">Kabelloses Debugging einschalten</string>
+    <string name="phone_setup_wireless_action">Entwickleroptionen öffnen</string>
+    <string name="phone_setup_wireless_step1">Tippe auf \"Entwickleroptionen öffnen\".</string>
+    <string name="phone_setup_wireless_step2">Suche \"Kabelloses Debugging\" und schalte es ein.</string>
+    <string name="phone_setup_wireless_step3">Tippe bei diesem Netzwerk auf \"Zulassen\" und kehre dann hierher zurück.</string>
+    <string name="phone_setup_wireless_body">KeepTomorrow nutzt dies einmalig, um die nötigen Rechte einzurichten. Sobald die Sperre aktiv ist, wird es wieder ausgeschaltet.</string>
+    <string name="phone_setup_pair_title">Mit Code koppeln</string>
+    <string name="phone_setup_pair_step1">Öffne \"Kabelloses Debugging\" und tippe auf \"Gerät über Kopplungscode koppeln\".</string>
+    <string name="phone_setup_pair_step2">Ziehe die Benachrichtigungen herunter und tippe bei KeepTomorrow auf \"Kopplungscode eingeben\".</string>
+    <string name="phone_setup_pair_step3">Gib den 6-stelligen Code ein. Lass den Code auf dem Bildschirm, bis KeepTomorrow \"Gekoppelt\" anzeigt.</string>
+    <string name="phone_setup_accounts_title">Konten vorübergehend entfernen</string>
+    <string name="phone_setup_accounts_action">Konten öffnen</string>
+    <string name="phone_setup_accounts_body">Android erlaubt diese Einrichtung nur, solange keine Konten oder weitere Nutzer auf dem Handy sind. Bitte entferne diese:</string>
+    <string name="phone_setup_accounts_reassure">Deine Daten bleiben in jedem Konto erhalten. Direkt nach der Einrichtung kannst du dich wieder anmelden.</string>
+    <string name="phone_setup_failed_title">Das hat nicht geklappt</string>
+    <string name="phone_setup_working_title">Wird eingerichtet</string>
+    <string name="phone_setup_working_default">Einen Moment…</string>
+    <string name="phone_setup_working_pairing">Wird gekoppelt…</string>
+    <string name="phone_setup_working_connecting">Verbindung wird hergestellt…</string>
+    <string name="phone_setup_working_setting_up">Wird eingerichtet…</string>
+    <string name="phone_setup_err_code_format">Der Kopplungscode hat 6 Ziffern. Bitte gib ihn erneut ein.</string>
+    <string name="phone_setup_err_no_pairing_screen">Der Kopplungsbildschirm wurde nicht gefunden. Öffne ihn erneut und gib den neuen Code ein.</string>
+    <string name="phone_setup_err_pairing_failed">Die Kopplung hat nicht geklappt. Prüfe den Code und versuche es erneut.</string>
+    <string name="phone_setup_err_wireless_unresponsive">Kabelloses Debugging antwortet nicht. Schalte es aus und wieder ein.</string>
+    <string name="phone_setup_err_refused">Android hat die Einrichtung abgelehnt.</string>
+
+    <string name="notifications_title">Benachrichtigungen erlauben</string>
+    <string name="notifications_body1">Während der Einrichtung gibst du einen Code in einer Benachrichtigung von KeepTomorrow ein.</string>
+    <string name="notifications_body2">Später zeigt eine Benachrichtigung, dass das Handy geschützt ist.</string>
+
+    <!-- Notifications and protection warnings -->
+    <string name="channel_protection">Schutz</string>
+    <string name="channel_protection_alerts">Schutzwarnungen</string>
+    <string name="channel_setup">Einrichtung</string>
+    <string name="notice_on_title">KeepTomorrow ist aktiv</string>
+    <string name="notice_on_text">Glücksspielseiten werden auf diesem Handy blockiert.</string>
+    <string name="notice_off_title">KeepTomorrow-Schutz ist aus</string>
+    <string name="notice_off_text">Tippe, um die Glücksspiel-Blockierung fortzusetzen.</string>
+    <string name="notice_pair_action">Kopplungscode eingeben</string>
+    <string name="notice_pair_input_label">6-stelliger Code</string>
+    <string name="notice_pair_title">Kopplungscode eingeben</string>
+    <string name="notice_pair_text">Tippe unter Kabelloses Debugging auf \"Gerät über Kopplungscode koppeln\" und gib den Code hier ein.</string>
+    <string name="notice_paired_title">Gekoppelt</string>
+    <string name="notice_paired_text">Tippe, um in KeepTomorrow fortzufahren.</string>
+
+    <string name="problem_device_owner_inactive">Der Gerätebesitzer-Schutz ist nicht aktiv.</string>
+    <string name="problem_vpn_permission_off">Die VPN-Berechtigung ist aus. Erlaube den VPN-Zugriff, um weiter zu blockieren.</string>
+    <string name="problem_filter_error">Filter: %1$s</string>
+</resources>

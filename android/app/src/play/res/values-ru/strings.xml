@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Закрывает игорные приложения</string>
+    <string name="guard_description">KeepTomorrow видит, какое приложение открывается. Если это известное игорное приложение, KeepTomorrow закрывает его. На Стандартном уровне он также закрывает экраны, которые могли бы удалить KeepTomorrow или отключить его VPN или эту службу, пока вы не разблокируете доступ. Ничего не сохраняется и не покидает телефон.</string>
+</resources>

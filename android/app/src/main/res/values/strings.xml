@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common actions and labels -->
+    <string name="action_continue">Continue</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_agree">Agree</string>
+    <string name="action_not_now">Not now</string>
+    <string name="action_check_again">Check again</string>
+    <string name="action_try_again">Try again</string>
+    <string name="action_block">Block</string>
+    <string name="action_turn_off">Turn off</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_unlock">Unlock</string>
+    <string name="label_yes">Yes</string>
+    <string name="label_dash">-</string>
+    <string name="label_pin">PIN</string>
+    <string name="label_pin_again">PIN again</string>
+    <string name="label_version">Version %1$s</string>
+
+    <!-- List formatting -->
+    <string name="list_pair">%1$s and %2$s</string>
+    <string name="list_last">%1$s, and %2$s</string>
+    <string name="duration_join">%1$s, %2$s</string>
+
+    <!-- Durations (plurals) -->
+    <plurals name="duration_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="duration_hours">
+        <item quantity="one">%1$d hour</item>
+        <item quantity="other">%1$d hours</item>
+    </plurals>
+    <plurals name="duration_minutes">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+    <plurals name="duration_seconds">
+        <item quantity="one">%1$d second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
+
+    <!-- Optional categories -->
+    <string name="category_crypto_title">Crypto trading</string>
+    <string name="category_crypto_phrase">crypto trading</string>
+    <string name="category_crypto_desc">Exchanges, trading apps and memecoin sites.</string>
+    <string name="category_trading_title">Stock, CFD and forex trading</string>
+    <string name="category_trading_phrase">stock and forex trading</string>
+    <string name="category_trading_desc">Brokers, CFD and forex platforms, prop-trading challenges.</string>
+    <string name="category_skins_title">Skin trading markets</string>
+    <string name="category_skins_phrase">skin markets</string>
+    <string name="category_skins_desc">Marketplaces for game skins. Steam itself stays allowed.</string>
+
+    <!-- Restriction levels -->
+    <string name="level_light">Light</string>
+    <string name="level_standard">Standard</string>
+    <string name="level_strict">Strict</string>
+    <string name="level_light_summary">Simple local VPN filter. No account removal or pairing, and you can switch it off or uninstall anytime.</string>
+    <string name="level_standard_summary">Local VPN filter with a 7-day wait or trusted-person PIN and optional email alerts, without device-owner setup.</string>
+    <string name="level_strict_summary">Full device-owner lock. Blocks uninstalling, Safe Mode, factory reset, Private DNS changes and bypass apps.</string>
+    <string name="level_col_protection">Protection</string>
+    <string name="level_sub_direct">Direct</string>
+    <string name="level_sub_free">Free</string>
+    <string name="level_sub_locked">Locked</string>
+    <string name="level_row_sites">700,000+ gambling sites blocked</string>
+    <string name="level_row_categories">Extra categories (crypto, trading, skins)</string>
+    <string name="level_row_no_accounts">No account removal or pairing</string>
+    <string name="level_row_unlock">7-day wait or trusted-person PIN</string>
+    <string name="level_row_alerts">Trusted-person email alerts</string>
+    <string name="level_row_strict">Blocks uninstall, Safe Mode &amp; Private DNS</string>
+    <string name="level_row_bypass">Suspends bypass apps (Tor, Opera, etc.)</string>
+    <string name="level_play_strict_note">Strict mode uses Android device-owner permissions, which aren\'t available in the Google Play edition. Learn more at keeptomorrow.app.</string>
+
+    <!-- Welcome screen -->
+    <string name="welcome_intro">A free self-exclusion tool for gambling. It blocks gambling sites on this phone, in every browser and app.</string>
+    <string name="welcome_blocks_heading">What it blocks</string>
+    <string name="welcome_blocks_gambling">Casinos, betting, lotteries, and case-opening and skin-gambling sites.</string>
+    <string name="welcome_blocks_extras">%1$s If you like, also %2$s.</string>
+    <string name="welcome_levels_heading">Choose your level of restriction</string>
+    <string name="welcome_levels_body">Pick Light for a simple filter, Standard for a PIN or 7-day wait without removing accounts, or Strict for a full device-owner lock.</string>
+    <string name="welcome_levels_free">Every level is free. You can upgrade to a stricter level anytime; downgrading requires your unlock.</string>
+    <string name="welcome_private_heading">Private</string>
+    <string name="welcome_private_body">The filter runs on this phone. What you look up is never sent to us.</string>
+    <string name="welcome_agree">This is my own phone, and I understand how KeepTomorrow works.</string>
+
+    <!-- Level chooser and upgrades -->
+    <string name="choose_level_title">Choose your restriction level</string>
+    <string name="upgrade_level_title">Upgrade restriction level</string>
+    <string name="choose_level_continue">Continue with %1$s</string>
+    <string name="choose_level_intro">Slide or tap a column to compare levels. Every level is free. You can always upgrade later; downgrading requires an unlock.</string>
+    <string name="upgrade_level_intro">You can always move to a stricter level right away. Downgrading later requires an unlock.</string>
+    <string name="toast_upgraded_strict">Upgraded to Strict.</string>
+
+    <!-- Lock setup -->
+    <string name="setup_mode_title">Who can unlock it?</string>
+    <string name="setup_mode_trusted_title">A trusted person</string>
+    <string name="setup_mode_trusted_desc">Someone you trust chooses a PIN, and only they can unlock it. If you can\'t reach them, you can still ask for an unlock, which opens after %1$d days.</string>
+    <string name="setup_mode_waiting_title">A waiting period</string>
+    <string name="setup_mode_waiting_desc">No one else is involved. You can ask for an unlock at any time, and it opens after %1$d days.</string>
+
+    <string name="setup_pin_title">Hand the phone to your trusted person</string>
+    <string name="setup_pin_save">Save PIN</string>
+    <string name="setup_pin_desc">Please choose a PIN of at least %1$d digits and type it twice. Keep it to yourself.</string>
+    <string name="setup_pin_too_short">At least %1$d digits.</string>
+    <string name="setup_pin_mismatch">The PINs don\'t match.</string>
+
+    <string name="setup_email_title">Email your trusted person?</string>
+    <string name="setup_email_skip">Don\'t email anyone</string>
+    <string name="setup_email_intro">If you like, KeepTomorrow emails them when you ask for an unlock without their PIN, when the lock is removed, when this phone stops checking in, or when protection was off for more than about 6 hours. Never about what you browse.</string>
+    <string name="setup_email_label">Their email address</string>
+    <string name="setup_email_invalid">That isn\'t an email address.</string>
+    <string name="setup_name_label">Your first name (optional)</string>
+    <string name="setup_name_hint">Shown in emails so they know who it\'s about.</string>
+    <string name="setup_name_invalid">Only letters, spaces, hyphens and apostrophes, up to 40.</string>
+    <string name="setup_email_consent">I agree that this phone sends my trusted person\'s email address, my first name if I gave one, its lock state and a daily check-in with how long protection was off to KeepTomorrow\'s server, which emails them when an unlock is requested, the lock is removed, check-ins stop or protection was off for hours. This shows KeepTomorrow that I use a self-exclusion tool.</string>
+    <string name="setup_email_withdraw">To withdraw it later, change who can unlock it or remove the lock. More at keeptomorrow.app/privacy.</string>
+
+    <string name="setup_categories_title">Block more?</string>
+    <string name="setup_categories_intro">Gambling is always blocked. These are optional. You can switch them on later at any time.</string>
+    <string name="setup_categories_locked_note">Once locked, switching one off needs %1$s.</string>
+    <string name="setup_categories_light_note">At Light level, you can switch these on or off anytime.</string>
+
+    <string name="setup_confirm_title_lock">Ready to lock</string>
+    <string name="setup_confirm_title_light">Ready to protect</string>
+    <string name="setup_confirm_action_light">Turn on Light protection</string>
+    <string name="setup_confirm_action_upgrade">Upgrade to %1$s</string>
+    <string name="setup_confirm_action_lock">Lock now</string>
+    <string name="setup_confirm_done_locked">Locked.</string>
+    <string name="setup_confirm_done_light">Light protection is on.</string>
+    <string name="setup_confirm_vpn_needed">Allow VPN permission so KeepTomorrow can block gambling sites.</string>
+    <string name="setup_confirm_bullet_level">Restriction level: %1$s (Free).</string>
+    <string name="setup_confirm_bullet_gambling">Gambling sites are blocked on this phone.</string>
+    <string name="setup_confirm_bullet_extras">Also blocked: %1$s.</string>
+    <string name="setup_confirm_bullet_light">No device-owner setup. You can switch protection off or uninstall anytime.</string>
+    <string name="setup_confirm_bullet_standard">No device-owner setup. In-app changes require your unlock, and you can upgrade to Strict anytime.</string>
+    <string name="setup_confirm_bullet_strict">KeepTomorrow can\'t be uninstalled or stopped. Safe mode, factory reset, other VPNs and Private DNS are blocked.</string>
+    <string name="setup_confirm_bullet_unlock">To unlock, downgrade or remove the lock you need %1$s.</string>
+    <string name="setup_confirm_bullet_emails_on">%1$s gets lock emails once they confirm.</string>
+    <string name="setup_confirm_bullet_emails_off">No one gets lock emails.</string>
+
+    <string name="approval_trusted">your trusted person\'s PIN, or a %1$d-day wait if you can\'t reach them</string>
+    <string name="approval_waiting">a %1$d-day wait after you ask</string>
+
+    <!-- Home screen -->
+    <string name="home_title_problems">Not fully protected</string>
+    <string name="home_title_starting">Starting protection…</string>
+    <string name="home_title_protected">Protected</string>
+    <string name="home_allow_vpn">Allow VPN access</string>
+    <string name="home_upgrade_level">Upgrade restriction level</string>
+    <string name="home_turn_off">Turn off protection</string>
+    <string name="home_upgrade_strict">Upgrade to Strict</string>
+    <string name="home_unlock_options">Unlock options</string>
+    <string name="home_report_site">Report a wrongly blocked site</string>
+    <string name="home_status_filtering">Gambling sites are blocked on this phone. Restriction level: %1$s.</string>
+    <string name="home_status_starting">Restriction level: %1$s. If protection doesn\'t start within a minute, restart your phone.</string>
+    <string name="home_play_strict_note">Strict (device-owner) mode isn\'t available in the Google Play edition. Learn more at keeptomorrow.app.</string>
+    <string name="home_problems_heading">Some protection is missing:</string>
+    <string name="home_proxy_warning">A proxy is set for this network. KeepTomorrow blocks it, because it could skip the filter.</string>
+    <string name="home_private_dns_warning">Private DNS (%1$s) is turned on in Android Settings. That can stop sites from loading or skip the filter. Set Private DNS to Automatic or Off.</string>
+    <string name="home_also_block">Also block</string>
+    <string name="home_category_locked_toast">Switching it off needs an unlock first.</string>
+    <string name="home_categories_locked_note">Unlocking, downgrading or switching one off needs %1$s.</string>
+    <string name="home_categories_light_note">At Light level you can switch categories off, turn protection off, or upgrade anytime.</string>
+    <string name="home_locked_note">Unlocking or downgrading needs %1$s.</string>
+    <string name="home_light_note">At Light level you can turn protection off or upgrade to a stricter level anytime.</string>
+    <string name="home_confirm_category_title">Block %1$s?</string>
+    <string name="home_confirm_category_text">Switching it off later needs %1$s.</string>
+    <string name="home_turn_off_title">Turn off protection?</string>
+    <string name="home_turn_off_text">Gambling sites won\'t be blocked anymore, and you can uninstall KeepTomorrow.</string>
+    <string name="home_turn_off_done">Protection is off.</string>
+
+    <plurals name="paused_gambling_apps">
+        <item quantity="one">%1$d gambling app is paused on this phone.</item>
+        <item quantity="other">%1$d gambling apps are paused on this phone.</item>
+    </plurals>
+
+    <!-- App guard (Play edition) -->
+    <string name="guard_heading">App guard</string>
+    <string name="guard_state_off">Off. Turn it on to close gambling apps as soon as they open.</string>
+    <string name="guard_state_on_switches">On. It closes gambling apps, and the screens that would turn KeepTomorrow off.</string>
+    <string name="guard_state_on_apps">On. It closes gambling apps as soon as they open.</string>
+    <string name="guard_turn_on">Turn on the app guard</string>
+    <string name="guard_dialog_title">Turn on the app guard?</string>
+    <string name="guard_dialog_text">KeepTomorrow uses Android\'s Accessibility service to see which app opens. If it\'s a known gambling app, KeepTomorrow closes it. At Standard level it also closes the screens that would uninstall KeepTomorrow or turn off its VPN or the app guard, until you unlock.\n\nIt reads only the name of the app that opens, and the text of those few settings screens. Nothing is stored or leaves your phone.\n\nSome banking apps block login while an Accessibility service is on. If yours does, leave the app guard off; website blocking still works without it.\n\nOn the next screen, turn on KeepTomorrow.</string>
+
+    <!-- Trusted person email status -->
+    <string name="trusted_heading">Trusted person</string>
+    <string name="trusted_sending">Emailing %1$s to ask them to confirm…</string>
+    <string name="trusted_waiting">We emailed %1$s. Waiting for them to confirm.</string>
+    <string name="trusted_confirmed">%1$s gets lock emails.</string>
+    <string name="trusted_stopped">%1$s doesn\'t get lock emails: they stopped them, or didn\'t confirm within 7 days.</string>
+    <string name="trusted_limited">Too many confirm emails were sent today. We\'ll try again tomorrow.</string>
+    <string name="trusted_not_sent">The email to %1$s couldn\'t be sent. We\'ll keep trying.</string>
+    <string name="trusted_resend">Send the confirm email again</string>
+
+    <!-- Report wrongly blocked site -->
+    <string name="report_title">Report a wrongly blocked site</string>
+    <string name="report_send">Send report</string>
+    <string name="report_sent">Thank you. We\'ll check it.</string>
+    <string name="report_failed">Couldn\'t send the report. Please try again later.</string>
+    <string name="report_intro">Tell us which site is blocked by mistake, and we\'ll fix the list for everyone.</string>
+    <string name="report_field_label">Site, for example example.com</string>
+    <string name="report_privacy">Only the site\'s name is sent, and our server doesn\'t keep IP addresses.</string>
+
+    <!-- Unlock screen -->
+    <string name="unlock_title">Unlock</string>
+    <string name="unlock_lapsed">Your unlock wasn\'t used within %1$d days, so it lapsed.</string>
+    <string name="unlock_cant_reach">Can\'t reach your trusted person?</string>
+    <string name="unlock_wrong_pin">Wrong PIN.</string>
+    <string name="unlock_try_later">Too many wrong tries. Try again in %1$s.</string>
+    <string name="unlock_wait_intro">Ask for an unlock. It opens in %1$d days, then stays open for %2$d days.</string>
+    <string name="unlock_request">Ask for an unlock</string>
+    <string name="unlock_pending">You asked for an unlock. It opens in %1$s, on %2$s.</string>
+    <string name="unlock_cancel_request">Cancel the request</string>
+
+    <string name="unlocked_title">Unlocked</string>
+    <string name="unlocked_intro">Choose one thing to do. After that, KeepTomorrow locks again.</string>
+    <string name="unlocked_maintenance">Allow developer options for 1 hour</string>
+    <string name="unlocked_maintenance_done">Developer options are allowed for 1 hour.</string>
+    <string name="unlocked_clear_categories">Switch off the extra categories</string>
+    <string name="unlocked_clear_categories_done">Extra categories are off.</string>
+    <string name="unlocked_change_level">Change restriction level</string>
+    <string name="unlocked_change_mode">Change who can unlock it</string>
+    <string name="unlocked_remove">Remove the lock</string>
+    <string name="unlocked_downgrade_action">Switch to %1$s</string>
+    <string name="unlocked_downgrade_done">Switched to %1$s.</string>
+    <string name="unlocked_downgrade_intro">Choose a lighter level. After this change, KeepTomorrow locks again (or switches to Light filter mode).</string>
+    <string name="unlocked_remove_title">Remove the lock?</string>
+    <string name="unlocked_remove_text">Gambling sites won\'t be blocked anymore, and KeepTomorrow can be uninstalled.</string>
+    <string name="unlocked_remove_done">The lock is removed. You can uninstall KeepTomorrow now.</string>
+    <string name="unlocked_remove_keep_online">Keep KeepTomorrow installed until it\'s online, so your trusted person is told.</string>
+
+    <!-- Strict phone setup -->
+    <string name="phone_setup_needs_pc_title">This phone needs a computer</string>
+    <string name="phone_setup_needs_pc_body">Setting up without a computer needs Android 11 or newer. This phone has an older version.</string>
+    <string name="phone_setup_wifi_title">Connect to Wi-Fi</string>
+    <string name="phone_setup_wifi_action">Open Wi-Fi settings</string>
+    <string name="phone_setup_wifi_body">Setup uses an Android feature that only works on Wi-Fi. Any network will do, even one without internet.</string>
+    <string name="phone_setup_dev_title">Turn on developer options</string>
+    <string name="phone_setup_dev_action">Open phone info</string>
+    <string name="phone_setup_dev_body">KeepTomorrow needs a hidden Android setting to protect itself.</string>
+    <string name="phone_setup_dev_step1">Tap \"Open phone info\".</string>
+    <string name="phone_setup_dev_step2">Tap \"Build number\" 7 times. On Samsung, tap \"Software information\" first.</string>
+    <string name="phone_setup_dev_step3">Enter your screen lock if asked, then come back here.</string>
+    <string name="phone_setup_wireless_title">Turn on Wireless debugging</string>
+    <string name="phone_setup_wireless_action">Open developer options</string>
+    <string name="phone_setup_wireless_step1">Tap \"Open developer options\".</string>
+    <string name="phone_setup_wireless_step2">Find \"Wireless debugging\" and switch it on.</string>
+    <string name="phone_setup_wireless_step3">Tap \"Allow\" for this network, then come back here.</string>
+    <string name="phone_setup_wireless_body">KeepTomorrow uses it once, to give itself the rights it needs. Once the lock is on, it\'s switched off.</string>
+    <string name="phone_setup_pair_title">Pair with a code</string>
+    <string name="phone_setup_pair_step1">Open \"Wireless debugging\" and tap \"Pair device with pairing code\".</string>
+    <string name="phone_setup_pair_step2">Pull down the notifications. On KeepTomorrow\'s, tap \"Enter pairing code\".</string>
+    <string name="phone_setup_pair_step3">Type the 6-digit code. Keep the code on screen until KeepTomorrow says \"Paired\".</string>
+    <string name="phone_setup_accounts_title">Remove accounts for now</string>
+    <string name="phone_setup_accounts_action">Open accounts</string>
+    <string name="phone_setup_accounts_body">Android only allows this setup while the phone has no accounts or extra users. Please remove these:</string>
+    <string name="phone_setup_accounts_reassure">Your data stays in each account. You can sign in again right after setup.</string>
+    <string name="phone_setup_failed_title">That didn\'t work</string>
+    <string name="phone_setup_working_title">Setting up</string>
+    <string name="phone_setup_working_default">One moment…</string>
+    <string name="phone_setup_working_pairing">Pairing…</string>
+    <string name="phone_setup_working_connecting">Connecting…</string>
+    <string name="phone_setup_working_setting_up">Setting up…</string>
+    <string name="phone_setup_err_code_format">The pairing code has 6 digits. Please type it again.</string>
+    <string name="phone_setup_err_no_pairing_screen">Couldn\'t find the pairing screen. Open it again, then enter the new code.</string>
+    <string name="phone_setup_err_pairing_failed">Pairing didn\'t work. Check the code and try again.</string>
+    <string name="phone_setup_err_wireless_unresponsive">Wireless debugging isn\'t answering. Turn it off and on again.</string>
+    <string name="phone_setup_err_refused">Android refused the setup.</string>
+
+    <string name="notifications_title">Allow notifications</string>
+    <string name="notifications_body1">During setup you\'ll type a code into a notification from KeepTomorrow.</string>
+    <string name="notifications_body2">Later, a notification shows that the phone is protected.</string>
+
+    <!-- Notifications and protection warnings -->
+    <string name="channel_protection">Protection</string>
+    <string name="channel_protection_alerts">Protection alerts</string>
+    <string name="channel_setup">Setup</string>
+    <string name="notice_on_title">KeepTomorrow is on</string>
+    <string name="notice_on_text">Gambling sites are blocked on this phone.</string>
+    <string name="notice_off_title">KeepTomorrow protection is off</string>
+    <string name="notice_off_text">Tap to resume gambling blocking.</string>
+    <string name="notice_pair_action">Enter pairing code</string>
+    <string name="notice_pair_input_label">6-digit code</string>
+    <string name="notice_pair_title">Enter the pairing code</string>
+    <string name="notice_pair_text">In Wireless debugging, tap \"Pair device with pairing code\" and type the code here.</string>
+    <string name="notice_paired_title">Paired</string>
+    <string name="notice_paired_text">Tap to continue in KeepTomorrow.</string>
+
+    <string name="problem_device_owner_inactive">Device-owner protection is not active.</string>
+    <string name="problem_vpn_permission_off">VPN permission is off. Allow VPN access to resume blocking.</string>
+    <string name="problem_filter_error">Filter: %1$s</string>
+</resources>

@@ -1,6 +1,7 @@
 package app.keeptomorrow.ui
 
 import android.app.Activity
+import android.content.Context
 import android.net.VpnService
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -18,7 +19,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
+import app.keeptomorrow.R
 import app.keeptomorrow.alerts.Alerts
 import app.keeptomorrow.alerts.Contact
 import app.keeptomorrow.filter.Category
@@ -99,20 +102,18 @@ internal fun lockSteps(
 
 @Composable
 private fun ChooseMode(mode: UnlockMode?, onBack: (() -> Unit)?, onChoose: (UnlockMode) -> Unit, onNext: () -> Unit) = Page(
-    "Who can unlock it?",
+    stringResource(R.string.setup_mode_title),
     onBack = onBack,
-    buttons = { MainButton("Continue", enabled = mode != null, onClick = onNext) },
+    buttons = { MainButton(stringResource(R.string.action_continue), enabled = mode != null, onClick = onNext) },
 ) {
     Choice(
-        "A trusted person",
-        "Someone you trust chooses a PIN, and only they can unlock it. If you can't reach them, " +
-            "you can still ask for an unlock, which opens after ${Unlock.waitingDays(UnlockMode.TRUSTED_PERSON)} days.",
+        stringResource(R.string.setup_mode_trusted_title),
+        stringResource(R.string.setup_mode_trusted_desc, Unlock.waitingDays(UnlockMode.TRUSTED_PERSON)),
         selected = mode == UnlockMode.TRUSTED_PERSON,
     ) { onChoose(UnlockMode.TRUSTED_PERSON) }
     Choice(
-        "A waiting period",
-        "No one else is involved. You can ask for an unlock at any time, " +
-            "and it opens after ${Unlock.waitingDays(UnlockMode.WAITING_PERIOD)} days.",
+        stringResource(R.string.setup_mode_waiting_title),
+        stringResource(R.string.setup_mode_waiting_desc, Unlock.waitingDays(UnlockMode.WAITING_PERIOD)),
         selected = mode == UnlockMode.WAITING_PERIOD,
     ) { onChoose(UnlockMode.WAITING_PERIOD) }
 }
@@ -122,18 +123,18 @@ private fun ChoosePin(onBack: () -> Unit, onDone: (String) -> Unit) {
     var pin by remember { mutableStateOf("") }
     var again by remember { mutableStateOf("") }
     val error = when {
-        pin.isNotEmpty() && !Pin.isValid(pin) -> "At least ${Pin.MIN_LENGTH} digits."
-        again.length >= pin.length && again.isNotEmpty() && again != pin -> "The PINs don't match."
+        pin.isNotEmpty() && !Pin.isValid(pin) -> stringResource(R.string.setup_pin_too_short, Pin.MIN_LENGTH)
+        again.length >= pin.length && again.isNotEmpty() && again != pin -> stringResource(R.string.setup_pin_mismatch)
         else -> null
     }
     Page(
-        "Hand the phone to your trusted person",
+        stringResource(R.string.setup_pin_title),
         onBack = onBack,
-        buttons = { MainButton("Save PIN", enabled = Pin.isValid(pin) && again == pin) { onDone(pin) } },
+        buttons = { MainButton(stringResource(R.string.setup_pin_save), enabled = Pin.isValid(pin) && again == pin) { onDone(pin) } },
     ) {
-        Paragraph("Please choose a PIN of at least ${Pin.MIN_LENGTH} digits and type it twice. Keep it to yourself.")
-        PinField(pin, "PIN") { pin = it }
-        PinField(again, "PIN again") { again = it }
+        Paragraph(stringResource(R.string.setup_pin_desc, Pin.MIN_LENGTH))
+        PinField(pin, stringResource(R.string.label_pin)) { pin = it }
+        PinField(again, stringResource(R.string.label_pin_again)) { again = it }
         if (error != null) Text(error, color = MaterialTheme.colorScheme.error)
     }
 }
@@ -147,24 +148,20 @@ private fun ChooseEmail(chosen: Contact?, onBack: () -> Unit, onDone: (Contact?)
     val contact = Contact.of(email, name)
     val badEmail = email.isNotBlank() && Contact.email(email) == null
     Page(
-        "Email your trusted person?",
+        stringResource(R.string.setup_email_title),
         onBack = onBack,
         buttons = {
-            MainButton("Continue", enabled = contact != null && agreed) { onDone(contact) }
-            OtherButton("Don't email anyone") { onDone(null) }
+            MainButton(stringResource(R.string.action_continue), enabled = contact != null && agreed) { onDone(contact) }
+            OtherButton(stringResource(R.string.setup_email_skip)) { onDone(null) }
         },
     ) {
-        Paragraph(
-            "If you like, KeepTomorrow emails them when you ask for an unlock without their PIN, when the lock " +
-                "is removed, when this phone stops checking in, or when protection was off for more than about " +
-                "6 hours. Never about what you browse.",
-        )
+        Paragraph(stringResource(R.string.setup_email_intro))
         OutlinedTextField(
             email,
             onValueChange = { email = it },
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Their email address") },
-            supportingText = if (badEmail) ({ Text("That isn't an email address.") }) else null,
+            label = { Text(stringResource(R.string.setup_email_label)) },
+            supportingText = if (badEmail) ({ Text(stringResource(R.string.setup_email_invalid)) }) else null,
             isError = badEmail,
             singleLine = true,
             keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Email),
@@ -173,24 +170,19 @@ private fun ChooseEmail(chosen: Contact?, onBack: () -> Unit, onDone: (Contact?)
             name,
             onValueChange = { name = it },
             modifier = Modifier.fillMaxWidth(),
-            label = { Text("Your first name (optional)") },
+            label = { Text(stringResource(R.string.setup_name_label)) },
             supportingText = {
                 Text(
-                    if (Contact.isName(name)) "Shown in emails so they know who it's about."
-                    else "Only letters, spaces, hyphens and apostrophes, up to 40.",
+                    stringResource(
+                        if (Contact.isName(name)) R.string.setup_name_hint else R.string.setup_name_invalid,
+                    ),
                 )
             },
             isError = !Contact.isName(name),
             singleLine = true,
         )
-        Agree(
-            "I agree that this phone sends my trusted person's email address, my first name if I gave one, its " +
-                "lock state and a daily check-in with how long protection was off to KeepTomorrow's server, which " +
-                "emails them when an unlock is requested, the lock is removed, check-ins stop or protection was " +
-                "off for hours. This shows KeepTomorrow that I use a self-exclusion tool.",
-            agreed,
-        ) { agreed = it }
-        Paragraph("To withdraw it later, change who can unlock it or remove the lock. More at keeptomorrow.app/privacy.")
+        Agree(stringResource(R.string.setup_email_consent), agreed) { agreed = it }
+        Paragraph(stringResource(R.string.setup_email_withdraw))
     }
 }
 
@@ -198,17 +190,21 @@ private fun ChooseEmail(chosen: Contact?, onBack: () -> Unit, onDone: (Contact?)
 private fun ChooseCategories(level: RestrictionLevel, mode: UnlockMode?, onBack: () -> Unit, onNext: () -> Unit) {
     val context = LocalContext.current
     var enabled by remember { mutableStateOf(Category.enabled(context)) }
-    Page("Block more?", onBack = onBack, buttons = { MainButton("Continue", onClick = onNext) }) {
-        Paragraph("Gambling is always blocked. These are optional. You can switch them on later at any time.")
+    Page(
+        stringResource(R.string.setup_categories_title),
+        onBack = onBack,
+        buttons = { MainButton(stringResource(R.string.action_continue), onClick = onNext) },
+    ) {
+        Paragraph(stringResource(R.string.setup_categories_intro))
         for (category in Category.available(context)) {
-            Toggle(category.title, category.description, on = category in enabled) { on ->
+            Toggle(category.title(context), category.description(context), on = category in enabled) { on ->
                 Category.set(context, category, on, approved = true) // Not locked yet, so off is fine too.
                 enabled = Category.enabled(context)
             }
         }
         Paragraph(
-            if (level.requiresUnlock && mode != null) "Once locked, switching one off needs ${approvalBy(mode)}."
-            else "At Light level, you can switch these on or off anytime.",
+            if (level.requiresUnlock && mode != null) stringResource(R.string.setup_categories_locked_note, approvalBy(mode))
+            else stringResource(R.string.setup_categories_light_note),
         )
     }
 }
@@ -226,7 +222,7 @@ private fun ConfirmLock(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var locking by remember { mutableStateOf(false) }
-    val extras = Category.enabled(context).joinToString { it.title }
+    val extras = Category.enabled(context).joinToString { it.title(context) }
 
     fun finishLock() {
         locking = true
@@ -236,7 +232,9 @@ private fun ConfirmLock(
                     if (level.requiresUnlock) Alerts.choose(context, contact)
                 }
             }
-            val doneText = if (level.requiresUnlock) "Locked." else "Light protection is on."
+            val doneText = context.getString(
+                if (level.requiresUnlock) R.string.setup_confirm_done_locked else R.string.setup_confirm_done_light,
+            )
             context.toast(if (problems.isEmpty()) doneText else problems.joinToString("\n"))
             onLocked()
         }
@@ -244,17 +242,17 @@ private fun ConfirmLock(
 
     val vpnPermission = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == Activity.RESULT_OK) finishLock()
-        else context.toast("Allow VPN permission so KeepTomorrow can block gambling sites.")
+        else context.toast(context.getString(R.string.setup_confirm_vpn_needed))
     }
 
     val actionLabel = when {
-        !level.requiresUnlock -> "Turn on Light protection"
-        upgrading -> "Upgrade to ${levelTitle(level)}"
-        else -> "Lock now"
+        !level.requiresUnlock -> stringResource(R.string.setup_confirm_action_light)
+        upgrading -> stringResource(R.string.setup_confirm_action_upgrade, levelTitle(level))
+        else -> stringResource(R.string.setup_confirm_action_lock)
     }
 
     Page(
-        if (level.requiresUnlock) "Ready to lock" else "Ready to protect",
+        stringResource(if (level.requiresUnlock) R.string.setup_confirm_title_lock else R.string.setup_confirm_title_light),
         onBack = onBack.takeUnless { locking },
         buttons = {
             MainButton(actionLabel, enabled = !locking) {
@@ -266,19 +264,21 @@ private fun ConfirmLock(
     ) {
         Bullets(
             listOfNotNull(
-                "Restriction level: ${levelTitle(level)} (Free).",
-                "Gambling sites are blocked on this phone.",
-                if (extras.isNotEmpty()) "Also blocked: $extras." else null,
-                when (level) {
-                    RestrictionLevel.LIGHT -> "No device-owner setup. You can switch protection off or uninstall anytime."
-                    RestrictionLevel.STANDARD -> "No device-owner setup. In-app changes require your unlock, and you can upgrade to Strict anytime."
-                    RestrictionLevel.STRICT -> "KeepTomorrow can't be uninstalled or stopped. Safe mode, factory reset, other VPNs and Private DNS are blocked."
-                },
-                if (level.requiresUnlock) "To unlock, downgrade or remove the lock you need ${approvalBy(mode)}." else null,
+                stringResource(R.string.setup_confirm_bullet_level, levelTitle(level)),
+                stringResource(R.string.setup_confirm_bullet_gambling),
+                if (extras.isNotEmpty()) stringResource(R.string.setup_confirm_bullet_extras, extras) else null,
+                stringResource(
+                    when (level) {
+                        RestrictionLevel.LIGHT -> R.string.setup_confirm_bullet_light
+                        RestrictionLevel.STANDARD -> R.string.setup_confirm_bullet_standard
+                        RestrictionLevel.STRICT -> R.string.setup_confirm_bullet_strict
+                    },
+                ),
+                if (level.requiresUnlock) stringResource(R.string.setup_confirm_bullet_unlock, approvalBy(mode)) else null,
                 when {
                     !level.requiresUnlock || mode != UnlockMode.TRUSTED_PERSON -> null
-                    contact != null -> "${contact.email} gets lock emails once they confirm."
-                    else -> "No one gets lock emails."
+                    contact != null -> stringResource(R.string.setup_confirm_bullet_emails_on, contact.email)
+                    else -> stringResource(R.string.setup_confirm_bullet_emails_off)
                 },
             ),
         )
@@ -287,8 +287,10 @@ private fun ConfirmLock(
 }
 
 /** Who or what has to agree before the lock loosens. */
-fun approvalBy(mode: UnlockMode) = when (mode) {
-    UnlockMode.TRUSTED_PERSON ->
-        "your trusted person's PIN, or a ${Unlock.waitingDays(mode)}-day wait if you can't reach them"
-    UnlockMode.WAITING_PERIOD -> "a ${Unlock.waitingDays(mode)}-day wait after you ask"
+@Composable
+fun approvalBy(mode: UnlockMode): String = approvalBy(LocalContext.current, mode)
+
+fun approvalBy(context: Context, mode: UnlockMode): String = when (mode) {
+    UnlockMode.TRUSTED_PERSON -> context.getString(R.string.approval_trusted, Unlock.waitingDays(mode))
+    UnlockMode.WAITING_PERIOD -> context.getString(R.string.approval_waiting, Unlock.waitingDays(mode))
 }

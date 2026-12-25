@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guard_summary">Lukker gamblingapps</string>
+    <string name="guard_description">KeepTomorrow ser, hvilken app der åbnes. Hvis det er en kendt gamblingapp, lukker KeepTomorrow den. På Standard-niveau lukker den også de skærme, som ville afinstallere KeepTomorrow eller slå dens VPN eller denne tjeneste fra, indtil du låser op. Intet gemmes eller forlader din telefon.</string>
+</resources>

@@ -15,8 +15,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import app.keeptomorrow.R
 import app.keeptomorrow.alerts.Alerts
 import app.keeptomorrow.filter.Category
 import app.keeptomorrow.lock.Lock
@@ -43,7 +45,7 @@ fun UnlockScreen(lock: LockState, approved: MutableState<Boolean>, refresh: () -
     LaunchedEffect(lapsed) {
         if (!lapsed) return@LaunchedEffect
         io { Lock.cancelUnlockRequest(context) }
-        context.toast("Your unlock wasn't used within ${Unlock.OPEN_DAYS} days, so it lapsed.")
+        context.toast(context.getString(R.string.unlock_lapsed, Unlock.OPEN_DAYS))
         refresh()
     }
 
@@ -53,10 +55,10 @@ fun UnlockScreen(lock: LockState, approved: MutableState<Boolean>, refresh: () -
             onBack()
         }
     }
-    Page("Unlock", onBack = onBack) {
+    Page(stringResource(R.string.unlock_title), onBack = onBack) {
         if (lock.mode == UnlockMode.TRUSTED_PERSON) {
             PinEntry { approved.value = true }
-            Heading("Can't reach your trusted person?")
+            Heading(stringResource(R.string.unlock_cant_reach))
         }
         WaitingPeriod(lock, now, refresh)
     }
@@ -71,17 +73,17 @@ private fun PinEntry(onRight: () -> Unit) {
     var checking by remember { mutableStateOf(false) }
     var visit by remember { mutableIntStateOf(0) } // Ends when the app is left, and with it any approval.
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) { visit++ }
-    Heading("Trusted person")
-    PinField(pin, "PIN") { pin = it }
+    Heading(stringResource(R.string.trusted_heading))
+    PinField(pin, stringResource(R.string.label_pin)) { pin = it }
     message?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-    MainButton("Unlock", enabled = pin.isNotEmpty() && !checking) {
+    MainButton(stringResource(R.string.action_unlock), enabled = pin.isNotEmpty() && !checking) {
         checking = true // One try at a time.
         val typedIn = visit
         scope.launch {
             when (val result = io { Lock.tryPin(context, pin) }) {
                 Unlock.PinResult.Ok -> if (visit == typedIn) onRight() // Not if the app was left meanwhile.
-                Unlock.PinResult.Wrong -> message = "Wrong PIN."
-                is Unlock.PinResult.TryLater -> message = "Too many wrong tries. Try again in ${duration(result.ms)}."
+                Unlock.PinResult.Wrong -> message = context.getString(R.string.unlock_wrong_pin)
+                is Unlock.PinResult.TryLater -> message = context.getString(R.string.unlock_try_later, duration(context, result.ms))
             }
             pin = ""
             checking = false
@@ -95,15 +97,12 @@ private fun WaitingPeriod(lock: LockState, now: Long, refresh: () -> Unit) {
     val scope = rememberCoroutineScope()
     val readyAt = Unlock.readyAt(lock)
     if (readyAt == null) {
-        Paragraph(
-            "Ask for an unlock. It opens in ${Unlock.waitingDays(lock.mode)} days, " +
-                "then stays open for ${Unlock.OPEN_DAYS} days.",
-        )
-        OtherButton("Ask for an unlock") { scope.launch { io { Lock.requestUnlock(context) }; refresh() } }
+        Paragraph(stringResource(R.string.unlock_wait_intro, Unlock.waitingDays(lock.mode), Unlock.OPEN_DAYS))
+        OtherButton(stringResource(R.string.unlock_request)) { scope.launch { io { Lock.requestUnlock(context) }; refresh() } }
     } else {
         val date = DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.SHORT).format(Date(readyAt))
-        Paragraph("You asked for an unlock. It opens in ${duration(readyAt - now)}, on $date.")
-        OtherButton("Cancel the request") { scope.launch { io { Lock.cancelUnlockRequest(context) }; refresh() } }
+        Paragraph(stringResource(R.string.unlock_pending, duration(context, readyAt - now), date))
+        OtherButton(stringResource(R.string.unlock_cancel_request)) { scope.launch { io { Lock.cancelUnlockRequest(context) }; refresh() } }
     }
 }
 
@@ -121,21 +120,24 @@ private fun Unlocked(lock: LockState, refresh: () -> Unit, onDone: () -> Unit) {
         val maxLevel = RestrictionLevel.entries[lock.level.ordinal - 1]
         var picked by remember { mutableStateOf(maxLevel) }
         return Page(
-            "Change restriction level",
+            stringResource(R.string.unlocked_change_level),
             onBack = { if (!busy) downgrading = false },
             buttons = {
-                MainButton("Switch to ${levelTitle(picked)}", enabled = !busy) {
+                MainButton(stringResource(R.string.unlocked_downgrade_action, levelTitle(picked)), enabled = !busy) {
                     busy = true
                     scope.launch {
                         val problems = io { Lock.downgrade(context, picked) }
-                        context.toast(if (problems.isEmpty()) "Switched to ${levelTitle(picked)}." else problems.joinToString("\n"))
+                        context.toast(
+                            if (problems.isEmpty()) context.getString(R.string.unlocked_downgrade_done, levelTitle(context, picked))
+                            else problems.joinToString("\n"),
+                        )
                         onDone()
                         refresh()
                     }
                 }
             },
         ) {
-            Paragraph("Choose a lighter level. After this change, KeepTomorrow locks again (or switches to Light filter mode).")
+            Paragraph(stringResource(R.string.unlocked_downgrade_intro))
             LevelPicker(selected = picked, maxLevel = maxLevel) { picked = it }
         }
     }
@@ -149,43 +151,43 @@ private fun Unlocked(lock: LockState, refresh: () -> Unit, onDone: () -> Unit) {
         }
     }
     // Back waits for a running action: leaving would skip the refresh that shows the unlock is used up.
-    Page("Unlocked", onBack = { if (!busy) onDone() }) {
-        Paragraph("Choose one thing to do. After that, KeepTomorrow locks again.")
+    Page(stringResource(R.string.unlocked_title), onBack = { if (!busy) onDone() }) {
+        Paragraph(stringResource(R.string.unlocked_intro))
         if (lock.level.requiresDeviceOwner) {
-            OtherButton("Allow developer options for 1 hour", enabled = !busy) {
-                run("Developer options are allowed for 1 hour.") { Lock.allowMaintenance(context) }
+            OtherButton(stringResource(R.string.unlocked_maintenance), enabled = !busy) {
+                run(context.getString(R.string.unlocked_maintenance_done)) { Lock.allowMaintenance(context) }
             }
         }
         if (Category.enabled(context).isNotEmpty()) {
-            OtherButton("Switch off the extra categories", enabled = !busy) {
-                run("Extra categories are off.") { Lock.clearCategories(context); emptyList() }
+            OtherButton(stringResource(R.string.unlocked_clear_categories), enabled = !busy) {
+                run(context.getString(R.string.unlocked_clear_categories_done)) { Lock.clearCategories(context); emptyList() }
             }
         }
         if (lock.level.ordinal > 0) {
-            OtherButton("Change restriction level", enabled = !busy) { downgrading = true }
+            OtherButton(stringResource(R.string.unlocked_change_level), enabled = !busy) { downgrading = true }
         }
-        OtherButton("Change who can unlock it", enabled = !busy) { changing = true }
-        OtherButton("Remove the lock", enabled = !busy) { confirmRemove = true }
+        OtherButton(stringResource(R.string.unlocked_change_mode), enabled = !busy) { changing = true }
+        OtherButton(stringResource(R.string.unlocked_remove), enabled = !busy) { confirmRemove = true }
     }
 
     if (confirmRemove) {
         AlertDialog(
             onDismissRequest = { confirmRemove = false },
-            title = { Text("Remove the lock?") },
-            text = { Text("Gambling sites won't be blocked anymore, and KeepTomorrow can be uninstalled.") },
+            title = { Text(stringResource(R.string.unlocked_remove_title)) },
+            text = { Text(stringResource(R.string.unlocked_remove_text)) },
             confirmButton = {
                 TextButton({
                     confirmRemove = false
-                    run("The lock is removed. You can uninstall KeepTomorrow now.") {
+                    run(context.getString(R.string.unlocked_remove_done)) {
                         val problems = Lock.remove(context)
                         Welcome.reset(context) // Start from the beginning next time.
                         // The server emails the trusted person. Uninstalling before it heard of it would stop that.
                         if (runCatching { Alerts.sync(context) }.isSuccess) problems
-                        else problems + "Keep KeepTomorrow installed until it's online, so your trusted person is told."
+                        else problems + context.getString(R.string.unlocked_remove_keep_online)
                     }
-                }) { Text("Remove") }
+                }) { Text(stringResource(R.string.action_remove)) }
             },
-            dismissButton = { TextButton({ confirmRemove = false }) { Text("Cancel") } },
+            dismissButton = { TextButton({ confirmRemove = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
     }
 }

@@ -1,12 +1,46 @@
 package app.keeptomorrow.filter
 
 import android.content.Context
+import androidx.annotation.StringRes
+import app.keeptomorrow.R
 
 /** Optional extra blocklists. Gambling itself is always on and isn't a category. [phrase] names one mid-sentence. */
-enum class Category(val title: String, val phrase: String, val description: String) {
-    CRYPTO("Crypto trading", "crypto trading", "Exchanges, trading apps and memecoin sites."),
-    TRADING("Stock, CFD and forex trading", "stock and forex trading", "Brokers, CFD and forex platforms, prop-trading challenges."),
-    SKINS("Skin trading markets", "skin markets", "Marketplaces for game skins. Steam itself stays allowed.");
+enum class Category(
+    val title: String,
+    val phrase: String,
+    val description: String,
+    @StringRes val titleRes: Int,
+    @StringRes val phraseRes: Int,
+    @StringRes val descriptionRes: Int,
+) {
+    CRYPTO(
+        "Crypto trading",
+        "crypto trading",
+        "Exchanges, trading apps and memecoin sites.",
+        R.string.category_crypto_title,
+        R.string.category_crypto_phrase,
+        R.string.category_crypto_desc,
+    ),
+    TRADING(
+        "Stock, CFD and forex trading",
+        "stock and forex trading",
+        "Brokers, CFD and forex platforms, prop-trading challenges.",
+        R.string.category_trading_title,
+        R.string.category_trading_phrase,
+        R.string.category_trading_desc,
+    ),
+    SKINS(
+        "Skin trading markets",
+        "skin markets",
+        "Marketplaces for game skins. Steam itself stays allowed.",
+        R.string.category_skins_title,
+        R.string.category_skins_phrase,
+        R.string.category_skins_desc,
+    );
+
+    fun title(context: Context): String = context.getString(titleRes)
+    fun phrase(context: Context): String = context.getString(phraseRes)
+    fun description(context: Context): String = context.getString(descriptionRes)
 
     val asset: String get() = "categories/${name.lowercase()}.hashes"
 

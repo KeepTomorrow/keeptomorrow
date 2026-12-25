@@ -7,6 +7,7 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.util.Log
+import app.keeptomorrow.R
 import app.keeptomorrow.lock.Policies
 import com.flyfishxu.kadb.Kadb
 import com.flyfishxu.kadb.cert.KadbCert
@@ -69,16 +70,16 @@ object PhoneSetup {
     fun onPairingCode(context: Context, code: String) {
         val app = context.applicationContext
         if (!Regex("""\d{6}""").matches(code.trim())) {
-            return fail(app, "The pairing code has 6 digits. Please type it again.") // A wrong try would end the pairing.
+            return fail(app, app.getString(R.string.phone_setup_err_code_format)) // A wrong try would end the pairing.
         }
         start(app) {
-            set(Step.Working("Pairing…"))
+            set(Step.Working(app.getString(R.string.phone_setup_working_pairing)))
             val endpoint = find(app, AdbDiscovery.PAIRING)
-                ?: return@start fail(app, "Couldn't find the pairing screen. Open it again, then enter the new code.")
+                ?: return@start fail(app, app.getString(R.string.phone_setup_err_no_pairing_screen))
             // The name is what Wireless debugging lists under "Paired devices".
             runCatching { Kadb.pair(endpoint.host, endpoint.port, code.trim(), name = "KeepTomorrow") }.onFailure {
                 Log.w(TAG, "Pairing with ${endpoint.host}:${endpoint.port} failed", it)
-                return@start fail(app, "Pairing didn't work. Check the code and try again.")
+                return@start fail(app, app.getString(R.string.phone_setup_err_pairing_failed))
             }
             PairingNotification.paired(app)
             connectAndCheck(app)
@@ -93,20 +94,20 @@ object PhoneSetup {
     }
 
     private suspend fun connectAndCheck(app: Context) {
-        set(Step.Working("Connecting…"))
+        set(Step.Working(app.getString(R.string.phone_setup_working_connecting)))
         configureKey(app)
         // Only Wireless debugging itself: an old-style adb port would ask "Allow USB debugging?" instead.
         val endpoint = find(app, AdbDiscovery.CONNECT)
-            ?: return set(Step.Failed("Wireless debugging isn't answering. Turn it off and on again."))
+            ?: return set(Step.Failed(app.getString(R.string.phone_setup_err_wireless_unresponsive)))
         val result = runCatching {
             Kadb.create(endpoint.host, endpoint.port).use { adb ->
                 val blockers = SetupCheck.accounts(adb.shell("dumpsys account").output) +
                     SetupCheck.extraUsers(adb.shell("pm list users").output)
                 if (blockers.isNotEmpty()) return@use Step.NeedCleanup(blockers)
-                set(Step.Working("Setting up…"))
+                set(Step.Working(app.getString(R.string.phone_setup_working_setting_up)))
                 val reply = adb.shell("dpm set-device-owner ${app.packageName}/.lock.AdminReceiver").allOutput
                 if ("Success" in reply) Step.Done
-                else Step.Failed(reply.lineSequence().firstOrNull { it.isNotBlank() } ?: "Android refused the setup.")
+                else Step.Failed(reply.lineSequence().firstOrNull { it.isNotBlank() } ?: app.getString(R.string.phone_setup_err_refused))
             }
         }
         result.onSuccess { if (it == Step.Done) finish(app) else set(it) }

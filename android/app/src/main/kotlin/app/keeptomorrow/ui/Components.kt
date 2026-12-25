@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import app.keeptomorrow.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -144,7 +145,29 @@ suspend fun <T> io(work: () -> T): T = withContext(Dispatchers.IO) { work() }
 
 fun Context.toast(message: String) = Toast.makeText(this, message, Toast.LENGTH_LONG).show()
 
-/** "6 days, 23 hours", "40 minutes", "30 seconds". */
+/** Localized duration for "in X" phrases: e.g. "6 days, 23 hours", "40 minutes", "30 seconds". */
+fun duration(context: Context, ms: Long): String {
+    val res = context.resources
+    val seconds = ((ms + 999) / 1000).coerceAtLeast(1).toInt()
+    if (seconds < 60) return res.getQuantityString(R.plurals.duration_seconds, seconds, seconds)
+    val minutes = (seconds + 59) / 60
+    val days = minutes / (24 * 60)
+    val hours = minutes / 60 % 24
+    val mins = minutes % 60
+    return when {
+        days > 0 -> {
+            val d = res.getQuantityString(R.plurals.duration_days, days, days)
+            if (hours > 0) context.getString(R.string.duration_join, d, res.getQuantityString(R.plurals.duration_hours, hours, hours)) else d
+        }
+        hours > 0 -> {
+            val h = res.getQuantityString(R.plurals.duration_hours, hours, hours)
+            if (mins > 0) context.getString(R.string.duration_join, h, res.getQuantityString(R.plurals.duration_minutes, mins, mins)) else h
+        }
+        else -> res.getQuantityString(R.plurals.duration_minutes, minutes, minutes)
+    }
+}
+
+/** Pure-JVM English duration helper retained for unit tests. */
 fun duration(ms: Long): String {
     val seconds = (ms + 999) / 1000
     if (seconds < 60) return count(seconds, "second")

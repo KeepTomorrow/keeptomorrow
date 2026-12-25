@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/KeepTomorrow/keeptomorrow/actions/workflows/ci.yml/badge.svg)](https://github.com/KeepTomorrow/keeptomorrow/actions/workflows/ci.yml)
 [![Apple Build and Tests](https://github.com/KeepTomorrow/keeptomorrow/actions/workflows/apple.yml/badge.svg)](https://github.com/KeepTomorrow/keeptomorrow/actions/workflows/apple.yml)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18708/badge)](https://www.bestpractices.dev/projects/18708)
 
 A free, open-source gambling blocker where you choose how strict the lock is: **Light**, **Standard**, or **Strict**. Every level is free.
 

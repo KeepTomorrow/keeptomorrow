@@ -1654,3 +1654,55 @@ footer p {
     background: CanvasText;
   }
 }
+
+/* Clean handouts when counselors or users print guides such as /for-therapists or /android-setup. */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+
+  .skip,
+  header .bar nav,
+  footer nav,
+  .feedback-fab,
+  .feedback-dialog,
+  .why summary,
+  .no-print {
+    display: none !important;
+  }
+
+  .sky {
+    background: none;
+    color: #000;
+    border-bottom: 1.5pt solid #2b6a5c;
+    padding-bottom: 8pt;
+  }
+
+  .sky .name,
+  .sky .name .k,
+  a {
+    color: #000;
+  }
+
+  .button {
+    background: none;
+    color: #000;
+    border: 1pt solid #000;
+  }
+
+  .levels-card,
+  .panel,
+  .tracker {
+    background: #fff;
+    border: 1pt solid #bbb;
+    box-shadow: none;
+  }
+
+  .row,
+  section {
+    break-inside: avoid;
+  }
+}

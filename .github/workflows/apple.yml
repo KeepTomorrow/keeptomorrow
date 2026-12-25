@@ -13,6 +13,9 @@ on:
       - "scripts/build-apple-index.py"
       - ".github/workflows/apple.yml"
 
+permissions:
+  contents: read
+
 concurrency:
   group: apple-${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true

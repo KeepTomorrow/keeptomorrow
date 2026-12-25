@@ -169,4 +169,4 @@ npx wrangler r2 object put keeptomorrow-lists/windows/v1/manifest --file ../dist
 
 PCs install it within a day. A setup that fails puts the old version back and is tried again a day later, so fix a bad release with a higher version.
 
-The Android phone helper uses the same upload order under `phone-setup/v1/` in R2, from `dist/phone-setup/v1/`. The website probes `HEAD /download/windows` and `HEAD /download/phone-setup` independently. Each link appears only when its production-signed manifest names an existing EXE with the matching size and SHA-256. A GET downloads that versioned file. Installed blockers still use `/windows/v1/` for automatic updates.
+The Android phone helper uses the same upload order under `phone-setup/v1/` in R2, from `dist/phone-setup/v1/`. The website always links to both downloads and probes `HEAD /download/windows` and `HEAD /download/phone-setup` independently. The server answers 404 unless the production-signed manifest names an existing EXE with the matching size and SHA-256, and the page then replaces that link with a note. A GET downloads that versioned file. Installed blockers still use `/windows/v1/` for automatic updates.

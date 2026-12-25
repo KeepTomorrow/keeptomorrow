@@ -1,0 +1,33 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  - package-ecosystem: npm
+    directory: /server
+    schedule:
+      interval: monthly
+    groups:
+      server-deps:
+        patterns:
+          - "*"
+
+  - package-ecosystem: cargo
+    directory: /android/tcp-dns
+    schedule:
+      interval: monthly
+
+  - package-ecosystem: nuget
+    directory: /windows
+    schedule:
+      interval: monthly
+    groups:
+      dotnet-deps:
+        patterns:
+          - "*"

@@ -1,11 +1,8 @@
-for (const offer of document.querySelectorAll('template[data-windows-download]')) {
-  fetch(offer.content.querySelector('a').getAttribute('href'), { method: 'HEAD' })
+// The links are always in the page. Only a missing release takes one away.
+for (const offer of document.querySelectorAll('[data-windows-download]')) {
+  fetch(offer.querySelector('a').getAttribute('href'), { method: 'HEAD' })
     .then(response => {
-      if (response.ok && response.headers.get('Content-Type') === 'application/octet-stream') {
-        const fallback = offer.parentElement;
-        if (fallback.hasAttribute('data-windows-fallback')) fallback.replaceChildren(offer.content);
-        else offer.replaceWith(offer.content);
-      }
+      if (!response.ok) offer.textContent = 'This Windows download is unavailable right now.';
     })
-    .catch(() => {}); // Leave the link hidden if the check cannot reach the server.
+    .catch(() => {}); // Keep the link if the check cannot reach the server.
 }

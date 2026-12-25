@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability or lock bypass
+    url: https://github.com/KeepTomorrow/keeptomorrow/blob/main/SECURITY.md
+    about: Please report security issues and bypasses privately via SECURITY.md instead of opening a public issue.
+  - name: Report a missed or wrongly blocked site
+    url: https://keeptomorrow.app/
+    about: Use the Feedback button on keeptomorrow.app (or the app's report button) so you never share browsing details in public.
+  - name: Frequently asked questions
+    url: https://keeptomorrow.app/faq
+    about: Check setup guides, restriction levels, and common troubleshooting answers first.

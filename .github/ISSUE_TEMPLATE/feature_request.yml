@@ -1,0 +1,36 @@
+name: Feature request
+description: Suggest an improvement or new capability for KeepTomorrow
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Android
+        - Windows
+        - Apple (iOS / iPadOS / macOS)
+        - Website / Documentation
+        - Server / Trusted-person alerts
+        - Cross-platform
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Explain the real-world need for users, trusted people, or counselors.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how you envision this working, keeping privacy and low friction in mind.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or extra context
+      description: Optional notes, screenshots, or platform constraints.

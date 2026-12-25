@@ -1,8 +1,11 @@
 # KeepTomorrow
 
+[![CI](https://github.com/KeepTomorrow/keeptomorrow/actions/workflows/ci.yml/badge.svg)](https://github.com/KeepTomorrow/keeptomorrow/actions/workflows/ci.yml)
+[![Apple Build and Tests](https://github.com/KeepTomorrow/keeptomorrow/actions/workflows/apple.yml/badge.svg)](https://github.com/KeepTomorrow/keeptomorrow/actions/workflows/apple.yml)
+
 A free, open-source gambling blocker where you choose how strict the lock is: **Light**, **Standard**, or **Strict**. Every level is free.
 
-Downloads, running costs, and setup guides live at https://keeptomorrow.app.
+Downloads, running costs, setup guides, and our [overview for therapists and institutions](https://keeptomorrow.app/for-therapists) live at https://keeptomorrow.app.
 
 ## How it works
 
@@ -46,6 +49,12 @@ Download the public blocklists first (requires bash, curl, and Python 3.10+):
 ## Blocklists
 
 Gambling domains come from [HaGeZi's DNS blocklists](https://github.com/hagezi/dns-blocklists) (GPL-3.0) and national regulator lists (Poland MF, Italy ADM, Switzerland Gespa, Romania ONJN via [mirror](https://github.com/null-p4n/onjn-adblock-list), and Greece HGC). Our curated additions, gambling app package list and optional categories (crypto, trading, skins) ship as hashes in official releases and are omitted from public source builds.
+
+## Contributing
+
+Code reviews, bug reports, accessibility improvements, and native-speaker translations are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and our [Code of Conduct](CODE_OF_CONDUCT.md) before opening a pull request.
+
+Please report security vulnerabilities or ways around the lock or filter privately using [SECURITY.md](SECURITY.md), never in a public issue.
 
 ## Licence
 

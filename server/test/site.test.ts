@@ -4,17 +4,21 @@ import { checkInsStoppedEmail, confirmEmail, lockRemovedEmail, offAlertsEmail, p
 import { request } from "./helpers";
 
 describe("website", () => {
-  it("offers both ways to install Android and keeps Windows downloads behind the release check", async () => {
+  it("offers both ways to install Android and links the Windows downloads without a script", async () => {
     const home = await (await request("/")).text();
     expect(home).toContain('id="level-cta" href="/get-android"');
-    expect(home).toMatch(/<template data-windows-download>\s*<a[^>]+href="\/download\/windows"/);
+    expect(home).toMatch(/<span data-windows-download>\s*<a[^>]+href="\/download\/windows"/);
     expect(home).not.toContain('id="donations"');
     const chooser = await request("/get-android");
     expect(chooser.status).toBe(200);
     const page = await chooser.text();
     expect(page).toContain('href="/download">Download the Android app (APK)');
-    expect(page).toMatch(/<template data-windows-download>\s*<a[^>]+href="\/download\/phone-setup"/);
+    expect(page).toMatch(/<p data-windows-download[^>]*>\s*<a[^>]+href="\/download\/phone-setup"/);
     expect(page).toContain('href="/android-setup"');
+    // Search engines may not request /download, so a link that waits for that check stays invisible to them.
+    for (const path of ["/", "/windows", "/get-android", "/android-setup"]) {
+      expect(await (await request(path)).text(), path).not.toContain("<template");
+    }
   });
 
   it("serves the pages the emails link to without .html", async () => {
@@ -77,13 +81,17 @@ describe("website", () => {
     expect(sitemapXml).toContain("https://keeptomorrow.app/android-setup");
     expect(sitemapXml).toContain("https://keeptomorrow.app/windows");
     expect(sitemapXml).toContain("https://keeptomorrow.app/compare");
+    expect(sitemapXml).toContain("https://keeptomorrow.app/block-gambling-sites");
     expect(sitemapXml).toContain("https://keeptomorrow.app/block-skin-gambling");
+    expect(sitemapXml).toContain("https://keeptomorrow.app/for-therapists");
     expect(sitemapXml).not.toContain("/impressum");
 
     for (const [path, marker] of [
       ["/windows", '"@type": "SoftwareApplication"'],
-      ["/compare", '"@type": "FAQPage"'],
-      ["/block-skin-gambling", '"@type": "FAQPage"'],
+      ["/compare", '"@type": "BreadcrumbList"'],
+      ["/block-gambling-sites", '"@type": "BreadcrumbList"'],
+      ["/block-skin-gambling", '"@type": "BreadcrumbList"'],
+      ["/for-therapists", '"@type": "BreadcrumbList"'],
     ]) {
       const res = await request(path);
       expect(res.status, path).toBe(200);

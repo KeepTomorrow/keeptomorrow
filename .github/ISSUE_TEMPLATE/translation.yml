@@ -1,0 +1,31 @@
+name: Translation or localization
+description: Offer to translate or review KeepTomorrow in another language
+labels: ["localization"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We welcome native-speaker translations and reviews! Natural, respectful phrasing is essential for people seeking help and for counselors recommending KeepTomorrow.
+  - type: input
+    id: language
+    attributes:
+      label: Language (and region, if applicable)
+      placeholder: e.g. Danish (da), German (de), Russian (ru), Polish (pl)
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: What can you help translate or review?
+      options:
+        - label: Website (keeptomorrow.app)
+        - label: Android app
+        - label: Windows app
+        - label: Apple app (iOS / iPadOS / macOS)
+        - label: Trusted-person emails and consent wording
+        - label: Native-speaker review of an existing translation
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Optional details, local helpline or national self-exclusion register links for this language/region.

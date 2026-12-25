@@ -23,6 +23,10 @@ fetch() {
 }
 
 mkdir -p "$ASSETS/blocklist" "$ASSETS/categories" "$ASSETS/licenses"
+PYTHON=python3
+if ! command -v python3 >/dev/null 2>&1 || ! python3 -c "" >/dev/null 2>&1; then
+  PYTHON=python
+fi
 # Our own lists only go in hashed, so drop any plain copy an older run or a hand copy left there.
 rm -f "$ASSETS"/blocklist/own-*.txt "$ASSETS"/categories/*.txt
 fetch "$HAGEZI/wildcard/gambling-onlydomains.txt" "$ASSETS/blocklist/hagezi-gambling.txt"
@@ -32,8 +36,8 @@ for list in gambling bypass; do
   echo "HaGeZi $list: $(grep -cv '^#' "$ASSETS/blocklist/hagezi-$list.txt") domains"
 done
 
-python3 -I scripts/gov_lists.py
-python3 -I scripts/clean_lists.py "$ASSETS"
+"$PYTHON" -I scripts/gov_lists.py
+"$PYTHON" -I scripts/clean_lists.py "$ASSETS"
 
 if [ -d "$PRIVATE" ]; then
   mkdir "$TMP/blocklist" "$TMP/categories"
@@ -41,9 +45,9 @@ if [ -d "$PRIVATE" ]; then
   for category in crypto trading skins; do
     cp "$PRIVATE/$category.txt" "$TMP/categories/$category.txt"
   done
-  python3 -I scripts/clean_lists.py "$TMP"
+  "$PYTHON" -I scripts/clean_lists.py "$TMP"
   cp "$PRIVATE/gambling-apps.txt" "$TMP/categories/gambling-apps.txt" # Package names, not domains: not cleaned.
-  python3 -I scripts/hash_lists.py "$TMP"
+  "$PYTHON" -I scripts/hash_lists.py "$TMP"
   mv "$TMP"/blocklist/*.hashes "$ASSETS/blocklist/"
   mv "$TMP"/categories/*.hashes "$ASSETS/categories/"
   echo "Copied our own lists from $PRIVATE"

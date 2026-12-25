@@ -1,0 +1,104 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  website-and-server:
+    name: Website and Server
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check website pages and scripts
+        run: |
+          python3 scripts/check-site.py
+          python3 -m py_compile scripts/clean_lists.py scripts/gov_lists.py scripts/hash_lists.py scripts/list_stats.py scripts/build-apple-index.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+
+      - name: Install server dependencies
+        working-directory: server
+        run: npm ci
+
+      - name: Typecheck and test server
+        working-directory: server
+        run: |
+          npm run check
+          npm test
+
+  rust-tcp-dns:
+    name: Android Rust TCP DNS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run Rust tests
+        working-directory: android/tcp-dns
+        run: cargo test --locked
+
+  android:
+    name: Android Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download public blocklists
+        run: bash scripts/update-lists.sh
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-home-cache-cleanup: true
+
+      - name: Run Android unit tests (full and play flavors)
+        working-directory: android
+        run: ./gradlew :app:testFullDebugUnitTest :app:testPlayDebugUnitTest --stacktrace
+
+  windows:
+    name: Windows Unit Tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download public blocklists
+        shell: bash
+        run: bash scripts/update-lists.sh
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Run Windows unit tests
+        run: dotnet test windows/KeepTomorrow.slnx

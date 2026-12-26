@@ -19,6 +19,8 @@ concurrency:
 
 jobs:
   analyze:
+    # GitHub Code Scanning is free on public repositories and unavailable on private repos without GHAS.
+    if: ${{ !github.event.repository.private }}
     name: Analyze (${{ matrix.language }})
     runs-on: ubuntu-latest
     strategy:

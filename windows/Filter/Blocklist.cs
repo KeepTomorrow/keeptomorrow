@@ -19,10 +19,14 @@ public sealed class Blocklist
 
     public static Blocklist Parse(IEnumerable<string> lines) => new Builder().Add(lines).Build();
 
-    /// <summary>Text lists, plus <c>.hashes</c> files for our own lists (unreadable in the app).</summary>
-    public static Blocklist FromFiles(IEnumerable<string> paths) =>
-        paths.Aggregate(new Builder(), (builder, path) =>
-            path.EndsWith(".hashes") ? builder.AddHashes(File.ReadAllBytes(path)) : builder.Add(File.ReadLines(path))).Build();
+    /// <summary>Text lists, plus <c>.hashes</c> files for our own lists (unreadable in the app), plus optional custom domains.</summary>
+    public static Blocklist FromFiles(IEnumerable<string> paths, IEnumerable<string>? extraDomains = null)
+    {
+        var builder = paths.Aggregate(new Builder(), (b, path) =>
+            path.EndsWith(".hashes") ? b.AddHashes(File.ReadAllBytes(path)) : b.Add(File.ReadLines(path)));
+        if (extraDomains is not null) builder.Add(extraDomains);
+        return builder.Build();
+    }
 
     public static IEnumerable<string> FilesIn(string folder) =>
         Directory.GetFiles(folder, "*.txt").Concat(Directory.GetFiles(folder, "*.hashes"));

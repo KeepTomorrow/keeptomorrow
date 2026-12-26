@@ -293,4 +293,35 @@
     <string name="problem_device_owner_inactive">Skyddet som enhetsägare är inte aktivt.</string>
     <string name="problem_vpn_permission_off">VPN-behörigheten är avstängd. Tillåt VPN-åtkomst för att återuppta blockeringen.</string>
     <string name="problem_filter_error">Filter: %1$s</string>
+    <!-- Local streak counter, custom blocked sites, and free helplines -->
+    <plurals name="protected_days">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dagar</item>
+    </plurals>
+    <string name="home_protected_today">Skyddad sedan idag (%1$s).</string>
+    <string name="home_protected_for">Skyddad i %1$s (sedan %2$s).</string>
+    <string name="home_custom_sites">Egna blockerade sidor</string>
+    <string name="home_custom_sites_count">Egna blockerade sidor (%1$d)</string>
+    <string name="home_help">Gratis hjälp och stöd</string>
+    <string name="custom_sites_title">Egna blockerade sidor</string>
+    <string name="custom_sites_intro">Lägg till spelsidor eller spegelsidor som ännu inte är blockerade. Sparas bara på den här telefonen.</string>
+    <string name="custom_sites_field_label">Sida, till exempel example.com</string>
+    <string name="custom_sites_add">Blockera denna sida</string>
+    <string name="custom_sites_note_locked">Nya sidor blockeras direkt. Att ta bort en kräver upplåsning först.</string>
+    <string name="custom_sites_note_light">Nya sidor blockeras direkt och kan tas bort när som helst.</string>
+    <string name="custom_sites_empty">Inga egna sidor tillagda ännu.</string>
+    <string name="custom_sites_remove">Ta bort</string>
+    <string name="custom_sites_added">Blockerade %1$s.</string>
+    <string name="custom_sites_duplicate">%1$s finns redan på din lista.</string>
+    <string name="custom_sites_limit">Du har nått gränsen på %1$d egna sidor.</string>
+    <string name="custom_sites_remove_locked">Att ta bort en egen blockerad sida kräver upplåsning först.</string>
+    <string name="custom_sites_removed">Tog bort %1$s.</string>
+    <string name="unlocked_clear_custom_sites">Rensa egna blockerade sidor</string>
+    <string name="unlocked_clear_custom_sites_done">Egna blockerade sidor har rensats.</string>
+    <string name="unlock_help">Behöver du prata med någon? Gratis hjälp</string>
+    <string name="help_title">Gratis hjälp och stöd</string>
+    <string name="help_intro">Om du känner ett starkt sug att spela kan det hjälpa att prata med någon. Dessa kostnadsfria och konfidentiella tjänster är oberoende av KeepTomorrow.</string>
+    <string name="help_privacy">Länkar öppnas i din webbläsare. KeepTomorrow spårar inte vad du öppnar.</string>
+    <string name="help_self_exclusion">Självavstängningsregister och guider</string>
+    <string name="action_close">Stäng</string>
 </resources>

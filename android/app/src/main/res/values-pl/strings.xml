@@ -303,4 +303,37 @@
     <string name="problem_device_owner_inactive">Ochrona właściciela urządzenia nie jest aktywna.</string>
     <string name="problem_vpn_permission_off">Uprawnienie VPN jest wyłączone. Zezwól na dostęp VPN, aby wznowić blokowanie.</string>
     <string name="problem_filter_error">Filtr: %1$s</string>
+    <!-- Local streak counter, custom blocked sites, and free helplines -->
+    <plurals name="protected_days">
+        <item quantity="one">%1$d dzień</item>
+        <item quantity="few">%1$d dni</item>
+        <item quantity="many">%1$d dni</item>
+        <item quantity="other">%1$d dni</item>
+    </plurals>
+    <string name="home_protected_today">Pod ochroną od dzisiaj (%1$s).</string>
+    <string name="home_protected_for">Pod ochroną przez %1$s (od %2$s).</string>
+    <string name="home_custom_sites">Własne zablokowane strony</string>
+    <string name="home_custom_sites_count">Własne zablokowane strony (%1$d)</string>
+    <string name="home_help">Bezpłatna pomoc i wsparcie</string>
+    <string name="custom_sites_title">Własne zablokowane strony</string>
+    <string name="custom_sites_intro">Dodaj strony hazardowe lub ich kopie, które nie są jeszcze zablokowane. Zapisywane tylko na tym telefonie.</string>
+    <string name="custom_sites_field_label">Strona, na przykład example.com</string>
+    <string name="custom_sites_add">Zablokuj tę stronę</string>
+    <string name="custom_sites_note_locked">Nowe strony są blokowane od razu. Usunięcie jednej wymaga najpierw odblokowania.</string>
+    <string name="custom_sites_note_light">Nowe strony są blokowane od razu i można je usunąć w dowolnym momencie.</string>
+    <string name="custom_sites_empty">Nie dodano jeszcze własnych stron.</string>
+    <string name="custom_sites_remove">Usuń</string>
+    <string name="custom_sites_added">Zablokowano %1$s.</string>
+    <string name="custom_sites_duplicate">%1$s jest już na twojej liście.</string>
+    <string name="custom_sites_limit">Osiągnięto limit %1$d własnych stron.</string>
+    <string name="custom_sites_remove_locked">Usunięcie własnej zablokowanej strony wymaga najpierw odblokowania.</string>
+    <string name="custom_sites_removed">Usunięto %1$s.</string>
+    <string name="unlocked_clear_custom_sites">Wyczyść własne zablokowane strony</string>
+    <string name="unlocked_clear_custom_sites_done">Własne zablokowane strony zostały wyczyszczone.</string>
+    <string name="unlock_help">Potrzebujesz z kimś porozmawiać? Bezpłatna pomoc</string>
+    <string name="help_title">Bezpłatna pomoc i wsparcie</string>
+    <string name="help_intro">Jeśli czujesz silną chęć zagrania, rozmowa z kimś może pomóc. Te bezpłatne, poufne serwisy są niezależne od KeepTomorrow.</string>
+    <string name="help_privacy">Linki otwierają się w przeglądarce. KeepTomorrow nie śledzi, co otwierasz.</string>
+    <string name="help_self_exclusion">Rejestry samowykluczenia i poradniki</string>
+    <string name="action_close">Zamknij</string>
 </resources>

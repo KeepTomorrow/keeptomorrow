@@ -17,6 +17,7 @@ object ListLoader {
         val files = alwaysOn.filter { it.endsWith(".txt") || it.endsWith(".hashes") }.map { "$ALWAYS_ON/$it" } + categories
         val builder = Blocklist.Builder()
         for (file in files) runCatching { builder.addFile(file, open(context, file, folder)) }
+        if (includeUserData) builder.add(CustomDomains.all(context).asSequence())
         builder.build()
     }
 

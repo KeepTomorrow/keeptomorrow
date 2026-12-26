@@ -124,7 +124,8 @@ final class ProtectionModel: ObservableObject {
             level: level,
             mode: level.requiresUnlock ? mode : .waitingPeriod,
             pinHash: hash,
-            categories: categories.sorted()
+            categories: categories.sorted(),
+            lockedAt: Date()
         )
         let activeContact = (level.requiresUnlock && mode == .trustedPerson) ? contact : nil
         self.contact = activeContact
@@ -183,6 +184,44 @@ final class ProtectionModel: ObservableObject {
 
     func clearCategories() {
         state.categories = []
+        Unlock.cancelRequest(state: &state)
+        save()
+        Task {
+            await reloadFilterIfActive()
+            await syncAlerts()
+        }
+    }
+
+    enum CustomDomainAddResult {
+        case added(String)
+        case alreadyPresent(String)
+        case invalid
+        case limitReached
+    }
+
+    func addCustomDomain(_ input: String) -> CustomDomainAddResult {
+        guard let domain = CustomDomains.parse(input) else { return .invalid }
+        if state.customDomains.contains(domain) { return .alreadyPresent(domain) }
+        if state.customDomains.count >= CustomDomains.maxCount { return .limitReached }
+        state.customDomains = CustomDomains.normalizeAll(state.customDomains + [domain])
+        save()
+        Task { await reloadFilterIfActive() }
+        return .added(domain)
+    }
+
+    func removeCustomDomain(_ domain: String, approved: Bool = false) -> Bool {
+        let wanted = state.customDomains.filter { $0 != domain }
+        if CustomDomains.needsUnlock(level: state.level, current: state.customDomains, wanted: wanted) && !approved {
+            return false
+        }
+        state.customDomains = wanted
+        save()
+        Task { await reloadFilterIfActive() }
+        return true
+    }
+
+    func clearCustomDomains() {
+        state.customDomains = []
         Unlock.cancelRequest(state: &state)
         save()
         Task {

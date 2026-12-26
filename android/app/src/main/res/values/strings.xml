@@ -293,4 +293,36 @@
     <string name="problem_device_owner_inactive">Device-owner protection is not active.</string>
     <string name="problem_vpn_permission_off">VPN permission is off. Allow VPN access to resume blocking.</string>
     <string name="problem_filter_error">Filter: %1$s</string>
+
+    <!-- Local streak counter, custom blocked sites, and free helplines -->
+    <plurals name="protected_days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <string name="home_protected_today">Protected since today (%1$s).</string>
+    <string name="home_protected_for">Protected for %1$s (since %2$s).</string>
+    <string name="home_custom_sites">Custom blocked sites</string>
+    <string name="home_custom_sites_count">Custom blocked sites (%1$d)</string>
+    <string name="home_help">Free help and support</string>
+    <string name="custom_sites_title">Custom blocked sites</string>
+    <string name="custom_sites_intro">Add gambling sites or mirrors that aren\'t blocked yet. Saved only on this phone.</string>
+    <string name="custom_sites_field_label">Site, for example example.com</string>
+    <string name="custom_sites_add">Block this site</string>
+    <string name="custom_sites_note_locked">New sites are blocked right away. Removing one needs an unlock first.</string>
+    <string name="custom_sites_note_light">New sites are blocked right away and can be removed anytime.</string>
+    <string name="custom_sites_empty">No custom sites added yet.</string>
+    <string name="custom_sites_remove">Remove</string>
+    <string name="custom_sites_added">Blocked %1$s.</string>
+    <string name="custom_sites_duplicate">%1$s is already on your list.</string>
+    <string name="custom_sites_limit">You\'ve reached the limit of %1$d custom sites.</string>
+    <string name="custom_sites_remove_locked">Removing a custom blocked site needs an unlock first.</string>
+    <string name="custom_sites_removed">Removed %1$s.</string>
+    <string name="unlocked_clear_custom_sites">Clear custom blocked sites</string>
+    <string name="unlocked_clear_custom_sites_done">Custom blocked sites are cleared.</string>
+    <string name="unlock_help">Need someone to talk to? Free help</string>
+    <string name="help_title">Free help and support</string>
+    <string name="help_intro">If you feel a strong urge to gamble, talking to someone can help. These free, confidential services are independent of KeepTomorrow.</string>
+    <string name="help_privacy">Links open in your browser. KeepTomorrow doesn\'t track what you open.</string>
+    <string name="help_self_exclusion">Self-exclusion registers and guides</string>
+    <string name="action_close">Close</string>
 </resources>

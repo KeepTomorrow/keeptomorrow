@@ -447,6 +447,10 @@ internal sealed class MainForm : Form
         var page = new Page(Strings.Get(problems.Count == 0 ? "home.title_protected" : "home.title_partial"));
         if (note is not null) page.Paragraph(note);
         page.Paragraph(Strings.Format("home.status_line", Texts.LevelTitle(level)));
+        if (status.LockedAt is { } lockedAt)
+        {
+            page.Paragraph(Texts.ProtectedSummary(lockedAt, DateTimeOffset.UtcNow));
+        }
         if (problems.Count > 0)
         {
             page.Error().Text = Strings.Get("home.missing_header");
@@ -507,6 +511,11 @@ internal sealed class MainForm : Form
             if (level == RestrictionLevel.Standard) page.ContentButton(Strings.Get("home.upgrade_strict"), () => Open(UpgradeToStrict()));
             page.Button(Strings.Get("home.unlock_options"), () => Open(UnlockOptions()));
         }
+        var customCount = (status.CustomDomains ?? []).Length;
+        page.ContentButton(
+            customCount > 0 ? Strings.Format("home.custom_sites_count", customCount) : Strings.Get("home.custom_sites"),
+            () => Open(CustomSites()));
+        page.ContentButton(Strings.Get("home.help"), () => Open(HelpPage(() => Open(Home(null)))));
         page.Button(Strings.Get("home.report_site"), () => Open(Report()));
         if (signedInAsAdmin) page.Button(Strings.Get("common.sign_out_now"), SignOut, filled: true);
         return page;
@@ -553,6 +562,83 @@ internal sealed class MainForm : Form
         send.Enabled = false;
         site.TextChanged += (_, _) => send.Enabled = Reports.DomainFrom(site.Text) is not null;
         page.Button(Strings.Get("common.back"), () => Open(Home(null)));
+        return page;
+    }
+
+    /// <summary>User-added custom blocked domains stored only on this PC.</summary>
+    private Page CustomSites(string? note = null)
+    {
+        var needsUnlock = Levels.RequiresUnlock(status.Level);
+        var currentDomains = status.CustomDomains ?? [];
+        var page = new Page(Strings.Get("custom_sites.title"));
+        if (note is not null) page.Paragraph(note);
+        page.Paragraph(Strings.Get("custom_sites.intro"));
+        var field = page.TextField(Strings.Get("custom_sites.field"));
+        var error = page.Error();
+        var add = page.ContentButton(Strings.Get("custom_sites.add"), async () =>
+        {
+            var domain = CustomDomains.Parse(field.Text);
+            if (domain is null) return;
+            if (currentDomains.Contains(domain, StringComparer.Ordinal))
+            {
+                error.Text = Strings.Format("custom_sites.duplicate", domain);
+                return;
+            }
+            if (currentDomains.Length >= CustomDomains.MaxCount)
+            {
+                error.Text = Strings.Format("custom_sites.limit", CustomDomains.MaxCount);
+                return;
+            }
+            var response = await Send(new Request(Command.SetCustomDomains, CustomDomains: [.. currentDomains, domain]));
+            if (response.Ok) Open(CustomSites(Strings.Format("custom_sites.added", domain)));
+            else error.Text = Texts.ServiceError(response.Error);
+        }, main: true);
+        add.Enabled = false;
+        field.TextChanged += (_, _) =>
+        {
+            error.Text = "";
+            add.Enabled = CustomDomains.Parse(field.Text) is not null;
+        };
+        page.Paragraph(Strings.Get(needsUnlock ? "custom_sites.note_locked" : "custom_sites.note_light"));
+        if (currentDomains.Length == 0)
+        {
+            page.Paragraph(Strings.Get("custom_sites.empty"));
+        }
+        else
+        {
+            foreach (var domain in currentDomains)
+            {
+                page.ContentButton(Strings.Format("custom_sites.remove_item", domain), async () =>
+                {
+                    if (needsUnlock)
+                    {
+                        error.Text = Strings.Get("custom_sites.remove_locked");
+                        return;
+                    }
+                    var remaining = currentDomains.Where(d => !d.Equals(domain, StringComparison.Ordinal)).ToArray();
+                    var response = await Send(new Request(Command.SetCustomDomains, CustomDomains: remaining));
+                    if (response.Ok) Open(CustomSites(Strings.Format("custom_sites.removed", domain)));
+                    else error.Text = Texts.ServiceError(response.Error);
+                });
+            }
+        }
+        page.Button(Strings.Get("common.back"), () => Open(Home(null)));
+        return page;
+    }
+
+    /// <summary>Free, independent gambling support resources for the active language.</summary>
+    private Page HelpPage(Action onBack)
+    {
+        var lang = Strings.ResolveLanguage();
+        var page = new Page(Strings.Get("help.title"));
+        page.Paragraph(Strings.Get("help.intro"));
+        foreach (var item in Helplines.ForLocale(lang))
+        {
+            page.ContentButton($"{item.Name} ({item.Host})", () => Helplines.OpenUrl(item.Url));
+        }
+        page.ContentButton($"{Strings.Get("help.self_exclusion")} (keeptomorrow.app)", () => Helplines.OpenUrl(Helplines.GuideUrl(lang)));
+        page.Paragraph(Strings.Get("help.privacy"));
+        page.Button(Strings.Get("common.back"), onBack);
         return page;
     }
 
@@ -612,6 +698,7 @@ internal sealed class MainForm : Form
             page.ContentButton(Strings.Get("unlock.cancel_request"), async () => Open(UnlockPage(Texts.ServiceError((await Send(new Request(Command.CancelUnlock))).Error))));
         }
         if (note is not null) page.Error().Text = note;
+        page.ContentButton(Strings.Get("unlock.help"), () => Open(HelpPage(() => Open(UnlockPage(null)))));
         page.Button(Strings.Get("common.back"), () => Open(Home(null)));
         return page;
     }
@@ -628,6 +715,15 @@ internal sealed class MainForm : Form
             {
                 var response = await Send(new Request(Command.SetCategories, unlockPin, Categories: []));
                 if (response.Ok) Open(Home(Strings.Get("unlocked.categories_off_note")));
+                else error.Text = Texts.ServiceError(response.Error);
+            });
+        }
+        if (status.CustomDomains is { Length: > 0 })
+        {
+            page.ContentButton(Strings.Get("unlocked.clear_custom_sites"), async () =>
+            {
+                var response = await Send(new Request(Command.SetCustomDomains, unlockPin, CustomDomains: []));
+                if (response.Ok) Open(Home(Strings.Get("unlocked.clear_custom_sites_done")));
                 else error.Text = Texts.ServiceError(response.Error);
             });
         }

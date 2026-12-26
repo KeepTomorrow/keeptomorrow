@@ -3,7 +3,6 @@
   "lang.title": "Språk",
   "lang.search": "Søk etter språk...",
   "lang.empty": "Ingen språk funnet",
-
   "common.continue": "Fortsett",
   "common.back": "Tilbake",
   "common.cancel": "Avbryt",
@@ -11,9 +10,7 @@
   "common.try_again": "Prøv igjen",
   "common.later": "Senere",
   "common.sign_out_now": "Logg av nå",
-
   "not_running.title": "KeepTomorrow svarer ikke",
-
   "welcome.intro": "Et gratis selvekskluderingsverktøy for pengespill. Det blokkerer pengespillsider på denne PC-en, i alle nettlesere og apper.",
   "welcome.blocks_heading": "Hva som blokkeres",
   "welcome.blocks_body": "Kasinoer, odds, lotterier og sider for kisteåpning og skin-gambling.",
@@ -24,14 +21,12 @@
   "welcome.private_heading": "Privat",
   "welcome.private_body": "Filteret kjører lokalt på denne PC-en. Det du søker opp blir aldri sendt til oss.",
   "welcome.agree": "Dette er min egen PC, og jeg forstår hvordan KeepTomorrow fungerer.",
-
   "level.light": "Lett",
   "level.standard": "Standard",
   "level.strict": "Streng",
   "level.summary.light": "Blokkerer pengespillsider på denne PC-en. Behold administratorrettighetene og slå av eller avinstaller når som helst.",
   "level.summary.standard": "Blokkerer pengespillsider og omgåelsesapper med PIN eller ventetid, mens du beholder administratorrettighetene i Windows.",
   "level.summary.strict": "Full lås. Windows-kontoen din blir en standardbruker slik at KeepTomorrow ikke kan stoppes eller avinstalleres på impuls.",
-
   "picker.header": "Beskyttelse",
   "picker.free": "Gratis",
   "picker.locked": "Låst",
@@ -43,18 +38,15 @@
   "picker.row.alerts": "E-postvarsler til betrodd person",
   "picker.row.standard_account": "Standardkonto (kan ikke avinstallere eller stoppe)",
   "picker.row.keep_admin": "Behold administratorrettigheter i Windows",
-
   "choose_level.title": "Velg begrensningsnivå",
   "choose_level.title_upgrade": "Oppgrader begrensningsnivå",
   "choose_level.body": "Dra eller klikk på en kolonne for å sammenligne nivåene. Alle nivåer er gratis. Du kan alltid oppgradere senere; nedgradering krever opplåsing.",
   "choose_level.body_upgrade": "Du kan alltid gå over til et strengere nivå med en gang. Nedgradering senere krever opplåsing.",
-
   "choose_mode.title": "Hvem kan låse opp?",
   "choose_mode.trusted_title": "En betrodd person",
   "choose_mode.trusted_body": "Noen du stoler på velger en PIN-kode, og bare denne personen kan låse opp. Hvis du ikke får tak i personen, kan du likevel be om opplåsing, som åpnes etter {0}.",
   "choose_mode.wait_title": "En ventetid",
   "choose_mode.wait_body": "Ingen andre er involvert. Du kan be om opplåsing når som helst, og den åpnes etter {0}.",
-
   "choose_pin.title": "Til din betrodde person",
   "choose_pin.body": "Velg en PIN-kode på minst {0} sifre og skriv den inn to ganger. Hold den for deg selv.",
   "choose_pin.pin": "PIN",
@@ -62,7 +54,6 @@
   "choose_pin.save": "Lagre PIN",
   "choose_pin.min_digits": "Minst {0} sifre.",
   "choose_pin.mismatch": "PIN-kodene samsvarer ikke.",
-
   "choose_email.title": "Sende e-post til din betrodde person?",
   "choose_email.body": "Hvis du vil, sender KeepTomorrow e-post til personen når du ber om opplåsing uten PIN-koden, når låsen fjernes, eller når denne PC-en slutter å sjekke inn. Aldri om hva du besøker på nett.",
   "choose_email.email_label": "Personens e-postadresse",
@@ -73,12 +64,10 @@
   "choose_email.bad_email": "Det er ikke en gyldig e-postadresse.",
   "choose_email.name_hint": "Vises i e-postene så personen vet hvem det gjelder.",
   "choose_email.name_invalid": "Bare bokstaver, mellomrom, bindestreker og apostrofer, opptil 40 tegn.",
-
   "categories.title": "Blokkere mer?",
   "categories.body": "Pengespill er alltid blokkert. Disse er valgfrie. Du kan slå dem på senere når som helst.",
   "categories.note_locked": "For å slå av en kategori når låsen er på, kreves {0}.",
   "categories.note_light": "På Lett-nivå kan du slå disse av eller på når som helst.",
-
   "category.crypto.title": "Kryptohandel",
   "category.crypto.desc": "Børser, handelsapper og memecoin-sider.",
   "category.crypto.phrase": "kryptohandel",
@@ -88,10 +77,8 @@
   "category.skins.title": "Markeder for skin-handel",
   "category.skins.desc": "Markedsplasser for spill-skins. Selve Steam forblir tillatt.",
   "category.skins.phrase": "skin-markeder",
-
   "list.two": "{0} og {1}",
   "list.final": "{0} og {1}",
-
   "confirm.title_lock": "Klar til å låse",
   "confirm.title_protect": "Klar til å beskytte",
   "confirm.level": "Begrensningsnivå: {0} (Gratis).",
@@ -109,33 +96,27 @@
   "confirm.action_light": "Slå på Lett-beskyttelse",
   "confirm.action_upgrade": "Oppgrader til {0}",
   "confirm.action_lock": "Lås nå",
-
   "handover.title": "Til din betrodde person",
   "handover.body": "Din betrodde person får en gjenopprettingskode. Den vises bare én gang, så gi PC-en til personen nå.",
   "handover.show": "Vis koden",
-
   "recovery.title": "Gjenopprettingskode",
   "recovery.write_down": "Skriv den ned og oppbevar den et trygt sted. Den vises bare én gang.",
   "recovery.account_note": "Hvis KeepTomorrow noen gang slutter å virke, er dette passordet til Windows-kontoen {0}, som kan fjerne den.",
   "recovery.confirm": "Jeg har skrevet den ned.",
-
   "locked.note_again": "Låst igjen.",
   "locked.note_level_on": "{0}-beskyttelse er på.",
   "locked.note_locked": "Låst.",
   "locked.title": "Låst",
   "locked.body_blocked": "Pengespillsider er blokkert på denne PC-en.",
   "locked.body_signout": "Ett siste trinn: logg av Windows én gang. Inntil du gjør det, har denne påloggingen fortsatt administratorrettigheter. Lagre arbeidet ditt først.",
-
   "upgrade_strict.title": "Oppgrader til Streng",
   "upgrade_strict.body": "Du kan alltid oppgradere til et strengere nivå med en gang. Eksisterende opplåsingsmetode, kategorier og betrodd person forblir de samme.",
   "upgrade_strict.action": "Oppgrader til Streng",
-
   "downgrade.title": "Endre begrensningsnivå",
   "downgrade.body": "Velg et lettere nivå. Etter denne endringen låser KeepTomorrow seg igjen (eller bytter til Lett filtermodus).",
   "downgrade.action": "Bytt til {0}",
   "downgrade.note_signout": "Byttet til {0}. Logg av Windows én gang for å gjenopprette administratorrettigheter.",
   "downgrade.note": "Byttet til {0}.",
-
   "home.title_protected": "Beskyttet",
   "home.title_partial": "Ikke fullstendig beskyttet",
   "home.status_line": "Pengespillsider er blokkert på denne PC-en. Begrensningsnivå: {0}.",
@@ -159,7 +140,6 @@
   "home.protection_off": "Beskyttelsen er av.",
   "home.unlock_options": "Alternativer for opplåsing",
   "home.report_site": "Meld fra om et feilblokkert nettsted",
-
   "trusted.heading": "Betrodd person",
   "trusted.sending": "Sender e-post til {0} for å be om bekreftelse…",
   "trusted.waiting": "Vi sendte e-post til {0}. Venter på bekreftelse.",
@@ -168,7 +148,6 @@
   "trusted.limited": "For mange bekreftelses-e-poster ble sendt i dag. Vi prøver igjen i morgen.",
   "trusted.not_sent": "E-posten til {0} kunne ikke sendes. Vi fortsetter å prøve.",
   "trusted.resend": "Send bekreftelses-e-post på nytt",
-
   "report.title": "Meld fra om et feilblokkert nettsted",
   "report.body": "Fortell oss hvilket nettsted som er blokkert ved en feil, så retter vi listen for alle.",
   "report.field": "Nettsted, for eksempel example.com",
@@ -176,7 +155,6 @@
   "report.send": "Send rapport",
   "report.sent": "Takk. Vi skal sjekke det.",
   "report.failed": "Kunne ikke sende rapporten. Prøv igjen senere.",
-
   "unlock.title": "Lås opp",
   "unlock.trusted_heading": "Betrodd person",
   "unlock.action": "Lås opp",
@@ -187,7 +165,6 @@
   "unlock.requested_countdown": "Du har bedt om opplåsing. Den åpnes om {0}, {1}.",
   "unlock.requested_online": "Du har bedt om opplåsing. Den åpnes så snart KeepTomorrow får sjekket datoen på nett, så hold denne PC-en tilkoblet.",
   "unlock.cancel_request": "Avbryt forespørselen",
-
   "unlocked.title": "Låst opp",
   "unlocked.body": "Velg én ting å gjøre. Etterpå låser KeepTomorrow seg igjen.",
   "unlocked.categories_off_action": "Slå av de ekstra kategoriene",
@@ -201,15 +178,12 @@
   "unlocked.remove_yes": "Fjern",
   "unlocked.removed_strict": "Låsen er fjernet. Logg av Windows én gang, så kan du avinstallere KeepTomorrow.",
   "unlocked.removed_non_strict": "Låsen er fjernet. Du kan avinstallere KeepTomorrow nå.",
-
   "approval.trusted": "PIN-koden til din betrodde person, eller {0} dagers ventetid hvis du ikke får tak i personen",
   "approval.wait": "{0} dagers ventetid etter at du ber om det",
-
   "days_in_one": "{0} dag",
   "days_in_other": "{0} dager",
   "days_for_one": "{0} dag",
   "days_for_other": "{0} dager",
-
   "duration.second_one": "{0} sekund",
   "duration.second_other": "{0} sekunder",
   "duration.minute_one": "{0} minutt",
@@ -219,11 +193,9 @@
   "duration.day_one": "{0} dag",
   "duration.day_other": "{0} dager",
   "duration.join": "{0}, {1}",
-
   "missing.dns_redirect": "DNS-omdirigering",
   "missing.firewall_rules": "Brannmurregler",
   "missing.browser_policies": "Nettleserregler",
-
   "service.not_running": "KeepTomorrows tjeneste svarer ikke. Start PC-en på nytt.",
   "service.not_verified": "Noe annet enn KeepTomorrows tjeneste svarte, så ingenting ble sendt. Start PC-en på nytt.",
   "service.unreadable": "Uleselig forespørsel.",
@@ -236,5 +208,33 @@
   "service.pin_min_digits": "PIN-koden må ha minst {0} sifre.",
   "service.bad_contact": "Den e-postadressen eller det fornavnet kan ikke brukes.",
   "service.needs_unlock": "Dette krever opplåsing først.",
-  "service.other_admins": "Gjør disse kontoene til standardbrukere først: {0}."
+  "service.other_admins": "Gjør disse kontoene til standardbrukere først: {0}.",
+  "protected.days_one": "{0} dag",
+  "protected.days_other": "{0} dager",
+  "service.too_many_custom_sites": "Du har nådd grensen for egne nettsteder.",
+  "home.protected_today": "Beskyttet siden i dag ({0}).",
+  "home.protected_for": "Beskyttet i {0} (siden {1}).",
+  "home.custom_sites": "Egne blokkerte sider",
+  "home.custom_sites_count": "Egne blokkerte sider ({0})",
+  "home.help": "Gratis hjelp og støtte",
+  "custom_sites.title": "Egne blokkerte sider",
+  "custom_sites.intro": "Legg til spillsider eller speilsider som ikke er blokkert ennå. Lagres bare på denne PC-en.",
+  "custom_sites.field": "Nettsted, for eksempel example.com",
+  "custom_sites.add": "Blokker dette nettstedet",
+  "custom_sites.note_locked": "Nye nettsteder blokkeres med en gang. Å fjerne ett krever opplåsing først.",
+  "custom_sites.note_light": "Nye nettsteder blokkeres med en gang og kan fjernes når som helst.",
+  "custom_sites.empty": "Ingen egne nettsteder lagt til ennå.",
+  "custom_sites.remove_item": "Fjern {0}",
+  "custom_sites.added": "Blokkerte {0}.",
+  "custom_sites.duplicate": "{0} er allerede på listen din.",
+  "custom_sites.limit": "Du har nådd grensen på {0} egne nettsteder.",
+  "custom_sites.remove_locked": "Å fjerne et eget blokkert nettsted krever opplåsing først.",
+  "custom_sites.removed": "Fjernet {0}.",
+  "unlocked.clear_custom_sites": "Tøm egne blokkerte sider",
+  "unlocked.clear_custom_sites_done": "Egne blokkerte sider er tømt.",
+  "unlock.help": "Trenger du noen å snakke med? Gratis hjelp",
+  "help.title": "Gratis hjelp og støtte",
+  "help.intro": "Hvis du kjenner en sterk trang til å spille, kan det hjelpe å snakke med noen. Disse gratis, konfidensielle tjenestene er uavhengige av KeepTomorrow.",
+  "help.privacy": "Lenker åpnes i nettleseren din. KeepTomorrow sporer ikke hva du åpner.",
+  "help.self_exclusion": "Selvutestengelsesregistre og veiledninger"
 }

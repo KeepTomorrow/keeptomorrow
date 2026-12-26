@@ -293,4 +293,35 @@
     <string name="problem_device_owner_inactive">Enhetseierbeskyttelse er ikke aktiv.</string>
     <string name="problem_vpn_permission_off">VPN-tillatelsen er av. Tillat VPN-tilgang for å gjenoppta blokkeringen.</string>
     <string name="problem_filter_error">Filter: %1$s</string>
+    <!-- Local streak counter, custom blocked sites, and free helplines -->
+    <plurals name="protected_days">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dager</item>
+    </plurals>
+    <string name="home_protected_today">Beskyttet siden i dag (%1$s).</string>
+    <string name="home_protected_for">Beskyttet i %1$s (siden %2$s).</string>
+    <string name="home_custom_sites">Egne blokkerte sider</string>
+    <string name="home_custom_sites_count">Egne blokkerte sider (%1$d)</string>
+    <string name="home_help">Gratis hjelp og støtte</string>
+    <string name="custom_sites_title">Egne blokkerte sider</string>
+    <string name="custom_sites_intro">Legg til spillsider eller speilsider som ikke er blokkert ennå. Lagres bare på denne telefonen.</string>
+    <string name="custom_sites_field_label">Nettsted, for eksempel example.com</string>
+    <string name="custom_sites_add">Blokker dette nettstedet</string>
+    <string name="custom_sites_note_locked">Nye nettsteder blokkeres med en gang. Å fjerne ett krever opplåsing først.</string>
+    <string name="custom_sites_note_light">Nye nettsteder blokkeres med en gang og kan fjernes når som helst.</string>
+    <string name="custom_sites_empty">Ingen egne nettsteder lagt til ennå.</string>
+    <string name="custom_sites_remove">Fjern</string>
+    <string name="custom_sites_added">Blokkerte %1$s.</string>
+    <string name="custom_sites_duplicate">%1$s er allerede på listen din.</string>
+    <string name="custom_sites_limit">Du har nådd grensen på %1$d egne nettsteder.</string>
+    <string name="custom_sites_remove_locked">Å fjerne et eget blokkert nettsted krever opplåsing først.</string>
+    <string name="custom_sites_removed">Fjernet %1$s.</string>
+    <string name="unlocked_clear_custom_sites">Tøm egne blokkerte sider</string>
+    <string name="unlocked_clear_custom_sites_done">Egne blokkerte sider er tømt.</string>
+    <string name="unlock_help">Trenger du noen å snakke med? Gratis hjelp</string>
+    <string name="help_title">Gratis hjelp og støtte</string>
+    <string name="help_intro">Hvis du kjenner en sterk trang til å spille, kan det hjelpe å snakke med noen. Disse gratis, konfidensielle tjenestene er uavhengige av KeepTomorrow.</string>
+    <string name="help_privacy">Lenker åpnes i nettleseren din. KeepTomorrow sporer ikke hva du åpner.</string>
+    <string name="help_self_exclusion">Selvutestengelsesregistre og veiledninger</string>
+    <string name="action_close">Lukk</string>
 </resources>

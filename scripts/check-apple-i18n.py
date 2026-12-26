@@ -67,7 +67,7 @@ def swift_literal_to_key(raw: str) -> str:
                     depth -= 1
                 j += 1
             expr = raw[i + 2 : j - 1].strip()
-            out.append("%lld" if expr in ("waitSeconds", "waitDays") else "%@")
+            out.append("%lld" if expr in ("waitSeconds", "waitDays", "protectedDays") else "%@")
             i = j
         elif raw[i] == "\\" and i + 1 < len(raw):
             nxt = raw[i + 1]

@@ -72,6 +72,17 @@ internal static class Texts
     public static string DaysFor(int days, CultureInfo? culture = null) =>
         Strings.Plural("days_for", days, culture);
 
+    /// <summary>Local-only streak line shown on Home while locked.</summary>
+    public static string ProtectedSummary(DateTimeOffset lockedAt, DateTimeOffset now, CultureInfo? culture = null)
+    {
+        var active = culture ?? CultureInfo.CurrentUICulture;
+        var days = (int)Math.Max(0, Math.Floor((now - lockedAt).TotalDays));
+        var since = lockedAt.ToLocalTime().ToString("d", active);
+        return days <= 0
+            ? Strings.Format(active, "home.protected_today", since)
+            : Strings.Format(active, "home.protected_for", Strings.Plural("protected.days", days, active), since);
+    }
+
     /// <summary>For example "3 days, 4 hours", rounded up to the minute. Used after "in".</summary>
     public static string Duration(TimeSpan time, CultureInfo? culture = null)
     {
@@ -122,6 +133,7 @@ internal static class Texts
             "Unknown command." => "service.unknown_command",
             "That email address or first name can't be used." => "service.bad_contact",
             "This needs an unlock first." => "service.needs_unlock",
+            "Too many custom sites." => "service.too_many_custom_sites",
             _ => null,
         };
         if (key is not null) return Strings.Get(key, active);

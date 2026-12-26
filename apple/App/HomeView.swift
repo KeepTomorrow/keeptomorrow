@@ -6,6 +6,8 @@ struct HomeView: View {
     @State private var showUnlock = false
     @State private var showUpgrade = false
     @State private var showReport = false
+    @State private var showCustomSites = false
+    @State private var showHelp = false
     @State private var errorNote: String?
 
     var body: some View {
@@ -15,6 +17,18 @@ struct HomeView: View {
                     .font(.largeTitle.bold())
                     .foregroundStyle(KTTheme.ink)
                 Text(String(localized: "Gambling sites are blocked on this device. Restriction level: \(model.state.level.localizedTitle)."))
+                if let lockedAt = model.state.lockedAt {
+                    let startDate = lockedAt.formatted(date: .abbreviated, time: .omitted)
+                    let protectedDays = model.state.protectedDays()
+                    if protectedDays <= 0 {
+                        Text(String(localized: "Protected since today (\(startDate))."))
+                            .foregroundStyle(KTTheme.sky)
+                    } else {
+                        let daysText = String(localized: "\(protectedDays) days")
+                        Text(String(localized: "Protected for \(daysText) (since \(startDate))."))
+                            .foregroundStyle(KTTheme.sky)
+                    }
+                }
 
                 if let msg = model.message ?? errorNote {
                     Text(msg).foregroundStyle(KTTheme.error)
@@ -85,6 +99,14 @@ struct HomeView: View {
                         }
                         .buttonStyle(.bordered)
                     }
+                    let customCount = model.state.customDomains.count
+                    Button(
+                        customCount > 0
+                            ? String(localized: "Custom blocked sites (\(String(customCount)))")
+                            : String(localized: "Custom blocked sites")
+                    ) { showCustomSites = true }
+                    .buttonStyle(.bordered)
+                    Button("Free help and support") { showHelp = true }.buttonStyle(.bordered)
                     Button("Report a wrongly blocked site") { showReport = true }.buttonStyle(.bordered)
                 }
                 .padding(.top, 8)
@@ -95,6 +117,8 @@ struct HomeView: View {
         .sheet(isPresented: $showUnlock) { UnlockView().environmentObject(model) }
         .sheet(isPresented: $showReport) { ReportView().environmentObject(model) }
         .sheet(isPresented: $showUpgrade) { UpgradeView().environmentObject(model) }
+        .sheet(isPresented: $showCustomSites) { CustomSitesView().environmentObject(model) }
+        .sheet(isPresented: $showHelp) { HelplinesView() }
     }
 
     private var statusHeading: String {
@@ -273,6 +297,7 @@ struct UnlockView: View {
     @State private var approved = false
     @State private var pinError: String?
     @State private var downgradeTarget: RestrictionLevel = .light
+    @State private var showHelp = false
 
     var body: some View {
         ScrollView {
@@ -283,6 +308,13 @@ struct UnlockView: View {
                     if !model.state.categories.isEmpty {
                         Button("Switch off extra categories") {
                             model.clearCategories()
+                            dismiss()
+                        }
+                        .buttonStyle(.bordered)
+                    }
+                    if !model.state.customDomains.isEmpty {
+                        Button("Clear custom blocked sites") {
+                            model.clearCustomDomains()
                             dismiss()
                         }
                         .buttonStyle(.bordered)
@@ -337,7 +369,94 @@ struct UnlockView: View {
                         Text(String(localized: "Waiting period: \(waitDays) days."))
                         Button("Ask for an unlock") { model.requestUnlock() }.buttonStyle(.bordered)
                     }
+                    Button("Need someone to talk to? Free help") { showHelp = true }.buttonStyle(.bordered)
                 }
+                Button("Close") { dismiss() }.buttonStyle(.bordered)
+            }
+            .padding(24)
+        }
+        .background(KTTheme.morning.ignoresSafeArea())
+        .sheet(isPresented: $showHelp) { HelplinesView() }
+    }
+}
+
+struct CustomSitesView: View {
+    @EnvironmentObject var model: ProtectionModel
+    @Environment(\.dismiss) var dismiss
+    @State private var site = ""
+    @State private var feedback: String?
+    @State private var isError = false
+
+    private var needsUnlock: Bool { model.state.level.requiresUnlock }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 14) {
+                Text("Custom blocked sites").font(.title2.bold())
+                Text("Add gambling sites or mirrors that aren't blocked yet. Saved only on this device.")
+                #if os(iOS)
+                TextField("Site, for example example.com", text: $site)
+                    .textFieldStyle(.roundedBorder)
+                    .keyboardType(.URL)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                #else
+                TextField("Site, for example example.com", text: $site).textFieldStyle(.roundedBorder)
+                #endif
+                Button("Block this site") {
+                    switch model.addCustomDomain(site) {
+                    case .added(let domain):
+                        site = ""
+                        isError = false
+                        feedback = String(localized: "Blocked \(domain).")
+                    case .alreadyPresent(let domain):
+                        isError = true
+                        feedback = String(localized: "\(domain) is already on your list.")
+                    case .limitReached:
+                        isError = true
+                        feedback = String(localized: "You've reached the limit of \(String(CustomDomains.maxCount)) custom sites.")
+                    case .invalid:
+                        break
+                    }
+                }
+                .buttonStyle(.borderedProminent)
+                .disabled(CustomDomains.parse(site) == nil)
+
+                if let feedback {
+                    Text(feedback).foregroundStyle(isError ? KTTheme.error : KTTheme.ink)
+                }
+
+                Text(
+                    needsUnlock
+                        ? String(localized: "New sites are blocked right away. Removing one needs an unlock first.")
+                        : String(localized: "New sites are blocked right away and can be removed anytime.")
+                )
+                .font(.caption)
+                .foregroundStyle(KTTheme.sky)
+
+                if model.state.customDomains.isEmpty {
+                    Text("No custom sites added yet.")
+                        .font(.subheadline)
+                        .foregroundStyle(KTTheme.sky)
+                } else {
+                    ForEach(model.state.customDomains, id: \.self) { domain in
+                        HStack {
+                            Text(domain)
+                            Spacer()
+                            Button("Remove") {
+                                if model.removeCustomDomain(domain, approved: !needsUnlock) {
+                                    isError = false
+                                    feedback = String(localized: "Removed \(domain).")
+                                } else {
+                                    isError = true
+                                    feedback = String(localized: "Removing a custom blocked site needs an unlock first.")
+                                }
+                            }
+                            .buttonStyle(.bordered)
+                        }
+                    }
+                }
+
                 Button("Close") { dismiss() }.buttonStyle(.bordered)
             }
             .padding(24)

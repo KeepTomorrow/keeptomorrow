@@ -293,4 +293,35 @@
     <string name="problem_device_owner_inactive">La protezione da proprietario del dispositivo non è attiva.</string>
     <string name="problem_vpn_permission_off">L\'autorizzazione VPN è disattivata. Consenti l\'accesso VPN per riprendere il blocco.</string>
     <string name="problem_filter_error">Filtro: %1$s</string>
+    <!-- Local streak counter, custom blocked sites, and free helplines -->
+    <plurals name="protected_days">
+        <item quantity="one">%1$d giorno</item>
+        <item quantity="other">%1$d giorni</item>
+    </plurals>
+    <string name="home_protected_today">Protetto da oggi (%1$s).</string>
+    <string name="home_protected_for">Protetto da %1$s (dal %2$s).</string>
+    <string name="home_custom_sites">Siti bloccati personalizzati</string>
+    <string name="home_custom_sites_count">Siti bloccati personalizzati (%1$d)</string>
+    <string name="home_help">Aiuto e supporto gratuiti</string>
+    <string name="custom_sites_title">Siti bloccati personalizzati</string>
+    <string name="custom_sites_intro">Aggiungi siti di gioco o mirror non ancora bloccati. Salvati solo su questo telefono.</string>
+    <string name="custom_sites_field_label">Sito, ad esempio example.com</string>
+    <string name="custom_sites_add">Blocca questo sito</string>
+    <string name="custom_sites_note_locked">I nuovi siti vengono bloccati subito. Rimuoverne uno richiede prima lo sblocco.</string>
+    <string name="custom_sites_note_light">I nuovi siti vengono bloccati subito e possono essere rimossi in qualsiasi momento.</string>
+    <string name="custom_sites_empty">Nessun sito personalizzato aggiunto.</string>
+    <string name="custom_sites_remove">Rimuovi</string>
+    <string name="custom_sites_added">%1$s bloccato.</string>
+    <string name="custom_sites_duplicate">%1$s è già nella tua lista.</string>
+    <string name="custom_sites_limit">Hai raggiunto il limite di %1$d siti personalizzati.</string>
+    <string name="custom_sites_remove_locked">Rimuovere un sito bloccato personalizzato richiede prima lo sblocco.</string>
+    <string name="custom_sites_removed">%1$s rimosso.</string>
+    <string name="unlocked_clear_custom_sites">Cancella i siti bloccati personalizzati</string>
+    <string name="unlocked_clear_custom_sites_done">I siti bloccati personalizzati sono stati cancellati.</string>
+    <string name="unlock_help">Hai bisogno di parlare con qualcuno? Aiuto gratuito</string>
+    <string name="help_title">Aiuto e supporto gratuiti</string>
+    <string name="help_intro">Se senti un forte impulso a giocare, parlare con qualcuno può aiutare. Questi servizi gratuiti e riservati sono indipendenti da KeepTomorrow.</string>
+    <string name="help_privacy">I link si aprono nel browser. KeepTomorrow non traccia ciò che apri.</string>
+    <string name="help_self_exclusion">Registri di autoesclusione e guide</string>
+    <string name="action_close">Chiudi</string>
 </resources>

@@ -293,4 +293,35 @@
     <string name="problem_device_owner_inactive">Der Gerätebesitzer-Schutz ist nicht aktiv.</string>
     <string name="problem_vpn_permission_off">Die VPN-Berechtigung ist aus. Erlaube den VPN-Zugriff, um weiter zu blockieren.</string>
     <string name="problem_filter_error">Filter: %1$s</string>
+    <!-- Local streak counter, custom blocked sites, and free helplines -->
+    <plurals name="protected_days">
+        <item quantity="one">%1$d Tag</item>
+        <item quantity="other">%1$d Tagen</item>
+    </plurals>
+    <string name="home_protected_today">Seit heute geschützt (%1$s).</string>
+    <string name="home_protected_for">Seit %1$s geschützt (ab %2$s).</string>
+    <string name="home_custom_sites">Eigene gesperrte Seiten</string>
+    <string name="home_custom_sites_count">Eigene gesperrte Seiten (%1$d)</string>
+    <string name="home_help">Kostenlose Hilfe und Beratung</string>
+    <string name="custom_sites_title">Eigene gesperrte Seiten</string>
+    <string name="custom_sites_intro">Füge Glücksspielseiten oder Mirrors hinzu, die noch nicht gesperrt sind. Wird nur auf diesem Smartphone gespeichert.</string>
+    <string name="custom_sites_field_label">Seite, zum Beispiel example.com</string>
+    <string name="custom_sites_add">Diese Seite sperren</string>
+    <string name="custom_sites_note_locked">Neue Seiten werden sofort gesperrt. Zum Entfernen ist zuerst eine Freigabe nötig.</string>
+    <string name="custom_sites_note_light">Neue Seiten werden sofort gesperrt und können jederzeit wieder entfernt werden.</string>
+    <string name="custom_sites_empty">Noch keine eigenen Seiten hinzugefügt.</string>
+    <string name="custom_sites_remove">Entfernen</string>
+    <string name="custom_sites_added">%1$s wurde gesperrt.</string>
+    <string name="custom_sites_duplicate">%1$s steht bereits auf deiner Liste.</string>
+    <string name="custom_sites_limit">Du hast das Limit von %1$d eigenen Seiten erreicht.</string>
+    <string name="custom_sites_remove_locked">Zum Entfernen einer eigenen gesperrten Seite ist zuerst eine Freigabe nötig.</string>
+    <string name="custom_sites_removed">%1$s wurde entfernt.</string>
+    <string name="unlocked_clear_custom_sites">Eigene gesperrte Seiten leeren</string>
+    <string name="unlocked_clear_custom_sites_done">Eigene gesperrte Seiten wurden geleert.</string>
+    <string name="unlock_help">Brauchst du jemanden zum Reden? Kostenlose Hilfe</string>
+    <string name="help_title">Kostenlose Hilfe und Beratung</string>
+    <string name="help_intro">Wenn der Drang zu spielen stark ist, kann ein Gespräch helfen. Diese kostenlosen, vertraulichen Angebote sind unabhängig von KeepTomorrow.</string>
+    <string name="help_privacy">Links öffnen sich im Browser. KeepTomorrow erfasst nicht, was du öffnest.</string>
+    <string name="help_self_exclusion">Sperrsysteme und Leitfäden</string>
+    <string name="action_close">Schließen</string>
 </resources>

@@ -3,7 +3,6 @@
   "lang.title": "Jazyk",
   "lang.search": "Hledat jazyk...",
   "lang.empty": "Žádný odpovídající jazyk",
-
   "common.continue": "Pokračovat",
   "common.back": "Zpět",
   "common.cancel": "Zrušit",
@@ -11,9 +10,7 @@
   "common.try_again": "Zkusit znovu",
   "common.later": "Později",
   "common.sign_out_now": "Odhlásit se nyní",
-
   "not_running.title": "KeepTomorrow neodpovídá",
-
   "welcome.intro": "Bezplatný nástroj pro sebevyloučení z hazardních her. Blokuje hazardní weby na tomto počítači v každém prohlížeči i aplikaci.",
   "welcome.blocks_heading": "Co blokuje",
   "welcome.blocks_body": "Kasina, sázkové kanceláře, loterie a weby s otevíráním beden a hazardem se skiny.",
@@ -24,14 +21,12 @@
   "welcome.private_heading": "Soukromí",
   "welcome.private_body": "Filtr běží přímo na tomto počítači. To, co vyhledáváte, se nám nikdy neodesílá.",
   "welcome.agree": "Toto je můj vlastní počítač a rozumím tomu, jak KeepTomorrow funguje.",
-
   "level.light": "Lehký",
   "level.standard": "Standard",
   "level.strict": "Přísný",
   "level.summary.light": "Blokuje hazardní weby na tomto počítači. Zachová vaše práva správce a kdykoli jej můžete vypnout nebo odinstalovat.",
   "level.summary.standard": "Blokuje hazardní weby a aplikace pro obcházení s pomocí PIN nebo čekací doby, při zachování vašich správcovských práv ve Windows.",
   "level.summary.strict": "Úplný zámek. Váš účet Windows se změní na standardního uživatele, aby nešlo KeepTomorrow v impulzivní chvíli zastavit ani odinstalovat.",
-
   "picker.header": "Ochrana",
   "picker.free": "Zdarma",
   "picker.locked": "Zamknuto",
@@ -43,18 +38,15 @@
   "picker.row.alerts": "E-mailová upozornění důvěryhodné osobě",
   "picker.row.standard_account": "Standardní účet (nelze odinstalovat ani zastavit)",
   "picker.row.keep_admin": "Zachování správcovských práv ve Windows",
-
   "choose_level.title": "Vyberte si stupeň omezení",
   "choose_level.title_upgrade": "Zvýšit stupeň omezení",
   "choose_level.body": "Posunutím nebo kliknutím na sloupec porovnejte stupně. Každý stupeň je zdarma. Později můžete kdykoli přejít na vyšší; snížení vyžaduje odemknutí.",
   "choose_level.body_upgrade": "Na přísnější stupeň můžete přejít kdykoli a okamžitě. Pozdější snížení vyžaduje odemknutí.",
-
   "choose_mode.title": "Kdo může zámek odemknout?",
   "choose_mode.trusted_title": "Důvěryhodná osoba",
   "choose_mode.trusted_body": "Někdo, komu důvěřujete, zvolí PIN a jen on může zámek odemknout. Pokud se s ním nemůžete spojit, můžete stále požádat o odemknutí, které se otevře za {0}.",
   "choose_mode.wait_title": "Čekací doba",
   "choose_mode.wait_body": "Nikdo další není zapojen. O odemknutí můžete požádat kdykoli a otevře se za {0}.",
-
   "choose_pin.title": "Pro důvěryhodnou osobu",
   "choose_pin.body": "Zvolte prosím PIN s alespoň {0} číslicemi a zadejte jej dvakrát. Nechte si jej pro sebe.",
   "choose_pin.pin": "PIN",
@@ -62,7 +54,6 @@
   "choose_pin.save": "Uložit PIN",
   "choose_pin.min_digits": "Minimální počet číslic: {0}.",
   "choose_pin.mismatch": "Kódy PIN se neshodují.",
-
   "choose_email.title": "Posílat e-maily důvěryhodné osobě?",
   "choose_email.body": "Pokud chcete, KeepTomorrow jí pošle e-mail, když požádáte o odemknutí bez jejího PIN, když odstraníte zámek nebo když se tento počítač přestane hlásit. Nikdy ne o tom, co prohlížíte.",
   "choose_email.email_label": "Její e-mailová adresa",
@@ -73,12 +64,10 @@
   "choose_email.bad_email": "Toto není platná e-mailová adresa.",
   "choose_email.name_hint": "Zobrazuje se v e-mailech, aby příjemce věděl, koho se týkají.",
   "choose_email.name_invalid": "Pouze písmena, mezery, pomlčky a apostrofy, nejvýše 40 znaků.",
-
   "categories.title": "Blokovat ještě něco?",
   "categories.body": "Hazardní hry jsou blokovány vždy. Tyto kategorie jsou volitelné a můžete je kdykoli zapnout později.",
   "categories.note_locked": "Po zamknutí vyžaduje vypnutí kategorie {0}.",
   "categories.note_light": "Na stupni Lehký je můžete kdykoli zapnout nebo vypnout.",
-
   "category.crypto.title": "Obchodování s kryptoměnami",
   "category.crypto.desc": "Burzy, obchodní aplikace a weby s memecoiny.",
   "category.crypto.phrase": "obchodování s kryptoměnami",
@@ -88,10 +77,8 @@
   "category.skins.title": "Tržiště se skiny",
   "category.skins.desc": "Tržiště s herními skiny. Samotný Steam zůstává povolený.",
   "category.skins.phrase": "tržiště se skiny",
-
   "list.two": "{0} a {1}",
   "list.final": "{0} a {1}",
-
   "confirm.title_lock": "Připraveno k zamknutí",
   "confirm.title_protect": "Připraveno k ochraně",
   "confirm.level": "Stupeň omezení: {0} (zdarma).",
@@ -109,33 +96,27 @@
   "confirm.action_light": "Zapnout Lehkou ochranu",
   "confirm.action_upgrade": "Přejít na stupeň {0}",
   "confirm.action_lock": "Zamknout nyní",
-
   "handover.title": "Pro důvěryhodnou osobu",
   "handover.body": "Vaše důvěryhodná osoba dostane kód pro obnovení. Zobrazí se pouze jednou, proto jí prosím počítač nyní předejte.",
   "handover.show": "Zobrazit kód",
-
   "recovery.title": "Kód pro obnovení",
   "recovery.write_down": "Poznamenejte si jej prosím a uložte na bezpečné místo. Zobrazí se pouze jednou.",
   "recovery.account_note": "Pokud by KeepTomorrow někdy přestal fungovat, je to heslo k účtu Windows {0}, pomocí kterého jej lze odstranit.",
   "recovery.confirm": "Kód mám zapsaný.",
-
   "locked.note_again": "Znovu zamknuto.",
   "locked.note_level_on": "Ochrana je zapnutá ({0}).",
   "locked.note_locked": "Zamknuto.",
   "locked.title": "Zamknuto",
   "locked.body_blocked": "Hazardní weby jsou na tomto počítači zablokované.",
   "locked.body_signout": "Poslední krok: jednou se prosím odhlaste z Windows. Dokud to neuděláte, toto přihlášení má stále práva správce. Nejprve si uložte rozdělanou práci.",
-
   "upgrade_strict.title": "Přejít na Přísný",
   "upgrade_strict.body": "Na přísnější stupeň můžete přejít kdykoli a okamžitě. Váš stávající způsob odemknutí, kategorie i důvěryhodná osoba zůstanou stejné.",
   "upgrade_strict.action": "Přejít na Přísný",
-
   "downgrade.title": "Změnit stupeň omezení",
   "downgrade.body": "Vyberte mírnější stupeň. Po této změně se KeepTomorrow znovu zamkne (nebo přepne do režimu Lehkého filtru).",
   "downgrade.action": "Přepnout na stupeň {0}",
   "downgrade.note_signout": "Přepnuto na stupeň {0}. Jednou se odhlaste z Windows, aby se obnovila práva správce.",
   "downgrade.note": "Přepnuto na stupeň {0}.",
-
   "home.title_protected": "Chráněno",
   "home.title_partial": "Není plně chráněno",
   "home.status_line": "Hazardní weby jsou na tomto počítači zablokované. Stupeň omezení: {0}.",
@@ -159,7 +140,6 @@
   "home.protection_off": "Ochrana je vypnutá.",
   "home.unlock_options": "Možnosti odemknutí",
   "home.report_site": "Nahlásit omylem zablokovaný web",
-
   "trusted.heading": "Důvěryhodná osoba",
   "trusted.sending": "Odesíláme e-mail na {0} s žádostí o potvrzení…",
   "trusted.waiting": "Na adresu {0} jsme poslali e-mail. Čekáme na potvrzení.",
@@ -168,7 +148,6 @@
   "trusted.limited": "Dnes bylo odesláno příliš mnoho potvrzovacích e-mailů. Zkusíme to znovu zítra.",
   "trusted.not_sent": "E-mail na adresu {0} se nepodařilo odeslat. Budeme to zkoušet dál.",
   "trusted.resend": "Poslat potvrzovací e-mail znovu",
-
   "report.title": "Nahlásit omylem zablokovaný web",
   "report.body": "Napište nám, který web je zablokovaný omylem, a opravíme seznam pro všechny.",
   "report.field": "Web, například example.com",
@@ -176,7 +155,6 @@
   "report.send": "Odeslat hlášení",
   "report.sent": "Děkujeme. Prověříme to.",
   "report.failed": "Hlášení se nepodařilo odeslat. Zkuste to prosím později.",
-
   "unlock.title": "Odemknout",
   "unlock.trusted_heading": "Důvěryhodná osoba",
   "unlock.action": "Odemknout",
@@ -187,7 +165,6 @@
   "unlock.requested_countdown": "Požádali jste o odemknutí. Otevře se za {0} ({1}).",
   "unlock.requested_online": "Požádali jste o odemknutí. Otevře se, jakmile KeepTomorrow ověří datum online, proto nechte tento počítač připojený.",
   "unlock.cancel_request": "Zrušit žádost",
-
   "unlocked.title": "Odemknuto",
   "unlocked.body": "Vyberte jednu akci. Poté se KeepTomorrow znovu zamkne.",
   "unlocked.categories_off_action": "Vypnout doplňkové kategorie",
@@ -201,10 +178,8 @@
   "unlocked.remove_yes": "Odstranit",
   "unlocked.removed_strict": "Zámek je odstraněn. Jednou se odhlaste z Windows a poté můžete KeepTomorrow odinstalovat.",
   "unlocked.removed_non_strict": "Zámek je odstraněn. KeepTomorrow nyní můžete odinstalovat.",
-
   "approval.trusted": "PIN důvěryhodné osoby nebo {0}denní čekání, pokud se s ní nemůžete spojit",
   "approval.wait": "{0}denní čekání od podání žádosti",
-
   "days_in_one": "{0} den",
   "days_in_few": "{0} dny",
   "days_in_many": "{0} dne",
@@ -213,7 +188,6 @@
   "days_for_few": "{0} dny",
   "days_for_many": "{0} dne",
   "days_for_other": "{0} dní",
-
   "duration.second_one": "{0} sekundu",
   "duration.second_few": "{0} sekundy",
   "duration.second_many": "{0} sekundy",
@@ -231,11 +205,9 @@
   "duration.day_many": "{0} dne",
   "duration.day_other": "{0} dní",
   "duration.join": "{0}, {1}",
-
   "missing.dns_redirect": "Přesměrování DNS",
   "missing.firewall_rules": "Pravidla firewallu",
   "missing.browser_policies": "Zásady prohlížečů",
-
   "service.not_running": "Služba KeepTomorrow neodpovídá. Restartujte prosím počítač.",
   "service.not_verified": "Odpovědělo něco jiného než služba KeepTomorrow, proto nebylo nic odesláno. Restartujte prosím počítač.",
   "service.unreadable": "Nečitelný požadavek.",
@@ -248,5 +220,35 @@
   "service.pin_min_digits": "PIN musí mít délku alespoň {0} číslic.",
   "service.bad_contact": "Tuto e-mailovou adresu nebo křestní jméno nelze použít.",
   "service.needs_unlock": "Tato akce vyžaduje nejdříve odemknutí.",
-  "service.other_admins": "Nejprve změňte tyto účty na standardní uživatele: {0}."
+  "service.other_admins": "Nejprve změňte tyto účty na standardní uživatele: {0}.",
+  "protected.days_one": "{0} den",
+  "protected.days_few": "{0} dny",
+  "protected.days_many": "{0} dne",
+  "protected.days_other": "{0} dní",
+  "service.too_many_custom_sites": "Dosáhli jste limitu vlastních webů.",
+  "home.protected_today": "Chráněno od dneška ({0}).",
+  "home.protected_for": "Chráněno {0} (od {1}).",
+  "home.custom_sites": "Vlastní blokované weby",
+  "home.custom_sites_count": "Vlastní blokované weby ({0})",
+  "home.help": "Bezplatná pomoc a podpora",
+  "custom_sites.title": "Vlastní blokované weby",
+  "custom_sites.intro": "Přidejte hazardní weby nebo zrcadla, která ještě nejsou blokována. Ukládá se pouze v tomto počítači.",
+  "custom_sites.field": "Web, například example.com",
+  "custom_sites.add": "Zablokovat tento web",
+  "custom_sites.note_locked": "Nové weby se zablokují hned. Odebrání vyžaduje nejprve odemčení.",
+  "custom_sites.note_light": "Nové weby se zablokují hned a lze je kdykoli odebrat.",
+  "custom_sites.empty": "Zatím nebyly přidány žádné vlastní weby.",
+  "custom_sites.remove_item": "Odebrat {0}",
+  "custom_sites.added": "Zablokováno: {0}.",
+  "custom_sites.duplicate": "{0} už na seznamu je.",
+  "custom_sites.limit": "Dosáhli jste limitu {0} vlastních webů.",
+  "custom_sites.remove_locked": "Odebrání vlastního blokovaného webu vyžaduje nejprve odemčení.",
+  "custom_sites.removed": "Odebráno: {0}.",
+  "unlocked.clear_custom_sites": "Smazat vlastní blokované weby",
+  "unlocked.clear_custom_sites_done": "Vlastní blokované weby byly smazány.",
+  "unlock.help": "Potřebujete si s někým promluvit? Bezplatná pomoc",
+  "help.title": "Bezplatná pomoc a podpora",
+  "help.intro": "Pokud cítíte silné nutkání hrát, rozhovor s někým může pomoci. Tyto bezplatné a důvěrné služby jsou nezávislé na KeepTomorrow.",
+  "help.privacy": "Odkazy se otevírají v prohlížeči. KeepTomorrow nesleduje, co otevíráte.",
+  "help.self_exclusion": "Registry sebevyloučení a průvodci"
 }

@@ -348,19 +348,23 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         let useDownloaded = downloadedDir.flatMap { ListUpdates.installed(in: $0) }
             .map { $0.version > bundledVersion } ?? false
 
-        guard let activeRoot = useDownloaded ? downloadedDir : bundledRoot else {
-            return Blocklist()
-        }
-
         let defaults = UserDefaults(suiteName: group) ?? .standard
         let categories: [BlockCategory]
+        let customDomains: [String]
         if let raw = defaults.data(forKey: "lock_state"),
            let state = try? JSONDecoder().decode(LockState.self, from: raw) {
             categories = state.categories
+            customDomains = state.customDomains
         } else {
             categories = []
+            customDomains = []
         }
 
-        return Blocklist.loadDirectory(activeRoot, categories: categories)
+        let base = (useDownloaded ? downloadedDir : bundledRoot)
+            .map { Blocklist.loadDirectory($0, categories: categories) } ?? Blocklist()
+        if customDomains.isEmpty {
+            return base
+        }
+        return base.merging(Blocklist.parsePlain(customDomains))
     }
 }

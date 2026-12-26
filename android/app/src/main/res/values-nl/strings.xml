@@ -293,4 +293,35 @@
     <string name="problem_device_owner_inactive">Bescherming als apparaateigenaar is niet actief.</string>
     <string name="problem_vpn_permission_off">VPN-toestemming staat uit. Sta VPN-toegang toe om weer te blokkeren.</string>
     <string name="problem_filter_error">Filter: %1$s</string>
+    <!-- Local streak counter, custom blocked sites, and free helplines -->
+    <plurals name="protected_days">
+        <item quantity="one">%1$d dag</item>
+        <item quantity="other">%1$d dagen</item>
+    </plurals>
+    <string name="home_protected_today">Beschermd sinds vandaag (%1$s).</string>
+    <string name="home_protected_for">Al %1$s beschermd (sinds %2$s).</string>
+    <string name="home_custom_sites">Eigen geblokkeerde sites</string>
+    <string name="home_custom_sites_count">Eigen geblokkeerde sites (%1$d)</string>
+    <string name="home_help">Gratis hulp en ondersteuning</string>
+    <string name="custom_sites_title">Eigen geblokkeerde sites</string>
+    <string name="custom_sites_intro">Voeg goksites of mirrors toe die nog niet geblokkeerd zijn. Alleen op deze telefoon opgeslagen.</string>
+    <string name="custom_sites_field_label">Site, bijvoorbeeld example.com</string>
+    <string name="custom_sites_add">Deze site blokkeren</string>
+    <string name="custom_sites_note_locked">Nieuwe sites worden direct geblokkeerd. Verwijderen vereist eerst ontgrendeling.</string>
+    <string name="custom_sites_note_light">Nieuwe sites worden direct geblokkeerd en kunnen op elk moment worden verwijderd.</string>
+    <string name="custom_sites_empty">Nog geen eigen sites toegevoegd.</string>
+    <string name="custom_sites_remove">Verwijderen</string>
+    <string name="custom_sites_added">%1$s geblokkeerd.</string>
+    <string name="custom_sites_duplicate">%1$s staat al op je lijst.</string>
+    <string name="custom_sites_limit">Je hebt de limiet van %1$d eigen sites bereikt.</string>
+    <string name="custom_sites_remove_locked">Een eigen geblokkeerde site verwijderen vereist eerst ontgrendeling.</string>
+    <string name="custom_sites_removed">%1$s verwijderd.</string>
+    <string name="unlocked_clear_custom_sites">Eigen geblokkeerde sites wissen</string>
+    <string name="unlocked_clear_custom_sites_done">Eigen geblokkeerde sites zijn gewist.</string>
+    <string name="unlock_help">Met iemand praten? Gratis hulp</string>
+    <string name="help_title">Gratis hulp en ondersteuning</string>
+    <string name="help_intro">Als je een sterke drang voelt om te gokken, kan praten met iemand helpen. Deze gratis, vertrouwelijke diensten zijn onafhankelijk van KeepTomorrow.</string>
+    <string name="help_privacy">Links openen in je browser. KeepTomorrow houdt niet bij wat je opent.</string>
+    <string name="help_self_exclusion">Zelfuitsluitingsregisters en gidsen</string>
+    <string name="action_close">Sluiten</string>
 </resources>

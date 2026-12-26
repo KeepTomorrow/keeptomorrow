@@ -27,9 +27,17 @@ class LockState(
     var waitUntil: Long = 0,
     var unlockRequestedAt: Long = 0,
     var maintenanceUntil: Long = 0,
+    var lockedAt: Long = 0,
 ) {
+    /** Whole days since [lockedAt], or 0 when unset or before [lockedAt]. Local only. */
+    fun protectedDays(now: Long = System.currentTimeMillis()): Int {
+        if (lockedAt <= 0L) return 0
+        return ((now - lockedAt).coerceAtLeast(0L) / DAY_MS).toInt()
+    }
+
     companion object {
         private const val PREFS = "lock"
+        private const val DAY_MS = 24 * 60 * 60 * 1000L
 
         fun load(context: Context): LockState {
             val p = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -46,6 +54,7 @@ class LockState(
                 waitUntil = p.getLong("wait_until", 0),
                 unlockRequestedAt = p.getLong("unlock_requested_at", 0),
                 maintenanceUntil = p.getLong("maintenance_until", 0),
+                lockedAt = p.getLong("locked_at", 0),
             )
         }
 
@@ -66,6 +75,7 @@ class LockState(
                 .putLong("wait_until", state.waitUntil)
                 .putLong("unlock_requested_at", state.unlockRequestedAt)
                 .putLong("maintenance_until", state.maintenanceUntil)
+                .putLong("locked_at", state.lockedAt)
                 .commit()
         }
 

@@ -3,7 +3,6 @@
   "lang.title": "Taal",
   "lang.search": "Taal zoeken...",
   "lang.empty": "Geen overeenkomende taal",
-
   "common.continue": "Doorgaan",
   "common.back": "Terug",
   "common.cancel": "Annuleren",
@@ -11,9 +10,7 @@
   "common.try_again": "Opnieuw proberen",
   "common.later": "Later",
   "common.sign_out_now": "Nu afmelden",
-
   "not_running.title": "KeepTomorrow reageert niet",
-
   "welcome.intro": "Een gratis zelfuitsluitingstool voor gokken. Deze blokkeert goksites op deze pc, in elke browser en app.",
   "welcome.blocks_heading": "Wat wordt geblokkeerd",
   "welcome.blocks_body": "Casino's, weddenschappen, loterijen en sites voor case-opening en skingokken.",
@@ -24,14 +21,12 @@
   "welcome.private_heading": "Privé",
   "welcome.private_body": "Het filter draait op deze pc. Wat je opzoekt wordt nooit naar ons gestuurd.",
   "welcome.agree": "Dit is mijn eigen pc en ik begrijp hoe KeepTomorrow werkt.",
-
   "level.light": "Licht",
   "level.standard": "Standaard",
   "level.strict": "Strikt",
   "level.summary.light": "Blokkeert goksites op deze pc. Behoud je beheerdersrechten en schakel op elk moment uit of verwijder de app.",
   "level.summary.standard": "Blokkeert goksites en omzeilingsapps met een PIN of wachttijd, met behoud van je Windows-beheerdersrechten.",
   "level.summary.strict": "Volledige vergrendeling. Je Windows-account wordt een standaardgebruiker, zodat KeepTomorrow niet in een impuls kan worden gestopt of verwijderd.",
-
   "picker.header": "Bescherming",
   "picker.free": "Gratis",
   "picker.locked": "Vergrendeld",
@@ -43,18 +38,15 @@
   "picker.row.alerts": "E-mailmeldingen voor vertrouwenspersoon",
   "picker.row.standard_account": "Standaardaccount (niet te verwijderen of te stoppen)",
   "picker.row.keep_admin": "Windows-beheerdersrechten behouden",
-
   "choose_level.title": "Kies je beperkingsniveau",
   "choose_level.title_upgrade": "Beperkingsniveau verhogen",
   "choose_level.body": "Sleep of klik op een kolom om niveaus te vergelijken. Elk niveau is gratis. Je kunt later altijd verhogen; verlagen vereist een ontgrendeling.",
   "choose_level.body_upgrade": "Je kunt altijd direct naar een strikter niveau gaan. Later verlagen vereist een ontgrendeling.",
-
   "choose_mode.title": "Wie kan het ontgrendelen?",
   "choose_mode.trusted_title": "Een vertrouwenspersoon",
   "choose_mode.trusted_body": "Iemand die je vertrouwt kiest een PIN en alleen die persoon kan het ontgrendelen. Als je diegene niet kunt bereiken, kun je toch een ontgrendeling aanvragen; die gaat na {0} open.",
   "choose_mode.wait_title": "Een wachttijd",
   "choose_mode.wait_body": "Niemand anders is betrokken. Je kunt op elk moment een ontgrendeling aanvragen; die gaat na {0} open.",
-
   "choose_pin.title": "Voor je vertrouwenspersoon",
   "choose_pin.body": "Kies een PIN van minimaal {0} cijfers en typ deze twee keer in. Houd de PIN voor jezelf.",
   "choose_pin.pin": "PIN",
@@ -62,7 +54,6 @@
   "choose_pin.save": "PIN opslaan",
   "choose_pin.min_digits": "Minimaal {0} cijfers.",
   "choose_pin.mismatch": "De PIN's komen niet overeen.",
-
   "choose_email.title": "Je vertrouwenspersoon e-mailen?",
   "choose_email.body": "Als je wilt, stuurt KeepTomorrow diegene een e-mail wanneer je zonder hun PIN een ontgrendeling aanvraagt, wanneer de vergrendeling wordt verwijderd of wanneer deze pc niet meer incheckt. Nooit over wat je bekijkt.",
   "choose_email.email_label": "Hun e-mailadres",
@@ -73,12 +64,10 @@
   "choose_email.bad_email": "Dat is geen geldig e-mailadres.",
   "choose_email.name_hint": "Wordt in e-mails getoond zodat ze weten over wie het gaat.",
   "choose_email.name_invalid": "Alleen letters, spaties, koppeltekens en apostrofs, maximaal 40 tekens.",
-
   "categories.title": "Meer blokkeren?",
   "categories.body": "Gokken wordt altijd geblokkeerd. Deze categorieën zijn optioneel. Je kunt ze later op elk moment inschakelen.",
   "categories.note_locked": "Zodra de vergrendeling actief is, vereist uitschakelen {0}.",
   "categories.note_light": "Op niveau Licht kun je deze op elk moment in- of uitschakelen.",
-
   "category.crypto.title": "Cryptohandel",
   "category.crypto.desc": "Beurzen, handelsapps en memecoinsites.",
   "category.crypto.phrase": "cryptohandel",
@@ -88,10 +77,8 @@
   "category.skins.title": "Skinhandelsmarkten",
   "category.skins.desc": "Marktplaatsen voor gameskins. Steam zelf blijft toegestaan.",
   "category.skins.phrase": "skinmarkten",
-
   "list.two": "{0} en {1}",
   "list.final": "{0} en {1}",
-
   "confirm.title_lock": "Klaar om te vergrendelen",
   "confirm.title_protect": "Klaar om te beschermen",
   "confirm.level": "Beperkingsniveau: {0} (Gratis).",
@@ -109,33 +96,27 @@
   "confirm.action_light": "Bescherming Licht inschakelen",
   "confirm.action_upgrade": "Verhogen naar {0}",
   "confirm.action_lock": "Nu vergrendelen",
-
   "handover.title": "Voor je vertrouwenspersoon",
   "handover.body": "Je vertrouwenspersoon krijgt een herstelcode. Deze wordt maar één keer getoond, dus geef de pc nu aan diegene.",
   "handover.show": "Code tonen",
-
   "recovery.title": "Herstelcode",
   "recovery.write_down": "Schrijf deze code op en bewaar hem op een veilige plek. De code wordt maar één keer getoond.",
   "recovery.account_note": "Als KeepTomorrow ooit niet meer werkt, is dit het wachtwoord van het Windows-account {0}, waarmee de app kan worden verwijderd.",
   "recovery.confirm": "Ik heb de code opgeschreven.",
-
   "locked.note_again": "Opnieuw vergrendeld.",
   "locked.note_level_on": "Bescherming {0} is ingeschakeld.",
   "locked.note_locked": "Vergrendeld.",
   "locked.title": "Vergrendeld",
   "locked.body_blocked": "Goksites worden op deze pc geblokkeerd.",
   "locked.body_signout": "Nog één stap: meld je eenmalig af bij Windows. Totdat je dat doet, heeft deze sessie nog beheerdersrechten. Sla eerst je werk op.",
-
   "upgrade_strict.title": "Verhogen naar Strikt",
   "upgrade_strict.body": "Je kunt altijd direct verhogen naar een strikter niveau. Je bestaande ontgrendelmethode, categorieën en vertrouwenspersoon blijven hetzelfde.",
   "upgrade_strict.action": "Verhogen naar Strikt",
-
   "downgrade.title": "Beperkingsniveau wijzigen",
   "downgrade.body": "Kies een lichter niveau. Na deze wijziging vergrendelt KeepTomorrow opnieuw (of schakelt het over naar de filtermodus Licht).",
   "downgrade.action": "Overstappen naar {0}",
   "downgrade.note_signout": "Overgestapt naar {0}. Meld je eenmalig af bij Windows om beheerdersrechten te herstellen.",
   "downgrade.note": "Overgestapt naar {0}.",
-
   "home.title_protected": "Beschermd",
   "home.title_partial": "Niet volledig beschermd",
   "home.status_line": "Goksites worden op deze pc geblokkeerd. Beperkingsniveau: {0}.",
@@ -159,7 +140,6 @@
   "home.protection_off": "Bescherming is uitgeschakeld.",
   "home.unlock_options": "Ontgrendelopties",
   "home.report_site": "Ten onrechte geblokkeerde site melden",
-
   "trusted.heading": "Vertrouwenspersoon",
   "trusted.sending": "Bevestigingsmail sturen naar {0}…",
   "trusted.waiting": "We hebben {0} gemaild. Wachten op bevestiging.",
@@ -168,7 +148,6 @@
   "trusted.limited": "Er zijn vandaag te veel bevestigingsmails verstuurd. We proberen het morgen opnieuw.",
   "trusted.not_sent": "De e-mail naar {0} kon niet worden verzonden. We blijven het proberen.",
   "trusted.resend": "Bevestigingsmail opnieuw sturen",
-
   "report.title": "Ten onrechte geblokkeerde site melden",
   "report.body": "Laat ons weten welke site per ongeluk is geblokkeerd, dan passen we de lijst voor iedereen aan.",
   "report.field": "Site, bijvoorbeeld example.com",
@@ -176,7 +155,6 @@
   "report.send": "Melding versturen",
   "report.sent": "Bedankt. We kijken ernaar.",
   "report.failed": "De melding kon niet worden verzonden. Probeer het later opnieuw.",
-
   "unlock.title": "Ontgrendelen",
   "unlock.trusted_heading": "Vertrouwenspersoon",
   "unlock.action": "Ontgrendelen",
@@ -187,7 +165,6 @@
   "unlock.requested_countdown": "Je hebt een ontgrendeling aangevraagd. Deze gaat open over {0}, op {1}.",
   "unlock.requested_online": "Je hebt een ontgrendeling aangevraagd. Deze gaat open zodra KeepTomorrow online de datum kan controleren, dus houd deze pc verbonden.",
   "unlock.cancel_request": "Aanvraag annuleren",
-
   "unlocked.title": "Ontgrendeld",
   "unlocked.body": "Kies één actie. Daarna vergrendelt KeepTomorrow opnieuw.",
   "unlocked.categories_off_action": "Extra categorieën uitschakelen",
@@ -201,15 +178,12 @@
   "unlocked.remove_yes": "Verwijderen",
   "unlocked.removed_strict": "De vergrendeling is verwijderd. Meld je eenmalig af bij Windows, daarna kun je KeepTomorrow verwijderen.",
   "unlocked.removed_non_strict": "De vergrendeling is verwijderd. Je kunt KeepTomorrow nu verwijderen.",
-
   "approval.trusted": "de PIN van je vertrouwenspersoon, of een wachttijd van {0} dagen als je diegene niet kunt bereiken",
   "approval.wait": "een wachttijd van {0} dagen nadat je dit aanvraagt",
-
   "days_in_one": "{0} dag",
   "days_in_other": "{0} dagen",
   "days_for_one": "{0} dag",
   "days_for_other": "{0} dagen",
-
   "duration.second_one": "{0} seconde",
   "duration.second_other": "{0} seconden",
   "duration.minute_one": "{0} minuut",
@@ -219,11 +193,9 @@
   "duration.day_one": "{0} dag",
   "duration.day_other": "{0} dagen",
   "duration.join": "{0}, {1}",
-
   "missing.dns_redirect": "DNS-omleiding",
   "missing.firewall_rules": "Firewallregels",
   "missing.browser_policies": "Browserbeleid",
-
   "service.not_running": "De service van KeepTomorrow reageert niet. Herstart de pc.",
   "service.not_verified": "Iets anders dan de service van KeepTomorrow reageerde, dus er is niets verzonden. Herstart de pc.",
   "service.unreadable": "Onleesbaar verzoek.",
@@ -236,5 +208,33 @@
   "service.pin_min_digits": "De PIN moet minimaal {0} cijfers hebben.",
   "service.bad_contact": "Dat e-mailadres of die voornaam kan niet worden gebruikt.",
   "service.needs_unlock": "Hiervoor is eerst een ontgrendeling nodig.",
-  "service.other_admins": "Maak eerst standaardgebruikers van deze accounts: {0}."
+  "service.other_admins": "Maak eerst standaardgebruikers van deze accounts: {0}.",
+  "protected.days_one": "{0} dag",
+  "protected.days_other": "{0} dagen",
+  "service.too_many_custom_sites": "Je hebt de limiet voor eigen sites bereikt.",
+  "home.protected_today": "Beschermd sinds vandaag ({0}).",
+  "home.protected_for": "Al {0} beschermd (sinds {1}).",
+  "home.custom_sites": "Eigen geblokkeerde sites",
+  "home.custom_sites_count": "Eigen geblokkeerde sites ({0})",
+  "home.help": "Gratis hulp en ondersteuning",
+  "custom_sites.title": "Eigen geblokkeerde sites",
+  "custom_sites.intro": "Voeg goksites of mirrors toe die nog niet geblokkeerd zijn. Alleen op deze pc opgeslagen.",
+  "custom_sites.field": "Site, bijvoorbeeld example.com",
+  "custom_sites.add": "Deze site blokkeren",
+  "custom_sites.note_locked": "Nieuwe sites worden direct geblokkeerd. Verwijderen vereist eerst ontgrendeling.",
+  "custom_sites.note_light": "Nieuwe sites worden direct geblokkeerd en kunnen op elk moment worden verwijderd.",
+  "custom_sites.empty": "Nog geen eigen sites toegevoegd.",
+  "custom_sites.remove_item": "{0} verwijderen",
+  "custom_sites.added": "{0} geblokkeerd.",
+  "custom_sites.duplicate": "{0} staat al op je lijst.",
+  "custom_sites.limit": "Je hebt de limiet van {0} eigen sites bereikt.",
+  "custom_sites.remove_locked": "Een eigen geblokkeerde site verwijderen vereist eerst ontgrendeling.",
+  "custom_sites.removed": "{0} verwijderd.",
+  "unlocked.clear_custom_sites": "Eigen geblokkeerde sites wissen",
+  "unlocked.clear_custom_sites_done": "Eigen geblokkeerde sites zijn gewist.",
+  "unlock.help": "Met iemand praten? Gratis hulp",
+  "help.title": "Gratis hulp en ondersteuning",
+  "help.intro": "Als je een sterke drang voelt om te gokken, kan praten met iemand helpen. Deze gratis, vertrouwelijke diensten zijn onafhankelijk van KeepTomorrow.",
+  "help.privacy": "Links openen in je browser. KeepTomorrow houdt niet bij wat je opent.",
+  "help.self_exclusion": "Zelfuitsluitingsregisters en gidsen"
 }

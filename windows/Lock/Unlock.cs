@@ -48,6 +48,10 @@ public static class Unlock
     /// <summary>Switching a category on is instant; switching one off needs an unlock, so blocking can't be undone on impulse.</summary>
     public static bool IsNeededFor(IEnumerable<Category> current, IEnumerable<Category> wanted) => current.Except(wanted).Any();
 
+    /// <summary>Adding custom domains is instant; removing one needs an unlock at Standard or Strict.</summary>
+    public static bool IsNeededForDomains(IEnumerable<string> current, IEnumerable<string> wanted) =>
+        current.Except(wanted, StringComparer.Ordinal).Any();
+
     /// <summary>True when moving to a stricter restriction level.</summary>
     public static bool IsUpgrade(RestrictionLevel current, RestrictionLevel wanted) => wanted > current;
 
@@ -78,6 +82,7 @@ public static class Unlock
     {
         if (!Levels.RequiresUnlock(state.Level)) return Approval.NotNeeded;
         if (request.Command == Command.SetCategories && !IsNeededFor(state.Categories, request.Categories ?? [])) return Approval.NotNeeded;
+        if (request.Command == Command.SetCustomDomains && !IsNeededForDomains(state.CustomDomains, CustomDomains.NormalizeAll(request.CustomDomains))) return Approval.NotNeeded;
         if (IsPureUpgrade(state, request)) return Approval.NotNeeded;
         var approval = request.Pin is null ? (IsReady(state, waitNow) ? Approval.Approved : Approval.NeedsUnlock)
             : TryPin(state, request.Pin, now) switch

@@ -3,7 +3,6 @@
   "lang.title": "Sprache",
   "lang.search": "Sprache suchen...",
   "lang.empty": "Keine passende Sprache",
-
   "common.continue": "Weiter",
   "common.back": "Zurück",
   "common.cancel": "Abbrechen",
@@ -11,9 +10,7 @@
   "common.try_again": "Erneut versuchen",
   "common.later": "Später",
   "common.sign_out_now": "Jetzt abmelden",
-
   "not_running.title": "KeepTomorrow antwortet nicht",
-
   "welcome.intro": "Ein kostenloses Selbstsperre-Werkzeug gegen Glücksspiel. Es blockiert Glücksspielseiten auf diesem PC, in jedem Browser und jeder App.",
   "welcome.blocks_heading": "Was blockiert wird",
   "welcome.blocks_body": "Casinos, Sportwetten, Lotterien sowie Case-Opening- und Skin-Glücksspielseiten.",
@@ -24,14 +21,12 @@
   "welcome.private_heading": "Privat",
   "welcome.private_body": "Der Filter läuft lokal auf diesem PC. Was du aufrufst, wird niemals an uns gesendet.",
   "welcome.agree": "Dies ist mein eigener PC, und ich verstehe, wie KeepTomorrow funktioniert.",
-
   "level.light": "Leicht",
   "level.standard": "Standard",
   "level.strict": "Strikt",
   "level.summary.light": "Blockiert Glücksspielseiten auf diesem PC. Du behältst deine Adminrechte und kannst jederzeit ausschalten oder deinstallieren.",
   "level.summary.standard": "Blockiert Glücksspielseiten und Umgehungs-Apps mit PIN oder Wartezeit, während deine Windows-Adminrechte erhalten bleiben.",
   "level.summary.strict": "Vollständige Sperre. Dein Windows-Konto wird zum Standardbenutzer, damit KeepTomorrow nicht im Impuls gestoppt oder deinstalliert werden kann.",
-
   "picker.header": "Schutz",
   "picker.free": "Kostenlos",
   "picker.locked": "Gesperrt",
@@ -43,18 +38,15 @@
   "picker.row.alerts": "E-Mail-Hinweise an eine Vertrauensperson",
   "picker.row.standard_account": "Standardkonto (nicht deinstallierbar)",
   "picker.row.keep_admin": "Windows-Adminrechte behalten",
-
   "choose_level.title": "Wähle deine Einschränkungsstufe",
   "choose_level.title_upgrade": "Einschränkungsstufe erhöhen",
   "choose_level.body": "Schiebe den Regler oder klicke auf eine Spalte, um die Stufen zu vergleichen. Jede Stufe ist kostenlos. Hochstufen geht jederzeit; Herabstufen erfordert eine Entsperrung.",
   "choose_level.body_upgrade": "Du kannst jederzeit sofort auf eine strengere Stufe wechseln. Ein späteres Herabstufen erfordert eine Entsperrung.",
-
   "choose_mode.title": "Wer darf entsperren?",
   "choose_mode.trusted_title": "Eine Vertrauensperson",
   "choose_mode.trusted_body": "Eine Person deines Vertrauens wählt eine PIN, und nur sie kann entsperren. Wenn du sie nicht erreichst, kannst du trotzdem eine Entsperrung anfordern, die sich nach {0} öffnet.",
   "choose_mode.wait_title": "Eine Wartezeit",
   "choose_mode.wait_body": "Niemand sonst ist beteiligt. Du kannst jederzeit eine Entsperrung anfordern, und sie öffnet sich nach {0}.",
-
   "choose_pin.title": "Für deine Vertrauensperson",
   "choose_pin.body": "Bitte wähle eine PIN mit mindestens {0} Ziffern und gib sie zweimal ein. Behalte sie für dich.",
   "choose_pin.pin": "PIN",
@@ -62,7 +54,6 @@
   "choose_pin.save": "PIN speichern",
   "choose_pin.min_digits": "Mindestens {0} Ziffern.",
   "choose_pin.mismatch": "Die PINs stimmen nicht überein.",
-
   "choose_email.title": "Vertrauensperson per E-Mail informieren?",
   "choose_email.body": "Auf Wunsch sendet KeepTomorrow ihr eine E-Mail, wenn du eine Entsperrung ohne ihre PIN anforderst, die Sperre aufgehoben wird oder sich dieser PC nicht mehr meldet. Niemals über deinen Browserverlauf.",
   "choose_email.email_label": "Ihre E-Mail-Adresse",
@@ -73,12 +64,10 @@
   "choose_email.bad_email": "Das ist keine gültige E-Mail-Adresse.",
   "choose_email.name_hint": "Wird in E-Mails angezeigt, damit sie weiß, um wen es geht.",
   "choose_email.name_invalid": "Nur Buchstaben, Leerzeichen, Bindestriche und Apostrophe, höchstens 40 Zeichen.",
-
   "categories.title": "Noch mehr blockieren?",
   "categories.body": "Glücksspiel ist immer blockiert. Diese Kategorien sind optional. Du kannst sie später jederzeit einschalten.",
   "categories.note_locked": "Nach dem Sperren erfordert das Ausschalten {0}.",
   "categories.note_light": "In der Stufe Leicht kannst du diese jederzeit ein- oder ausschalten.",
-
   "category.crypto.title": "Kryptohandel",
   "category.crypto.desc": "Börsen, Trading-Apps und Memecoin-Seiten.",
   "category.crypto.phrase": "Kryptohandel",
@@ -88,10 +77,8 @@
   "category.skins.title": "Skin-Handelsplattformen",
   "category.skins.desc": "Marktplätze für Spiel-Skins. Steam selbst bleibt erlaubt.",
   "category.skins.phrase": "Skin-Marktplätze",
-
   "list.two": "{0} und {1}",
   "list.final": "{0} und {1}",
-
   "confirm.title_lock": "Bereit zum Sperren",
   "confirm.title_protect": "Bereit zum Schützen",
   "confirm.level": "Einschränkungsstufe: {0} (Kostenlos).",
@@ -109,33 +96,27 @@
   "confirm.action_light": "Schutzstufe Leicht aktivieren",
   "confirm.action_upgrade": "Auf {0} hochstufen",
   "confirm.action_lock": "Jetzt sperren",
-
   "handover.title": "Für deine Vertrauensperson",
   "handover.body": "Deine Vertrauensperson erhält einen Wiederherstellungscode. Er wird nur einmal angezeigt, bitte übergib den PC jetzt an sie.",
   "handover.show": "Code anzeigen",
-
   "recovery.title": "Wiederherstellungscode",
   "recovery.write_down": "Bitte schreibe ihn auf und bewahre ihn sicher auf. Er wird nur einmal angezeigt.",
   "recovery.account_note": "Falls KeepTomorrow einmal nicht mehr funktioniert, ist dies das Passwort des Windows-Kontos {0}, mit dem es entfernt werden kann.",
   "recovery.confirm": "Ich habe ihn aufgeschrieben.",
-
   "locked.note_again": "Wieder gesperrt.",
   "locked.note_level_on": "Schutzstufe {0} ist aktiv.",
   "locked.note_locked": "Gesperrt.",
   "locked.title": "Gesperrt",
   "locked.body_blocked": "Glücksspielseiten werden auf diesem PC blockiert.",
   "locked.body_signout": "Ein letzter Schritt: Bitte melde dich einmal von Windows ab. Bis dahin hat diese Anmeldung noch Adminrechte. Speichere zuerst deine Arbeit.",
-
   "upgrade_strict.title": "Auf Strikt hochstufen",
   "upgrade_strict.body": "Du kannst jederzeit sofort auf eine strengere Stufe wechseln. Deine bisherige Entsperrmethode, Kategorien und Vertrauensperson bleiben unverändert.",
   "upgrade_strict.action": "Auf Strikt hochstufen",
-
   "downgrade.title": "Einschränkungsstufe ändern",
   "downgrade.body": "Wähle eine leichtere Stufe. Nach dieser Änderung sperrt KeepTomorrow wieder (oder wechselt in den Filtermodus Leicht).",
   "downgrade.action": "Zu {0} wechseln",
   "downgrade.note_signout": "Zu {0} gewechselt. Melde dich einmal von Windows ab, um die Adminrechte wiederherzustellen.",
   "downgrade.note": "Zu {0} gewechselt.",
-
   "home.title_protected": "Geschützt",
   "home.title_partial": "Nicht vollständig geschützt",
   "home.status_line": "Glücksspielseiten werden auf diesem PC blockiert. Einschränkungsstufe: {0}.",
@@ -159,7 +140,6 @@
   "home.protection_off": "Der Schutz ist ausgeschaltet.",
   "home.unlock_options": "Entsperroptionen",
   "home.report_site": "Fälschlich blockierte Seite melden",
-
   "trusted.heading": "Vertrauensperson",
   "trusted.sending": "Sende Bestätigungs-E-Mail an {0}…",
   "trusted.waiting": "Wir haben {0} eine E-Mail gesendet. Warte auf Bestätigung.",
@@ -168,7 +148,6 @@
   "trusted.limited": "Heute wurden zu viele Bestätigungs-E-Mails gesendet. Wir versuchen es morgen erneut.",
   "trusted.not_sent": "Die E-Mail an {0} konnte nicht gesendet werden. Wir versuchen es weiter.",
   "trusted.resend": "Bestätigungs-E-Mail erneut senden",
-
   "report.title": "Fälschlich blockierte Seite melden",
   "report.body": "Sag uns, welche Seite irrtümlich blockiert ist, damit wir die Liste für alle korrigieren.",
   "report.field": "Webseite, zum Beispiel example.com",
@@ -176,7 +155,6 @@
   "report.send": "Meldung senden",
   "report.sent": "Danke. Wir prüfen das.",
   "report.failed": "Meldung konnte nicht gesendet werden. Bitte versuche es später erneut.",
-
   "unlock.title": "Entsperren",
   "unlock.trusted_heading": "Vertrauensperson",
   "unlock.action": "Entsperren",
@@ -187,7 +165,6 @@
   "unlock.requested_countdown": "Du hast eine Entsperrung angefordert. Sie öffnet sich in {0}, am {1}.",
   "unlock.requested_online": "Du hast eine Entsperrung angefordert. Sie öffnet sich, sobald KeepTomorrow das Datum online prüfen kann; lasse diesen PC daher verbunden.",
   "unlock.cancel_request": "Anfrage abbrechen",
-
   "unlocked.title": "Entsperrt",
   "unlocked.body": "Wähle eine Aktion. Danach sperrt KeepTomorrow wieder.",
   "unlocked.categories_off_action": "Zusatzkategorien ausschalten",
@@ -201,15 +178,12 @@
   "unlocked.remove_yes": "Aufheben",
   "unlocked.removed_strict": "Die Sperre ist aufgehoben. Melde dich einmal von Windows ab, danach kannst du KeepTomorrow deinstallieren.",
   "unlocked.removed_non_strict": "Die Sperre ist aufgehoben. Du kannst KeepTomorrow jetzt deinstallieren.",
-
   "approval.trusted": "die PIN deiner Vertrauensperson oder eine {0}-tägige Wartezeit, falls sie nicht erreichbar ist",
   "approval.wait": "eine {0}-tägige Wartezeit nach deiner Anfrage",
-
   "days_in_one": "{0} Tag",
   "days_in_other": "{0} Tagen",
   "days_for_one": "{0} Tag",
   "days_for_other": "{0} Tage",
-
   "duration.second_one": "{0} Sekunde",
   "duration.second_other": "{0} Sekunden",
   "duration.minute_one": "{0} Minute",
@@ -219,11 +193,9 @@
   "duration.day_one": "{0} Tag",
   "duration.day_other": "{0} Tagen",
   "duration.join": "{0}, {1}",
-
   "missing.dns_redirect": "DNS-Umleitung",
   "missing.firewall_rules": "Firewall-Regeln",
   "missing.browser_policies": "Browser-Richtlinien",
-
   "service.not_running": "Der KeepTomorrow-Dienst antwortet nicht. Bitte starte den PC neu.",
   "service.not_verified": "Etwas anderes als der KeepTomorrow-Dienst hat geantwortet, daher wurde nichts gesendet. Bitte starte den PC neu.",
   "service.unreadable": "Unlesbare Anfrage.",
@@ -236,5 +208,33 @@
   "service.pin_min_digits": "Die PIN muss mindestens {0} Ziffern haben.",
   "service.bad_contact": "Diese E-Mail-Adresse oder dieser Vorname kann nicht verwendet werden.",
   "service.needs_unlock": "Dafür ist zuerst eine Entsperrung nötig.",
-  "service.other_admins": "Mache diese Konten zuerst zu Standardbenutzern: {0}."
+  "service.other_admins": "Mache diese Konten zuerst zu Standardbenutzern: {0}.",
+  "protected.days_one": "{0} Tag",
+  "protected.days_other": "{0} Tagen",
+  "service.too_many_custom_sites": "Du hast das Limit für eigene Seiten erreicht.",
+  "home.protected_today": "Seit heute geschützt ({0}).",
+  "home.protected_for": "Seit {0} geschützt (ab {1}).",
+  "home.custom_sites": "Eigene gesperrte Seiten",
+  "home.custom_sites_count": "Eigene gesperrte Seiten ({0})",
+  "home.help": "Kostenlose Hilfe und Beratung",
+  "custom_sites.title": "Eigene gesperrte Seiten",
+  "custom_sites.intro": "Füge Glücksspielseiten oder Mirrors hinzu, die noch nicht gesperrt sind. Wird nur auf diesem PC gespeichert.",
+  "custom_sites.field": "Seite, zum Beispiel example.com",
+  "custom_sites.add": "Diese Seite sperren",
+  "custom_sites.note_locked": "Neue Seiten werden sofort gesperrt. Zum Entfernen ist zuerst eine Freigabe nötig.",
+  "custom_sites.note_light": "Neue Seiten werden sofort gesperrt und können jederzeit wieder entfernt werden.",
+  "custom_sites.empty": "Noch keine eigenen Seiten hinzugefügt.",
+  "custom_sites.remove_item": "{0} entfernen",
+  "custom_sites.added": "{0} wurde gesperrt.",
+  "custom_sites.duplicate": "{0} steht bereits auf deiner Liste.",
+  "custom_sites.limit": "Du hast das Limit von {0} eigenen Seiten erreicht.",
+  "custom_sites.remove_locked": "Zum Entfernen einer eigenen gesperrten Seite ist zuerst eine Freigabe nötig.",
+  "custom_sites.removed": "{0} wurde entfernt.",
+  "unlocked.clear_custom_sites": "Eigene gesperrte Seiten leeren",
+  "unlocked.clear_custom_sites_done": "Eigene gesperrte Seiten wurden geleert.",
+  "unlock.help": "Brauchst du jemanden zum Reden? Kostenlose Hilfe",
+  "help.title": "Kostenlose Hilfe und Beratung",
+  "help.intro": "Wenn der Drang zu spielen stark ist, kann ein Gespräch helfen. Diese kostenlosen, vertraulichen Angebote sind unabhängig von KeepTomorrow.",
+  "help.privacy": "Links öffnen sich im Browser. KeepTomorrow erfasst nicht, was du öffnest.",
+  "help.self_exclusion": "Sperrsysteme und Leitfäden"
 }

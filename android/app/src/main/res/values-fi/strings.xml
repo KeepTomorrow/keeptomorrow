@@ -293,4 +293,35 @@
     <string name="problem_device_owner_inactive">Laitteen omistajan suojaus ei ole käytössä.</string>
     <string name="problem_vpn_permission_off">VPN-lupa on pois päältä. Salli VPN-yhteys jatkaaksesi estoa.</string>
     <string name="problem_filter_error">Suodatin: %1$s</string>
+    <!-- Local streak counter, custom blocked sites, and free helplines -->
+    <plurals name="protected_days">
+        <item quantity="one">%1$d päivän</item>
+        <item quantity="other">%1$d päivän</item>
+    </plurals>
+    <string name="home_protected_today">Suojattu tänään alkaen (%1$s).</string>
+    <string name="home_protected_for">Suojattu %1$s ajan (alkaen %2$s).</string>
+    <string name="home_custom_sites">Omat estetyslistan sivustot</string>
+    <string name="home_custom_sites_count">Omat estetyslistan sivustot (%1$d)</string>
+    <string name="home_help">Maksuton apu ja tuki</string>
+    <string name="custom_sites_title">Omat estetyslistan sivustot</string>
+    <string name="custom_sites_intro">Lisää rahapelisivustoja tai peilisivustoja, joita ei vielä ole estetty. Tallennetaan vain tähän puhelimeen.</string>
+    <string name="custom_sites_field_label">Sivusto, esimerkiksi example.com</string>
+    <string name="custom_sites_add">Estä tämä sivusto</string>
+    <string name="custom_sites_note_locked">Uudet sivustot estetään heti. Poistaminen vaatii ensin lukituksen avaamisen.</string>
+    <string name="custom_sites_note_light">Uudet sivustot estetään heti ja ne voi poistaa milloin tahansa.</string>
+    <string name="custom_sites_empty">Omia sivustoja ei ole vielä lisätty.</string>
+    <string name="custom_sites_remove">Poista</string>
+    <string name="custom_sites_added">Estetty %1$s.</string>
+    <string name="custom_sites_duplicate">%1$s on jo listallasi.</string>
+    <string name="custom_sites_limit">Olet saavuttanut %1$d oman sivuston enimmäismäärän.</string>
+    <string name="custom_sites_remove_locked">Oman estetyn sivuston poistaminen vaatii ensin lukituksen avaamisen.</string>
+    <string name="custom_sites_removed">Poistettu %1$s.</string>
+    <string name="unlocked_clear_custom_sites">Tyhjennä omat estetyslistan sivustot</string>
+    <string name="unlocked_clear_custom_sites_done">Omat estetyslistan sivustot tyhjennettiin.</string>
+    <string name="unlock_help">Tarvitsetko jonkun, jolle puhua? Maksuton apu</string>
+    <string name="help_title">Maksuton apu ja tuki</string>
+    <string name="help_intro">Jos tunnet voimakasta halua pelata, jollekin puhuminen voi auttaa. Nämä maksuttomat ja luottamukselliset palvelut ovat riippumattomia KeepTomorrow\'sta.</string>
+    <string name="help_privacy">Linkit avautuvat selaimeesi. KeepTomorrow ei seuraa, mitä avaat.</string>
+    <string name="help_self_exclusion">Pelikiellot ja oppaat</string>
+    <string name="action_close">Sulje</string>
 </resources>

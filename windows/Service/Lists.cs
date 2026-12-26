@@ -45,7 +45,7 @@ internal sealed partial class Lists(string bundled, string folder, HttpClient ht
     /// The always-on lists and the given categories, from the newer set. A category the download lacks comes from
     /// the bundled set, and one that isn't <see cref="Available"/> adds nothing.
     /// </summary>
-    public Blocklist Load(IEnumerable<Category> categories)
+    public Blocklist Load(IEnumerable<Category> categories, IEnumerable<string>? customDomains = null)
     {
         lock (swapping) // Not while an update swaps the files.
         {
@@ -56,7 +56,7 @@ internal sealed partial class Lists(string bundled, string folder, HttpClient ht
                 var found = CategoryFiles(set, name);
                 files.AddRange(found.Count > 0 ? found : CategoryFiles(bundled, name));
             }
-            return Blocklist.FromFiles(files);
+            return Blocklist.FromFiles(files, customDomains);
         }
     }
 

@@ -303,4 +303,37 @@
     <string name="problem_device_owner_inactive">Ochrana vlastníka zařízení není aktivní.</string>
     <string name="problem_vpn_permission_off">Oprávnění VPN je vypnuté. Povolte přístup VPN, aby mohlo blokování pokračovat.</string>
     <string name="problem_filter_error">Filtr: %1$s</string>
+    <!-- Local streak counter, custom blocked sites, and free helplines -->
+    <plurals name="protected_days">
+        <item quantity="one">%1$d den</item>
+        <item quantity="few">%1$d dny</item>
+        <item quantity="many">%1$d dne</item>
+        <item quantity="other">%1$d dní</item>
+    </plurals>
+    <string name="home_protected_today">Chráněno od dneška (%1$s).</string>
+    <string name="home_protected_for">Chráněno %1$s (od %2$s).</string>
+    <string name="home_custom_sites">Vlastní blokované weby</string>
+    <string name="home_custom_sites_count">Vlastní blokované weby (%1$d)</string>
+    <string name="home_help">Bezplatná pomoc a podpora</string>
+    <string name="custom_sites_title">Vlastní blokované weby</string>
+    <string name="custom_sites_intro">Přidejte hazardní weby nebo zrcadla, která ještě nejsou blokována. Ukládá se pouze v tomto telefonu.</string>
+    <string name="custom_sites_field_label">Web, například example.com</string>
+    <string name="custom_sites_add">Zablokovat tento web</string>
+    <string name="custom_sites_note_locked">Nové weby se zablokují hned. Odebrání vyžaduje nejprve odemčení.</string>
+    <string name="custom_sites_note_light">Nové weby se zablokují hned a lze je kdykoli odebrat.</string>
+    <string name="custom_sites_empty">Zatím nebyly přidány žádné vlastní weby.</string>
+    <string name="custom_sites_remove">Odebrat</string>
+    <string name="custom_sites_added">Zablokováno: %1$s.</string>
+    <string name="custom_sites_duplicate">%1$s už na seznamu je.</string>
+    <string name="custom_sites_limit">Dosáhli jste limitu %1$d vlastních webů.</string>
+    <string name="custom_sites_remove_locked">Odebrání vlastního blokovaného webu vyžaduje nejprve odemčení.</string>
+    <string name="custom_sites_removed">Odebráno: %1$s.</string>
+    <string name="unlocked_clear_custom_sites">Smazat vlastní blokované weby</string>
+    <string name="unlocked_clear_custom_sites_done">Vlastní blokované weby byly smazány.</string>
+    <string name="unlock_help">Potřebujete si s někým promluvit? Bezplatná pomoc</string>
+    <string name="help_title">Bezplatná pomoc a podpora</string>
+    <string name="help_intro">Pokud cítíte silné nutkání hrát, rozhovor s někým může pomoci. Tyto bezplatné a důvěrné služby jsou nezávislé na KeepTomorrow.</string>
+    <string name="help_privacy">Odkazy se otevírají v prohlížeči. KeepTomorrow nesleduje, co otevíráte.</string>
+    <string name="help_self_exclusion">Registry sebevyloučení a průvodci</string>
+    <string name="action_close">Zavřít</string>
 </resources>

@@ -293,4 +293,35 @@
     <string name="problem_device_owner_inactive">A proteção de proprietário do dispositivo não está ativa.</string>
     <string name="problem_vpn_permission_off">A permissão de VPN está desativada. Permita o acesso à VPN para retomar o bloqueio.</string>
     <string name="problem_filter_error">Filtro: %1$s</string>
+    <!-- Local streak counter, custom blocked sites, and free helplines -->
+    <plurals name="protected_days">
+        <item quantity="one">%1$d dia</item>
+        <item quantity="other">%1$d dias</item>
+    </plurals>
+    <string name="home_protected_today">Protegido desde hoje (%1$s).</string>
+    <string name="home_protected_for">Protegido há %1$s (desde %2$s).</string>
+    <string name="home_custom_sites">Sites bloqueados personalizados</string>
+    <string name="home_custom_sites_count">Sites bloqueados personalizados (%1$d)</string>
+    <string name="home_help">Ajuda e apoio gratuitos</string>
+    <string name="custom_sites_title">Sites bloqueados personalizados</string>
+    <string name="custom_sites_intro">Adicione sites de apostas ou espelhos que ainda não estão bloqueados. Guardados apenas neste telemóvel.</string>
+    <string name="custom_sites_field_label">Site, por exemplo example.com</string>
+    <string name="custom_sites_add">Bloquear este site</string>
+    <string name="custom_sites_note_locked">Novos sites são bloqueados de imediato. Remover um exige desbloqueio primeiro.</string>
+    <string name="custom_sites_note_light">Novos sites são bloqueados de imediato e podem ser removidos a qualquer momento.</string>
+    <string name="custom_sites_empty">Ainda não foram adicionados sites personalizados.</string>
+    <string name="custom_sites_remove">Remover</string>
+    <string name="custom_sites_added">%1$s bloqueado.</string>
+    <string name="custom_sites_duplicate">%1$s já está na sua lista.</string>
+    <string name="custom_sites_limit">Atingiu o limite de %1$d sites personalizados.</string>
+    <string name="custom_sites_remove_locked">Remover um site bloqueado personalizado exige desbloqueio primeiro.</string>
+    <string name="custom_sites_removed">%1$s removido.</string>
+    <string name="unlocked_clear_custom_sites">Limpar sites bloqueados personalizados</string>
+    <string name="unlocked_clear_custom_sites_done">Os sites bloqueados personalizados foram limpos.</string>
+    <string name="unlock_help">Precisa de falar com alguém? Ajuda gratuita</string>
+    <string name="help_title">Ajuda e apoio gratuitos</string>
+    <string name="help_intro">Se sentir um forte impulso para apostar, falar com alguém pode ajudar. Estes serviços gratuitos e confidenciais são independentes do KeepTomorrow.</string>
+    <string name="help_privacy">Os links abrem no seu navegador. O KeepTomorrow não acompanha o que abre.</string>
+    <string name="help_self_exclusion">Registos de autoexclusão e guias</string>
+    <string name="action_close">Fechar</string>
 </resources>

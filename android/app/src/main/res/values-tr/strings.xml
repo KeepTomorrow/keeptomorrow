@@ -293,4 +293,35 @@
     <string name="problem_device_owner_inactive">Cihaz sahibi koruması etkin değil.</string>
     <string name="problem_vpn_permission_off">VPN izni kapalı. Engellemeyi sürdürmek için VPN erişimine izin verin.</string>
     <string name="problem_filter_error">Filtre: %1$s</string>
+    <!-- Local streak counter, custom blocked sites, and free helplines -->
+    <plurals name="protected_days">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
+    <string name="home_protected_today">Bugünden beri korunuyor (%1$s).</string>
+    <string name="home_protected_for">%1$s boyunca korunuyor (%2$s tarihinden beri).</string>
+    <string name="home_custom_sites">Özel engellenen siteler</string>
+    <string name="home_custom_sites_count">Özel engellenen siteler (%1$d)</string>
+    <string name="home_help">Ücretsiz yardım ve destek</string>
+    <string name="custom_sites_title">Özel engellenen siteler</string>
+    <string name="custom_sites_intro">Henüz engellenmemiş kumar sitelerini veya ayna adresleri ekleyin. Yalnızca bu telefonda saklanır.</string>
+    <string name="custom_sites_field_label">Site, örneğin example.com</string>
+    <string name="custom_sites_add">Bu siteyi engelle</string>
+    <string name="custom_sites_note_locked">Yeni siteler hemen engellenir. Birini kaldırmak için önce kilidi açmak gerekir.</string>
+    <string name="custom_sites_note_light">Yeni siteler hemen engellenir ve istenildiği zaman kaldırılabilir.</string>
+    <string name="custom_sites_empty">Henüz özel site eklenmedi.</string>
+    <string name="custom_sites_remove">Kaldır</string>
+    <string name="custom_sites_added">%1$s engellendi.</string>
+    <string name="custom_sites_duplicate">%1$s zaten listenizde.</string>
+    <string name="custom_sites_limit">%1$d özel site sınırına ulaştınız.</string>
+    <string name="custom_sites_remove_locked">Özel engellenen bir siteyi kaldırmak için önce kilidi açmak gerekir.</string>
+    <string name="custom_sites_removed">%1$s kaldırıldı.</string>
+    <string name="unlocked_clear_custom_sites">Özel engellenen siteleri temizle</string>
+    <string name="unlocked_clear_custom_sites_done">Özel engellenen siteler temizlendi.</string>
+    <string name="unlock_help">Konuşacak birine mi ihtiyacınız var? Ücretsiz yardım</string>
+    <string name="help_title">Ücretsiz yardım ve destek</string>
+    <string name="help_intro">Kumar oynama isteği güçlü hissedildiğinde biriyle konuşmak yardımcı olabilir. Bu ücretsiz ve gizli hizmetler KeepTomorrow\'dan bağımsızdır.</string>
+    <string name="help_privacy">Bağlantılar tarayıcınızda açılır. KeepTomorrow ne açtığınızı izlemez.</string>
+    <string name="help_self_exclusion">Kendini dışlama kayıtları ve rehberler</string>
+    <string name="action_close">Kapat</string>
 </resources>

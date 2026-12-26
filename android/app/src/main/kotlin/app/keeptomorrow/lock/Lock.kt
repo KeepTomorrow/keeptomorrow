@@ -10,6 +10,7 @@ import app.keeptomorrow.alerts.AlertJob
 import app.keeptomorrow.alerts.Alerts
 import app.keeptomorrow.alerts.OffTime
 import app.keeptomorrow.filter.Category
+import app.keeptomorrow.filter.CustomDomains
 import app.keeptomorrow.filter.FilterVpnService
 import app.keeptomorrow.filter.ListUpdateJob
 import app.keeptomorrow.filter.ProtectionNotice
@@ -37,10 +38,12 @@ object Lock {
         require(!level.requiresUnlock || mode == UnlockMode.WAITING_PERIOD || (pin != null && Pin.isValid(pin))) {
             "A valid PIN is needed"
         }
+        val existing = LockState.load(context)
+        val since = if (existing.locked && existing.lockedAt > 0L) existing.lockedAt else System.currentTimeMillis()
         val state = if (!level.requiresUnlock) {
-            LockState(locked = true, level = RestrictionLevel.LIGHT, mode = UnlockMode.WAITING_PERIOD)
+            LockState(locked = true, level = RestrictionLevel.LIGHT, mode = UnlockMode.WAITING_PERIOD, lockedAt = since)
         } else {
-            LockState(locked = true, level = level, mode = mode, pin = pin?.let { Pin.hash(it) })
+            LockState(locked = true, level = level, mode = mode, pin = pin?.let { Pin.hash(it) }, lockedAt = since)
         }
         LockState.save(context, state)
         OffTime.reset(context)
@@ -78,7 +81,10 @@ object Lock {
         }
         if (!target.requiresUnlock) {
             Alerts.removed(context)
-            LockState.save(context, LockState(locked = true, level = RestrictionLevel.LIGHT, mode = UnlockMode.WAITING_PERIOD))
+            LockState.save(
+                context,
+                LockState(locked = true, level = RestrictionLevel.LIGHT, mode = UnlockMode.WAITING_PERIOD, lockedAt = state.lockedAt),
+            )
         } else {
             state.level = target
             Unlock.cancelRequest(state) // A waiting-period unlock is used up by one action.
@@ -149,6 +155,14 @@ object Lock {
     @Synchronized
     fun clearCategories(context: Context) {
         for (category in Category.entries) Category.set(context, category, on = false, approved = true)
+        update(context) { Unlock.cancelRequest(it) }
+        FilterVpnService.send(context, FilterVpnService.ACTION_RELOAD)
+    }
+
+    /** Clears user-added custom blocked sites. Needs approval at Standard and Strict. */
+    @Synchronized
+    fun clearCustomDomains(context: Context) {
+        CustomDomains.clear(context, approved = true)
         update(context) { Unlock.cancelRequest(it) }
         FilterVpnService.send(context, FilterVpnService.ACTION_RELOAD)
     }

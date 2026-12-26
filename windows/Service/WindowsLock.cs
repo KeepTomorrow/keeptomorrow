@@ -33,7 +33,7 @@ internal sealed class WindowsLock
     private readonly ILogger<WindowsLock> log;
     private readonly HostOps host;
     private readonly object gate = new();
-    private Action<IReadOnlyList<Category>>? categoriesChanged;
+    private Action<IReadOnlyList<Category>, IReadOnlyList<string>>? filterChanged;
     private DateTimeOffset askedTime;
 
     public WindowsLock(LockStore store, Alerts alerts, Lists lists, SafetyNet safetyNet, ServerClock clock, ILogger<WindowsLock> log)
@@ -80,7 +80,9 @@ internal sealed class WindowsLock
                 Command.RequestUnlock => RequestUnlock(state, now),
                 Command.CancelUnlock => Update(state, Unlock.CancelRequest, now),
                 Command.ResendConfirmEmail => Resend(state, now),
-                Command.SetCategories or Command.Lock or Command.Remove => Change(state, request, now),
+                Command.SetCustomDomains when CustomDomains.NormalizeAll(request.CustomDomains).Length > CustomDomains.MaxCount
+                    => Fail("Too many custom sites.", state, now),
+                Command.SetCategories or Command.SetCustomDomains or Command.Lock or Command.Remove => Change(state, request, now),
                 _ => Fail("Unknown command.", state, now),
             };
             if (store.Load()?.UnlockRequestedAt != requested) alerts.LockChanged(); // The trusted person hears about it.
@@ -138,12 +140,16 @@ internal sealed class WindowsLock
     }
 
     /// <summary>Calls <paramref name="apply"/> with the extra categories now, and again whenever they change.</summary>
-    public void WatchCategories(Action<IReadOnlyList<Category>> apply)
+    public void WatchCategories(Action<IReadOnlyList<Category>> apply) => WatchFilter((categories, _) => apply(categories));
+
+    /// <summary>Calls <paramref name="apply"/> with the active categories and custom domains now, and again whenever they change.</summary>
+    public void WatchFilter(Action<IReadOnlyList<Category>, IReadOnlyList<string>> apply)
     {
         lock (gate)
         {
-            apply(CategoriesOn());
-            categoriesChanged += apply;
+            var (categories, customDomains) = FilterState();
+            apply(categories, customDomains);
+            filterChanged += apply;
         }
     }
 
@@ -151,16 +157,17 @@ internal sealed class WindowsLock
     /// A damaged lock file mustn't stop the filter. It then blocks every category (switching one off needs an
     /// unlock), and the lock stays as it is: every request fails until the file is fixed.
     /// </summary>
-    private IReadOnlyList<Category> CategoriesOn()
+    private (IReadOnlyList<Category>, IReadOnlyList<string>) FilterState()
     {
         try
         {
-            return store.Load()?.Categories ?? [];
+            var state = store.Load();
+            return (state?.Categories ?? [], state?.CustomDomains ?? []);
         }
         catch (JsonException e)
         {
             log.LogError(e, "The lock file can't be read");
-            return Enum.GetValues<Category>();
+            return (Enum.GetValues<Category>(), []);
         }
     }
 
@@ -197,6 +204,7 @@ internal sealed class WindowsLock
             _ => request.Command switch
             {
                 Command.SetCategories => SetCategories(state, request, now),
+                Command.SetCustomDomains => SetCustomDomains(state, request, now),
                 Command.Lock => Lock(state, request, state.User, now),
                 _ => Remove(state, now),
             },
@@ -222,6 +230,8 @@ internal sealed class WindowsLock
         }
 
         LockState state;
+        var lockedAt = old?.LockedAt ?? now;
+        var customDomains = old?.CustomDomains ?? [];
         if (!Levels.RequiresUnlock(level))
         {
             state = new LockState
@@ -229,6 +239,8 @@ internal sealed class WindowsLock
                 Level = level,
                 Mode = UnlockMode.WaitingPeriod,
                 Categories = old?.Categories ?? Sorted(request.Categories),
+                LockedAt = lockedAt,
+                CustomDomains = customDomains,
                 User = targetUser,
             };
         }
@@ -243,6 +255,8 @@ internal sealed class WindowsLock
                 WaitUntil = old.WaitUntil,
                 UnlockRequestedAt = old.UnlockRequestedAt,
                 Categories = old.Categories,
+                LockedAt = lockedAt,
+                CustomDomains = customDomains,
                 User = targetUser,
                 UserWasAdmin = wasStrict ? old.UserWasAdmin : (willBeStrict && host.IsAdmin(targetUser)),
             };
@@ -256,6 +270,8 @@ internal sealed class WindowsLock
                 Mode = mode,
                 PinHash = mode == UnlockMode.TrustedPerson ? Pin.Create(request.NewPin!) : null,
                 Categories = old?.Categories ?? Sorted(request.Categories),
+                LockedAt = lockedAt,
+                CustomDomains = customDomains,
                 User = targetUser,
                 UserWasAdmin = wasStrict ? old!.UserWasAdmin : (willBeStrict && host.IsAdmin(targetUser)),
             };
@@ -297,7 +313,7 @@ internal sealed class WindowsLock
             }
         }
 
-        if (old is null) categoriesChanged?.Invoke(state.Categories);
+        if (old is null) filterChanged?.Invoke(state.Categories, state.CustomDomains);
         if (old?.Level != state.Level) LevelChanged?.Invoke(state.Level);
         if (!Levels.RequiresUnlock(level))
         {
@@ -345,7 +361,15 @@ internal sealed class WindowsLock
     {
         state.Categories = Sorted(request.Categories);
         store.Save(state);
-        categoriesChanged?.Invoke(state.Categories);
+        filterChanged?.Invoke(state.Categories, state.CustomDomains);
+        return Ok(state, now);
+    }
+
+    private Response SetCustomDomains(LockState state, Request request, DateTimeOffset now)
+    {
+        state.CustomDomains = CustomDomains.NormalizeAll(request.CustomDomains);
+        store.Save(state);
+        filterChanged?.Invoke(state.Categories, state.CustomDomains);
         return Ok(state, now);
     }
 
@@ -367,7 +391,7 @@ internal sealed class WindowsLock
         }
         store.Clear();
         if (Levels.RequiresUnlock(state.Level)) alerts.Removed();
-        categoriesChanged?.Invoke([]);
+        filterChanged?.Invoke([], []);
         LevelChanged?.Invoke(RestrictionLevel.Strict);
         return Ok(null, now);
     }
@@ -395,6 +419,7 @@ internal sealed class WindowsLock
         if (state is null) return new LockStatus(false, Missing: host.MissingProtection(RestrictionLevel.Strict)) { Available = lists.Available() };
         var trusted = Levels.RequiresUnlock(state.Level) ? alerts.Status() : null;
         return new LockStatus(true, state.Mode, Unlock.ReadyAt(state), state.WaitUntil > now ? state.WaitUntil : null,
-            Unlock.IsReady(state, clock.Now()), state.Categories, host.MissingProtection(state.Level), trusted?.Contact, trusted?.State, state.Level) { Available = lists.Available() };
+            Unlock.IsReady(state, clock.Now()), state.Categories, host.MissingProtection(state.Level), trusted?.Contact, trusted?.State, state.Level,
+            state.LockedAt, state.CustomDomains) { Available = lists.Available() };
     }
 }

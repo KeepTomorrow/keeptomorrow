@@ -303,4 +303,37 @@
     <string name="problem_device_owner_inactive">Защита владельца устройства не активна.</string>
     <string name="problem_vpn_permission_off">Доступ к VPN отключён. Разрешите VPN, чтобы возобновить блокировку.</string>
     <string name="problem_filter_error">Фильтр: %1$s</string>
+    <!-- Local streak counter, custom blocked sites, and free helplines -->
+    <plurals name="protected_days">
+        <item quantity="one">%1$d день</item>
+        <item quantity="few">%1$d дня</item>
+        <item quantity="many">%1$d дней</item>
+        <item quantity="other">%1$d дней</item>
+    </plurals>
+    <string name="home_protected_today">Под защитой с сегодняшнего дня (%1$s).</string>
+    <string name="home_protected_for">Под защитой %1$s (с %2$s).</string>
+    <string name="home_custom_sites">Свои заблокированные сайты</string>
+    <string name="home_custom_sites_count">Свои заблокированные сайты (%1$d)</string>
+    <string name="home_help">Бесплатная помощь и поддержка</string>
+    <string name="custom_sites_title">Свои заблокированные сайты</string>
+    <string name="custom_sites_intro">Добавьте азартные сайты или зеркала, которые ещё не заблокированы. Хранятся только на этом телефоне.</string>
+    <string name="custom_sites_field_label">Сайт, например example.com</string>
+    <string name="custom_sites_add">Заблокировать этот сайт</string>
+    <string name="custom_sites_note_locked">Новые сайты блокируются сразу. Чтобы удалить сайт, сначала нужна разблокировка.</string>
+    <string name="custom_sites_note_light">Новые сайты блокируются сразу, их можно удалить в любой момент.</string>
+    <string name="custom_sites_empty">Свои сайты пока не добавлены.</string>
+    <string name="custom_sites_remove">Удалить</string>
+    <string name="custom_sites_added">Сайт %1$s заблокирован.</string>
+    <string name="custom_sites_duplicate">%1$s уже есть в вашем списке.</string>
+    <string name="custom_sites_limit">Достигнут лимит: %1$d своих сайтов.</string>
+    <string name="custom_sites_remove_locked">Чтобы удалить свой заблокированный сайт, сначала нужна разблокировка.</string>
+    <string name="custom_sites_removed">Сайт %1$s удалён.</string>
+    <string name="unlocked_clear_custom_sites">Очистить свои заблокированные сайты</string>
+    <string name="unlocked_clear_custom_sites_done">Свои заблокированные сайты очищены.</string>
+    <string name="unlock_help">Нужно с кем-то поговорить? Бесплатная помощь</string>
+    <string name="help_title">Бесплатная помощь и поддержка</string>
+    <string name="help_intro">Если вы чувствуете сильную тягу к игре, разговор со специалистом или близким может помочь. Эти бесплатные и конфиденциальные службы не связаны с KeepTomorrow.</string>
+    <string name="help_privacy">Ссылки открываются в браузере. KeepTomorrow не отслеживает, что вы открываете.</string>
+    <string name="help_self_exclusion">Реестры самоисключения и руководства</string>
+    <string name="action_close">Закрыть</string>
 </resources>

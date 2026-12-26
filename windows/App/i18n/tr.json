@@ -3,7 +3,6 @@
   "lang.title": "Dil",
   "lang.search": "Dil ara...",
   "lang.empty": "Eşleşen dil yok",
-
   "common.continue": "Devam",
   "common.back": "Geri",
   "common.cancel": "İptal",
@@ -11,9 +10,7 @@
   "common.try_again": "Tekrar dene",
   "common.later": "Daha sonra",
   "common.sign_out_now": "Oturumu şimdi kapat",
-
   "not_running.title": "KeepTomorrow yanıt vermiyor",
-
   "welcome.intro": "Kumar için ücretsiz bir kendi kendini kısıtlama aracı. Bu bilgisayardaki tüm tarayıcı ve uygulamalarda kumar sitelerini engeller.",
   "welcome.blocks_heading": "Neleri engeller",
   "welcome.blocks_body": "Kumarhaneler, bahis, piyango, kasa açma ve skin kumarı siteleri.",
@@ -24,14 +21,12 @@
   "welcome.private_heading": "Gizli",
   "welcome.private_body": "Filtre bu bilgisayarda çalışır. Ziyaret ettiğiniz adresler bize asla gönderilmez.",
   "welcome.agree": "Bu benim kendi bilgisayarım ve KeepTomorrow'un nasıl çalıştığını anlıyorum.",
-
   "level.light": "Hafif",
   "level.standard": "Standart",
   "level.strict": "Sıkı",
   "level.summary.light": "Bu bilgisayarda kumar sitelerini engeller. Yönetici haklarınız sizde kalır; korumayı istediğiniz zaman kapatabilir veya uygulamayı kaldırabilirsiniz.",
   "level.summary.standard": "Windows yönetici haklarınızı koruyarak kumar sitelerini ve atlatma uygulamalarını bir PIN veya bekleme süresiyle engeller.",
   "level.summary.strict": "Tam kilit. KeepTomorrow'un anlık bir dürtüyle durdurulmaması veya kaldırılmaması için Windows hesabınız standart kullanıcıya dönüştürülür.",
-
   "picker.header": "Koruma",
   "picker.free": "Ücretsiz",
   "picker.locked": "Kilitli",
@@ -43,18 +38,15 @@
   "picker.row.alerts": "Güvenilen kişi e-posta uyarıları",
   "picker.row.standard_account": "Standart hesap (kaldırılamaz veya durdurulamaz)",
   "picker.row.keep_admin": "Windows yönetici haklarını koru",
-
   "choose_level.title": "Kısıtlama düzeyinizi seçin",
   "choose_level.title_upgrade": "Kısıtlama düzeyini yükselt",
   "choose_level.body": "Düzeyleri karşılaştırmak için kaydırın veya bir sütuna tıklayın. Her düzey ücretsizdir. Daha sonra her zaman yükseltebilirsiniz; düzeyi düşürmek için kilidi açmanız gerekir.",
   "choose_level.body_upgrade": "İstediğiniz zaman hemen daha sıkı bir düzeye geçebilirsiniz. Daha sonra düzeyi düşürmek için kilidi açmanız gerekir.",
-
   "choose_mode.title": "Kilidi kim açabilir?",
   "choose_mode.trusted_title": "Güvendiğiniz bir kişi",
   "choose_mode.trusted_body": "Güvendiğiniz bir kişi bir PIN belirler ve kilidi yalnızca o açabilir. Ona ulaşamazsanız yine de kilit açma talebinde bulunabilirsiniz; kilit {0} sonra açılır.",
   "choose_mode.wait_title": "Bekleme süresi",
   "choose_mode.wait_body": "Başka kimse dahil olmaz. İstediğiniz zaman kilit açma talebinde bulunabilirsiniz; kilit {0} sonra açılır.",
-
   "choose_pin.title": "Güvendiğiniz kişi için",
   "choose_pin.body": "Lütfen en az {0} haneli bir PIN belirleyin ve iki kez girin. Kimseyle paylaşmayın.",
   "choose_pin.pin": "PIN",
@@ -62,7 +54,6 @@
   "choose_pin.save": "PIN'i kaydet",
   "choose_pin.min_digits": "En az {0} hane olmalı.",
   "choose_pin.mismatch": "PIN'ler eşleşmiyor.",
-
   "choose_email.title": "Güvendiğiniz kişiye e-posta gönderilsin mi?",
   "choose_email.body": "İsterseniz KeepTomorrow; PIN'i olmadan kilit açma talebinde bulunduğunuzda, kilit kaldırıldığında veya bu bilgisayar durum bildirmeyi bıraktığında ona e-posta gönderir. Gezindiğiniz siteler hakkında asla bilgi gönderilmez.",
   "choose_email.email_label": "E-posta adresi",
@@ -73,12 +64,10 @@
   "choose_email.bad_email": "Geçerli bir e-posta adresi değil.",
   "choose_email.name_hint": "Kiminle ilgili olduğunu bilmesi için e-postalarda gösterilir.",
   "choose_email.name_invalid": "Yalnızca harf, boşluk, tire ve kesme işareti kullanılabilir (en fazla 40 karakter).",
-
   "categories.title": "Daha fazlası engellensin mi?",
   "categories.body": "Kumar her zaman engellenir. Bunlar isteğe bağlıdır. Daha sonra istediğiniz zaman açabilirsiniz.",
   "categories.note_locked": "Kilitlendikten sonra birini kapatmak için {0} gerekir.",
   "categories.note_light": "Hafif düzeyde bunları istediğiniz zaman açıp kapatabilirsiniz.",
-
   "category.crypto.title": "Kripto alım satımı",
   "category.crypto.desc": "Borsalar, işlem uygulamaları ve memecoin siteleri.",
   "category.crypto.phrase": "kripto alım satımı",
@@ -88,10 +77,8 @@
   "category.skins.title": "Skin alım satım pazarları",
   "category.skins.desc": "Oyun skin pazarları. Steam'in kendisi açık kalır.",
   "category.skins.phrase": "skin pazarları",
-
   "list.two": "{0} ve {1}",
   "list.final": "{0} ve {1}",
-
   "confirm.title_lock": "Kilitlemeye hazır",
   "confirm.title_protect": "Korumaya hazır",
   "confirm.level": "Kısıtlama düzeyi: {0} (Ücretsiz).",
@@ -109,33 +96,27 @@
   "confirm.action_light": "Hafif korumayı aç",
   "confirm.action_upgrade": "{0} düzeyine yükselt",
   "confirm.action_lock": "Şimdi kilitle",
-
   "handover.title": "Güvendiğiniz kişi için",
   "handover.body": "Güvendiğiniz kişi bir kurtarma kodu alacak. Bu kod yalnızca bir kez gösterilir; lütfen şimdi bilgisayarı ona verin.",
   "handover.show": "Kodu göster",
-
   "recovery.title": "Kurtarma kodu",
   "recovery.write_down": "Lütfen bu kodu bir yere yazın ve güvenli bir yerde saklayın. Yalnızca bir kez gösterilir.",
   "recovery.account_note": "KeepTomorrow bir gün çalışmayı durdurursa bu kod, uygulamayı kaldırabilen {0} Windows hesabının parolasıdır.",
   "recovery.confirm": "Not aldım.",
-
   "locked.note_again": "Yeniden kilitlendi.",
   "locked.note_level_on": "{0} koruma açık.",
   "locked.note_locked": "Kilitlendi.",
   "locked.title": "Kilitlendi",
   "locked.body_blocked": "Bu bilgisayarda kumar siteleri engelleniyor.",
   "locked.body_signout": "Son bir adım: Lütfen Windows oturumunuzu bir kez kapatın. Bunu yapana kadar bu oturum hâlâ yönetici haklarına sahiptir. Önce çalışmalarınızı kaydedin.",
-
   "upgrade_strict.title": "Sıkı düzeyine yükselt",
   "upgrade_strict.body": "İstediğiniz zaman hemen daha sıkı bir düzeye yükseltebilirsiniz. Mevcut kilit açma yönteminiz, kategorileriniz ve güvendiğiniz kişi aynı kalır.",
   "upgrade_strict.action": "Sıkı düzeyine yükselt",
-
   "downgrade.title": "Kısıtlama düzeyini değiştir",
   "downgrade.body": "Daha hafif bir düzey seçin. Bu değişiklikten sonra KeepTomorrow yeniden kilitlenir (veya Hafif filtre moduna geçer).",
   "downgrade.action": "{0} düzeyine geç",
   "downgrade.note_signout": "{0} düzeyine geçildi. Yönetici haklarını geri almak için Windows oturumunuzu bir kez kapatın.",
   "downgrade.note": "{0} düzeyine geçildi.",
-
   "home.title_protected": "Korunuyor",
   "home.title_partial": "Tam olarak korunmuyor",
   "home.status_line": "Bu bilgisayarda kumar siteleri engelleniyor. Kısıtlama düzeyi: {0}.",
@@ -159,7 +140,6 @@
   "home.protection_off": "Koruma kapalı.",
   "home.unlock_options": "Kilit açma seçenekleri",
   "home.report_site": "Yanlışlıkla engellenen bir siteyi bildir",
-
   "trusted.heading": "Güvenilen kişi",
   "trusted.sending": "{0} adresine onay istemek için e-posta gönderiliyor…",
   "trusted.waiting": "{0} adresine e-posta gönderdik. Onaylaması bekleniyor.",
@@ -168,7 +148,6 @@
   "trusted.limited": "Bugün çok fazla onay e-postası gönderildi. Yarın tekrar deneyeceğiz.",
   "trusted.not_sent": "{0} adresine e-posta gönderilemedi. Denemeye devam edeceğiz.",
   "trusted.resend": "Onay e-postasını tekrar gönder",
-
   "report.title": "Yanlışlıkla engellenen bir siteyi bildir",
   "report.body": "Hangi sitenin yanlışlıkla engellendiğini bize bildirin, listeyi herkes için düzeltelim.",
   "report.field": "Site, örneğin example.com",
@@ -176,7 +155,6 @@
   "report.send": "Raporu gönder",
   "report.sent": "Teşekkürler. Kontrol edeceğiz.",
   "report.failed": "Rapor gönderilemedi. Lütfen daha sonra tekrar deneyin.",
-
   "unlock.title": "Kilidi aç",
   "unlock.trusted_heading": "Güvenilen kişi",
   "unlock.action": "Kilidi aç",
@@ -187,7 +165,6 @@
   "unlock.requested_countdown": "Kilit açma talebinde bulundunuz. Kilit {0} sonra açılır ({1}).",
   "unlock.requested_online": "Kilit açma talebinde bulundunuz. KeepTomorrow tarihi çevrimiçi olarak kontrol edebildiği anda kilit açılır; bu yüzden bilgisayarı internete bağlı tutun.",
   "unlock.cancel_request": "Talebi iptal et",
-
   "unlocked.title": "Kilit açıldı",
   "unlocked.body": "Yapmak istediğiniz tek bir işlemi seçin. Ardından KeepTomorrow yeniden kilitlenir.",
   "unlocked.categories_off_action": "Ek kategorileri kapat",
@@ -201,15 +178,12 @@
   "unlocked.remove_yes": "Kaldır",
   "unlocked.removed_strict": "Kilit kaldırıldı. Windows oturumunuzu bir kez kapatın, ardından KeepTomorrow'u kaldırabilirsiniz.",
   "unlocked.removed_non_strict": "Kilit kaldırıldı. Artık KeepTomorrow'u kaldırabilirsiniz.",
-
   "approval.trusted": "güvendiğiniz kişinin PIN'i veya ona ulaşamıyorsanız {0} günlük bekleme süresi",
   "approval.wait": "talep sonrası {0} günlük bekleme süresi",
-
   "days_in_one": "{0} gün",
   "days_in_other": "{0} gün",
   "days_for_one": "{0} gün",
   "days_for_other": "{0} gün",
-
   "duration.second_one": "{0} saniye",
   "duration.second_other": "{0} saniye",
   "duration.minute_one": "{0} dakika",
@@ -219,11 +193,9 @@
   "duration.day_one": "{0} gün",
   "duration.day_other": "{0} gün",
   "duration.join": "{0}, {1}",
-
   "missing.dns_redirect": "DNS yönlendirmesi",
   "missing.firewall_rules": "Güvenlik duvarı kuralları",
   "missing.browser_policies": "Tarayıcı ilkeleri",
-
   "service.not_running": "KeepTomorrow hizmeti yanıt vermiyor. Lütfen bilgisayarı yeniden başlatın.",
   "service.not_verified": "KeepTomorrow hizmeti dışında bir program yanıt verdiği için hiçbir veri gönderilmedi. Lütfen bilgisayarı yeniden başlatın.",
   "service.unreadable": "Okunamayan istek.",
@@ -236,5 +208,33 @@
   "service.pin_min_digits": "PIN en az {0} haneli olmalıdır.",
   "service.bad_contact": "Bu e-posta adresi veya ad kullanılamaz.",
   "service.needs_unlock": "Bunun için önce kilidi açmanız gerekir.",
-  "service.other_admins": "Önce şu hesapları standart kullanıcı yapın: {0}."
+  "service.other_admins": "Önce şu hesapları standart kullanıcı yapın: {0}.",
+  "protected.days_one": "{0} gün",
+  "protected.days_other": "{0} gün",
+  "service.too_many_custom_sites": "Özel site sınırına ulaştınız.",
+  "home.protected_today": "Bugünden beri korunuyor ({0}).",
+  "home.protected_for": "{0} boyunca korunuyor ({1} tarihinden beri).",
+  "home.custom_sites": "Özel engellenen siteler",
+  "home.custom_sites_count": "Özel engellenen siteler ({0})",
+  "home.help": "Ücretsiz yardım ve destek",
+  "custom_sites.title": "Özel engellenen siteler",
+  "custom_sites.intro": "Henüz engellenmemiş kumar sitelerini veya ayna adresleri ekleyin. Yalnızca bu bilgisayarda saklanır.",
+  "custom_sites.field": "Site, örneğin example.com",
+  "custom_sites.add": "Bu siteyi engelle",
+  "custom_sites.note_locked": "Yeni siteler hemen engellenir. Birini kaldırmak için önce kilidi açmak gerekir.",
+  "custom_sites.note_light": "Yeni siteler hemen engellenir ve istenildiği zaman kaldırılabilir.",
+  "custom_sites.empty": "Henüz özel site eklenmedi.",
+  "custom_sites.remove_item": "{0} adresini kaldır",
+  "custom_sites.added": "{0} engellendi.",
+  "custom_sites.duplicate": "{0} zaten listenizde.",
+  "custom_sites.limit": "{0} özel site sınırına ulaştınız.",
+  "custom_sites.remove_locked": "Özel engellenen bir siteyi kaldırmak için önce kilidi açmak gerekir.",
+  "custom_sites.removed": "{0} kaldırıldı.",
+  "unlocked.clear_custom_sites": "Özel engellenen siteleri temizle",
+  "unlocked.clear_custom_sites_done": "Özel engellenen siteler temizlendi.",
+  "unlock.help": "Konuşacak birine mi ihtiyacınız var? Ücretsiz yardım",
+  "help.title": "Ücretsiz yardım ve destek",
+  "help.intro": "Kumar oynama isteği güçlü hissedildiğinde biriyle konuşmak yardımcı olabilir. Bu ücretsiz ve gizli hizmetler KeepTomorrow'dan bağımsızdır.",
+  "help.privacy": "Bağlantılar tarayıcınızda açılır. KeepTomorrow ne açtığınızı izlemez.",
+  "help.self_exclusion": "Kendini dışlama kayıtları ve rehberler"
 }

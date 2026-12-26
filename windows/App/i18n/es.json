@@ -3,7 +3,6 @@
   "lang.title": "Idioma",
   "lang.search": "Buscar idioma...",
   "lang.empty": "Ningún idioma coincide",
-
   "common.continue": "Continuar",
   "common.back": "Atrás",
   "common.cancel": "Cancelar",
@@ -11,9 +10,7 @@
   "common.try_again": "Intentar de nuevo",
   "common.later": "Más tarde",
   "common.sign_out_now": "Cerrar sesión ahora",
-
   "not_running.title": "KeepTomorrow no responde",
-
   "welcome.intro": "Una herramienta gratuita de autoexclusión para el juego. Bloquea sitios de apuestas en este PC, en todos los navegadores y apps.",
   "welcome.blocks_heading": "Qué bloquea",
   "welcome.blocks_body": "Casinos, apuestas, loterías y sitios de apertura de cajas y apuestas con skins.",
@@ -24,14 +21,12 @@
   "welcome.private_heading": "Privado",
   "welcome.private_body": "El filtro funciona en este PC. Lo que consultas nunca se nos envía.",
   "welcome.agree": "Este es mi propio PC y entiendo cómo funciona KeepTomorrow.",
-
   "level.light": "Ligero",
   "level.standard": "Estándar",
   "level.strict": "Estricto",
   "level.summary.light": "Bloquea sitios de apuestas en este PC. Conserva tus permisos de administrador y desactívalo o desinstálalo cuando quieras.",
   "level.summary.standard": "Bloquea sitios de apuestas y apps de evasión con un PIN o un periodo de espera, manteniendo tus permisos de administrador de Windows.",
   "level.summary.strict": "Bloqueo total. Tu cuenta de Windows pasa a ser de usuario estándar para que KeepTomorrow no pueda detenerse ni desinstalarse por impulso.",
-
   "picker.header": "Protección",
   "picker.free": "Gratis",
   "picker.locked": "Bloqueado",
@@ -43,18 +38,15 @@
   "picker.row.alerts": "Alertas por correo a persona de confianza",
   "picker.row.standard_account": "Cuenta estándar (sin desinstalar ni detener)",
   "picker.row.keep_admin": "Mantiene permisos de administrador de Windows",
-
   "choose_level.title": "Elige tu nivel de restricción",
   "choose_level.title_upgrade": "Subir nivel de restricción",
   "choose_level.body": "Desliza o haz clic en una columna para comparar los niveles. Todos son gratuitos. Siempre puedes subir de nivel más adelante; bajar requiere un desbloqueo.",
   "choose_level.body_upgrade": "Siempre puedes pasar de inmediato a un nivel más estricto. Bajar de nivel más adelante requiere un desbloqueo.",
-
   "choose_mode.title": "¿Quién puede desbloquearlo?",
   "choose_mode.trusted_title": "Una persona de confianza",
   "choose_mode.trusted_body": "Alguien en quien confías elige un PIN y solo esa persona puede desbloquearlo. Si no puedes comunicarte con ella, aún puedes solicitar un desbloqueo, que se abre después de {0}.",
   "choose_mode.wait_title": "Un periodo de espera",
   "choose_mode.wait_body": "No participa nadie más. Puedes solicitar un desbloqueo en cualquier momento y se abre después de {0}.",
-
   "choose_pin.title": "Para tu persona de confianza",
   "choose_pin.body": "Elige un PIN de al menos {0} dígitos y escríbelo dos veces. Guárdalo solo para ti.",
   "choose_pin.pin": "PIN",
@@ -62,7 +54,6 @@
   "choose_pin.save": "Guardar PIN",
   "choose_pin.min_digits": "Al menos {0} dígitos.",
   "choose_pin.mismatch": "Los PIN no coinciden.",
-
   "choose_email.title": "¿Enviar correos a tu persona de confianza?",
   "choose_email.body": "Si quieres, KeepTomorrow le enviará un correo cuando solicites un desbloqueo sin su PIN, cuando se quite el bloqueo o cuando este PC deje de reportarse. Nunca sobre lo que navegas.",
   "choose_email.email_label": "Su dirección de correo electrónico",
@@ -73,12 +64,10 @@
   "choose_email.bad_email": "Esa no es una dirección de correo electrónico válida.",
   "choose_email.name_hint": "Se muestra en los correos para que sepa de quién se trata.",
   "choose_email.name_invalid": "Solo letras, espacios, guiones y apóstrofos, hasta 40 caracteres.",
-
   "categories.title": "¿Bloquear algo más?",
   "categories.body": "Las apuestas siempre están bloqueadas. Estas categorías son opcionales. Puedes activarlas más adelante en cualquier momento.",
   "categories.note_locked": "Una vez bloqueado, desactivar una requiere {0}.",
   "categories.note_light": "En el nivel Ligero, puedes activar o desactivar estas categorías en cualquier momento.",
-
   "category.crypto.title": "Trading de criptomonedas",
   "category.crypto.desc": "Exchanges, apps de trading y sitios de memecoins.",
   "category.crypto.phrase": "trading de criptomonedas",
@@ -88,10 +77,8 @@
   "category.skins.title": "Mercados de intercambio de skins",
   "category.skins.desc": "Mercados de skins de videojuegos. Steam en sí sigue permitido.",
   "category.skins.phrase": "mercados de skins",
-
   "list.two": "{0} y {1}",
   "list.final": "{0} y {1}",
-
   "confirm.title_lock": "Listo para bloquear",
   "confirm.title_protect": "Listo para proteger",
   "confirm.level": "Nivel de restricción: {0} (Gratis).",
@@ -109,33 +96,27 @@
   "confirm.action_light": "Activar protección Ligero",
   "confirm.action_upgrade": "Subir a {0}",
   "confirm.action_lock": "Bloquear ahora",
-
   "handover.title": "Para tu persona de confianza",
   "handover.body": "Tu persona de confianza recibe un código de recuperación. Solo se muestra una vez, así que deja el PC en sus manos ahora.",
   "handover.show": "Mostrar el código",
-
   "recovery.title": "Código de recuperación",
   "recovery.write_down": "Anótalo y guárdalo en un lugar seguro. Solo se muestra una vez.",
   "recovery.account_note": "Si KeepTomorrow alguna vez deja de funcionar, esta es la contraseña de la cuenta de Windows {0}, que puede quitarlo.",
   "recovery.confirm": "Lo anoté.",
-
   "locked.note_again": "Bloqueado de nuevo.",
   "locked.note_level_on": "La protección {0} está activa.",
   "locked.note_locked": "Bloqueado.",
   "locked.title": "Bloqueado",
   "locked.body_blocked": "Los sitios de apuestas están bloqueados en este PC.",
   "locked.body_signout": "Un último paso: cierra sesión en Windows una vez. Hasta que lo hagas, esta sesión aún tiene permisos de administrador. Guarda tu trabajo primero.",
-
   "upgrade_strict.title": "Subir a Estricto",
   "upgrade_strict.body": "Siempre puedes subir de inmediato a un nivel más estricto. Tu método de desbloqueo, categorías y persona de confianza actuales no cambian.",
   "upgrade_strict.action": "Subir a Estricto",
-
   "downgrade.title": "Cambiar nivel de restricción",
   "downgrade.body": "Elige un nivel más ligero. Tras este cambio, KeepTomorrow vuelve a bloquearse (o pasa al modo filtro Ligero).",
   "downgrade.action": "Cambiar a {0}",
   "downgrade.note_signout": "Cambiado a {0}. Cierra sesión en Windows una vez para recuperar los permisos de administrador.",
   "downgrade.note": "Cambiado a {0}.",
-
   "home.title_protected": "Protegido",
   "home.title_partial": "Protección incompleta",
   "home.status_line": "Los sitios de apuestas están bloqueados en este PC. Nivel de restricción: {0}.",
@@ -159,7 +140,6 @@
   "home.protection_off": "La protección está desactivada.",
   "home.unlock_options": "Opciones de desbloqueo",
   "home.report_site": "Informar de un sitio bloqueado por error",
-
   "trusted.heading": "Persona de confianza",
   "trusted.sending": "Enviando correo a {0} para pedirle confirmación…",
   "trusted.waiting": "Hemos enviado un correo a {0}. Esperando su confirmación.",
@@ -168,7 +148,6 @@
   "trusted.limited": "Hoy se enviaron demasiados correos de confirmación. Lo intentaremos de nuevo mañana.",
   "trusted.not_sent": "No se pudo enviar el correo a {0}. Seguiremos intentándolo.",
   "trusted.resend": "Enviar de nuevo el correo de confirmación",
-
   "report.title": "Informar de un sitio bloqueado por error",
   "report.body": "Dinos qué sitio está bloqueado por error y corregiremos la lista para todos.",
   "report.field": "Sitio, por ejemplo example.com",
@@ -176,7 +155,6 @@
   "report.send": "Enviar informe",
   "report.sent": "Gracias. Lo revisaremos.",
   "report.failed": "No se pudo enviar el informe. Inténtalo más tarde.",
-
   "unlock.title": "Desbloquear",
   "unlock.trusted_heading": "Persona de confianza",
   "unlock.action": "Desbloquear",
@@ -187,7 +165,6 @@
   "unlock.requested_countdown": "Has solicitado un desbloqueo. Se abre en {0}, el {1}.",
   "unlock.requested_online": "Has solicitado un desbloqueo. Se abrirá en cuanto KeepTomorrow pueda comprobar la fecha en línea, así que mantén este PC conectado.",
   "unlock.cancel_request": "Cancelar la solicitud",
-
   "unlocked.title": "Desbloqueado",
   "unlocked.body": "Elige una acción. Después, KeepTomorrow vuelve a bloquearse.",
   "unlocked.categories_off_action": "Desactivar las categorías extra",
@@ -201,15 +178,12 @@
   "unlocked.remove_yes": "Quitar",
   "unlocked.removed_strict": "El bloqueo se ha quitado. Cierra sesión en Windows una vez y luego podrás desinstalar KeepTomorrow.",
   "unlocked.removed_non_strict": "El bloqueo se ha quitado. Ya puedes desinstalar KeepTomorrow.",
-
   "approval.trusted": "el PIN de tu persona de confianza, o una espera de {0} días si no puedes comunicarte con ella",
   "approval.wait": "una espera de {0} días después de solicitarlo",
-
   "days_in_one": "{0} día",
   "days_in_other": "{0} días",
   "days_for_one": "{0} día",
   "days_for_other": "{0} días",
-
   "duration.second_one": "{0} segundo",
   "duration.second_other": "{0} segundos",
   "duration.minute_one": "{0} minuto",
@@ -219,11 +193,9 @@
   "duration.day_one": "{0} día",
   "duration.day_other": "{0} días",
   "duration.join": "{0}, {1}",
-
   "missing.dns_redirect": "Redirección DNS",
   "missing.firewall_rules": "Reglas de firewall",
   "missing.browser_policies": "Políticas del navegador",
-
   "service.not_running": "El servicio de KeepTomorrow no responde. Reinicia el PC.",
   "service.not_verified": "Respondió algo distinto al servicio de KeepTomorrow, así que no se envió nada. Reinicia el PC.",
   "service.unreadable": "Solicitud ilegible.",
@@ -236,5 +208,33 @@
   "service.pin_min_digits": "El PIN necesita al menos {0} dígitos.",
   "service.bad_contact": "Esa dirección de correo electrónico o ese nombre no se pueden usar.",
   "service.needs_unlock": "Esto requiere primero un desbloqueo.",
-  "service.other_admins": "Cambia primero estas cuentas a usuarios estándar: {0}."
+  "service.other_admins": "Cambia primero estas cuentas a usuarios estándar: {0}.",
+  "protected.days_one": "{0} día",
+  "protected.days_other": "{0} días",
+  "service.too_many_custom_sites": "Has alcanzado el límite de sitios propios.",
+  "home.protected_today": "Protegido desde hoy ({0}).",
+  "home.protected_for": "Protegido durante {0} (desde {1}).",
+  "home.custom_sites": "Sitios bloqueados propios",
+  "home.custom_sites_count": "Sitios bloqueados propios ({0})",
+  "home.help": "Ayuda y apoyo gratuitos",
+  "custom_sites.title": "Sitios bloqueados propios",
+  "custom_sites.intro": "Añade sitios de juego o espejos que aún no estén bloqueados. Se guardan solo en este PC.",
+  "custom_sites.field": "Sitio, por ejemplo example.com",
+  "custom_sites.add": "Bloquear este sitio",
+  "custom_sites.note_locked": "Los nuevos sitios se bloquean al instante. Quitar uno requiere desbloquear primero.",
+  "custom_sites.note_light": "Los nuevos sitios se bloquean al instante y se pueden quitar en cualquier momento.",
+  "custom_sites.empty": "Aún no se han añadido sitios propios.",
+  "custom_sites.remove_item": "Quitar {0}",
+  "custom_sites.added": "{0} bloqueado.",
+  "custom_sites.duplicate": "{0} ya está en tu lista.",
+  "custom_sites.limit": "Has alcanzado el límite de {0} sitios propios.",
+  "custom_sites.remove_locked": "Quitar un sitio bloqueado propio requiere desbloquear primero.",
+  "custom_sites.removed": "{0} eliminado.",
+  "unlocked.clear_custom_sites": "Borrar sitios bloqueados propios",
+  "unlocked.clear_custom_sites_done": "Se han borrado los sitios bloqueados propios.",
+  "unlock.help": "¿Necesitas hablar con alguien? Ayuda gratuita",
+  "help.title": "Ayuda y apoyo gratuitos",
+  "help.intro": "Si sientes un impulso fuerte de jugar, hablar con alguien puede ayudar. Estos servicios gratuitos y confidenciales son independientes de KeepTomorrow.",
+  "help.privacy": "Los enlaces se abren en tu navegador. KeepTomorrow no registra lo que abres.",
+  "help.self_exclusion": "Registros de autoexclusión y guías"
 }

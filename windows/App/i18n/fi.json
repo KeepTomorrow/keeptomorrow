@@ -3,7 +3,6 @@
   "lang.title": "Kieli",
   "lang.search": "Hae kieltä...",
   "lang.empty": "Vastaavaa kieltä ei löytynyt",
-
   "common.continue": "Jatka",
   "common.back": "Takaisin",
   "common.cancel": "Peruuta",
@@ -11,9 +10,7 @@
   "common.try_again": "Yritä uudelleen",
   "common.later": "Myöhemmin",
   "common.sign_out_now": "Kirjaudu ulos nyt",
-
   "not_running.title": "KeepTomorrow ei vastaa",
-
   "welcome.intro": "Maksuton peliestotyökalu rahapeleihin. Se estää rahapelisivustot tällä tietokoneella kaikissa selaimissa ja sovelluksissa.",
   "welcome.blocks_heading": "Mitä se estää",
   "welcome.blocks_body": "Kasinot, vedonlyönti, lotot sekä laatikonavaus- ja skinirahapelisivustot.",
@@ -24,14 +21,12 @@
   "welcome.private_heading": "Yksityinen",
   "welcome.private_body": "Suodatin toimii tällä tietokoneella. Selaamiasi osoitteita ei koskaan lähetetä meille.",
   "welcome.agree": "Tämä on oma tietokoneeni, ja ymmärrän, miten KeepTomorrow toimii.",
-
   "level.light": "Kevyt",
   "level.standard": "Vakio",
   "level.strict": "Tiukka",
   "level.summary.light": "Estää rahapelisivustot tällä tietokoneella. Säilytät järjestelmänvalvojan oikeudet ja voit poistaa suojauksen käytöstä tai poistaa sovelluksen milloin tahansa.",
   "level.summary.standard": "Estää rahapelisivustot ja kiertosovellukset PIN-koodilla tai odotusajalla säilyttäen Windowsin järjestelmänvalvojan oikeudet.",
   "level.summary.strict": "Täysi lukitus. Windows-tilistäsi tulee tavallinen käyttäjä, jotta KeepTomorrow-sovellusta ei voi pysäyttää tai poistaa hetken mielijohteesta.",
-
   "picker.header": "Suojaus",
   "picker.free": "Maksuton",
   "picker.locked": "Lukittu",
@@ -43,18 +38,15 @@
   "picker.row.alerts": "Sähköposti-ilmoitukset luottohenkilölle",
   "picker.row.standard_account": "Tavallinen tili (ei voi poistaa tai pysäyttää)",
   "picker.row.keep_admin": "Säilytä Windowsin järjestelmänvalvojan oikeudet",
-
   "choose_level.title": "Valitse rajoitustaso",
   "choose_level.title_upgrade": "Nosta rajoitustasoa",
   "choose_level.body": "Vertaa tasoja liukusäätimellä tai napsauttamalla saraketta. Kaikki tasot ovat maksuttomia. Voit aina nostaa tasoa myöhemmin; tason alentaminen vaatii lukituksen avaamisen.",
   "choose_level.body_upgrade": "Voit aina siirtyä tiukemmalle tasolle heti. Tason alentaminen myöhemmin vaatii lukituksen avaamisen.",
-
   "choose_mode.title": "Kuka voi avata lukituksen?",
   "choose_mode.trusted_title": "Luottohenkilö",
   "choose_mode.trusted_body": "Luottamasi henkilö valitsee PIN-koodin, ja vain hän voi avata lukituksen. Jos et tavoita häntä, voit silti pyytää lukituksen avaamista, ja se avautuu {0}.",
   "choose_mode.wait_title": "Odotusaika",
   "choose_mode.wait_body": "Kukaan muu ei ole mukana. Voit pyytää lukituksen avaamista milloin tahansa, ja se avautuu {0}.",
-
   "choose_pin.title": "Luottohenkilöllesi",
   "choose_pin.body": "Valitse vähintään {0}-numeroinen PIN-koodi ja kirjoita se kahdesti. Pidä se omana tietonasi.",
   "choose_pin.pin": "PIN-koodi",
@@ -62,7 +54,6 @@
   "choose_pin.save": "Tallenna PIN",
   "choose_pin.min_digits": "Vähintään {0} numeroa.",
   "choose_pin.mismatch": "PIN-koodit eivät täsmää.",
-
   "choose_email.title": "Lähetetäänkö luottohenkilöllesi sähköpostia?",
   "choose_email.body": "Halutessasi KeepTomorrow lähettää hänelle sähköpostia, kun pyydät lukituksen avaamista ilman hänen PIN-koodiaan, kun lukitus poistetaan tai kun tämä tietokone lakkaa ottamasta yhteyttä. Ei koskaan siitä, mitä selaat.",
   "choose_email.email_label": "Hänen sähköpostiosoitteensa",
@@ -73,12 +64,10 @@
   "choose_email.bad_email": "Tämä ei ole kelvollinen sähköpostiosoite.",
   "choose_email.name_hint": "Näkyy sähköposteissa, jotta hän tietää, kenestä on kyse.",
   "choose_email.name_invalid": "Vain kirjaimia, välilyöntejä, yhdysmerkkejä ja heittomerkkejä, enintään 40 merkkiä.",
-
   "categories.title": "Estetäänkö muutakin?",
   "categories.body": "Rahapelit ovat aina estettyjä. Nämä ovat valinnaisia. Voit ottaa ne käyttöön myöhemmin milloin tahansa.",
   "categories.note_locked": "Lukituksen jälkeen luokan poistaminen käytöstä vaatii {0}.",
   "categories.note_light": "Kevyt-tasolla voit ottaa nämä käyttöön tai poistaa ne käytöstä milloin tahansa.",
-
   "category.crypto.title": "Kryptokaupankäynti",
   "category.crypto.desc": "Kryptopörssit, kaupankäyntisovellukset ja meemikolikkosivustot.",
   "category.crypto.phrase": "kryptokaupankäynti",
@@ -88,10 +77,8 @@
   "category.skins.title": "Skinikauppapaikat",
   "category.skins.desc": "Peliskinien kauppapaikat. Itse Steam pysyy sallittuna.",
   "category.skins.phrase": "skinimarkkinat",
-
   "list.two": "{0} ja {1}",
   "list.final": "{0} ja {1}",
-
   "confirm.title_lock": "Valmis lukittavaksi",
   "confirm.title_protect": "Valmis suojaamaan",
   "confirm.level": "Rajoitustaso: {0} (maksuton).",
@@ -109,33 +96,27 @@
   "confirm.action_light": "Ota Kevyt-suojaus käyttöön",
   "confirm.action_upgrade": "Siirry tasolle {0}",
   "confirm.action_lock": "Lukitse nyt",
-
   "handover.title": "Luottohenkilöllesi",
   "handover.body": "Luottohenkilösi saa palautuskoodin. Se näytetään vain kerran, joten anna tietokone nyt hänelle.",
   "handover.show": "Näytä koodi",
-
   "recovery.title": "Palautuskoodi",
   "recovery.write_down": "Kirjoita koodi muistiin ja säilytä se turvallisessa paikassa. Se näytetään vain kerran.",
   "recovery.account_note": "Jos KeepTomorrow joskus lakkaa toimimasta, tämä on Windows-tilin {0} salasana, jolla sovelluksen voi poistaa.",
   "recovery.confirm": "Kirjoitin koodin muistiin.",
-
   "locked.note_again": "Lukittu uudelleen.",
   "locked.note_level_on": "Tason {0} suojaus on käytössä.",
   "locked.note_locked": "Lukittu.",
   "locked.title": "Lukittu",
   "locked.body_blocked": "Rahapelisivustot on estetty tällä tietokoneella.",
   "locked.body_signout": "Vielä yksi vaihe: kirjaudu ulos Windowsista kerran. Ennen sitä tällä kirjautumisella on yhä järjestelmänvalvojan oikeudet. Tallenna työsi ensin.",
-
   "upgrade_strict.title": "Siirry tasolle Tiukka",
   "upgrade_strict.body": "Voit aina siirtyä tiukemmalle tasolle heti. Nykyinen avaustapasi, luokkasi ja luottohenkilösi pysyvät samoina.",
   "upgrade_strict.action": "Siirry tasolle Tiukka",
-
   "downgrade.title": "Vaihda rajoitustasoa",
   "downgrade.body": "Valitse kevyempi taso. Tämän muutoksen jälkeen KeepTomorrow lukittuu uudelleen (tai vaihtaa Kevyt-suodatustilaan).",
   "downgrade.action": "Vaihda tasolle {0}",
   "downgrade.note_signout": "Vaihdettu tasolle {0}. Kirjaudu ulos Windowsista kerran, jotta järjestelmänvalvojan oikeudet palautuvat.",
   "downgrade.note": "Vaihdettu tasolle {0}.",
-
   "home.title_protected": "Suojattu",
   "home.title_partial": "Suojaus ei ole täysin käytössä",
   "home.status_line": "Rahapelisivustot on estetty tällä tietokoneella. Rajoitustaso: {0}.",
@@ -159,7 +140,6 @@
   "home.protection_off": "Suojaus on pois päältä.",
   "home.unlock_options": "Lukituksen avaaminen",
   "home.report_site": "Ilmoita virheellisesti estetystä sivustosta",
-
   "trusted.heading": "Luottohenkilö",
   "trusted.sending": "Lähetetään vahvistuspyyntöä osoitteeseen {0}…",
   "trusted.waiting": "Lähetimme sähköpostin osoitteeseen {0}. Odotetaan vahvistusta.",
@@ -168,7 +148,6 @@
   "trusted.limited": "Vahvistussähköposteja on lähetetty tänään liian monta. Yritämme huomenna uudelleen.",
   "trusted.not_sent": "Sähköpostia osoitteeseen {0} ei voitu lähettää. Yritämme uudelleen.",
   "trusted.resend": "Lähetä vahvistussähköposti uudelleen",
-
   "report.title": "Ilmoita virheellisesti estetystä sivustosta",
   "report.body": "Kerro meille, mikä sivusto on estetty vahingossa, niin korjaamme listan kaikille.",
   "report.field": "Sivusto, esimerkiksi example.com",
@@ -176,7 +155,6 @@
   "report.send": "Lähetä ilmoitus",
   "report.sent": "Kiitos. Tarkistamme asian.",
   "report.failed": "Ilmoitusta ei voitu lähettää. Yritä myöhemmin uudelleen.",
-
   "unlock.title": "Avaa lukitus",
   "unlock.trusted_heading": "Luottohenkilö",
   "unlock.action": "Avaa lukitus",
@@ -187,7 +165,6 @@
   "unlock.requested_countdown": "Pyysit lukituksen avaamista. Aikaa jäljellä: {0}. Avautuu: {1}.",
   "unlock.requested_online": "Pyysit lukituksen avaamista. Se avautuu heti, kun KeepTomorrow voi tarkistaa päivämäärän verkosta, joten pidä tämä tietokone yhteydessä verkkoon.",
   "unlock.cancel_request": "Peruuta pyyntö",
-
   "unlocked.title": "Lukitus avattu",
   "unlocked.body": "Valitse yksi toimenpide. Sen jälkeen KeepTomorrow lukittuu uudelleen.",
   "unlocked.categories_off_action": "Poista lisäluokat käytöstä",
@@ -201,15 +178,12 @@
   "unlocked.remove_yes": "Poista",
   "unlocked.removed_strict": "Lukitus on poistettu. Kirjaudu ulos Windowsista kerran, minkä jälkeen voit poistaa KeepTomorrow-sovelluksen.",
   "unlocked.removed_non_strict": "Lukitus on poistettu. Voit nyt poistaa KeepTomorrow-sovelluksen.",
-
   "approval.trusted": "luottohenkilösi PIN-koodin tai {0} päivän odotusajan, jos et tavoita häntä",
   "approval.wait": "{0} päivän odotusajan pyynnön jälkeen",
-
   "days_in_one": "{0} päivän kuluttua",
   "days_in_other": "{0} päivän kuluttua",
   "days_for_one": "{0} päivän ajan",
   "days_for_other": "{0} päivän ajan",
-
   "duration.second_one": "{0} sekunti",
   "duration.second_other": "{0} sekuntia",
   "duration.minute_one": "{0} minuutti",
@@ -219,11 +193,9 @@
   "duration.day_one": "{0} päivä",
   "duration.day_other": "{0} päivää",
   "duration.join": "{0}, {1}",
-
   "missing.dns_redirect": "DNS-uudelleenohjaus",
   "missing.firewall_rules": "Palomuurisäännöt",
   "missing.browser_policies": "Selainkäytännöt",
-
   "service.not_running": "KeepTomorrow-palvelu ei vastaa. Käynnistä tietokone uudelleen.",
   "service.not_verified": "Jokin muu kuin KeepTomorrow-palvelu vastasi, joten mitään ei lähetetty. Käynnistä tietokone uudelleen.",
   "service.unreadable": "Pyyntöä ei voitu lukea.",
@@ -236,5 +208,33 @@
   "service.pin_min_digits": "PIN-koodissa on oltava vähintään {0} numeroa.",
   "service.bad_contact": "Tätä sähköpostiosoitetta tai etunimeä ei voi käyttää.",
   "service.needs_unlock": "Tämä vaatii ensin lukituksen avaamisen.",
-  "service.other_admins": "Muuta nämä tilit ensin tavallisiksi käyttäjiksi: {0}."
+  "service.other_admins": "Muuta nämä tilit ensin tavallisiksi käyttäjiksi: {0}.",
+  "protected.days_one": "{0} päivän",
+  "protected.days_other": "{0} päivän",
+  "service.too_many_custom_sites": "Olet saavuttanut omien sivustojen enimmäismäärän.",
+  "home.protected_today": "Suojattu tänään alkaen ({0}).",
+  "home.protected_for": "Suojattu {0} ajan (alkaen {1}).",
+  "home.custom_sites": "Omat estetyslistan sivustot",
+  "home.custom_sites_count": "Omat estetyslistan sivustot ({0})",
+  "home.help": "Maksuton apu ja tuki",
+  "custom_sites.title": "Omat estetyslistan sivustot",
+  "custom_sites.intro": "Lisää rahapelisivustoja tai peilisivustoja, joita ei vielä ole estetty. Tallennetaan vain tähän tietokoneeseen.",
+  "custom_sites.field": "Sivusto, esimerkiksi example.com",
+  "custom_sites.add": "Estä tämä sivusto",
+  "custom_sites.note_locked": "Uudet sivustot estetään heti. Poistaminen vaatii ensin lukituksen avaamisen.",
+  "custom_sites.note_light": "Uudet sivustot estetään heti ja ne voi poistaa milloin tahansa.",
+  "custom_sites.empty": "Omia sivustoja ei ole vielä lisätty.",
+  "custom_sites.remove_item": "Poista {0}",
+  "custom_sites.added": "Estetty {0}.",
+  "custom_sites.duplicate": "{0} on jo listallasi.",
+  "custom_sites.limit": "Olet saavuttanut {0} oman sivuston enimmäismäärän.",
+  "custom_sites.remove_locked": "Oman estetyn sivuston poistaminen vaatii ensin lukituksen avaamisen.",
+  "custom_sites.removed": "Poistettu {0}.",
+  "unlocked.clear_custom_sites": "Tyhjennä omat estetyslistan sivustot",
+  "unlocked.clear_custom_sites_done": "Omat estetyslistan sivustot tyhjennettiin.",
+  "unlock.help": "Tarvitsetko jonkun, jolle puhua? Maksuton apu",
+  "help.title": "Maksuton apu ja tuki",
+  "help.intro": "Jos tunnet voimakasta halua pelata, jollekin puhuminen voi auttaa. Nämä maksuttomat ja luottamukselliset palvelut ovat riippumattomia KeepTomorrow'sta.",
+  "help.privacy": "Linkit avautuvat selaimeesi. KeepTomorrow ei seuraa, mitä avaat.",
+  "help.self_exclusion": "Pelikiellot ja oppaat"
 }

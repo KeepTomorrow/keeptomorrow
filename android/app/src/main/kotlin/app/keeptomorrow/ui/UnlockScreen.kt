@@ -22,6 +22,7 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import app.keeptomorrow.R
 import app.keeptomorrow.alerts.Alerts
 import app.keeptomorrow.filter.Category
+import app.keeptomorrow.filter.CustomDomains
 import app.keeptomorrow.lock.Lock
 import app.keeptomorrow.lock.LockState
 import app.keeptomorrow.lock.RestrictionLevel
@@ -57,13 +58,16 @@ fun UnlockScreen(lock: LockState, approved: MutableState<Boolean>, refresh: () -
             onBack()
         }
     }
+    var helpOpen by remember { mutableStateOf(false) }
     Page(stringResource(R.string.unlock_title), onBack = onBack) {
         if (lock.mode == UnlockMode.TRUSTED_PERSON) {
             PinEntry { approved.value = true }
             Heading(stringResource(R.string.unlock_cant_reach))
         }
         WaitingPeriod(lock, now, refresh)
+        OtherButton(stringResource(R.string.unlock_help)) { helpOpen = true }
     }
+    if (helpOpen) HelpDialog { helpOpen = false }
 }
 
 @Composable
@@ -165,6 +169,11 @@ private fun Unlocked(lock: LockState, refresh: () -> Unit, onDone: () -> Unit) {
         if (Category.enabled(context).isNotEmpty()) {
             OtherButton(stringResource(R.string.unlocked_clear_categories), enabled = !busy) {
                 run(resources.getString(R.string.unlocked_clear_categories_done)) { Lock.clearCategories(context); emptyList() }
+            }
+        }
+        if (CustomDomains.all(context).isNotEmpty()) {
+            OtherButton(stringResource(R.string.unlocked_clear_custom_sites), enabled = !busy) {
+                run(resources.getString(R.string.unlocked_clear_custom_sites_done)) { Lock.clearCustomDomains(context); emptyList() }
             }
         }
         if (lock.level.ordinal > 0) {

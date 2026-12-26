@@ -293,4 +293,35 @@
     <string name="problem_device_owner_inactive">La protección de propietario del dispositivo no está activa.</string>
     <string name="problem_vpn_permission_off">El permiso de VPN está desactivado. Permite el acceso VPN para reanudar el bloqueo.</string>
     <string name="problem_filter_error">Filtro: %1$s</string>
+    <!-- Local streak counter, custom blocked sites, and free helplines -->
+    <plurals name="protected_days">
+        <item quantity="one">%1$d día</item>
+        <item quantity="other">%1$d días</item>
+    </plurals>
+    <string name="home_protected_today">Protegido desde hoy (%1$s).</string>
+    <string name="home_protected_for">Protegido durante %1$s (desde %2$s).</string>
+    <string name="home_custom_sites">Sitios bloqueados propios</string>
+    <string name="home_custom_sites_count">Sitios bloqueados propios (%1$d)</string>
+    <string name="home_help">Ayuda y apoyo gratuitos</string>
+    <string name="custom_sites_title">Sitios bloqueados propios</string>
+    <string name="custom_sites_intro">Añade sitios de juego o espejos que aún no estén bloqueados. Se guardan solo en este teléfono.</string>
+    <string name="custom_sites_field_label">Sitio, por ejemplo example.com</string>
+    <string name="custom_sites_add">Bloquear este sitio</string>
+    <string name="custom_sites_note_locked">Los nuevos sitios se bloquean al instante. Quitar uno requiere desbloquear primero.</string>
+    <string name="custom_sites_note_light">Los nuevos sitios se bloquean al instante y se pueden quitar en cualquier momento.</string>
+    <string name="custom_sites_empty">Aún no se han añadido sitios propios.</string>
+    <string name="custom_sites_remove">Quitar</string>
+    <string name="custom_sites_added">%1$s bloqueado.</string>
+    <string name="custom_sites_duplicate">%1$s ya está en tu lista.</string>
+    <string name="custom_sites_limit">Has alcanzado el límite de %1$d sitios propios.</string>
+    <string name="custom_sites_remove_locked">Quitar un sitio bloqueado propio requiere desbloquear primero.</string>
+    <string name="custom_sites_removed">%1$s eliminado.</string>
+    <string name="unlocked_clear_custom_sites">Borrar sitios bloqueados propios</string>
+    <string name="unlocked_clear_custom_sites_done">Se han borrado los sitios bloqueados propios.</string>
+    <string name="unlock_help">¿Necesitas hablar con alguien? Ayuda gratuita</string>
+    <string name="help_title">Ayuda y apoyo gratuitos</string>
+    <string name="help_intro">Si sientes un impulso fuerte de jugar, hablar con alguien puede ayudar. Estos servicios gratuitos y confidenciales son independientes de KeepTomorrow.</string>
+    <string name="help_privacy">Los enlaces se abren en tu navegador. KeepTomorrow no registra lo que abres.</string>
+    <string name="help_self_exclusion">Registros de autoexclusión y guías</string>
+    <string name="action_close">Cerrar</string>
 </resources>

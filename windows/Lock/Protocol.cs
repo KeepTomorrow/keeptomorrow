@@ -39,6 +39,7 @@ public enum Command
     RequestUnlock,
     CancelUnlock,
     SetCategories,
+    SetCustomDomains,
 
     /// <summary>Lifts the lock.</summary>
     Remove,
@@ -62,7 +63,8 @@ public sealed record Request(
     string? NewPin = null,
     Category[]? Categories = null,
     Contact? Contact = null,
-    RestrictionLevel? Level = null);
+    RestrictionLevel? Level = null,
+    string[]? CustomDomains = null);
 
 /// <summary>
 /// <see cref="RecoveryCode"/> comes once, when locking with a trusted person at Strict level, for them to keep.
@@ -85,7 +87,9 @@ public sealed record LockStatus(
     string[]? Missing = null,
     Contact? Contact = null,
     Trusted? Trusted = null,
-    RestrictionLevel Level = RestrictionLevel.Strict)
+    RestrictionLevel Level = RestrictionLevel.Strict,
+    DateTimeOffset? LockedAt = null,
+    string[]? CustomDomains = null)
 {
     /// <summary>
     /// The categories that have a list on this PC, the only ones the app offers. Builds from the public repo have

@@ -39,6 +39,12 @@ public sealed class LockState
     /// <summary>The extra categories that are switched on.</summary>
     public Category[] Categories { get; set; } = [];
 
+    /// <summary>When protection started locally (null for older lock files). Never sent to any server.</summary>
+    public DateTimeOffset? LockedAt { get; set; }
+
+    /// <summary>User-added custom blocked domains stored only on this PC.</summary>
+    public string[] CustomDomains { get; set; } = [];
+
     /// <summary>The locked Windows account (a SID), and whether it was an admin before.</summary>
     public string User { get; set; } = "";
     public bool UserWasAdmin { get; set; }

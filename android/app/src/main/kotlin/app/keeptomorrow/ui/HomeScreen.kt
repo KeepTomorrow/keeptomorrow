@@ -4,6 +4,8 @@ import android.app.Activity
 import android.net.VpnService
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
@@ -15,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -34,6 +37,7 @@ import app.keeptomorrow.alerts.AlertJob
 import app.keeptomorrow.alerts.Alerts
 import app.keeptomorrow.alerts.Trusted
 import app.keeptomorrow.filter.Category
+import app.keeptomorrow.filter.CustomDomains
 import app.keeptomorrow.filter.FilterVpnService
 import app.keeptomorrow.filter.Reports
 import app.keeptomorrow.guard.Guard
@@ -42,6 +46,9 @@ import app.keeptomorrow.lock.LockState
 import app.keeptomorrow.lock.Policies
 import app.keeptomorrow.lock.RestrictionLevel
 import kotlinx.coroutines.launch
+import java.text.DateFormat
+import java.util.Date
+import java.util.Locale
 
 /** What the user sees while protected: level, extra categories, upgrade option and ways out. */
 @Composable
@@ -59,6 +66,9 @@ fun HomeScreen(
     var confirm by remember { mutableStateOf<Category?>(null) }
     var confirmTurnOff by remember { mutableStateOf(false) }
     var reporting by remember { mutableStateOf(false) }
+    var customSitesOpen by remember { mutableStateOf(false) }
+    var helpOpen by remember { mutableStateOf(false) }
+    var customCount by remember { mutableIntStateOf(CustomDomains.all(context).size) }
     val filtering by FilterVpnService.active.collectAsState()
     val proxy by FilterVpnService.proxyBlocked.collectAsState()
     val privateDns by FilterVpnService.privateDnsHost.collectAsState()
@@ -72,8 +82,15 @@ fun HomeScreen(
     }
 
     LaunchedEffect(lock.level) { problems = io { Lock.reapply(context) } } // Also restarts the filter if needed.
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { customCount = CustomDomains.all(context).size }
 
     if (reporting) return ReportScreen { reporting = false }
+    if (customSitesOpen) {
+        return CustomSitesScreen(lock) {
+            customSitesOpen = false
+            customCount = CustomDomains.all(context).size
+        }
+    }
 
     Page(
         stringResource(
@@ -98,6 +115,11 @@ fun HomeScreen(
                 }
                 OtherButton(stringResource(R.string.home_unlock_options), onClick = onUnlock)
             }
+            OtherButton(
+                if (customCount > 0) stringResource(R.string.home_custom_sites_count, customCount)
+                else stringResource(R.string.home_custom_sites),
+            ) { customSitesOpen = true }
+            OtherButton(stringResource(R.string.home_help)) { helpOpen = true }
             OtherButton(stringResource(R.string.home_report_site)) { reporting = true }
             Text( // So testers can tell which version they run.
                 stringResource(R.string.label_version, BuildConfig.VERSION_NAME),
@@ -113,6 +135,15 @@ fun HomeScreen(
                 levelTitle(lock.level),
             ),
         )
+        if (lock.lockedAt > 0L) {
+            val locale = Locale.forLanguageTag(AppLocale.currentCode(context))
+            val since = DateFormat.getDateInstance(DateFormat.MEDIUM, locale).format(Date(lock.lockedAt))
+            val days = lock.protectedDays()
+            Paragraph(
+                if (days <= 0) stringResource(R.string.home_protected_today, since)
+                else stringResource(R.string.home_protected_for, pluralStringResource(R.plurals.protected_days, days, days), since),
+            )
+        }
         if (lock.level == RestrictionLevel.STANDARD && !BuildConfig.SUPPORTS_STRICT) {
             Paragraph(stringResource(R.string.home_play_strict_note))
         }
@@ -200,6 +231,88 @@ fun HomeScreen(
             },
             dismissButton = { TextButton({ confirmTurnOff = false }) { Text(stringResource(R.string.action_cancel)) } },
         )
+    }
+
+    if (helpOpen) HelpDialog { helpOpen = false }
+}
+
+@Composable
+private fun CustomSitesScreen(lock: LockState, onDone: () -> Unit) {
+    val context = LocalContext.current
+    val resources = LocalResources.current
+    var input by remember { mutableStateOf("") }
+    var domains by remember { mutableStateOf(CustomDomains.all(context)) }
+    val parsed = CustomDomains.parse(input)
+    val needsUnlock = lock.level.requiresUnlock
+
+    Page(
+        stringResource(R.string.custom_sites_title),
+        onBack = onDone,
+        buttons = {
+            MainButton(stringResource(R.string.custom_sites_add), enabled = parsed != null) {
+                val (result, domain) = CustomDomains.add(context, input)
+                when (result) {
+                    CustomDomains.AddResult.ADDED -> {
+                        FilterVpnService.send(context, FilterVpnService.ACTION_RELOAD)
+                        domains = CustomDomains.all(context)
+                        input = ""
+                        context.toast(resources.getString(R.string.custom_sites_added, domain!!))
+                    }
+                    CustomDomains.AddResult.ALREADY_PRESENT -> {
+                        context.toast(resources.getString(R.string.custom_sites_duplicate, domain!!))
+                    }
+                    CustomDomains.AddResult.LIMIT_REACHED -> {
+                        context.toast(resources.getString(R.string.custom_sites_limit, CustomDomains.MAX_COUNT))
+                    }
+                    CustomDomains.AddResult.INVALID -> Unit
+                }
+            }
+        },
+    ) {
+        Paragraph(stringResource(R.string.custom_sites_intro))
+        OutlinedTextField(
+            input,
+            onValueChange = { input = it },
+            modifier = Modifier.fillMaxWidth(),
+            label = { Text(stringResource(R.string.custom_sites_field_label)) },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(autoCorrectEnabled = false, keyboardType = KeyboardType.Uri),
+        )
+        Paragraph(
+            stringResource(
+                if (needsUnlock) R.string.custom_sites_note_locked else R.string.custom_sites_note_light,
+            ),
+        )
+        if (domains.isEmpty()) {
+            Text(
+                stringResource(R.string.custom_sites_empty),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            for (domain in domains) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                ) {
+                    Text(domain, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                    TextButton(
+                        onClick = {
+                            if (needsUnlock) {
+                                context.toast(resources.getString(R.string.custom_sites_remove_locked))
+                            } else if (CustomDomains.remove(context, domain, approved = true)) {
+                                FilterVpnService.send(context, FilterVpnService.ACTION_RELOAD)
+                                domains = CustomDomains.all(context)
+                                context.toast(resources.getString(R.string.custom_sites_removed, domain))
+                            }
+                        },
+                    ) {
+                        Text(stringResource(R.string.custom_sites_remove))
+                    }
+                }
+            }
+        }
     }
 }
 

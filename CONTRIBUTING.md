@@ -6,7 +6,7 @@ Thank you for helping make KeepTomorrow safer, clearer, and more reliable. Every
 
 - **Code and tests:** bug fixes, platform improvements, and test coverage across Android, Windows, Apple, the Cloudflare Worker server, and the website.
 - **Security and bypass reviews:** testing the DNS filter, app guard, and Strict locks on your own devices. Report bypasses and vulnerabilities privately as described in [SECURITY.md](SECURITY.md), never in a public issue.
-- **Translations:** native-speaker translations and reviews for the website and apps. Open a Translation issue to coordinate before translating large sections.
+- **Translations:** native-speaker translations and reviews for the website and apps across our 16 languages (and new languages). The easiest way is in your browser on [Hosted Weblate](https://hosted.weblate.org/engage/keeptomorrow/), or via pull request using the steps below.
 - **Documentation and accessibility:** clearer setup steps, screen-reader fixes, and better error messages.
 - **Missed or wrongly blocked sites:** use the Feedback button on [keeptomorrow.app](https://keeptomorrow.app) or the app's report button instead of opening a public GitHub issue, so you do not expose browsing details publicly.
 

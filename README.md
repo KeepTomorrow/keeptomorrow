@@ -1,8 +1,10 @@
 # KeepTomorrow
 
 [![CI](https://github.com/KeepTomorrow/keeptomorrow/actions/workflows/ci.yml/badge.svg)](https://github.com/KeepTomorrow/keeptomorrow/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/KeepTomorrow/keeptomorrow/actions/workflows/codeql.yml/badge.svg)](https://github.com/KeepTomorrow/keeptomorrow/actions/workflows/codeql.yml)
 [![Apple Build and Tests](https://github.com/KeepTomorrow/keeptomorrow/actions/workflows/apple.yml/badge.svg)](https://github.com/KeepTomorrow/keeptomorrow/actions/workflows/apple.yml)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18708/badge)](https://www.bestpractices.dev/projects/18708)
+[![Translation status](https://hosted.weblate.org/widget/keeptomorrow/svg-badge.svg)](https://hosted.weblate.org/engage/keeptomorrow/)
 
 A free, open-source gambling blocker where you choose how strict the lock is: **Light**, **Standard**, or **Strict**. Every level is free.
 

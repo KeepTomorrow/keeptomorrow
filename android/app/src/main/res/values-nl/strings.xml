@@ -322,6 +322,7 @@
     <string name="help_title">Gratis hulp en ondersteuning</string>
     <string name="help_intro">Als je een sterke drang voelt om te gokken, kan praten met iemand helpen. Deze gratis, vertrouwelijke diensten zijn onafhankelijk van KeepTomorrow.</string>
     <string name="help_privacy">Links openen in je browser. KeepTomorrow houdt niet bij wat je opent.</string>
+    <string name="help_self_exclusion_note">KeepTomorrow vult officiële zelfuitsluitingsregisters zoals Cruks of OASIS aan, maar vervangt ze niet.</string>
     <string name="help_self_exclusion">Zelfuitsluitingsregisters en gidsen</string>
     <string name="action_close">Sluiten</string>
 </resources>

@@ -322,6 +322,7 @@
     <string name="help_title">Gratis hjälp och stöd</string>
     <string name="help_intro">Om du känner ett starkt sug att spela kan det hjälpa att prata med någon. Dessa kostnadsfria och konfidentiella tjänster är oberoende av KeepTomorrow.</string>
     <string name="help_privacy">Länkar öppnas i din webbläsare. KeepTomorrow spårar inte vad du öppnar.</string>
+    <string name="help_self_exclusion_note">KeepTomorrow kompletterar, men ersätter inte, officiella självavstängningsregister som Spelpaus eller OASIS.</string>
     <string name="help_self_exclusion">Självavstängningsregister och guider</string>
     <string name="action_close">Stäng</string>
 </resources>

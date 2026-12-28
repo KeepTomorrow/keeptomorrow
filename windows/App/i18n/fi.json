@@ -236,5 +236,6 @@
   "help.title": "Maksuton apu ja tuki",
   "help.intro": "Jos tunnet voimakasta halua pelata, jollekin puhuminen voi auttaa. Nämä maksuttomat ja luottamukselliset palvelut ovat riippumattomia KeepTomorrow'sta.",
   "help.privacy": "Linkit avautuvat selaimeesi. KeepTomorrow ei seuraa, mitä avaat.",
+  "help.self_exclusion_note": "KeepTomorrow täydentää, mutta ei korvaa, virallisia pelikieltorekistereitä kuten OASIS, GAMSTOP tai ROFUS.",
   "help.self_exclusion": "Pelikiellot ja oppaat"
 }

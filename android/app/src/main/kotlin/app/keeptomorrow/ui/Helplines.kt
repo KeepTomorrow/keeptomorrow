@@ -32,6 +32,11 @@ object Helplines {
         ),
         "de" to listOf(
             Helpline("Check-dein-Spiel (BIÖG)", "check-dein-spiel.de", "https://www.check-dein-spiel.de/"),
+            Helpline(
+                "OASIS Spielersperrsystem (DE)",
+                "rp-darmstadt.hessen.de",
+                "https://rp-darmstadt.hessen.de/sicherheit-und-kommunales/gluecksspiel/spielersperrsystem-oasis",
+            ),
         ),
         "da" to listOf(
             Helpline("StopSpillet", "stopspillet.dk", "https://www.stopspillet.dk/"),
@@ -124,6 +129,11 @@ fun HelpDialog(onDismiss: () -> Unit) {
                         }
                     }
                 }
+                Text(
+                    stringResource(R.string.help_self_exclusion_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 OutlinedButton(
                     onClick = { openUrl(guideUrl) },
                     modifier = Modifier.fillMaxWidth(),

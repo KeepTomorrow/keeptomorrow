@@ -322,6 +322,7 @@
     <string name="help_title">Aide et soutien gratuits</string>
     <string name="help_intro">Si vous ressentez une forte envie de jouer, en parler à quelqu\'un peut aider. Ces services gratuits et confidentiels sont indépendants de KeepTomorrow.</string>
     <string name="help_privacy">Les liens s\'ouvrent dans votre navigateur. KeepTomorrow ne suit pas ce que vous ouvrez.</string>
+    <string name="help_self_exclusion_note">KeepTomorrow complète, mais ne remplace pas, les registres officiels d\'auto-exclusion tels que l\'ANJ, OASIS ou GAMSTOP.</string>
     <string name="help_self_exclusion">Registres d\'auto-exclusion et guides</string>
     <string name="action_close">Fermer</string>
 </resources>

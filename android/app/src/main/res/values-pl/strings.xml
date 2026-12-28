@@ -334,6 +334,7 @@
     <string name="help_title">Bezpłatna pomoc i wsparcie</string>
     <string name="help_intro">Jeśli czujesz silną chęć zagrania, rozmowa z kimś może pomóc. Te bezpłatne, poufne serwisy są niezależne od KeepTomorrow.</string>
     <string name="help_privacy">Linki otwierają się w przeglądarce. KeepTomorrow nie śledzi, co otwierasz.</string>
+    <string name="help_self_exclusion_note">KeepTomorrow uzupełnia, ale nie zastępuje oficjalnych rejestrów samowykluczenia, takich jak OASIS, GAMSTOP czy ROFUS.</string>
     <string name="help_self_exclusion">Rejestry samowykluczenia i poradniki</string>
     <string name="action_close">Zamknij</string>
 </resources>

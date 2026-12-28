@@ -334,6 +334,7 @@
     <string name="help_title">Bezplatná pomoc a podpora</string>
     <string name="help_intro">Pokud cítíte silné nutkání hrát, rozhovor s někým může pomoci. Tyto bezplatné a důvěrné služby jsou nezávislé na KeepTomorrow.</string>
     <string name="help_privacy">Odkazy se otevírají v prohlížeči. KeepTomorrow nesleduje, co otevíráte.</string>
+    <string name="help_self_exclusion_note">KeepTomorrow doplňuje, ale nenahrazuje oficiální registry sebevyloučení, jako je RVO, OASIS nebo GAMSTOP.</string>
     <string name="help_self_exclusion">Registry sebevyloučení a průvodci</string>
     <string name="action_close">Zavřít</string>
 </resources>

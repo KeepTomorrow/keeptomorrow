@@ -322,6 +322,7 @@
     <string name="help_title">Gratis hjælp og rådgivning</string>
     <string name="help_intro">Hvis trangen til at spille er stærk, kan det hjælpe at tale med nogen. Disse gratis og fortrolige tilbud er uafhængige af KeepTomorrow.</string>
     <string name="help_privacy">Links åbner i din browser. KeepTomorrow sporer ikke, hvad du åbner.</string>
+    <string name="help_self_exclusion_note">KeepTomorrow supplerer, men erstatter ikke, officielle selvudelukkelsesregistre som ROFUS eller OASIS.</string>
     <string name="help_self_exclusion">Selvudelukkelsesregistre og vejledninger</string>
     <string name="action_close">Luk</string>
 </resources>

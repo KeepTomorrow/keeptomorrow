@@ -5841,6 +5841,106 @@
         }
       }
     },
+    "KeepTomorrow supplements, but does not replace, official self-exclusion registers such as OASIS, GAMSTOP, or ROFUS.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KeepTomorrow supplements, but does not replace, official self-exclusion registers such as OASIS, GAMSTOP, or ROFUS."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KeepTomorrow ergänzt gesetzliche Spielersperrsysteme wie OASIS, ersetzt sie aber nicht."
+          }
+        },
+        "da": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KeepTomorrow supplerer, men erstatter ikke, officielle selvudelukkelsesregistre som ROFUS eller OASIS."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KeepTomorrow complementa, pero no sustituye, los registros oficiales de autoexclusión como RGIAJ, OASIS o GAMSTOP."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KeepTomorrow complète, mais ne remplace pas, les registres officiels d'auto-exclusion tels que l'ANJ, OASIS ou GAMSTOP."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KeepTomorrow integra, ma non sostituisce, i registri ufficiali di autoesclusione come il RUA, OASIS o GAMSTOP."
+          }
+        },
+        "pt": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O KeepTomorrow complementa, mas não substitui, os registos oficiais de autoexclusão como o SRIJ, OASIS ou GAMSTOP."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KeepTomorrow vult officiële zelfuitsluitingsregisters zoals Cruks of OASIS aan, maar vervangt ze niet."
+          }
+        },
+        "sv": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KeepTomorrow kompletterar, men ersätter inte, officiella självavstängningsregister som Spelpaus eller OASIS."
+          }
+        },
+        "nb": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KeepTomorrow utfyller, men erstatter ikke, offisielle selvutestengelsesregistre som OASIS, GAMSTOP eller ROFUS."
+          }
+        },
+        "fi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KeepTomorrow täydentää, mutta ei korvaa, virallisia pelikieltorekistereitä kuten OASIS, GAMSTOP tai ROFUS."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KeepTomorrow uzupełnia, ale nie zastępuje oficjalnych rejestrów samowykluczenia, takich jak OASIS, GAMSTOP czy ROFUS."
+          }
+        },
+        "cs": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KeepTomorrow doplňuje, ale nenahrazuje oficiální registry sebevyloučení, jako je RVO, OASIS nebo GAMSTOP."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KeepTomorrow; OASIS, GAMSTOP veya ROFUS gibi resmi kendini dışlama kayıtlarının yerini almaz, bunları tamamlar."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KeepTomorrow дополняет, но не заменяет официальные реестры самоисключения, такие как OASIS, GAMSTOP или ROFUS."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KeepTomorrow доповнює, але не замінює офіційні реєстри самовиключення, такі як OASIS, GAMSTOP або ROFUS."
+          }
+        }
+      }
+    },
     "Light": {
       "localizations": {
         "en": {

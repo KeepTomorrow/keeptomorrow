@@ -322,6 +322,7 @@
     <string name="help_title">Kostenlose Hilfe und Beratung</string>
     <string name="help_intro">Wenn der Drang zu spielen stark ist, kann ein Gespräch helfen. Diese kostenlosen, vertraulichen Angebote sind unabhängig von KeepTomorrow.</string>
     <string name="help_privacy">Links öffnen sich im Browser. KeepTomorrow erfasst nicht, was du öffnest.</string>
+    <string name="help_self_exclusion_note">KeepTomorrow ergänzt gesetzliche Spielersperrsysteme wie OASIS, ersetzt sie aber nicht.</string>
     <string name="help_self_exclusion">Sperrsysteme und Leitfäden</string>
     <string name="action_close">Schließen</string>
 </resources>

@@ -323,6 +323,7 @@
     <string name="help_title">Free help and support</string>
     <string name="help_intro">If you feel a strong urge to gamble, talking to someone can help. These free, confidential services are independent of KeepTomorrow.</string>
     <string name="help_privacy">Links open in your browser. KeepTomorrow doesn\'t track what you open.</string>
+    <string name="help_self_exclusion_note">KeepTomorrow supplements, but does not replace, official self-exclusion registers such as OASIS, GAMSTOP, or ROFUS.</string>
     <string name="help_self_exclusion">Self-exclusion registers and guides</string>
     <string name="action_close">Close</string>
 </resources>

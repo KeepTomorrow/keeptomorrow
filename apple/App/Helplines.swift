@@ -23,6 +23,7 @@ enum Helplines {
         ],
         "de": [
             ("Check-dein-Spiel (BIÖG)", "check-dein-spiel.de", "https://www.check-dein-spiel.de/"),
+            ("OASIS Spielersperrsystem (DE)", "rp-darmstadt.hessen.de", "https://rp-darmstadt.hessen.de/sicherheit-und-kommunales/gluecksspiel/spielersperrsystem-oasis"),
         ],
         "da": [
             ("StopSpillet", "stopspillet.dk", "https://www.stopspillet.dk/"),
@@ -115,6 +116,9 @@ struct HelplinesView: View {
                     }
                     .buttonStyle(.bordered)
                 }
+                Text("KeepTomorrow supplements, but does not replace, official self-exclusion registers such as OASIS, GAMSTOP, or ROFUS.")
+                    .font(.caption)
+                    .foregroundStyle(KTTheme.sky)
                 Link(destination: guideURL) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Self-exclusion registers and guides").fontWeight(.semibold)

@@ -322,6 +322,7 @@
     <string name="help_title">Ücretsiz yardım ve destek</string>
     <string name="help_intro">Kumar oynama isteği güçlü hissedildiğinde biriyle konuşmak yardımcı olabilir. Bu ücretsiz ve gizli hizmetler KeepTomorrow\'dan bağımsızdır.</string>
     <string name="help_privacy">Bağlantılar tarayıcınızda açılır. KeepTomorrow ne açtığınızı izlemez.</string>
+    <string name="help_self_exclusion_note">KeepTomorrow; OASIS, GAMSTOP veya ROFUS gibi resmi kendini dışlama kayıtlarının yerini almaz, bunları tamamlar.</string>
     <string name="help_self_exclusion">Kendini dışlama kayıtları ve rehberler</string>
     <string name="action_close">Kapat</string>
 </resources>

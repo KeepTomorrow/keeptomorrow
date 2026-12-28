@@ -15,7 +15,11 @@ internal static class Helplines
             new("NCPG Helpline (US)", "ncpgambling.org", "https://www.ncpgambling.org/"),
             new("Gambling Help Online (AU)", "gamblinghelponline.org.au", "https://www.gamblinghelponline.org.au/"),
         ],
-        ["de"] = [new("Check-dein-Spiel (BIÖG)", "check-dein-spiel.de", "https://www.check-dein-spiel.de/")],
+        ["de"] =
+        [
+            new("Check-dein-Spiel (BIÖG)", "check-dein-spiel.de", "https://www.check-dein-spiel.de/"),
+            new("OASIS Spielersperrsystem (DE)", "rp-darmstadt.hessen.de", "https://rp-darmstadt.hessen.de/sicherheit-und-kommunales/gluecksspiel/spielersperrsystem-oasis"),
+        ],
         ["da"] =
         [
             new("StopSpillet", "stopspillet.dk", "https://www.stopspillet.dk/"),

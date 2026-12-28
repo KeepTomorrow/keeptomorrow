@@ -236,5 +236,6 @@
   "help.title": "Ücretsiz yardım ve destek",
   "help.intro": "Kumar oynama isteği güçlü hissedildiğinde biriyle konuşmak yardımcı olabilir. Bu ücretsiz ve gizli hizmetler KeepTomorrow'dan bağımsızdır.",
   "help.privacy": "Bağlantılar tarayıcınızda açılır. KeepTomorrow ne açtığınızı izlemez.",
+  "help.self_exclusion_note": "KeepTomorrow; OASIS, GAMSTOP veya ROFUS gibi resmi kendini dışlama kayıtlarının yerini almaz, bunları tamamlar.",
   "help.self_exclusion": "Kendini dışlama kayıtları ve rehberler"
 }

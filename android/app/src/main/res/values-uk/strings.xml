@@ -334,6 +334,7 @@
     <string name="help_title">Безкоштовна допомога та підтримка</string>
     <string name="help_intro">Якщо ви відчуваєте сильний потяг до гри, розмова з кимось може допомогти. Ці безкоштовні та конфіденційні служби незалежні від KeepTomorrow.</string>
     <string name="help_privacy">Посилання відкриваються у браузері. KeepTomorrow не відстежує, що ви відкриваєте.</string>
+    <string name="help_self_exclusion_note">KeepTomorrow доповнює, але не замінює офіційні реєстри самовиключення, такі як OASIS, GAMSTOP або ROFUS.</string>
     <string name="help_self_exclusion">Реєстри самовиключення та посібники</string>
     <string name="action_close">Закрити</string>
 </resources>

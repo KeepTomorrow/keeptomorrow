@@ -636,6 +636,7 @@ internal sealed class MainForm : Form
         {
             page.ContentButton($"{item.Name} ({item.Host})", () => Helplines.OpenUrl(item.Url));
         }
+        page.Paragraph(Strings.Get("help.self_exclusion_note"));
         page.ContentButton($"{Strings.Get("help.self_exclusion")} (keeptomorrow.app)", () => Helplines.OpenUrl(Helplines.GuideUrl(lang)));
         page.Paragraph(Strings.Get("help.privacy"));
         page.Button(Strings.Get("common.back"), onBack);

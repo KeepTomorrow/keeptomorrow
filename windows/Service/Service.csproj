@@ -8,9 +8,9 @@
   <ItemGroup>
     <!-- .NET has no Ed25519, which checks the signature on list updates. The same library as on Android. -->
     <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" GeneratePathProperty="true" />
-    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.15" />
-    <PackageReference Include="System.DirectoryServices.AccountManagement" Version="10.0.15" />
-    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="11.0.1" />
+    <PackageReference Include="System.DirectoryServices.AccountManagement" Version="11.0.1" />
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="11.0.1" />
     <ProjectReference Include="../Filter/Filter.csproj" />
     <ProjectReference Include="../Lock/Lock.csproj" />
     <InternalsVisibleTo Include="KeepTomorrow.Tests" />
